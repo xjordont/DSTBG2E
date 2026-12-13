@@ -27,21 +27,22 @@ The Phalanx of Painted World of Ariamis has no model of its own. Three Phalanx H
 
 ## 8.3 Scaling
 
-Enemies grow stronger with the number of characters in the game. Dead characters are counted.
+Enemies grow stronger with the number of characters in the game, and stronger again once the *mini-boss* has fallen. Dead characters are counted.
 
 | Characters | Sparks | Enemy health | Enemy attack damage |
 |---|---|---|---|
 | 1 | 4 | as printed | as printed |
-| 2 | 3 | +2 | +1 |
-| 3 | 2 | +3 | +1 |
-| 4 | 1 | +3 | +1 |
+| 2 | 3 | +1 | +1 |
+| 3 | 2 | +2 | +1 |
+| 4 | 1 | +2 | +1 |
 
 - The *sparks* are those the party starts with (see §7.4).
+- Once the mini-boss has been defeated, both additions are doubled for the rest of the game. In a campaign the *bonfire ascetic* doubles them instead (see §18.7).
 - The damage is added to the attack value of every enemy attack, and of a *push-move* that shows one (see §9.2).
-- Bosses, *mimics*, *invaders*, *summons* and *crystal lizards* are never scaled.
+- Bosses, the enemies set up with a boss, *mimics*, *invaders*, *summons* and *crystal lizards* are never scaled.
 - Nothing else printed on a *data card* changes.
 
-*Example.* With three characters, a Hollow Soldier printed with 1 health and an attack of 4 has 4 health and an attack of 5.
+*Example.* With three characters, a Hollow Soldier printed with 1 health and an attack of 4 has 3 health and an attack of 5. Once the mini-boss has fallen it has 5 health and an attack of 6.
 
 ## 8.4 Pushing
 

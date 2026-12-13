@@ -664,6 +664,38 @@
     "pos": "center 45%",
     "h": 150
    }
+  },
+  "app-c": {
+   "banner": {
+    "file": "assets/photography/ast-0131-miniature-cleric.png",
+    "h": 96
+   },
+   "header": {
+    "file": "assets/art/ast-0130-cover-darkroot.jpg",
+    "pos": "center 35%",
+    "h": 150
+   },
+   "end_art": {
+    "file": "assets/art/ast-0130-cover-phantoms.jpg",
+    "pos": "center 40%",
+    "max_h": 330
+   }
+  },
+  "app-d": {
+   "banner": {
+    "file": "assets/photography/ast-0131-miniature-thief.png",
+    "h": 96
+   },
+   "header": {
+    "file": "assets/art/ast-0130-cover-iron-keep.jpg",
+    "pos": "center 35%",
+    "h": 150
+   },
+   "end_art": {
+    "file": "assets/art/ast-0130-cover-explorers.jpg",
+    "pos": "center 40%",
+    "max_h": 330
+   }
   }
  },
  "captions": {

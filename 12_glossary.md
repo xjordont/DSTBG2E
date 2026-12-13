@@ -24,7 +24,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Bonfire.** The safe tile where the party starts the game and rests, and where the Firekeeper and Blacksmith Andre wait (see §11.1).
 
-**Bonfire ascetic.** A purchase made once in a campaign, during a rest, that opens tier two treasure and strengthens non-boss enemy attacks (see §18.7).
+**Bonfire ascetic.** A purchase made once in a campaign, during a rest, that opens tier two treasure and strengthens the enemies (see §18.7).
 
 **Boss treasure.** A treasure card that belongs to one mini-boss, main-boss or mega-boss, marked with that boss's silhouette over an orange light (see §6.2).
 

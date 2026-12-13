@@ -46,14 +46,14 @@ Everything here is decided. Where the author's chapter differs, write this. Wher
 | Characters | Sparks | Enemy health | Enemy attack damage |
 |---|---|---|---|
 | 1 | 4 | as printed | as printed |
-| 2 | 3 | +2 | +1 |
-| 3 | 2 | +3 | +1 |
-| 4 | 1 | +3 | +1 |
+| 2 | 3 | +1 | +1 |
+| 3 | 2 | +2 | +1 |
+| 4 | 1 | +2 | +1 |
 
-(Table as ruled 2026-11-19, section 25 of 41_rules_workshop.md: bosses, mimics, invaders, summons and crystal lizards are never scaled.)
+(Table of section 42 of 41_rules_workshop.md, 2026-12-13. Once the mini-boss has been defeated both additions are doubled for the rest of the game; in a campaign the bonfire ascetic doubles them instead.)
 
 - This table replaces the author's whole scaling table. Enemy movement is never scaled and no attack is repeated because of party size.
-- Bosses, mimics, invaders, summons and crystal lizards are never scaled.
+- Bosses, the enemies set up with a boss, mimics, invaders, summons and crystal lizards are never scaled.
 - Sparks at the start: five less the number of characters. One spark is added each time a boss is defeated. Sparks are gained no other way, unless an event card gives one.
 - A character adventuring alone starts with six souls.
 

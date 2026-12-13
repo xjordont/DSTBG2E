@@ -19,7 +19,7 @@ from characters import Char, Economy, CORE4
 from fights import BUDGET
 
 SETTLED = SPECS['settled'][1]
-RULE = {k: SETTLED[k] for k in ('boss_add', 'boss_atk', 'hp_add', 'atk', 'fail_dead')}
+RULE = {k: SETTLED[k] for k in ('boss_add', 'boss_atk', 'hp_add', 'atk', 'fail_dead', 'scale_at', 'escort_scaled')}
 WORLDS = {'every 2017 set': SETTLED, 'core box': dict(PROPOSED_20_CORE, **RULE)}
 # how the players run the campaign at each party size (sections 28 to 38): fight reset encounters again or not, and
 # the unspent souls at which they rest to spend
@@ -63,6 +63,7 @@ def _boss(job):
 
 def boss(games):
     cells = [('Gravelord Nito', 'alone', dict(escort=False)), ('Gravelord Nito', 'with his escort', {}),
+             ('Gravelord Nito', 'escort scaled (38)', dict(escort_scaled=True, hp_add=[0, 0, 2, 3, 3])),
              ('Crossbreed Priscilla', 'always visible', dict(veil=False)), ('Crossbreed Priscilla', 'invisible as written', {})]
     jobs = [(b, n, extra, list(range(games))) for b, _, extra in cells for n in (1, 2, 3, 4)]
     with Pool(4) as pool: res = pool.map(_boss, jobs, chunksize=1)

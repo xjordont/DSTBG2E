@@ -618,7 +618,11 @@ check('settled: a one-handed weapon with the other slot empty has a reroll and n
       all(o['reroll'] for o in _a27) and not any(o['reroll'] for o in _w27) and [o['dice'] for o in _a27] == [o['dice'] for o in _w27], ([o['dice'] for o in _a27], [o['dice'] for o in _w27]))
 _t27 = [o for o in _k27.profile(R=_two, L=False)['options']['R'] if o['name'] == _two['name']]
 check('settled: a two-handed weapon has a reroll and cannot be carried beside a card whose text does not allow it', all(o['reroll'] for o in _t27) and not CH_beside(_k27, _two, _sh, _r27))
-check('settled: enemy health +2 / +3 / +3, enemy damage +1 for any party, no other scaling, and bosses are not scaled', [_r27.hp(5, n) for n in (1, 2, 3, 4)] == [5, 7, 8, 8] and [_r27.atk(n) for n in (1, 2, 3, 4)] == [0, 1, 1, 1] and not getattr(_r27, 'move_up', None) and not any(_r27.boss_add(n) or _r27.boss_atk(n) for n in (1, 2, 3, 4)), ([_r27.hp(5, n) for n in (1, 2, 3, 4)], [_r27.atk(n) for n in (1, 2, 3, 4)]))
+check('settled: enemy health +1 / +2 / +2, enemy damage +1 for any party, no other scaling, and bosses are not scaled', [_r27.hp(5, n) for n in (1, 2, 3, 4)] == [5, 6, 7, 7] and [_r27.atk(n) for n in (1, 2, 3, 4)] == [0, 1, 1, 1] and not getattr(_r27, 'move_up', None) and not any(_r27.boss_add(n) or _r27.boss_atk(n) for n in (1, 2, 3, 4)), ([_r27.hp(5, n) for n in (1, 2, 3, 4)], [_r27.atk(n) for n in (1, 2, 3, 4)]))
+_late = RU.at_place(_r27, 1, 2); _early = RU.at_place(_r27, 0, 2)
+check('settled: once the mini-boss has fallen both additions are doubled (health +2 / +4 / +4, damage +2), at every level; before it they are as the table gives',
+      [_late.hp(5, n) for n in (1, 2, 3, 4)] == [5, 7, 9, 9] and [_late.atk(n) for n in (1, 2, 3, 4)] == [0, 2, 2, 2] and _early is _r27 and RU.at_place(_r27, 1, 3) is _late,
+      ([_late.hp(5, n) for n in (1, 2, 3, 4)], [_late.atk(n) for n in (1, 2, 3, 4)]))
 _p3 = [Char(c, _r27) for c in ('Knight', 'Warrior', 'Herald')]; _f3 = E.Fight(_p3, _r27, random.Random(1), enemies=['Hollow Soldier'])
 _p3[0].alive = False; _one = _f3.failed(); _p3[1].alive = False
 check('settled: an encounter is failed when two characters are dead, and not at the first death', (not _one) and _f3.failed())
@@ -629,11 +633,11 @@ check('settled: two characters fail when both are dead, a lone character when th
 _q3 = [Char(c, _r27) for c in ('Knight', 'Warrior', 'Herald')]; _g3 = E.Fight(_q3, _r27, random.Random(1), enemies=['Hollow Soldier'])
 _before = _g3.fatal(_q3[1]); _q3[0].alive = False; _after = _g3.fatal(_q3[1]); _g3.pol.count_dead = False; _blind = _g3.fatal(_q3[1])
 check('settled: a death is feared as the failing one once one character of three is dead, and by players who count the dead only', (not _before) and _after and not _blind, (_before, _after, _blind))
-# Gravelord Nito (17.7): two Skeleton Soldiers and a Giant Skeleton Soldier, scaled as enemies; they return when he heats up; he alone decides the fight
+# Gravelord Nito (17.7): two Skeleton Soldiers and a Giant Skeleton Soldier, not scaled (8.3); they return when he heats up; he alone decides the fight
 _n3 = [Char(c, _r27) for c in ('Knight', 'Warrior', 'Herald')]; _fn = E.Fight(_n3, _r27, random.Random(1), boss='Gravelord Nito')
 _nito = _fn.foes[0]; _esc = _fn.escort
-check('Nito is set up with two Skeleton Soldiers and a Giant Skeleton Soldier, scaled for the party like any enemy, and is not scaled himself',
-      [e.name for e in _esc] == ['Skeleton Soldier', 'Skeleton Soldier', 'Giant Skeleton Soldier'] and all(e.max == _r27.hp(E.ENEMIES[e.name]['hp'], 3) and e.atk_bonus == 1 for e in _esc)
+check('Nito is set up with two Skeleton Soldiers and a Giant Skeleton Soldier; neither they nor he are scaled for the party (8.3: the enemies set up with a boss)',
+      [e.name for e in _esc] == ['Skeleton Soldier', 'Skeleton Soldier', 'Giant Skeleton Soldier'] and all(e.max == E.ENEMIES[e.name]['hp'] and e.atk_bonus == 0 for e in _esc)
       and _nito.max == E.BOSSES['Gravelord Nito']['hp'], ([e.name for e in _esc], [e.max for e in _esc], _nito.max))
 for e in _esc: e.hp = 0
 _dead = not _fn.won(); _nito.hp = _nito.card['heatup']; _fn.check_heat(_nito); _back = all(e.hp == e.max for e in _esc)

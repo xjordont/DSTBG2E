@@ -1,12 +1,13 @@
 # Print-and-play modules
 
-Three modules printed at home. None of their cards is ever shuffled with a card of the printed game.
+Three modules and a play aid, printed at home. None of their cards is ever shuffled with a card of the printed game.
 
 | Module | Files | Cards | Card size |
 |---|---|---|---|
 | Events Expansion II (a community expansion, laid out here for printing) | `events/events_expansion_letter.pdf`, `events/events_expansion_a4.pdf` | 49 event cards, 8 trap cards, 14 treasure cards | events and traps 63.5 x 88.9 mm; treasure cards 45.3 x 66.2 mm, the trim their maker's crop marks give |
 | Tomb of Giants encounter deck | `encounters/tomb_of_giants_letter.pdf`, `..._a4.pdf` | 27 encounter cards (9 of each level) and a key card | 41 x 63 mm |
 | Painted World of Ariamis encounter deck | `encounters/painted_world_letter.pdf`, `..._a4.pdf` | 27 encounter cards (9 of each level) and a key card | 41 x 63 mm |
+| Play aid | `play_aid/play_aid_letter.pdf`, `play_aid/play_aid_a4.pdf` | 3 party cards, 12 hollow markers | cards 63.5 x 88.9 mm; markers 10 mm square |
 
 ## Printing
 
@@ -26,3 +27,9 @@ Three modules printed at home. None of their cards is ever shuffled with a card 
 - Rules: §6.5 of the rulebook (the choice of decks), §9.2 and §9.3 (leap and resurrect) and Appendix B (the enemies). The cards are in `encounters/*.json`.
 - The Tomb of Giants cards use the set's own enemy icons. The Painted World icons (`encounters/icons/`) are cut from a community sheet of 2017-style encounter cards.
 - `python3 tools/build_pnp.py encounters` rebuilds the PDFs. `python3 tools/sim/encounter_score.py core` and `... FILE.json` score encounters against the printed core set.
+
+## Play aid
+
+- One sheet, printed double-sided. A party card shows what every enemy gains for the number of characters (§8.3 of the rulebook): the light side until the mini-boss falls, the dark side afterwards. It lies beside the enemy data cards.
+- The hollow markers stand in for the white cubes of §3.4; a party of four uses all sixteen white cubes on its stat tracks and has none to spare. The markers are blank on the back.
+- `python3 tools/build_pnp_aid.py` rebuilds the two files.

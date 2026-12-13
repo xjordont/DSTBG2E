@@ -144,7 +144,7 @@ This appendix is for players who know the rulebook printed with the 2017 core se
 
 - Every enemy takes a turn, then every character, in any order the party chooses. Enemies no longer act before each character (see §7.5). A boss still does (see §16.1).
 - The *aggro* token passes to each character who deals damage (see §7.5).
-- Enemies gain health and damage with the number of characters (see §8.3).
+- Enemies gain health and damage with the number of characters, and twice as much once the *mini-boss* has fallen (see §8.3).
 
 ## The Character
 
@@ -212,9 +212,11 @@ In a boss encounter the boss takes a turn before each character's turn (see §16
 | Characters | Sparks | Enemy health | Enemy damage |
 |---|---|---|---|
 | 1 | 4 | as printed | as printed |
-| 2 | 3 | +2 | +1 |
-| 3 | 2 | +3 | +1 |
-| 4 | 1 | +3 | +1 |
+| 2 | 3 | +1 | +1 |
+| 3 | 2 | +2 | +1 |
+| 4 | 1 | +2 | +1 |
+
+Once the *mini-boss* has fallen, both additions are doubled. Bosses and the enemies set up with them are never scaled.
 
 ## Death (see §7.2, §7.5)
 

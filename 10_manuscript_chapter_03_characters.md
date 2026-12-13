@@ -49,7 +49,7 @@ The *endurance bar* tracks a character's *stamina* and damage. It has ten spaces
 - When a character recovers stamina, they remove that number of stamina cubes, starting with the one furthest to the right.
 - When a character is healed, they remove that number of damage cubes, starting with the one furthest to the left.
 
-A *hollow* character has two hollow cubes on the two rightmost spaces of the bar (see §7.2). The hollow cubes are white cubes, or any marker that is neither red nor black. They leave a hollow character eight spaces for stamina and damage.
+A *hollow* character has two hollow cubes on the two rightmost spaces of the bar (see §7.2). The hollow cubes are white cubes, or any marker that is neither red nor black; the print-and-play play aid kept with this book has markers to cut out, and a card that shows the party's line of the scaling table (see §8.3). They leave a hollow character eight spaces for stamina and damage.
 
 If a character must place a stamina cube and there is no free space, the cube is not placed and the character is *staggered* {{icon:ast-0066-stagger}} instead (see §8.5). A character may never choose to spend more stamina than the bar has room for.
 
