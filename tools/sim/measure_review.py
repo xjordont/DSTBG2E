@@ -42,8 +42,10 @@ def show(key, chars, games, probe, extra=None, label=''):
     print('\n' + name + label)
     for n in chars:
         s, pos, lost, N = measure(spec, n, games, probe, pol, extra)
-        print('  %d characters: won %3.0f%% +/-%.0f   table time %4.0f   fights %4.1f   rests %3.1f   fought again %4.1f   deaths %4.1f' % (
-            n, 100 * s['win'], 100 * s['ci'], s['time'], s['fights'], s['rests'], s['repeats'], s['deaths']))
+        d = s['dec']; dodge = d.get('dodge', 0) / max(1e-9, d.get('dodge', 0) + d.get('block', 0))
+        half = [sum(v for k, v in lost.items() if k[0] == h) for h in (0, 1)]
+        print('  %d characters: won %3.0f%% +/-%.0f   table time %4.0f   fights %4.1f   rests %3.1f   fought again %4.1f   deaths %4.1f   dodge share %2.0f%%   lost before / after the mini-boss falls %2.0f%% / %2.0f%%' % (
+            n, 100 * s['win'], 100 * s['ci'], s['time'], s['fights'], s['rests'], s['repeats'], s['deaths'], 100 * dodge, 100 * half[0], 100 * half[1]))
         row = lambda f: '  '.join('%5s' % f(pos.get(k), k) for k in PLACES)
         print('      place                 ' + '  '.join('%6s' % x for x in NAMES))
         print('      first try failed    %s' % '  '.join('%5.0f%%' % (100 * pos[k]['first_fail'] / max(1, pos[k]['first'])) if k in pos else '     -' for k in PLACES))
