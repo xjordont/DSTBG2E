@@ -125,8 +125,28 @@ def make(spec):
             t[level - 1] if first else (rep[level - 1] if rep is not None else t[level - 1] // 2)) * (n if pooled else 1)
         kw['boss_souls'] = lambda n, sparks, t=t, pooled=pooled: t[3] * (n if pooled else 1)
     if 'tier4' in spec and spec['tier4']: kw['tier_cost'] = (2, 4, 8, 8)
+    # a test lever (section 42): scaling that depends on where the encounter lies. scale_at maps 'S' (half of the game,
+    # 0 or 1), 'L<level>' or 'S,L<level>' to dict(hp_add=[...], atk=[...]); the most specific key wins
+    at = spec.pop('scale_at', None)
     kw.update(spec)
-    return r.but(**kw)
+    out = r.but(**kw)
+    if at:
+        out.scale_at = {}
+        for key, v in at.items():
+            ch = {}
+            if 'hp_add' in v: ch['hp'] = lambda h, n, add=v['hp_add']: h + add[n]
+            if 'atk' in v: ch['atk'] = lambda n, a=v['atk']: a[n]
+            out.scale_at[key] = out.but(**ch)
+    return out
+
+
+def at_place(r, stage, lv):
+    """The rules an ordinary encounter of this level is fought under in this half of the game."""
+    tab = getattr(r, 'scale_at', None)
+    if not tab: return r
+    for key in ('%d,L%s' % (stage, lv), 'L%s' % lv, '%d' % stage):
+        if key in tab: return tab[key]
+    return r
 
 
 # ---------------------------------------------------------------- rule modules, for building hybrids step by step

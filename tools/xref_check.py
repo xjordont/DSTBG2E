@@ -7,7 +7,7 @@ import re, glob, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 brief = (ROOT / 'work/phase12/REWRITE_BRIEF.md').read_text(encoding='utf-8')
 mapblock = brief.split('## 4. Section map')[1].split('## 5.')[0]
-valid = {'Appendix A', 'Appendix B'} | {str(n) for n in range(1, 23)}   # every chapter number is a target
+valid = {'Appendix A', 'Appendix B', 'Appendix C', 'Appendix D'} | {str(n) for n in range(1, 23)}   # every chapter number is a target
 mapped = {}   # 'N.M' -> title from the brief; 'N' -> chapter title
 budget = {}   # file stem number ('00'..'23', 'glossary') -> word budget
 for ln in mapblock.splitlines():
@@ -38,7 +38,7 @@ for f in files:   # pass 1: collect the headings actually drafted
 for f in files:   # pass 2: check every reference against the map plus the extensible chapters' headings
     txt = pathlib.Path(f).read_text(encoding='utf-8'); name = pathlib.Path(f).name
     for n, line in enumerate(txt.splitlines(), 1):
-        for m in re.finditer(r'§(\d+(?:\.\d+)?)|Appendix ([AB])\b', line):
+        for m in re.finditer(r'§(\d+(?:\.\d+)?)|Appendix ([A-D])\b', line):
             ref = m.group(1) or f'Appendix {m.group(2)}'
             if ref not in valid: bad.append(f'{name}:{n}: §{ref} is not a valid target')
         if re.search(r'\b(see|refer to)\s+(?:the\s+)?["“]', line, re.I): bad.append(f'{name}:{n}: quoted-name cross-reference')

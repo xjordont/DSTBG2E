@@ -27,7 +27,7 @@ After each boss is defeated (*mini-boss*, *main-boss* and *mega-boss*), a player
 | 3 or 4 | 1 |
 | 5 or more | 0 |
 
-- After each character's turn, that character's player places one *trap* token face down on an outermost free *node* of the tile.
+- After each character's turn, that character's player takes one *trap* token unseen from the shuffled supply and places it face down on an outermost free *node* of the tile.
 - A free node holds no model, token or terrain. The outermost nodes are those along the edges of the tile; once the edges are full, the next ring inwards is used.
 - A character who moves or is pushed onto a face-down trap token flips it. A blank token does nothing; any other must be dodged at its *dodge difficulty* (see §5.5).
 - A character who fails to dodge a trap dies at once. The damage on the token is not used, and no trap card is drawn.

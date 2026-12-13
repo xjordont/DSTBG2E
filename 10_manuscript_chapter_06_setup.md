@@ -3,7 +3,7 @@
 ## 6.1 Character Setup
 
 1. Each player places the dashboard of each character they have chosen in front of them.
-2. Give each character the *starting equipment* that bears the matching icon: armour in the armour slot, one card in each weapon slot and any fourth card in the *back-up slot*.
+2. Give each character the *starting equipment* that bears the matching icon: armour in the armour slot, one card in each weapon slot and any fourth card in the *back-up slot*. The player chooses the slot for each weapon card; the choice matters for a *parry* (see §9.6).
 3. Place the white stat cubes on the base tier spaces of each character's stat progression track.
 4. Place the *luck*, *heroic action* and *estus flask* tokens ready side up on each character's dashboard.
 5. Place an *ember* token beside each character's dashboard.
@@ -15,7 +15,7 @@
 The class, transposed and common treasure cards of every set the party owns are all used, with the exceptions below. Of the *starting equipment*, only that of characters not being played returns to the box.
 
 - From Tomb of Giants and Painted World of Ariamis, only the treasure cards that are new in those sets are added (see Appendix B). A reprint is not added twice.
-- Where Appendix A lists a weapon, its stat requirements there replace those printed on the card.
+- Where Appendix A lists a weapon, its stat requirements there replace those printed on the card. Mark each of those cards once, on its sleeve for one, so that the table knows to look.
 
 Every treasure card is of one of six types.
 
@@ -79,7 +79,7 @@ Each tier of the *shop* holds the stock in this table.
 ### At the Start of the Game
 
 1. Shuffle the *tier one* and *tier two* treasure decks separately.
-2. Draw tier one treasure cards one at a time. Lay a card face up in the shop if the shop still lacks a card of its kind; set any other aside. Stop when the tier one shop holds its full stock.
+2. Draw tier one treasure cards one at a time. Lay a card face up in the shop if the shop still lacks a card of its kind; set any other aside. Stop when the tier one shop holds its full stock, or when the deck runs out. For the stock, a shield is a card that pictures a shield, and any other weapon card that is not a *spell* is a weapon.
 3. Add *ember* cards to the tier one shop equal to the number of characters.
 4. Shuffle the cards that were drawn and not needed back into the tier one treasure deck.
 
@@ -110,7 +110,7 @@ The shops are restocked at no other time.
 ### Encounter Tiles
 
 1. Draw four encounter tiles at random. Lay them with the *bonfire* tile and the mini-boss tile in a grid of two tiles by three, with the bonfire tile and the mini-boss tile in opposite corners.
-2. Turn each encounter tile so that two of its doorways open onto neighbouring tiles. This makes a single road from the bonfire tile, through the four encounter tiles one after another, to the mini-boss tile.
+2. Turn each encounter tile so that two of its doorways open onto neighbouring tiles. This makes a single road from the bonfire tile, through the four encounter tiles one after another, to the mini-boss tile. The road begins with the tile on the bonfire tile's short side of the grid and winds through the grid in an S.
 3. Place the mini-boss's model and data card on the mini-boss tile and build its behaviour deck (see §15.5, §17.1).
 4. Place the *fog gate* token at the doorway of the mini-boss tile (see §15.1).
 

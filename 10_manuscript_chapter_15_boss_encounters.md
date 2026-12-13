@@ -14,7 +14,7 @@ A boss is a single large model with far more health and attack power than other 
 
 A boss's behaviour deck is built when the boss is set up on its tile, and built afresh each time its encounter is *failed* (see §15.5). It lies face down beside the tile. Some bosses are set up differently (see §17.1).
 
-Each time a boss encounter begins, place the character models on the *entry nodes* of the boss tile and the boss model on its *spawn node*, facing the adjacent *node* nearest the entry nodes. Set the boss's health dial to its starting health. Place the *aggro* token as in any encounter (see §7.5).
+Each time a boss encounter begins, place the character models on the *entry nodes* of the boss tile, which lie along the wall of its doorway, and the boss model on its *spawn node*, facing the adjacent *node* nearest the entry nodes. Set the boss's health dial to its starting health. Place the *aggro* token as in any encounter (see §7.5).
 
 ## 15.3 Boss Tiles
 
@@ -65,7 +65,7 @@ To build the behaviour deck:
 3. Return the behaviour cards that were not dealt to the box, face down.
 4. Shuffle the heat-up cards and place them face down beside the boss tile.
 
-When a boss's health first falls to its heat-up point or below, at once shuffle one random heat-up card together with its behaviour deck and discard pile to form a new deck. Some bosses have heat-up rules of their own, which may let them heat up more than once or replace these rules (see §17).
+When a boss's health first falls to its heat-up point or below, the boss heats up: shuffle one random heat-up card together with its behaviour deck and discard pile to form a new deck. The deck is changed just before the boss next draws a card, by this rule or by a rule of the boss's own, so that the last card resolved shows the weak arcs until then (see §15.6). Some bosses have heat-up rules of their own, which may let them heat up more than once or replace these rules (see §17).
 
 ## 15.6 Arcs and Defence
 

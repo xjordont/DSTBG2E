@@ -68,7 +68,7 @@ Terrain is placed as the *encounter card* shows. A *rest* at the *bonfire* moves
 ### Traps
 
 - If an encounter card is marked with the *trap* icon {{icon:ast-0021-trapped-encounter}}, trap tokens are placed when the encounter is set up.
-- Shuffle all the trap tokens face down and deal one to each *basic node* of the tile, except the nodes along a tile edge that adjoins another tile.
+- Shuffle all the trap tokens face down and deal one to each *basic node* of the tile, except the nodes along a wall that has a doorway.
 - If several encounters have traps there may be too few tokens. Fill the basic nodes furthest from the tile's entry first and stop when the tokens run out.
 - A trap token is blank or shows a damage value and a *dodge difficulty*. Traps do not affect movement.
 - When a character moves or is pushed onto a node with a face-down trap token, flip the token. A blank token does nothing. Otherwise the trap is sprung and hits every model on that node, enemies included, for the damage shown.

@@ -2,7 +2,7 @@
 
 ## 16.1 Overview
 
-During a boss encounter the boss takes a turn before each character's turn. The characters take their turns in any order the party chooses, but none takes another turn until every other character has taken as many.
+During a boss encounter the boss takes a turn before each character's turn. The characters take their turns in any order the party chooses, but none takes another turn until every other character has taken as many. A spare cube beside the dashboard marks a character who has acted.
 
 Draw the top card of the behaviour deck at the start of every boss turn. The boss's actions are decided by resolving each icon on the *behaviour card* from left to right. When the rightmost icon is resolved, the boss's turn ends and the card is placed face up on the discard pile.
 

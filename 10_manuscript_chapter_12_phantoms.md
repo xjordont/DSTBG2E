@@ -21,7 +21,7 @@ The summon does only what its cards say:
 - A distract icon makes the boss treat the summon as the holder of the *aggro* token during the boss's next turn.
 - The special ability on its data card applies as printed.
 
-A summon's death never counts towards a *failed* encounter. The boss targets a summon as it does a character: the summon counts when a behaviour targets the nearest character or compares *threat*, and a summon that is hit is *pushed* and takes *conditions*. A summon never holds the aggro token, and the damage it deals does not move the token. Against each attack the players choose the summon's defence and roll the dice on its data card: it *blocks* or *resists* with the two highest results, or it *dodges* at no cost. A failed dodge lets the full damage through, and each point of damage lowers the health dial by one.
+A summon's death never counts towards a *failed* encounter. The boss targets a summon as it does a character: the summon counts when a behaviour targets the nearest character or compares *threat*, and a summon that is hit is *pushed* and takes *conditions*. A summon never holds the aggro token, and the damage it deals does not move the token. Against each attack the players choose the summon's defence and roll the dice on its data card: it *blocks* or *resists* with the two highest results, or it *dodges* at no cost and then moves as a character who dodges. A failed dodge lets the full damage through, and each point of damage lowers the health dial by one.
 
 The summon is removed from play when its health dial reaches zero or when the encounter ends.
 
@@ -31,10 +31,10 @@ An *invader* is a hostile *phantom* that joins one encounter and hunts the chara
 
 ### Invader Tokens
 
-1. *Embered* characters provoke an invader, once before the *mini-boss* is defeated and once after it. The invader is provoked as soon as any character is embered while face-down *encounter cards* lie on the tiles.
+1. *Embered* characters provoke an invader, once before the *mini-boss* is defeated and once after it. The invader is provoked as soon as any character is embered while a face-down *encounter card* that has never been *cleared* lies on a tile. After the mini-boss that moment is the setup of the new road (see §6.6).
 2. Draw one invader token at random from the supply: a standard invader before the mini-boss is defeated, an advanced invader after it.
-3. Shuffle it with enough blank invader tokens to make one token for each face-down encounter card. If the blank tokens run out, make up the number with invader tokens of the other kind; such a token counts as a blank when flipped.
-4. Place one token face down on each face-down encounter card.
+3. Shuffle it with enough blank invader tokens to make one token for each of those encounter cards. If the blank tokens run out, make up the number with invader tokens of the other kind; such a token counts as a blank when flipped.
+4. Place one token face down on each of them.
 5. When the party enters an encounter tile, flip its invader token face up before the encounter card is revealed.
 
 ### Invader Encounter Setup

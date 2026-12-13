@@ -21,7 +21,7 @@ Each enemy type has a *data card*. It gives what is needed to take that enemy's 
 9. Behaviour icons. The movement icons {{icon:ast-0033-enemy-movement-composite-symbol}} and attack icons {{icon:ast-0037-enemy-attack-composite-symbol}} that determine what the enemy does during its turn.
 10. Set symbol.
 
-When an enemy suffers damage, place wound tokens on the base of its model to the value of the damage not prevented by its block or resist. The enemy dies when the value of its wound tokens equals its scaled health (see §8.3) and is removed from the tile.
+When an enemy suffers damage, place wound tokens on the base of its model to the value of the damage not prevented by its block or resist. The enemy dies when the value of its wound tokens equals its scaled health (see §8.3) and is removed from the tile. If the wound tokens run short, spare red damage cubes serve.
 
 The Phalanx of Painted World of Ariamis has no model of its own. Three Phalanx Hollow models on one node stand for it, and it moves, attacks and takes wounds as one enemy.
 
@@ -49,7 +49,7 @@ Movements and attacks marked with the *push* icon {{icon:ast-0058-push-affected-
 
 A boss cannot be pushed by a character. A boss is pushed only when another boss model moves onto its node.
 
-Each model hit by a push-attack is pushed to the adjacent node most directly opposite the attacker. If several adjacent nodes are equally opposite, the players choose one. A model pushed towards a corner, or towards a node it cannot enter, stays where it is. If the attacker is on the same node as the model it hits, the players choose any adjacent node.
+Each model hit by a push-attack is pushed to the adjacent node most directly opposite the attacker. If several adjacent nodes are equally opposite, the players choose one. A model pushed towards a corner, towards a node it cannot enter or towards a node that already holds three models stays where it is. If the attacker is on the same node as the model it hits, the players choose any adjacent node.
 
 An enemy making a push-move first moves each character on its own node to an adjacent node chosen by the players. The enemy then moves one node in the direction its card gives. If it enters a node that contains characters, each of them is pushed to the adjacent node most directly opposite the node the enemy came from; if several nodes are equally opposite, the players choose. A push-move of several nodes repeats all of this for each node.
 

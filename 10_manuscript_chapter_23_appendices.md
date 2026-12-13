@@ -135,3 +135,100 @@ The data cards of the four bosses of the same sets print no encounter levels; us
 | Crossbreed Priscilla | Main-boss | Painted World of Ariamis | 40 | 25 | 2 | 1 | 5 | 2, 2, 3, 3 |
 
 Their special rules are with the bosses (see §17.7, §17.10).
+
+# Appendix C. Changes from the Printed Rules
+
+This appendix is for players who know the rulebook printed with the 2017 core set. It lists what this book changes and where each rule stands. It is a summary and is not itself a rule.
+
+## The Round
+
+- Every enemy takes a turn, then every character, in any order the party chooses. Enemies no longer act before each character (see §7.5). A boss still does (see §16.1).
+- The *aggro* token passes to each character who deals damage (see §7.5).
+- Enemies gain health and damage with the number of characters (see §8.3).
+
+## The Character
+
+- A character recovers one *stamina* a turn, not two, and may *rest* as a *major action* to remove it all (see §10.1).
+- The *estus flask* removes damage only (see §10.1).
+- *Luck* rerolls any or all dice of one roll (see §3.5).
+- A weapon held in two hands rerolls one die (see §10.4), and high stats add to its damage (see §10.5).
+- A full *endurance bar* does not kill. A character dies when a damage cube has no free space (see §3.4).
+
+## Defence
+
+- A *block* or *resist* keeps its two highest dice (see §9.4).
+- A failed *dodge* still rolls the armour's dice, and two more stamina add a dodge die (see §9.5).
+- A character may *parry* and *riposte* (see §9.6).
+- Several *conditions* work differently (see §8.5).
+
+## Death and Defeat
+
+- One death no longer ends an encounter. It is *failed* when two characters have died, or the last one (see §7.5).
+- A character who died in a *cleared* encounter returns *hollow* (see §7.2).
+- Damage is not healed when an encounter is cleared (see §7.5).
+- An *ember* removes damage and hollowing and softens heavy blows (see §7.3).
+
+## Souls and Treasure
+
+- Each character holds their own *souls*, and the reward rises with the encounter's level (see §7.6).
+- Treasure is no longer drawn unseen for a soul. Two cards lie on every tile, and the *shop* sells the rest face up (see §7.5, §11.4).
+- Stats are raised only during a *rest* (see §11.3).
+- Many weapons ask for lower stats (see Appendix A).
+
+## The Bonfire
+
+- The party starts with *sparks* equal to five less the number of characters and gains one for each boss (see §7.4).
+- A cleared encounter may be skipped at the cost of one damage to each character. Fought again, it pays fewer souls and no treasure (see §7.5).
+- Once the party has reached a boss, the *fog gate* leads straight back to it (see §15.1).
+
+# Appendix D. Quick Reference
+
+A summary for use at the table. The sections named hold the rules.
+
+## A Round (see §7.5)
+
+1. Every enemy takes a turn, highest *threat* first.
+2. Every character takes a turn, in any order.
+
+In a boss encounter the boss takes a turn before each character's turn (see §16.1).
+
+## A Character's Turn (see §10.1)
+
+1. Recover one *stamina*.
+2. *Minor actions*, any of them: *walk* one node, once; *run* one node for each stamina; equip; *heroic action*.
+3. One *major action*: attack with one option from each weapon slot; *rest* (remove all stamina, no run this turn); *drink estus* (remove all damage); *ember*; cast an *upgrade* *spell*.
+4. *Conditions* take effect.
+
+## Defending (see §9.4 to §9.6)
+
+| Defence | Cost | Success | Failure |
+|---|---|---|---|
+| *Block* or *resist* | none | attack value less the two highest dice | - |
+| *Dodge* | 1 stamina, or 3 with an extra die | no hit; move one node | armour's dice only |
+| *Parry* | as a dodge | no hit; attacker *staggered*; *riposte* | full damage; staggered |
+
+## Party Size (see §8.3)
+
+| Characters | Sparks | Enemy health | Enemy damage |
+|---|---|---|---|
+| 1 | 4 | as printed | as printed |
+| 2 | 3 | +2 | +1 |
+| 3 | 2 | +3 | +1 |
+| 4 | 1 | +3 | +1 |
+
+## Death (see §7.2, §7.5)
+
+- The first death: the character returns *hollow* if the encounter is *cleared*.
+- A hollow character who dies is *lost* until the next rest.
+- Two deaths, or the death of the last character: the encounter is *failed*. Drop all *souls*, spend a *spark* and rest. With no spark left, the game is lost.
+
+## Rewards and Prices (see §7.6, §11)
+
+| | Level 1 | Level 2 | Level 3 | Boss |
+|---|---|---|---|---|
+| Souls, first clear | 3 | 4 | 5 | 6 |
+| Souls, fought again | 1 | 2 | 3 | - |
+
+- First clear: two treasure cards. Skipping a cleared encounter: one damage to each character.
+- Stat tiers: 2, 4, 8 and 12 souls, during a rest only.
+- *Shop*: *tier one* 2 souls, *tier two* 4 souls; any card sells for 1.

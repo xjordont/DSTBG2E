@@ -16,7 +16,7 @@
   - If the character held the *aggro* token, it passes to the living character with the highest *threat*.
 - If the encounter is *cleared*, the characters who died in it return *hollow* (see §7.5).
   - Hollow cubes are removed by a *rest* at the bonfire or by an ember.
-- A hollow character who dies is *lost*: out of play until the party next rests at the bonfire.
+- A hollow character who dies is *lost*: out of play until the party next rests at the bonfire. A lost character still gains the souls of every reward and suffers no damage when an encounter is skipped.
 
 ## 7.3 Embering
 
@@ -72,7 +72,7 @@ A boss, a *summon* and an *invader* take their turns between the characters' tur
 ### Encounter Resolution
 
 - An encounter is cleared when every enemy model has been killed.
-- An encounter is failed when two characters have died in it, or when its last character dies.
+- An encounter is failed when two characters have died in it, or when its last character dies. If the last enemy dies at the same moment, the encounter is cleared instead.
 - An encounter is on its first clear while the two treasure cards dealt to its tile still lie there. They stay on the tile until the party takes them.
 - When an encounter is cleared, resolve it as follows.
   1. Each character takes back their dropped souls (see §7.6).
@@ -117,7 +117,7 @@ The Events Expansion II (see §2.6) is in play if the players have it. Its cards
 
 ## 7.6 Souls
 
-- Each character tracks their own *souls* by placing soul tokens on their dashboard.
+- Each character tracks their own *souls* by placing soul tokens on their dashboard. A written tally serves as well, for souls held and souls dropped.
 - Souls cannot be given to another character.
 - Every soul reward is paid in full to each character.
 - When an encounter is *failed*, every character's souls are dropped on that tile, each character's in a separate pile.

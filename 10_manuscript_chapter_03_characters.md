@@ -71,7 +71,7 @@ A character may flip their luck token to the used side to reroll any or all dice
 
 ### Estus Flask
 
-A character flips their estus flask token to the used side to *drink estus*, the *major action* that heals them (see §10.1).
+A character flips their estus flask token to the used side to *drink estus*, the *major action* that heals them (see §10.1). Like every major action, it is taken only on the character's turn in an encounter.
 
 ### Ember
 

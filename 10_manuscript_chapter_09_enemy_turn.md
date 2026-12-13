@@ -14,7 +14,7 @@ The movement icon {{icon:ast-0033-enemy-movement-composite-symbol}} shows how an
 - The number in the arrow is how many *nodes* the enemy moves in that direction.
 - The small icon at the top right gives the target character: a skull for the character with the *aggro* token, a ring {{icon:ast-0032-target-nearest-character}} for the nearest character.
 
-An enemy told to move towards a character whose node it already shares does not move. An enemy told to move away from a character who is already at the greatest distance does not move. When two nodes would take an enemy equally close to where it is going, the players choose which node it enters. The nearest character is found at the start of a movement, not at each node. If two or more characters are tied for nearest, the target is the one with the aggro token or, if that character is not among them, the one with the highest *threat*.
+An enemy told to move towards a character whose node it already shares does not move, unless the movement is a push-move: that one first clears the enemy's own node (see §8.4). An enemy told to move away from a character who is already at the greatest distance does not move. When two nodes would take an enemy equally close to where it is going, the players choose which node it enters. The nearest character is found at the start of a movement, not at each node. If two or more characters are tied for nearest, the target is the one with the aggro token or, if that character is not among them, the one with the highest *threat*.
 
 ### Push-Move
 

@@ -4,6 +4,7 @@ the main boss, under any ruleset of rules.py. Returns what happened, for the tab
 import random
 from engine import Fight, Policy, ENCOUNTERS, BOSSES, ENEMIES
 from characters import Char, Economy, CORE4, ALL10
+from rules import at_place
 
 MINIS = [b for b, v in BOSSES.items() if v['kind'] == 'mini']
 MAINS = [b for b, v in BOSSES.items() if v['kind'] == 'main']
@@ -201,7 +202,7 @@ def play(n, rules, seed, table=None, classes=None):
                 arms = [(c, c.rearm(max(m['armor'] for m in ms), max(m['resist'] for m in ms))) for c in here] if getattr(r, 'free_equip', False) else []
                 f = Fight(here, r, rng, boss=boss, policy=t, n=n)
             else:
-                f = Fight(here, r, rng, enemies=cards[pos]['enemies'], policy=t, n=n); lv = levels[pos]
+                lv = levels[pos]; f = Fight(here, at_place(r, stage, lv), rng, enemies=cards[pos]['enemies'], policy=t, n=n)
             if not at_boss and clears[pos]: out['repeats'] += 1      # an encounter fought again after it was cleared: the grind
             # a boss fight is played to its end: the round limit is there only to stop a fight that cannot end
             ok = f.run(150) if at_boss else f.run(); fresh = False
