@@ -3668,3 +3668,5 @@ The author pointed to a Tabletop Simulator module of the 2022 sets ("DARK SOULS 
 | Snowblind, Level 2 encounter card | Special rules named by keyword only: Snowstorm, Bitter Cold, Hidden | The keywords are defined in the unpublished rulebook. This book does not use the printed encounter cards of the 2022 sets (§6.5), so nothing follows |
 
 Priscilla's behaviour cards are not in either module. Nothing in the manuscript changes.
+
+**The rulebook itself, searched for again (2026-12-13).** Seven further Tabletop Simulator modules of the game that postdate the 2022 sets were read the same way; they carry the 2017 rulebooks, the Tomb of Giants rulebook and the 2022 errata, and nothing of Painted World. The publisher's free resource vault lists 84 downloads (every 2017 rulebook in five languages, The Sunless City, Tomb of Giants and the 2022 errata) and no Painted World rulebook, though a Kickstarter update had promised one. The Internet Archive could not be reached from this session. The printed rulebook in the box remains the only source for Priscilla's invisibility and the Phalanx (its page 25).
