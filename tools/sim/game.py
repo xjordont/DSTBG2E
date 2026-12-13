@@ -96,7 +96,7 @@ def play(n, rules, seed, table=None, classes=None):
     fv0 = getattr(r, 'free_visit', False)
     if fv0: eco.spend(levels=fv0 != 'shop')
     out = dict(win=False, rests=0, fights=0, char_turns=0, enemy_acts=0, rounds=0, lost_at=None, deaths=0,
-               by_level={}, sparks_left=0, souls=0, repeats=0, dec={}, carried=0.0, souls_lost=0.0, classes=list(cls))
+               by_level={}, by_pos={}, sparks_left=0, souls=0, repeats=0, dec={}, carried=0.0, souls_lost=0.0, classes=list(cls))
     def fin():
         # how the characters end the game holding their weapons: a one-handed weapon alone in two hands, a two-handed
         # weapon with something in the other hand, a shield carried
@@ -213,6 +213,10 @@ def play(n, rules, seed, table=None, classes=None):
             out['deaths'] += f.deaths
             d = out['by_level'].setdefault(lv, dict(n=0, rounds=0, death=0, fail=0, turns=0))
             d['n'] += 1; d['rounds'] += f.rounds; d['death'] += f.deaths > 0; d['fail'] += not ok; d['turns'] += f.char_turns + f.enemy_acts
+            # the same by place on the road: (half of the game, tile), tile 4 being the boss
+            q = out['by_pos'].setdefault((stage, 4 if at_boss else pos), dict(n=0, rounds=0, death=0, fail=0, turns=0, first=0, first_fail=0))
+            q['n'] += 1; q['rounds'] += f.rounds; q['death'] += f.deaths > 0; q['fail'] += not ok; q['turns'] += f.char_turns + f.enemy_acts
+            if at_boss or not clears[pos]: q['first'] += 1; q['first_fail'] += not ok
             if ok:
                 first = at_boss or not clears[pos]
                 k = 0 if at_boss else clears[pos]
@@ -256,7 +260,7 @@ def play(n, rules, seed, table=None, classes=None):
                 else:
                     out['souls_lost'] += souls_failed(party, r, (stage, pos)) / n
                 if not rest():
-                    out['lost_at'] = lv; out['sparks_left'] = 0; return fin()
+                    out['lost_at'] = lv; out['lost_pos'] = (stage, 4 if at_boss else pos); out['sparks_left'] = 0; return fin()
                 done = [False] * 4; fresh = True
                 if not at_boss: must[pos] = True                                   # a failed encounter cannot be skipped
                 pos = 4 if (at_boss and r.fog_gate and not any(clears[i] and refight(i) for i in range(4))) else 0
