@@ -180,6 +180,7 @@ This appendix is for players who know the rulebook printed with the 2017 core se
 - The party starts with *sparks* equal to five less the number of characters and gains one for each boss (see §7.4).
 - A cleared encounter may be skipped at the cost of one damage to each character. Fought again, it pays fewer souls and no treasure (see §7.5).
 - Once the party has reached a boss, the *fog gate* leads straight back to it (see §15.1).
+- After each boss, a party of two or more fights a player versus player encounter (see §20).
 
 # Appendix D. Quick Reference
 
