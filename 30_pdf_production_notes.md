@@ -1,17 +1,19 @@
 # 30 — PDF Production Notes (Class A)
 
-How the book in `31_final_dark_souls_the_board_game_second_edition_v3.pdf` is made, what was substituted, what the automated QA covers, and what a printer or a designer still has to do. Everything here can be repeated from the repository with the commands in §2.
+How the book in `31_final_dark_souls_the_board_game_second_edition_v4.pdf` is made, what was substituted, what the automated QA covers, and what a printer or a designer still has to do. Everything here can be repeated from the repository with the commands in §2.
 
 ## 1. What was built
 
 | File | Edition | Ground | Images | Size | Use |
 |---|---|---|---|---|---|
-| `31_final_dark_souls_the_board_game_second_edition_v3.pdf` | screen | parchment `#f4f2ea` | 200 ppi at most at placed size; large opaque pictures as JPEG | 18 MB | reading on screen, home printing |
-| `31_final_dark_souls_the_board_game_second_edition_v3_print.pdf` | print | white | 300 ppi at most at placed size; lossless where the source is | 43 MB | print-on-demand or office printing on white stock |
+| `31_final_dark_souls_the_board_game_second_edition_v4.pdf` | screen | parchment `#f4f2ea` | 200 ppi at most at placed size; large opaque pictures as JPEG | 19 MB | reading on screen, home printing |
+| `31_final_dark_souls_the_board_game_second_edition_v4_print.pdf` | print | white | 300 ppi at most at placed size; lossless where the source is | 42 MB | print-on-demand or office printing on white stock |
 
-Both editions have the same metrics and the same pagination: 68 pages, US Letter (612 x 792 pt), two columns of 252 pt. Only the page ground and the image encoding differ. Internal links (contents, cross-references, glossary keywords, icon reference) and PDF bookmarks are live in both.
+Both editions have the same metrics and the same pagination: 70 pages, US Letter (612 x 792 pt), two columns of 252 pt. Only the page ground and the image encoding differ. Internal links (contents, cross-references, glossary keywords, icon reference) and PDF bookmarks are live in both.
 
-Version 3 (2026-11-25) is the book of the rules as finalised: the manuscript rewritten to the settled rules and consolidated (26,700 words; sections 22 and 38 of `41_rules_workshop.md`), laid out with the pipeline of version 2. What the layout needed for the shorter text, and what an independent page review found, is in section 39.4 of that record. Version 2 (124 pages, the 77,500-word text before the rewrite) and version 1 (99 pages) are in the repository history; `17_final_report.md` describes version 2.
+Version 4 (2026-12-13) is the book after the design review of section 42 of `41_rules_workshop.md`: the party-size table of §8.3 changed, 22 procedural gaps closed, and two one-page appendices added (C, Changes from the Printed Rules; D, Quick Reference), each with its own title painting; 28,200 words. The layout needed one new setting: §8.3 is listed in `section_starts.never`, so that its table ends the opening page of chapter 8 and the chapter stays on two pages.
+
+Version 3 (2026-11-25) was the book of the rules as finalised: the manuscript rewritten to the settled rules and consolidated (26,700 words; sections 22 and 38 of `41_rules_workshop.md`), laid out with the pipeline of version 2. What the layout needed for the shorter text, and what an independent page review found, is in section 39.4 of that record. Versions 3 (68 pages), 2 (124 pages, the 77,500-word text before the rewrite) and 1 (99 pages) are in the repository history; `17_final_report.md` describes version 2.
 
 ## 2. Pipeline
 
@@ -80,19 +82,19 @@ Fonts are cut from the variable OFL files by `tools/make_fonts.py`, which also r
 | No unresolved placeholders | no `{{…}}`, `[ASSET…]`, `[MECHANICAL CHANGE]`, tag, or template text in the PDF text; no unresolved reference or missing icon in the build report; every section reference in the text is a live link; every icon token in the manuscript is an icon in the book (124 tokens) | pass |
 | No overflow boxes | no text outside the side margins; all fonts embedded; no fallback typeface | pass |
 | No orphan headings | no heading within 34 pt of a column foot | pass |
-| No widow rows in tables | no body row alone at the head or foot of a column where a table breaks (32 tables, 2 broken) | pass |
-| All cross-references resolve | 2,463 internal links, none dangling; `tools/xref_check.py` reports 0 broken references in the manuscript | pass |
-| Page count within 10% of target | 68 pages against a target of 68 (the target follows the text: it was 130 for the 77,500 words of version 2) | pass |
+| No widow rows in tables | no body row alone at the head or foot of a column where a table breaks (35 tables, 2 broken) | pass |
+| All cross-references resolve | 2,663 internal links, none dangling; `tools/xref_check.py` reports 0 broken references in the manuscript | pass |
+| Page count within 10% of target | 70 pages against a target of 70 (the target follows the text: it was 130 for the 77,500 words of version 2) | pass |
 | Style report at zero | `13_style_enforcement_report.md`: 0 violations | pass |
-| No external citation | no rulebook, edition, publisher, or page citation in the PDF text (the colophon's nominative statement is the one permitted mention) | pass |
+| No external citation | no rulebook, edition, publisher, or page citation in the PDF text (the colophon's nominative statement is the one permitted mention; Appendix C names "the rulebook printed with the 2017 core set" once, to say whom it is for, and cites no page of it) | pass |
 | Every extracted asset present | see below | pass, with the deviation stated below |
-| (added) completeness | all 968 manuscript passages are found in the PDF text | pass |
+| (added) completeness | all 1,007 manuscript passages are found in the PDF text | pass |
 | (added) privacy | no purchaser watermark, name, or e-mail address in the PDF text | pass |
 | (added) no repeats | no painting, miniature, board, or card is shown twice | pass |
 
-**Deviation on "every extracted asset is present".** 496 asset files are extracted. 208 are placed in the book. 288 are not, and each carries a reason in the manifest's placement column: earlier-edition and unused icons, images of components these rules do not use, alternates and details of a picture that is placed, card faces and paintings for which the layout had no room, source diagrams that carry source text, reference frames, type specimens, spare ornaments and textures. QA checks both directions: everything marked `placed` is in the book, and everything extracted but not placed says why.
+**Deviation on "every extracted asset is present".** 496 asset files are extracted. 204 are placed in the book. 292 are not, and each carries a reason in the manifest's placement column: earlier-edition and unused icons, images of components these rules do not use, alternates and details of a picture that is placed, card faces and paintings for which the layout had no room, source diagrams that carry source text, reference frames, type specimens, spare ornaments and textures. QA checks both directions: everything marked `placed` is in the book, and everything extracted but not placed says why.
 
-Informational results (not failures): 18 columns end more than 60 pt short in mid-chapter (several of them only by the test's own tolerance, where a painting runs to the foot), where a table, an example box, a kept list, or a kept heading would not fit, or where a section starts the next column and the room was too small for a picture; measured line length is 56 characters (median).
+Informational results (not failures): 19 columns end more than 60 pt short in mid-chapter (several of them only by the test's own tolerance, where a painting runs to the foot), where a table, an example box, a kept list, or a kept heading would not fit, or where a section starts the next column and the room was too small for a picture; measured line length is 56 characters (median).
 
 An independent page-by-page review followed the automated QA of the first version 3 build. It found the body typesetting sound (no text clipped, overlapping or outside the margins; the contents accurate; running heads and folios consistent) and reported two errors and a number of layout faults: the numbered lists beside the enemy and boss data cards no longer matched the call-outs on the cards, one chapter opening was nearly empty, five pictures appeared twice in different crops or files, and several chapter ends were bare. Each was mended and the book rebuilt; the findings and what was done about each are in section 39.4 of `41_rules_workshop.md`. (The reviews of version 2 are `work/phase3/pdf_review_v2.md` and `work/phase3/pdf_review_v2_final.md`; that of version 1 is `work/phase2c/pdf_review.md`.)
 
@@ -126,4 +128,4 @@ A designer who prefers InDesign can work from the same sources without further q
 
 ## 8. Versioning
 
-The file name carries the version. Version 1 (99 pages) was the book before the final rulings; it is in the repository history. Version 2 was the book of the first final rulings (124 pages); it is in the repository history too. Version 3 is the finished book of the rules as finalised. A later build with changed content is saved as `_v4` and the change recorded in `41_rules_workshop.md`; a rebuild with unchanged content replaces the file of the same version.
+The file name carries the version. Version 1 (99 pages) was the book before the final rulings; it is in the repository history. Version 2 was the book of the first final rulings (124 pages); it is in the repository history too. Version 3 (68 pages) was the book of the rules as finalised in section 38; it is in the repository history. Version 4 is the finished book, after the review of section 42. A later build with changed content is saved as `_v5` and the change recorded in `41_rules_workshop.md`; a rebuild with unchanged content replaces the file of the same version.

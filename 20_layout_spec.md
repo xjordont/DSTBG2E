@@ -267,6 +267,8 @@ Chapter openers: every chapter and appendix opens with a painting behind its tit
 | Chapter 22 | AST-0130 | `backcover-explorers-stone-arch` | center 40% |
 | Appendix A | AST-0130 | `darkroot-grave-with-planted-swords` | center 30% |
 | Appendix B | AST-0130 | `phantoms-shanty-town-in-the-murk` | center 45% |
+| Appendix C | AST-0130 | `cover-darkroot` | center 35% |
+| Appendix D | AST-0130 | `cover-iron-keep` | center 35% |
 
 Section-end illustrations: 49 pictures are assigned to chapters and 47 form the general pool (`plates` in the tuning file, written by `tools/assign_plates.py` from `layout/art_candidates.json`). Paintings carry no caption; a card, dashboard or miniature is captioned with what it is.
 
