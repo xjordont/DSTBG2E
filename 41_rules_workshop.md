@@ -3670,3 +3670,157 @@ The author pointed to a Tabletop Simulator module of the 2022 sets ("DARK SOULS 
 Priscilla's behaviour cards are not in either module. Nothing in the manuscript changes.
 
 **The rulebook itself, searched for again (2026-12-13).** Seven further Tabletop Simulator modules of the game that postdate the 2022 sets were read the same way; they carry the 2017 rulebooks, the Tomb of Giants rulebook and the 2022 errata, and nothing of Painted World. The publisher's free resource vault lists 84 downloads (every 2017 rulebook in five languages, The Sunless City, Tomb of Giants and the 2022 errata) and no Painted World rulebook, though a Kickstarter update had promised one. The Internet Archive could not be reached from this session. The printed rulebook in the box remains the only source for Priscilla's invisibility and the Phalanx (its page 25).
+
+## 42. The whole design reviewed against the printed game; difficulty moved from the first half of the game to the second (2026-12-13)
+
+The author asked for the big picture: whether the rules as developed improve on the printed game in elegance, tactical depth, intuitiveness, play time, the quality of the rulebook, fun, balance across party sizes, an even challenge from beginning to end, meaningful decisions and book-keeping; what is still to do; and for the work to be finished, changing only what moves the book towards those goals.
+
+### 42.1 The measurement that had not been made
+
+Every table of sections 12 to 39 was tuned on games won, the length of a game and the share of defences that are dodges. None looked at *where* in a game the difficulty falls. `tools/sim/game.py` now records every fight by its place on the road, and `tools/sim/measure_review.py` sets the printed 2017 rules beside the book's (400 games a cell, ± 5, the average table of section 13; the book's players count the dead as in 39.1).
+
+**Share of first attempts failed, place by place** (four tiles, the mini-boss, four tiles, the main boss):
+
+| | Tiles 1 to 4 | Mini-boss | Tiles 5 to 8 | Main boss | Games lost before / after the mini-boss falls |
+|---|---|---|---|---|---|
+| Printed 2017 rules, core box, 1 character | 0 / 5 / 14 / 14 | 41 | 4 / 15 / 27 / 26 | 69 | 7 / 42 |
+| the same, 2 | 3 / 20 / 33 / 27 | 39 | 5 / 27 / 38 / 27 | 63 | 12 / 38 |
+| the same, 3 | 3 / 9 / 6 / 11 | 20 | 3 / 13 / 20 / 15 | 51 | 9 / 33 |
+| the same, 4 | 3 / 9 / 11 / 9 | 17 | 3 / 9 / 23 / 22 | 62 | 13 / 51 |
+| The book as it stood (section 38), core box, 1 | 1 / 4 / 3 / 3 | 9 | 1 / 3 / 5 / 8 | 33 | 1 / 16 |
+| the same, 2 | 10 / 31 / 30 / 25 | 9 | 0 / 1 / 5 / 10 | 23 | 33 / 7 |
+| the same, 3 | 5 / 18 / 27 / 27 | 14 | 0 / 1 / 4 / 4 | 21 | 35 / 4 |
+| the same, 4 | 0 / 12 / 25 / 9 | 6 | 0 / 0 / 0 / 1 | 13 | 29 / 9 |
+| The book as it stood, every 2017 set, 1 | 12 / 22 / 21 / 17 | 18 | 4 / 14 / 18 / 15 | 40 | 16 / 26 |
+| the same, 2 | 12 / 22 / 41 / 37 | 15 | 3 / 7 / 13 / 17 | 23 | 34 / 14 |
+| the same, 3 | 3 / 11 / 32 / 29 | 13 | 0 / 3 / 3 / 10 | 18 | 28 / 7 |
+| the same, 4 | 1 / 7 / 17 / 7 | 5 | 0 / 1 / 1 / 1 | 7 | 20 / 8 |
+
+**The finding.** With two to four characters the book's game was decided before the mini-boss. A party lost 20 to 35 games in a hundred on the first four tiles and 4 to 14 in all the rest; once the mini-boss fell, the second road was passed almost without a failed encounter. The printed game rises towards its end, as an adventure should; the book rose and then fell away. A lone character, who has no scaling, did not show it.
+
+**The cause** is the shape of the scaling, not its size. A flat +2 or +3 health trebles or quadruples a Hollow Soldier of 1 health and adds a quarter to a Sentinel of 10; +1 damage is a quarter of an early attack of 4 and a sixth of a late one of 6, met by better armour and by the ember every character holds after a boss. The additions weighed most where the party was weakest and least where it was strongest.
+
+### 42.2 What was tried
+
+Scaling that depends on where the encounter lies (`scale_at` in `tools/sim/rules.py`). A table by encounter level cannot do it, since a Level 2 card lies on both roads. Four tables that step up when the mini-boss falls were scouted on the core box (200 games a cell, ± 7):
+
+| Health for 2 / 3 / 4 and damage, before → after the mini-boss | Won, 2 / 3 / 4 | Lost before / after, 2; 3; 4 |
+|---|---|---|
+| A. +1 / +2 / +2, +0 → +3 / +4 / +4, +1 / +2 / +2 | 82 / 80 / 77 | 4 / 12; 7 / 12; 3 / 19 |
+| B. +1 / +2 / +2, +1 → +3 / +4 / +5, +2 | 53 / 58 / 62 | 12 / 37; 24 / 16; 14 / 24 |
+| C. +2 / +3 / +3, +0 → +4 / +6 / +6, +1 | 72 / 66 / 72 | 14 / 12; 20 / 15; 12 / 15 |
+| D. +1 / +2 / +3, +1 → +2 / +4 / +6, +2 | 68 / 58 / 32 | 12 / 20; 24 / 16; 41 / 28 |
+
+A is too easy and C lengthens the game by a quarter (344 to 377 turns). D for two and three, with B's first road for four, is the same thing said once: **the additions are doubled when the mini-boss falls.**
+
+### 42.3 The rule (§8.3)
+
+| Characters | Sparks | Enemy health | Enemy attack damage |
+|---|---|---|---|
+| 1 | 4 | as printed | as printed |
+| 2 | 3 | +1 | +1 |
+| 3 | 2 | +2 | +1 |
+| 4 | 1 | +2 | +1 |
+
+Once the mini-boss has been defeated, both additions are doubled for the rest of the game. Confirmed at 500 games a cell (± 4):
+
+| | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| **Games won, core box** (as it stood) | 82 (82) | 67 (60) | 60 (60) | 57 (61) |
+| **Games won, every 2017 set** | 56 (58) | 61 (52) | 66 (66) | 63 (72) |
+| Lost before / after the mini-boss falls, core box | 2 / 17 | 13 / 21 (33 / 7) | 23 / 17 (35 / 4) | 25 / 18 (29 / 9) |
+| the same, every set | 17 / 27 | 14 / 25 (34 / 14) | 15 / 19 (28 / 7) | 14 / 24 (20 / 8) |
+| Turns in a game, core box | 220 | 257 (275) | 292 (284) | 258 (286) |
+| the same, every set | 228 | 298 (326) | 329 (342) | 300 (320) |
+| Share of defences that are dodges, core / every set | 12 / 34 | 28 / 45 | 32 / 45 | 34 / 46 |
+
+First attempts failed, place by place, under the rule:
+
+| | Tiles 1 to 4 | Mini-boss | Tiles 5 to 8 | Main boss |
+|---|---|---|---|---|
+| Core box, 2 | 3 / 13 / 13 / 10 | 9 | 0 / 8 / 16 / 25 | 21 |
+| Core box, 3 | 1 / 9 / 16 / 19 | 18 | 0 / 4 / 14 / 23 | 22 |
+| Core box, 4 | 1 / 4 / 6 / 8 | 9 | 1 / 1 / 3 / 8 | 15 |
+| Every set, 2 | 3 / 13 / 28 / 17 | 9 | 5 / 11 / 18 / 29 | 21 |
+| Every set, 3 | 1 / 8 / 23 / 14 | 11 | 3 / 10 / 17 / 23 | 18 |
+| Every set, 4 | 0 / 3 / 11 / 5 | 6 | 1 / 4 / 5 / 8 | 15 |
+
+- **Even from beginning to end.** Each road now climbs from an easy first tile to its boss, the second road is as dangerous as the first, and a party's losses are spread over both halves.
+- **Level across party sizes.** Parties of two to four win 57 to 67 games in a hundred on both pools, a spread of ten where it was twenty (52 to 72), and every cell is inside the band of 50 to 70.
+- **Shorter.** A game for two to four is about 5 in a hundred shorter on average, because the early enemies carry fewer wounds.
+- **Armour is worth what it was.** The dodge share has not moved.
+- **Less to track early, one thing to remember.** An enemy carries one or two extra wounds on the first road, where most models have 1 health. The step is marked by the fall of the mini-boss, which the table cannot miss: the tiles are relaid and the tier two shop opens at the same moment.
+- A lone character is untouched: nothing is added, so nothing is doubled.
+
+In a campaign the step falls where tier two treasure opens, as the mimic's does (§13): the bonfire ascetic doubles the additions (§18.7), in place of its +1 damage on top of them. A lone character keeps that +1.
+
+### 42.4 The enemies set up with a boss are not scaled
+
+Doubled additions would have fallen on Gravelord Nito's escort, which was already the hardest fight in the book for two and three characters (40.1). Those enemies take a turn before every character's turn, the tempo of the printed game, and that tempo already grows with the party. Scaling them counted the party twice. §8.3 now lists "the enemies set up with a boss" among what is never scaled; the escort itself is as the author ruled it, from the models of his own box. 400 fights a cell:
+
+| | Fights lost, 1 / 2 / 3 / 4 characters |
+|---|---|
+| Nito with his escort, scaled as the book stood | 77 / 46 / 27 / 12 |
+| **Nito with his escort, not scaled** | **77 / 17 / 9 / 3** |
+| The other eight main bosses, mean (40.1) | 69 / 12 / 6 / 4 |
+
+The same clause covers the Executioner's Chariot's mages and skeletons.
+
+### 42.5 The book against the printed game
+
+| Aim | The printed game | The book | Verdict |
+|---|---|---|---|
+| Elegance | One death ends the encounter; enemies act before each character; souls in one cache; treasure drawn unseen | One round (enemies, then characters) for every ordinary encounter; one losing condition; one table for party size | Better. The table of §8.3 is the price of the round, and the only rule the printed game did not need |
+| Tactical depth | Walk, run, attack; block or dodge | The party orders its own turns; aggro follows the last blow; rest against attack; parry and riposte; a dodge that falls back on armour; the hollow character worth protecting | Better |
+| Intuitiveness | Souls shared and counted per player; any death sends all home | Souls are personal; prices are on a table; the dead return hollow | Better. Veterans must unlearn habits: Appendix C lists them |
+| Play time | 286 to 605 turns; 16 to 28 fights, of which 6 to 16 are a cleared encounter fought again | 220 to 329 turns; 9 to 13 fights, at most 4 fought again | Half the length for one or two characters; the same table time for three or four, spent on new encounters instead of old ones |
+| Rulebook | Core book, an insert for each expansion, an FAQ | One book for every set, with glossary, cross-references, two appendices of card changes, a list of changes and a quick reference | Better |
+| Fun | The grind and the treasure lottery are the common complaints | Neither exists | Better |
+| Balance across party sizes | 50 / 50 / 57 / 36 won | 82 / 67 / 60 / 57 (core box), 56 / 61 / 66 / 63 (every set) | Better. A lone Knight or Warrior on the core box is the one cell outside the band (42.7) |
+| Even from beginning to end | Rises to a wall: 51 to 69 in a hundred fail the first attempt at the main boss | Rises on each road; the main boss turns back 15 to 41 | Now better (42.3). Before today it was worse than the printed game |
+| Meaningful decisions | Mostly when to grind | Which tile to skip, when to spend a spark on stats, what to buy from a face-up shop, who draws the aggro | Better |
+| Book-keeping | Few tokens, much repetition | Wounds on scaled enemies, personal souls, hollow markers, a black cube on a cleared card | About level. Fewer fights to administer, more markers in each |
+
+### 42.6 The cold read
+
+An editor who had seen none of the workshop played two sessions on paper from the book alone (core box and two characters; four characters with Phantoms and Explorers) and reported only places where a table would stall or guess: 22 of them. All were closed, most with one sentence.
+
+| Where | What a table could not tell | Now |
+|---|---|---|
+| §9.2, §8.4 | A push-move whose target shares the enemy's node: skipped, or resolved? | It first clears the enemy's own node, then moves |
+| §15.5, §15.6 | A heat-up shuffled away the card that shows the weak arcs, in the middle of a character's turn | The deck is changed just before the boss next draws |
+| §12.2, §6.6 | When the invader tokens are placed, and on which cards; a skip could dodge an invader | On face-down cards never cleared, which cannot be skipped; after the mini-boss, at the setup of the new road |
+| §8.4 | A push into a node that holds three models | The model stays where it is |
+| §6.5 | Which of the two tiles beside the bonfire begins the road through the grid | The tile on the bonfire tile's short side; the road winds in an S |
+| §8.2, §7.6 | Wound tokens (value 20) and soul tokens (value 48) run short | Red cubes serve as wounds; a written tally serves for souls |
+| §6.2 | Nothing on a card says Appendix A changes it | Mark those cards once |
+| §13 | The mimic's facing; who has acted when it appears; several chests on a tile | Faces the entry nodes; a new round begins; the ambush card answers for the first chest opened |
+| §5.5 | Traps along "an edge that adjoins another tile", of which a grid tile has three | Along a wall that has a doorway |
+| §6.3 | What a shield is for the stock; a deck that cannot fill it | A card that pictures a shield; the stock stays short |
+| §3.5 | Estus between encounters | Only on a turn in an encounter, as the simulator has always played it |
+| §7.2 | Whether a lost character earns souls or pays for a skip | Earns; does not pay |
+| §7.5 | The last enemy and the failing character dying at once | Cleared |
+| §20.2, §12.1, §15.2, §6.1, §16.1 | Trap tokens in player versus player seen or unseen; a summon's dodge; entry nodes by the shortcut; left and right slots at setup; who has acted against a boss | A sentence each |
+
+One finding was not taken up: a mark for a stagger token that must outlast the turn it was placed in. The rule is clear and a second marker costs more than it saves.
+
+### 42.7 Appendices C and D; the play aid; what was left alone
+
+- **Appendix C, Changes from the Printed Rules.** One page for players who know the 2017 rulebook: each change in a line, with its section.
+- **Appendix D, Quick Reference.** One page: the round, the turn, the three defences, the party-size table, death, rewards and prices. Both appendices say that they are summaries and not rules.
+- **The play aid** (`pnp/play_aid/`, `tools/build_pnp_aid.py`). The author allowed for added tokens: "strain tokens, and maybe tokens to track difficulty". No rule in the book or the workshop uses the word strain; it is read here as the hollow markers, the one piece the book adds. A party of four has no white cube to spare for them (all sixteen are on its stat tracks), so the sheet has twelve to cut out. The difficulty is tracked by a party card for two, three or four characters, light on one side and dark on the other, turned over when the mini-boss falls.
+
+Left as they are:
+
+| Matter | Why |
+|---|---|
+| A lone character on the core box wins 82 in a hundred | The author's choice of section 30. It is the Knight and the Warrior on the core box's enemies; on every set a lone character wins 56. No rule tested mends the one pool without breaking the other |
+| Player versus player after every boss | The author's ruling of section 10.1 |
+| One spark for four characters | It is the lever that sets four characters level with two. Its cost is felt: four characters fail few encounters (under one in ten) and can afford almost none. A table that dislikes it should play with three |
+| The stagger marker of 42.6 | Above |
+
+### 42.8 State
+
+- Manuscript: 28,223 words of 28,905. Style check 0 violations; cross-references 0 broken (133 targets); `tools/sim/test_sim.py` passes, with the table, the doubling and the unscaled escort asserted.
+- The simulator's `settled` ruleset is the table of 42.3; `settled38` keeps the table it replaced.
+- What the simulator still cannot say: the absolute level. Its players are calibrated to the printed game as tables report it, and it does not play terrain, traps, event cards or boss arcs drawn on the table. The comparisons between rulesets, party sizes and halves of the game are what the figures above are good for; the first real tables should record where they fail and on which tile.
