@@ -183,7 +183,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (173, 176, 175)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0006-primary-spawn-node.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: icon reference page; inline icon, §5.1; inline icon, §17.9
+- Final usage: icon reference page; inline icon, §5.1; inline icon, §7.5; inline icon, §17.9; and 1 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead. red circle with slash
 
@@ -209,7 +209,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (224, 225, 220)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0008-skeleton-soldier.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: icon reference page; inline icon, §2.2
+- Final usage: inline icon, §2.2; inline icon, §8.2
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -222,7 +222,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (218, 218, 213)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0009-treasure-chest.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: icon reference page; inline icon, §2.8; inline icon, §5.5; inline icon, §7.5; and 2 more sections
+- Final usage: icon reference page; inline icon, §2.8; inline icon, §5.5; inline icon, §7.5; and 3 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -235,7 +235,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (196, 197, 194)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0010-secondary-spawn-node.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: inline icon, §5.1
+- Final usage: inline icon, §5.1; inline icon, chapter 21
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead. red circle with X
 
@@ -261,7 +261,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (238, 238, 233)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0012-skeleton-archer.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: icon reference page; inline icon, §2.2
+- Final usage: inline icon, §2.2
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -274,7 +274,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (230, 230, 225)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0013-barrel.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: icon reference page; inline icon, §2.8; inline icon, §5.5
+- Final usage: icon reference page; inline icon, §2.8; inline icon, §5.5; inline icon, chapter 21
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -287,7 +287,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (206, 207, 204)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0014-primary-terrain-node.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: icon reference page; inline icon, §5.1; inline icon, chapter 14
+- Final usage: icon reference page; inline icon, §5.1; inline icon, §7.5; inline icon, chapter 14; and 1 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead. magenta circle with star
 
@@ -313,7 +313,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (244, 242, 237)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0016-giant-skeleton-soldier.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: icon reference page; inline icon, §2.2
+- Final usage: inline icon, §2.2
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -326,7 +326,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (235, 234, 229)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0017-gravestone.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: icon reference page; inline icon, §2.8; inline icon, §5.5
+- Final usage: icon reference page; inline icon, §2.8; inline icon, §5.5; inline icon, chapter 21
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -339,7 +339,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (203, 204, 200)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0018-secondary-terrain-node.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: inline icon, §5.1
+- Final usage: inline icon, §5.1; inline icon, chapter 21
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead. magenta circle with trident
 
@@ -352,7 +352,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (246, 245, 240)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0019-giant-skeleton-archer.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: icon reference page; inline icon, §2.2
+- Final usage: inline icon, §2.2
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -378,7 +378,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (200, 201, 199)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0021-trapped-encounter.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: icon reference page; inline icon, §2.6; inline icon, §5.5
+- Final usage: icon reference page; inline icon, §2.6; inline icon, §5.5; inline icon, chapter 21
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead. placed as three 6.3×30.4 pt strips of the same image
 
@@ -391,7 +391,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (246, 246, 241)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0022-skeleton-beast.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: icon reference page; inline icon, §2.2
+- Final usage: inline icon, §2.2
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -417,7 +417,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (248, 246, 241)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0024-necromancer.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: icon reference page; inline icon, §2.2
+- Final usage: inline icon, §2.2
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -443,7 +443,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (190, 195, 194)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0026-threat-level.png
 - Proposed placement: icon set — enemy data card anatomy
-- Final usage: icon reference page; inline icon, §8.2; inline icon, §15.4
+- Final usage: icon reference page; inline icon, §8.2; inline icon, §15.4; inline icon, chapter 21
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -456,7 +456,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (241, 239, 235)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0027-behaviour-deck-size.png
 - Proposed placement: icon set — enemy data card anatomy
-- Final usage: icon reference page; inline icon, §12.2; inline icon, chapter 13; inline icon, §15.4
+- Final usage: icon reference page; inline icon, §12.2; inline icon, chapter 13; inline icon, §15.4; and 1 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -482,7 +482,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (248, 246, 242)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0029-starting-health.png
 - Proposed placement: icon set — enemy data card anatomy
-- Final usage: icon reference page; inline icon, §8.2; inline icon, §12.1; inline icon, §12.2; and 3 more sections
+- Final usage: icon reference page; inline icon, §8.2; inline icon, §12.1; inline icon, §12.2; and 6 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -495,7 +495,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (243, 242, 236)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0030-heat-up-point.png
 - Proposed placement: icon set — enemy data card anatomy
-- Final usage: icon reference page; inline icon, §12.2; inline icon, §15.4; inline icon, §17.2
+- Final usage: icon reference page; inline icon, §12.2; inline icon, §15.4; inline icon, §15.5; and 6 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -529,14 +529,19 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Source: DS-TG-Rulebook-Compressed_compressed.pdf, p.32
 - Type: icon
 - Region: back-cover key panel, section “Enemy Movement”, bbox (pt) x 174.5–235.1, y 344.7–405.3
-- Dimensions: 505×506 px
+- Dimensions: 2 files; 134–138 px on the long side
 - Format: png
-- Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (246, 244, 240)); vector artwork in PDF (also croppable from work/svg/tg_p32.svg)
-- Cleaned file: assets/icons/ast-0033-enemy-movement-composite-symbol.png
+- Method: Phase 2B (tools/extract_phase2b.py): see the sub-entries, one per file
+- Cleaned file: assets/icons/ast-0033-*.png (2 files, listed as sub-entries AST-0033.2 to AST-0033.3)
 - Proposed placement: icon set — Enemy Turns chapter (movement)
-- Final usage: icon reference page; inline icon, §8.2; inline icon, §9.2; inline icon, §15.5
+- Final usage: 2 of 2 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion
-- Notes: Vector artwork in the PDF: a lossless SVG can be cut from work/svg/tg_p32.svg with tools/svg_crop.py using the same bbox. Whole anatomy diagram kept as one unit; the satellite glyphs are also available separately.
+- Notes: Phase 2B extraction, one file per subject from assets/icons/ast-0033-enemy-movement-composite-symbol.png p.—. Phase 0 note: Vector artwork in the PDF: a lossless SVG can be cut from work/svg/tg_p32.svg with tools/svg_crop.py using the same bbox. Whole anatomy diagram kept as one unit; the satellite glyphs are also available separately.
+
+| Sub-entry | Subject | Cleaned file | Dimensions | Source | Region / image object | Method | Notes |
+|---|---|---|---|---|---|---|---|
+| AST-0033.2 | Target mark: the character with the aggro token (skull) | `assets/icons/ast-0033-aggro-target-skull.png` | 127×138 px | assets/icons/ast-0033-enemy-movement-composite-symbol.png, p.— | — | cut out of the movement icon diagram (tools/make_extra_icons.py) | Satellite mark of the movement and attack icons. Final usage: icon reference page; inline icon, §9.2; inline icon, chapter 21. |
+| AST-0033.3 | Leap mark | `assets/icons/ast-0033-leap.png` | 134×121 px | assets/icons/ast-0033-enemy-movement-composite-symbol.png, p.— | — | cut out of the movement icon diagram (tools/make_extra_icons.py) | Satellite mark of the movement icon. Final usage: icon reference page; inline icon, §9.2; inline icon, chapter 21. |
 
 ### [AST-0034] Turn 90° right
 - Source: DS-TG-Rulebook-Compressed_compressed.pdf, p.32
@@ -638,7 +643,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (243, 242, 237)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0041-weak-boss-arc.png
 - Proposed placement: icon set — Enemy Turns chapter (attacks) and Boss arcs
-- Final usage: icon reference page; inline icon, §15.6; inline icon, §17.2
+- Final usage: icon reference page; inline icon, §15.6; inline icon, §17.2; inline icon, chapter 21
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -677,7 +682,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (246, 245, 241)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0044-weapon-upgrade.png
 - Proposed placement: icon set — Treasure / Equipment chapter
-- Final usage: icon reference page; inline icon, §4.2; inline icon, §11.4
+- Final usage: icon reference page; inline icon, §4.2; inline icon, §11.4; inline icon, chapter 21
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -690,7 +695,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (202, 204, 201)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0045-two-handed-weapon.png
 - Proposed placement: icon set — Treasure / Equipment chapter
-- Final usage: icon reference page; inline icon, §3.2; inline icon, §4.1; inline icon, §10.4
+- Final usage: icon reference page; inline icon, §3.2; inline icon, §4.1; inline icon, §10.4; and 1 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -703,7 +708,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (246, 244, 241)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0046-armour-upgrade.png
 - Proposed placement: icon set — Treasure / Equipment chapter
-- Final usage: icon reference page; inline icon, §4.2; inline icon, §11.4
+- Final usage: icon reference page; inline icon, §4.2; inline icon, §11.4; inline icon, chapter 21
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -729,7 +734,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (246, 246, 242)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0048-block.png
 - Proposed placement: icon set — Treasure / Equipment chapter
-- Final usage: icon reference page; inline icon, §4.1; inline icon, §9.4
+- Final usage: icon reference page; inline icon, §4.1; inline icon, §9.4; inline icon, §9.5; and 1 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead. Light-grey/cream glyph on parchment: keyed alpha is weak at the shield interior — re-cut from a dark-ground source or vectorise.
 
@@ -755,7 +760,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (246, 246, 241)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0050-resist.png
 - Proposed placement: icon set — Treasure / Equipment chapter
-- Final usage: icon reference page; inline icon, §4.1; inline icon, §9.4
+- Final usage: icon reference page; inline icon, §4.1; inline icon, §9.4; inline icon, §9.5; and 1 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead. Light-grey/cream glyph on parchment: keyed alpha is weak at the shield interior — re-cut from a dark-ground source or vectorise.
 
@@ -807,7 +812,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (246, 244, 240)); vector artwork in PDF (also croppable from work/svg/tg_p32.svg)
 - Cleaned file: assets/icons/ast-0054-node-attack.png
 - Proposed placement: icon set — Character Turns chapter
-- Final usage: icon reference page; inline icon, §9.3; inline icon, §10.3
+- Final usage: icon reference page; inline icon, §9.3; inline icon, §10.3; inline icon, chapter 21
 - Licensing: authorised under owner's rights assertion
 - Notes: Vector artwork in the PDF: a lossless SVG can be cut from work/svg/tg_p32.svg with tools/svg_crop.py using the same bbox.
 
@@ -833,7 +838,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (245, 243, 239)); vector artwork in PDF (also croppable from work/svg/tg_p32.svg)
 - Cleaned file: assets/icons/ast-0056-shaft.png
 - Proposed placement: icon set — Character Turns chapter
-- Final usage: icon reference page; inline icon, §10.3
+- Final usage: icon reference page; inline icon, §10.3; inline icon, §17.10; inline icon, chapter 21
 - Licensing: authorised under owner's rights assertion
 - Notes: Vector artwork in the PDF: a lossless SVG can be cut from work/svg/tg_p32.svg with tools/svg_crop.py using the same bbox.
 
@@ -846,7 +851,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (247, 246, 241)); vector artwork in PDF (also croppable from work/svg/tg_p32.svg)
 - Cleaned file: assets/icons/ast-0057-shift.png
 - Proposed placement: icon set — Character Turns chapter
-- Final usage: icon reference page; inline icon, §10.3; inline icon, §12.1
+- Final usage: icon reference page; inline icon, §10.3; inline icon, §12.1; inline icon, chapter 21
 - Licensing: authorised under owner's rights assertion
 - Notes: Vector artwork in the PDF: a lossless SVG can be cut from work/svg/tg_p32.svg with tools/svg_crop.py using the same bbox.
 
@@ -859,7 +864,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (245, 242, 236)); vector artwork in PDF (also croppable from work/svg/tg_p32.svg)
 - Cleaned file: assets/icons/ast-0058-push-affected-enemies.png
 - Proposed placement: icon set — Character Turns chapter
-- Final usage: icon reference page; inline icon, §8.4; inline icon, §9.2; inline icon, §10.3
+- Final usage: icon reference page; inline icon, §8.4; inline icon, §9.2; inline icon, §9.3; and 2 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Vector artwork in the PDF: a lossless SVG can be cut from work/svg/tg_p32.svg with tools/svg_crop.py using the same bbox.
 
@@ -872,7 +877,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (185, 189, 190)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0059-taunt.png
 - Proposed placement: icon set — inline symbols throughout
-- Final usage: icon reference page; inline icon, §3.1; inline icon, §7.5
+- Final usage: icon reference page; inline icon, §3.1; inline icon, §7.5; inline icon, chapter 21
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -885,7 +890,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (238, 237, 232)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0060-attack-range.png
 - Proposed placement: icon set — inline symbols throughout
-- Final usage: icon reference page; inline icon, §4.1; inline icon, §8.2; inline icon, §10.3; and 1 more sections
+- Final usage: icon reference page; inline icon, §4.1; inline icon, §8.2; inline icon, §10.3; and 2 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -898,7 +903,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (238, 238, 233)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0061-repeat-behaviour-or-attack.png
 - Proposed placement: icon set — inline symbols throughout
-- Final usage: icon reference page; inline icon, §9.1; inline icon, §10.3; inline icon, §16.3
+- Final usage: icon reference page; inline icon, §9.1; inline icon, §10.3; inline icon, §16.3; and 1 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -911,7 +916,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (224, 224, 220)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0062-dodge.png
 - Proposed placement: icon set — inline symbols throughout
-- Final usage: icon reference page; inline icon, §2.7; inline icon, §4.1; inline icon, §8.2; and 3 more sections
+- Final usage: icon reference page; inline icon, §2.7; inline icon, §4.1; inline icon, §8.2; and 5 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -924,7 +929,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (119, 125, 127)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0063-bleed.png
 - Proposed placement: icon set — Conditions section
-- Final usage: icon reference page; inline icon, §2.8; inline icon, §8.5
+- Final usage: icon reference page; inline icon, §2.8; inline icon, §8.5; inline icon, §9.3; and 2 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -937,7 +942,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (178, 181, 180)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0064-frostbite.png
 - Proposed placement: icon set — Conditions section
-- Final usage: icon reference page; inline icon, §2.8; inline icon, §8.5
+- Final usage: icon reference page; inline icon, §2.8; inline icon, §8.5; inline icon, §9.3; and 2 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -950,7 +955,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (171, 176, 176)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0065-poison.png
 - Proposed placement: icon set — Conditions section
-- Final usage: icon reference page; inline icon, §2.8; inline icon, §8.5
+- Final usage: icon reference page; inline icon, §2.8; inline icon, §8.5; inline icon, §9.3; and 2 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -963,7 +968,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (144, 153, 155)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0066-stagger.png
 - Proposed placement: icon set — Conditions section
-- Final usage: icon reference page; inline icon, §2.8; inline icon, §3.4; inline icon, §8.5; and 2 more sections
+- Final usage: icon reference page; inline icon, §2.8; inline icon, §3.4; inline icon, §8.5; and 5 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -971,14 +976,14 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Source: DS-Core-Rules-lores.pdf, p.40
 - Type: icon
 - Region: back-cover key, “Encounter cards” column 3 (39×39 px rasters, pre-composited onto parchment, no soft mask)
-- Dimensions: 6 files; 156–172 px on the long side
+- Dimensions: 25 files; 156–316 px on the long side
 - Format: png
 - Method: Phase 2B (tools/extract_phase2b.py): see the sub-entries, one per file
-- Cleaned file: assets/icons/ast-0067-*.png (6 files, listed as sub-entries AST-0067.1 to AST-0067.6)
+- Cleaned file: assets/icons/ast-0067-*.png (25 files, listed as sub-entries AST-0067.1 to AST-0067.25)
 - Proposed placement: icon set — core-set enemies (needed if the 2E book keeps the 2017 roster)
-- Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use)
+- Final usage: 19 of 25 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion
-- Notes: Phase 2B extraction, one file per subject from DS-Core-Rules-lores.pdf p.40. Phase 0 note: Only sources are flattened 39 px rasters (work/pdfimages/Core_p40_rgba/005–010) or the 400 dpi render (assets/diagrams/… -2017.png). Re-cut from the 400/600 dpi render with parchment keying as done for the 2022 set.
+- Notes: Phase 2B extraction, one file per subject from DS-Core-Rules-lores.pdf p.40; assets/icons/ast-0067-enemy-icon-2017-crossbow-hollow.png p.—; assets/icons/ast-0067-enemy-icon-2017-hollow-soldier.png p.—; assets/icons/ast-0067-enemy-icon-2017-large-hollow-soldier.png p.—; assets/icons/ast-0067-enemy-icon-2017-sentinel.png p.—; assets/icons/ast-0067-enemy-icon-2017-silver-knight-greatbowman.png p.—; assets/icons/ast-0067-enemy-icon-2017-silver-knight-swordsman.png p.—; community encounter card “Black Bog” (Darkroot), author's collection p.—; community encounter card “Dark Woods” (Darkroot), author's collection p.—; community encounter card “Fearful Woods” (Darkroot), author's collection p.—; pnp/encounters/icons/pwa-bonewheel-skeleton.png (community encounter sheets supplied by the author) p.—; pnp/encounters/icons/pwa-crow-demon.png (community encounter sheets supplied by the author) p.— and others. Phase 0 note: Only sources are flattened 39 px rasters (work/pdfimages/Core_p40_rgba/005–010) or the 400 dpi render (assets/diagrams/… -2017.png). Re-cut from the 400/600 dpi render with parchment keying as done for the 2022 set.
 
 | Sub-entry | Subject | Cleaned file | Dimensions | Source | Region / image object | Method | Notes |
 |---|---|---|---|---|---|---|---|
@@ -988,6 +993,25 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0067.4 | 2017 enemy icon: Silver Knight Swordsman | `assets/icons/ast-0067-enemy-icon-2017-silver-knight-swordsman.png` | 156×154 px | DS-Core-Rules-lores.pdf, p.40 | bbox (pt) x 302.5–325, y 160.3–182.8 | pdftoppm 600 dpi render crop → parchment-key alpha (bg (245, 242, 237)) → trimmed to inked bounds | Source is a flattened 39 px raster (150 ppi) on parchment: the 600 dpi crop is a ×4 upsample, keyed like the 2022 set. Inline size only. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
 | AST-0067.5 | 2017 enemy icon: Silver Knight Greatbowman | `assets/icons/ast-0067-enemy-icon-2017-silver-knight-greatbowman.png` | 156×153 px | DS-Core-Rules-lores.pdf, p.40 | bbox (pt) x 302.5–325, y 184.3–206.8 | pdftoppm 600 dpi render crop → parchment-key alpha (bg (245, 242, 237)) → trimmed to inked bounds | Source is a flattened 39 px raster (150 ppi) on parchment: the 600 dpi crop is a ×4 upsample, keyed like the 2022 set. Inline size only. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
 | AST-0067.6 | 2017 enemy icon: Sentinel | `assets/icons/ast-0067-enemy-icon-2017-sentinel.png` | 156×153 px | DS-Core-Rules-lores.pdf, p.40 | bbox (pt) x 302.5–325, y 208.3–230.8 | pdftoppm 600 dpi render crop → parchment-key alpha (bg (245, 242, 237)) → trimmed to inked bounds | Source is a flattened 39 px raster (150 ppi) on parchment: the 600 dpi crop is a ×4 upsample, keyed like the 2022 set. Inline size only. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
+| AST-0067.7 | Darkroot enemy icon: Demonic Foliage | `assets/icons/ast-0067-enemy-icon-darkroot-demonic-foliage.png` | 186×186 px | community encounter card “Black Bog” (Darkroot), author's collection, p.— | — | disc cropped at ×3 (LANCZOS), flattened to cream and ink, round mask, thin ring (tools/make_extra_icons.py ring) | Cut from a community 2017-style Darkroot encounter card in the author's collection (1000×1731 px; the card itself is not in the repository); inline size only. Final usage: inline icon, §2.2. |
+| AST-0067.8 | Darkroot enemy icon: Mushroom Child | `assets/icons/ast-0067-enemy-icon-darkroot-mushroom-child.png` | 186×186 px | community encounter card “Fearful Woods” (Darkroot), author's collection, p.— | — | disc cropped at ×3 (LANCZOS), flattened to cream and ink, round mask, thin ring (tools/make_extra_icons.py ring) | Cut from a community 2017-style Darkroot encounter card in the author's collection (1000×1731 px; the card itself is not in the repository); inline size only. Final usage: inline icon, §2.2. |
+| AST-0067.9 | Darkroot enemy icon: Mushroom Parent | `assets/icons/ast-0067-enemy-icon-darkroot-mushroom-parent.png` | 186×186 px | community encounter card “Fearful Woods” (Darkroot), author's collection, p.— | — | disc cropped at ×3 (LANCZOS), flattened to cream and ink, round mask, thin ring (tools/make_extra_icons.py ring) | No card to hand shows this icon on a disc: the glyph printed in the rules text of the card was set on a blank disc. Cut from a community 2017-style Darkroot encounter card in the author's collection (1000×1731 px; the card itself is not in the repository); inline size only. Final usage: inline icon, §2.2. |
+| AST-0067.10 | Darkroot enemy icon: Plow Scarecrow | `assets/icons/ast-0067-enemy-icon-darkroot-plow-scarecrow.png` | 186×186 px | community encounter card “Fearful Woods” (Darkroot), author's collection, p.— | — | disc cropped at ×3 (LANCZOS), flattened to cream and ink, round mask, thin ring (tools/make_extra_icons.py ring) | Cut from a community 2017-style Darkroot encounter card in the author's collection (1000×1731 px; the card itself is not in the repository); inline size only. Final usage: inline icon, §2.2. |
+| AST-0067.11 | Darkroot enemy icon: Shears Scarecrow | `assets/icons/ast-0067-enemy-icon-darkroot-shears-scarecrow.png` | 186×186 px | community encounter card “Fearful Woods” (Darkroot), author's collection, p.— | — | disc cropped at ×3 (LANCZOS), flattened to cream and ink, round mask, thin ring (tools/make_extra_icons.py ring) | Cut from a community 2017-style Darkroot encounter card in the author's collection (1000×1731 px; the card itself is not in the repository); inline size only. Final usage: inline icon, §2.2. |
+| AST-0067.12 | Darkroot enemy icon: Stone Guardian | `assets/icons/ast-0067-enemy-icon-darkroot-stone-guardian.png` | 186×186 px | community encounter card “Dark Woods” (Darkroot), author's collection, p.— | — | disc cropped at ×3 (LANCZOS), flattened to cream and ink, round mask, thin ring (tools/make_extra_icons.py ring) | The Stone Guardian data card in the Darkroot rules sheet (AST-0088) shows the Stone Knight icon; the encounter cards use this one. Cut from a community 2017-style Darkroot encounter card in the author's collection (1000×1731 px; the card itself is not in the repository); inline size only. Final usage: inline icon, §2.2. |
+| AST-0067.13 | Darkroot enemy icon: Stone Knight | `assets/icons/ast-0067-enemy-icon-darkroot-stone-knight.png` | 186×186 px | community encounter card “Dark Woods” (Darkroot), author's collection, p.— | — | disc cropped at ×3 (LANCZOS), flattened to cream and ink, round mask, thin ring (tools/make_extra_icons.py ring) | Cut from a community 2017-style Darkroot encounter card in the author's collection (1000×1731 px; the card itself is not in the repository); inline size only. Final usage: inline icon, §2.2. |
+| AST-0067.14 | Painted World enemy icon: Bonewheel Skeleton | `assets/icons/ast-0067-enemy-icon-pwa-bonewheel-skeleton.png` | 219×219 px | pnp/encounters/icons/pwa-bonewheel-skeleton.png (community encounter sheets supplied by the author), p.— | — | copy of the print-and-play icon with a thin ring added (tools/make_extra_icons.py) | Same artwork as the print-and-play encounter deck uses. Final usage: inline icon, §2.2. |
+| AST-0067.15 | Painted World enemy icon: Crow Demon | `assets/icons/ast-0067-enemy-icon-pwa-crow-demon.png` | 219×219 px | pnp/encounters/icons/pwa-crow-demon.png (community encounter sheets supplied by the author), p.— | — | copy of the print-and-play icon with a thin ring added (tools/make_extra_icons.py) | Same artwork as the print-and-play encounter deck uses. Final usage: inline icon, §2.2. |
+| AST-0067.16 | Painted World enemy icon: Engorged Zombie | `assets/icons/ast-0067-enemy-icon-pwa-engorged-zombie.png` | 219×219 px | pnp/encounters/icons/pwa-engorged-zombie.png (community encounter sheets supplied by the author), p.— | — | copy of the print-and-play icon with a thin ring added (tools/make_extra_icons.py) | Same artwork as the print-and-play encounter deck uses. Final usage: inline icon, §2.2. |
+| AST-0067.17 | Painted World enemy icon: Phalanx Hollow | `assets/icons/ast-0067-enemy-icon-pwa-phalanx-hollow.png` | 219×219 px | pnp/encounters/icons/pwa-phalanx-hollow.png (community encounter sheets supplied by the author), p.— | — | copy of the print-and-play icon with a thin ring added (tools/make_extra_icons.py) | Same artwork as the print-and-play encounter deck uses. Final usage: inline icon, §2.2. |
+| AST-0067.18 | Painted World enemy icon: Phalanx | `assets/icons/ast-0067-enemy-icon-pwa-phalanx.png` | 219×219 px | pnp/encounters/icons/pwa-phalanx.png (community encounter sheets supplied by the author), p.— | — | copy of the print-and-play icon with a thin ring added (tools/make_extra_icons.py) | Same artwork as the print-and-play encounter deck uses. Final usage: inline icon, §2.2. |
+| AST-0067.19 | Painted World enemy icon: Snow Rat | `assets/icons/ast-0067-enemy-icon-pwa-snow-rat.png` | 219×219 px | pnp/encounters/icons/pwa-snow-rat.png (community encounter sheets supplied by the author), p.— | — | copy of the print-and-play icon with a thin ring added (tools/make_extra_icons.py) | Same artwork as the print-and-play encounter deck uses. Final usage: inline icon, §2.2. |
+| AST-0067.20 | Core enemy icon for print: Crossbow Hollow | `assets/icons/ast-0067-enemy-icon-core-crossbow-hollow.png` | 316×316 px | assets/icons/ast-0067-enemy-icon-2017-crossbow-hollow.png, p.— | — | 2017 icon set on a cream disc, glyph darkened, thin ring (tools/make_extra_icons.py) | The 2017 cut prints grey and has no ground; this version matches the other enemy icons of the component list. Final usage: inline icon, §2.2. |
+| AST-0067.21 | Core enemy icon for print: Hollow Soldier | `assets/icons/ast-0067-enemy-icon-core-hollow-soldier.png` | 316×316 px | assets/icons/ast-0067-enemy-icon-2017-hollow-soldier.png, p.— | — | 2017 icon set on a cream disc, glyph darkened, thin ring (tools/make_extra_icons.py) | The 2017 cut prints grey and has no ground; this version matches the other enemy icons of the component list. Final usage: inline icon, §2.2. |
+| AST-0067.22 | Core enemy icon for print: Large Hollow Soldier | `assets/icons/ast-0067-enemy-icon-core-large-hollow-soldier.png` | 286×286 px | assets/icons/ast-0067-enemy-icon-2017-large-hollow-soldier.png, p.— | — | 2017 icon set on a cream disc, glyph darkened, thin ring (tools/make_extra_icons.py) | The 2017 cut prints grey and has no ground; this version matches the other enemy icons of the component list. Final usage: inline icon, §2.2. |
+| AST-0067.23 | Core enemy icon for print: Sentinel | `assets/icons/ast-0067-enemy-icon-core-sentinel.png` | 286×286 px | assets/icons/ast-0067-enemy-icon-2017-sentinel.png, p.— | — | 2017 icon set on a cream disc, glyph darkened, thin ring (tools/make_extra_icons.py) | The 2017 cut prints grey and has no ground; this version matches the other enemy icons of the component list. Final usage: inline icon, §2.2. |
+| AST-0067.24 | Core enemy icon for print: Silver Knight Greatbowman | `assets/icons/ast-0067-enemy-icon-core-silver-knight-greatbowman.png` | 286×286 px | assets/icons/ast-0067-enemy-icon-2017-silver-knight-greatbowman.png, p.— | — | 2017 icon set on a cream disc, glyph darkened, thin ring (tools/make_extra_icons.py) | The 2017 cut prints grey and has no ground; this version matches the other enemy icons of the component list. Final usage: inline icon, §2.2. |
+| AST-0067.25 | Core enemy icon for print: Silver Knight Swordsman | `assets/icons/ast-0067-enemy-icon-core-silver-knight-swordsman.png` | 286×286 px | assets/icons/ast-0067-enemy-icon-2017-silver-knight-swordsman.png, p.— | — | 2017 icon set on a cream disc, glyph darkened, thin ring (tools/make_extra_icons.py) | The 2017 cut prints grey and has no ground; this version matches the other enemy icons of the component list. Final usage: inline icon, §2.2. |
 
 ### [AST-0068] Trapped-encounter sword icon (2017 horizontal variant)
 - Source: DS-Core-Rules-lores.pdf, p.40
@@ -1011,14 +1035,14 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: Phase 2B (tools/extract_phase2b.py): see the sub-entries, one per file
 - Cleaned file: assets/icons/ast-0069-*.png (2 files, listed as sub-entries AST-0069.1 to AST-0069.2)
 - Proposed placement: icon set — Boss Encounters chapter
-- Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use)
+- Final usage: 2 of 2 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion
 - Notes: Phase 2B extraction, one file per subject from DS-TG-Rulebook-Compressed_compressed.pdf p.5. Phase 0 note: Also on Phantoms p.6 (Summon icons) and Explorers p.4; cut from a 600 dpi render of TG p.5.
 
 | Sub-entry | Subject | Cleaned file | Dimensions | Source | Region / image object | Method | Notes |
 |---|---|---|---|---|---|---|---|
-| AST-0069.1 | Mini-boss (standard) skull icon | `assets/icons/ast-0069-boss-icon-mini-boss-standard-skull.png` | 63×62 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | object 339 (pdfimages #19) | pdfimages -png p.5 image #19 (object 339, 64×64 cmyk) + soft mask #20 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Native 64 px (150 ppi at its 15 pt printed size): use at inline size only. No larger copy exists as a separate object in any source PDF (searched by image similarity). Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0069.2 | Main-boss (advanced) crowned skull icon | `assets/icons/ast-0069-boss-icon-main-boss-advanced-crowned-skull.png` | 62×63 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | object 335 (pdfimages #15) | pdfimages -png p.5 image #15 (object 335, 64×64 cmyk) + soft mask #16 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Native 64 px (150 ppi at its 15 pt printed size): use at inline size only. No larger copy exists as a separate object in any source PDF (searched by image similarity). Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
+| AST-0069.1 | Mini-boss (standard) skull icon | `assets/icons/ast-0069-boss-icon-mini-boss-standard-skull.png` | 63×62 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | object 339 (pdfimages #19) | pdfimages -png p.5 image #19 (object 339, 64×64 cmyk) + soft mask #20 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Native 64 px (150 ppi at its 15 pt printed size): use at inline size only. No larger copy exists as a separate object in any source PDF (searched by image similarity). Final usage: icon reference page; inline icon, §2.3; inline icon, §15.4; inline icon, chapter 21. |
+| AST-0069.2 | Main-boss (advanced) crowned skull icon | `assets/icons/ast-0069-boss-icon-main-boss-advanced-crowned-skull.png` | 62×63 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | object 335 (pdfimages #15) | pdfimages -png p.5 image #15 (object 335, 64×64 cmyk) + soft mask #16 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Native 64 px (150 ppi at its 15 pt printed size): use at inline size only. No larger copy exists as a separate object in any source PDF (searched by image similarity). Final usage: icon reference page; inline icon, §2.3; inline icon, §15.4; inline icon, chapter 21. |
 
 ### [AST-0070] Mega-boss icon (dragon silhouette in flame ring)
 - Source: DS-BDK-Rules-web.pdf, p.11
@@ -1029,13 +1053,13 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: Phase 2B (tools/extract_phase2b.py): see the sub-entries, one per file
 - Cleaned file: assets/icons/ast-0070-*.png (2 files, listed as sub-entries AST-0070.1 to AST-0070.2)
 - Proposed placement: icon set — Mega Boss chapter
-- Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use)
+- Final usage: 1 of 2 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion
 - Notes: Phase 2B extraction, one file per subject from DS-BDK-Rules-web.pdf p.4; DS-EC-Rules-Web.pdf p.4. Phase 0 note: Render BDK p.11 at 600 dpi and key against parchment; also present on EC p.11 (chariot variant).
 
 | Sub-entry | Subject | Cleaned file | Dimensions | Source | Region / image object | Method | Notes |
 |---|---|---|---|---|---|---|---|
-| AST-0070.1 | Mega-boss icon: Black Dragon Kalameet (dragon head with red glow) | `assets/icons/ast-0070-mega-boss-icon-black-dragon-kalameet.png` | 197×348 px | DS-BDK-Rules-web.pdf, p.4 | object 67 (pdfimages #1) | pdfimages -png p.4 image #1 (object 67, 378×425 cmyk) + soft mask #2 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | The embedded object beside the Kalameet miniature on the contents page (325 ppi); larger and cleaner than the data-card call-out on p.11. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
+| AST-0070.1 | Mega-boss icon: Black Dragon Kalameet (dragon head with red glow) | `assets/icons/ast-0070-mega-boss-icon-black-dragon-kalameet.png` | 197×348 px | DS-BDK-Rules-web.pdf, p.4 | object 67 (pdfimages #1) | pdfimages -png p.4 image #1 (object 67, 378×425 cmyk) + soft mask #2 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | The embedded object beside the Kalameet miniature on the contents page (325 ppi); larger and cleaner than the data-card call-out on p.11. Final usage: inline icon, §15.4. |
 | AST-0070.2 | Mega-boss icon: Executioner's Chariot (chariot glyph with red glow) | `assets/icons/ast-0070-mega-boss-icon-executioners-chariot.png` | 109×95 px | DS-EC-Rules-Web.pdf, p.4 | object 88 (pdfimages #11) | pdfimages -png p.4 image #11 (object 88, 167×167 rgb) + soft mask #12 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | — Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
 
 ### [AST-0071] Expansion set symbols (Darkroot wolf, Iron Keep helm, Explorers chest, BDK dragon, EC chariot, Phantoms, Characters) and the “universal” DS globe icon
@@ -1064,34 +1088,34 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: Phase 2B and Phase 3 (tools/extract_phase2b.py, tools/extract_phase3.py): see the sub-entries, one per file
 - Cleaned file: assets/icons/ast-0072-*.png (36 files, listed as sub-entries AST-0072.1 to AST-0072.36)
 - Proposed placement: icon set — Phantoms module (if included)
-- Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use)
+- Final usage: 22 of 36 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion (provenance confirmed by the author, 2026-11-11)
 - Notes: Phase 2B and Phase 3 extraction, one file per subject from DS-Phantoms-Rules-lores.pdf p.4; DS-Phantoms-Rules-lores.pdf p.5; DS-Phantoms-Rules-lores.pdf p.10. 1 related candidate(s) were held for provenance review and cleared on 2026-11-11: see Provenance Review, section F. Phase 0 note: Crop from 600 dpi render of Phantoms p.10; tokens are dark discs with white glyphs. Provenance confirmed by the author, 2026-11-11.
 
 | Sub-entry | Subject | Cleaned file | Dimensions | Source | Region / image object | Method | Notes |
 |---|---|---|---|---|---|---|---|
-| AST-0072.1 | Summon icon: Ruined Aflis (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-summon-ruined-aflis.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 74 (pdfimages #3) | pdfimages -png p.4 image #3 (object 74, 207×235 cmyk) + soft mask #4 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.2 | Summon icon: Eygon of Carim (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-summon-eygon-of-carim.png` | 185×189 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 110 (pdfimages #19) | pdfimages -png p.4 image #19 (object 110, 207×235 cmyk) + soft mask #20 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.3 | Summon icon: Horace the Hushed (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-summon-horace-the-hushed.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 106 (pdfimages #15) | pdfimages -png p.4 image #15 (object 106, 207×235 cmyk) + soft mask #16 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.4 | Summon icon: Siegward of Catarina (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-summon-siegward-of-catarina.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 100 (pdfimages #9) | pdfimages -png p.4 image #9 (object 100, 207×235 cmyk) + soft mask #10 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.5 | Summon icon: Sword Master (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-summon-sword-master.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 102 (pdfimages #11) | pdfimages -png p.4 image #11 (object 102, 207×235 cmyk) + soft mask #12 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.6 | Summon icon: Rogue Witch Beatrice (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-summon-rogue-witch-beatrice.png` | 200×215 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 72 (pdfimages #1) | pdfimages -png p.4 image #1 (object 72, 207×245 cmyk) + soft mask #2 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.7 | Summon icon: Lucatiel of Mirrah (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-summon-lucatiel-of-mirrah.png` | 183×229 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 108 (pdfimages #17) | pdfimages -png p.4 image #17 (object 108, 207×245 cmyk) + soft mask #18 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.8 | Summon icon: Sellsword Luet (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-summon-sellsword-luet.png` | 185×227 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 104 (pdfimages #13) | pdfimages -png p.4 image #13 (object 104, 207×245 cmyk) + soft mask #14 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.9 | Summon icon: Sirris of the Sunless Realms (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-summon-sirris-of-the-sunless-realms.png` | 185×215 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 98 (pdfimages #7) | pdfimages -png p.4 image #7 (object 98, 207×245 cmyk) + soft mask #8 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.10 | Summon icon: Solaire of Astora (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-summon-solaire-of-astora.png` | 186×220 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 96 (pdfimages #5) | pdfimages -png p.4 image #5 (object 96, 207×259 cmyk) + soft mask #6 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.11 | Invader icon: Kirk, Knight of Thorns (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-invader-kirk-knight-of-thorns.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 141 (pdfimages #5) | pdfimages -png p.5 image #5 (object 141, 207×228 cmyk) + soft mask #6 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.12 | Invader icon: Longfinger Kirk (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-invader-longfinger-kirk.png` | 185×215 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 149 (pdfimages #7) | pdfimages -png p.5 image #7 (object 149, 207×245 cmyk) + soft mask #8 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.13 | Invader icon: Melinda the Butcher (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-invader-melinda-the-butcher.png` | 186×195 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 119 (pdfimages #3) | pdfimages -png p.5 image #3 (object 119, 207×228 cmyk) + soft mask #4 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.14 | Invader icon: Maldron the Assassin (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-invader-maldron-the-assassin.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 121 (pdfimages #21) | pdfimages -png p.5 image #21 (object 121, 207×228 cmyk) + soft mask #22 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.15 | Invader icon: Maneater Mildred (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-invader-maneater-mildred.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 159 (pdfimages #17) | pdfimages -png p.5 image #17 (object 159, 207×228 cmyk) + soft mask #18 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.16 | Invader icon: Xanthous King Jeremiah (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-invader-xanthous-king-jeremiah.png` | 185×204 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 145 (pdfimages #43) | pdfimages -png p.5 image #43 (object 145, 207×228 cmyk) + soft mask #44 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.17 | Invader icon: Oliver the Collector (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-invader-oliver-the-collector.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 155 (pdfimages #13) | pdfimages -png p.5 image #13 (object 155, 207×228 cmyk) + soft mask #14 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.18 | Invader icon: Armorer Dennis (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-invader-armorer-dennis.png` | 184×228 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 117 (pdfimages #1) | pdfimages -png p.5 image #1 (object 117, 207×245 cmyk) + soft mask #2 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.19 | Invader icon: Marvelous Chester (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-invader-marvelous-chester.png` | 185×218 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 161 (pdfimages #19) | pdfimages -png p.5 image #19 (object 161, 207×245 cmyk) + soft mask #20 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.20 | Invader icon: Invader Brylex (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-invader-invader-brylex.png` | 186×234 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 157 (pdfimages #15) | pdfimages -png p.5 image #15 (object 157, 207×245 cmyk) + soft mask #16 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.21 | Invader icon: Paladin Leeroy (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-invader-paladin-leeroy.png` | 185×220 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 153 (pdfimages #11) | pdfimages -png p.5 image #11 (object 153, 207×245 cmyk) + soft mask #12 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
-| AST-0072.22 | Invader icon: Fencer Sharron (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-invader-fencer-sharron.png` | 260×215 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 151 (pdfimages #9) | pdfimages -png p.5 image #9 (object 151, 283×245 cmyk) + soft mask #10 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
+| AST-0072.1 | Summon icon: Ruined Aflis (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-summon-ruined-aflis.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 74 (pdfimages #3) | pdfimages -png p.4 image #3 (object 74, 207×235 cmyk) + soft mask #4 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.2 | Summon icon: Eygon of Carim (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-summon-eygon-of-carim.png` | 185×189 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 110 (pdfimages #19) | pdfimages -png p.4 image #19 (object 110, 207×235 cmyk) + soft mask #20 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.3 | Summon icon: Horace the Hushed (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-summon-horace-the-hushed.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 106 (pdfimages #15) | pdfimages -png p.4 image #15 (object 106, 207×235 cmyk) + soft mask #16 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.4 | Summon icon: Siegward of Catarina (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-summon-siegward-of-catarina.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 100 (pdfimages #9) | pdfimages -png p.4 image #9 (object 100, 207×235 cmyk) + soft mask #10 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.5 | Summon icon: Sword Master (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-summon-sword-master.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 102 (pdfimages #11) | pdfimages -png p.4 image #11 (object 102, 207×235 cmyk) + soft mask #12 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.6 | Summon icon: Rogue Witch Beatrice (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-summon-rogue-witch-beatrice.png` | 200×215 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 72 (pdfimages #1) | pdfimages -png p.4 image #1 (object 72, 207×245 cmyk) + soft mask #2 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.7 | Summon icon: Lucatiel of Mirrah (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-summon-lucatiel-of-mirrah.png` | 183×229 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 108 (pdfimages #17) | pdfimages -png p.4 image #17 (object 108, 207×245 cmyk) + soft mask #18 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.8 | Summon icon: Sellsword Luet (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-summon-sellsword-luet.png` | 185×227 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 104 (pdfimages #13) | pdfimages -png p.4 image #13 (object 104, 207×245 cmyk) + soft mask #14 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.9 | Summon icon: Sirris of the Sunless Realms (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-summon-sirris-of-the-sunless-realms.png` | 185×215 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 98 (pdfimages #7) | pdfimages -png p.4 image #7 (object 98, 207×245 cmyk) + soft mask #8 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.10 | Summon icon: Solaire of Astora (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-summon-solaire-of-astora.png` | 186×220 px | DS-Phantoms-Rules-lores.pdf, p.4 | object 96 (pdfimages #5) | pdfimages -png p.4 image #5 (object 96, 207×259 cmyk) + soft mask #6 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.11 | Invader icon: Kirk, Knight of Thorns (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-invader-kirk-knight-of-thorns.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 141 (pdfimages #5) | pdfimages -png p.5 image #5 (object 141, 207×228 cmyk) + soft mask #6 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.12 | Invader icon: Longfinger Kirk (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-invader-longfinger-kirk.png` | 185×215 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 149 (pdfimages #7) | pdfimages -png p.5 image #7 (object 149, 207×245 cmyk) + soft mask #8 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.13 | Invader icon: Melinda the Butcher (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-invader-melinda-the-butcher.png` | 186×195 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 119 (pdfimages #3) | pdfimages -png p.5 image #3 (object 119, 207×228 cmyk) + soft mask #4 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.14 | Invader icon: Maldron the Assassin (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-invader-maldron-the-assassin.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 121 (pdfimages #21) | pdfimages -png p.5 image #21 (object 121, 207×228 cmyk) + soft mask #22 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.15 | Invader icon: Maneater Mildred (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-invader-maneater-mildred.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 159 (pdfimages #17) | pdfimages -png p.5 image #17 (object 159, 207×228 cmyk) + soft mask #18 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.16 | Invader icon: Xanthous King Jeremiah (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-invader-xanthous-king-jeremiah.png` | 185×204 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 145 (pdfimages #43) | pdfimages -png p.5 image #43 (object 145, 207×228 cmyk) + soft mask #44 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.17 | Invader icon: Oliver the Collector (portrait glyph in ring) | `assets/icons/ast-0072-phantom-icon-invader-oliver-the-collector.png` | 185×188 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 155 (pdfimages #13) | pdfimages -png p.5 image #13 (object 155, 207×228 cmyk) + soft mask #14 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.18 | Invader icon: Armorer Dennis (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-invader-armorer-dennis.png` | 184×228 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 117 (pdfimages #1) | pdfimages -png p.5 image #1 (object 117, 207×245 cmyk) + soft mask #2 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.19 | Invader icon: Marvelous Chester (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-invader-marvelous-chester.png` | 185×218 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 161 (pdfimages #19) | pdfimages -png p.5 image #19 (object 161, 207×245 cmyk) + soft mask #20 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.20 | Invader icon: Invader Brylex (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-invader-invader-brylex.png` | 186×234 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 157 (pdfimages #15) | pdfimages -png p.5 image #15 (object 157, 207×245 cmyk) + soft mask #16 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.21 | Invader icon: Paladin Leeroy (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-invader-paladin-leeroy.png` | 185×220 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 153 (pdfimages #11) | pdfimages -png p.5 image #11 (object 153, 207×245 cmyk) + soft mask #12 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
+| AST-0072.22 | Invader icon: Fencer Sharron (portrait glyph in ring, glowing: advanced tier) | `assets/icons/ast-0072-phantom-icon-invader-fencer-sharron.png` | 260×215 px | DS-Phantoms-Rules-lores.pdf, p.5 | object 151 (pdfimages #9) | pdfimages -png p.5 image #9 (object 151, 283×245 cmyk) + soft mask #10 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Named from the miniature caption it sits beside on the contents page. Final usage: inline icon, §2.4. |
 | AST-0072.23 | Phantom token 01 of the p.10 set-up wheel (dark disc with portrait glyph) | `assets/icons/ast-0072-phantom-token-01.png` | 201×201 px | DS-Phantoms-Rules-lores.pdf, p.10 | object 299 (pdfimages #17) | pdfimages -png p.10 image #17 (object 299, 201×201 cmyk) + soft mask #18 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Token face from the Game Setup with Invader Encounters diagram; same glyphs as the named portrait icons (unlabelled on the page). The two tokens of that diagram that carry painted art were left out (see Provenance Review). Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
 | AST-0072.24 | Phantom token 02 of the p.10 set-up wheel (dark disc with portrait glyph) | `assets/icons/ast-0072-phantom-token-02.png` | 201×201 px | DS-Phantoms-Rules-lores.pdf, p.10 | object 279 (pdfimages #21) | pdfimages -png p.10 image #21 (object 279, 201×201 cmyk) + soft mask #22 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Token face from the Game Setup with Invader Encounters diagram; same glyphs as the named portrait icons (unlabelled on the page). The two tokens of that diagram that carry painted art were left out (see Provenance Review). Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
 | AST-0072.25 | Phantom token 03 of the p.10 set-up wheel (dark disc with portrait glyph) | `assets/icons/ast-0072-phantom-token-03.png` | 201×201 px | DS-Phantoms-Rules-lores.pdf, p.10 | object 301 (pdfimages #19) | pdfimages -png p.10 image #19 (object 301, 201×201 cmyk) + soft mask #20 composited to RGBA; trimmed to inked bounds (alpha > 12); native resolution | Token face from the Game Setup with Invader Encounters diagram; same glyphs as the named portrait icons (unlabelled on the page). The two tokens of that diagram that carry painted art were left out (see Provenance Review). Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use). |
@@ -1821,7 +1845,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdfimages -png p.1 image #0 (1312×1690 CMYK @150 ppi)
 - Cleaned file: assets/art/ast-0119-tg-2022-cover-art-gravelord-nito.png
 - Proposed placement: cover and chapter art: candidates listed in layout/art_candidates.json
-- Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed
+- Final usage: chapter 9
 - Licensing: authorised under owner's rights assertion (provenance confirmed by the author, 2026-11-11)
 - Notes: Gravelord Nito artwork is FromSoftware/Bandai Namco licensed art reproduced on the SFG cover; the owner's assertion covers the SFG PDF but the lead must decide whether licensed third-party key art is in scope. Provenance confirmed by the author, 2026-11-11.
 
@@ -2017,7 +2041,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0129.20 | Concept painting: mass of twisted roots stained dark red (2022 core p.12, 300 ppi) | `assets/art/ast-0129-concept-blood-stained-roots.jpg` | 934×905 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.12 | object 1052 (pdfimages #52) | pdfimages -png p.12 image #52 (object 1052, 934×905 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0129 as the closest existing entry. Final usage: chapter header, chapter 9. |
 | AST-0129.21 | Concept painting: great stone bridge with a city beyond (2022 core p.13, 300 ppi) | `assets/art/ast-0129-concept-stone-bridge-and-city.jpg` | 934×875 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.13 | object 1089 (pdfimages #26) | pdfimages -png p.13 image #26 (object 1089, 934×875 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0129 as the closest existing entry. Final usage: chapter header, chapter 18. |
 | AST-0129.22 | Concept painting: shaft of light into a flooded cavern (2022 core p.22, 300 ppi) | `assets/art/ast-0129-concept-flooded-cavern-light-shaft.jpg` | 934×1801 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.22 | object 1272 (pdfimages #3) | pdfimages -png p.22 image #3 (object 1272, 934×1801 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0129 as the closest existing entry. Very tall (1:1.93): suits a full column height. Final usage: chapter 2. |
-| AST-0129.23 | Concept painting: hooded figure seated before pillars of light (2022 core p.26, 300 ppi) | `assets/art/ast-0129-concept-hooded-figure-and-light-pillars.jpg` | 935×1376 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.26 | object 1384 (pdfimages #1) | pdfimages -png p.26 image #1 (object 1384, 935×1376 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0129 as the closest existing entry. Also in the 2017 book (p.14) at half the resolution; not extracted twice. Final usage: chapter 19. |
+| AST-0129.23 | Concept painting: hooded figure seated before pillars of light (2022 core p.26, 300 ppi) | `assets/art/ast-0129-concept-hooded-figure-and-light-pillars.jpg` | 935×1376 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.26 | object 1384 (pdfimages #1) | pdfimages -png p.26 image #1 (object 1384, 935×1376 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0129 as the closest existing entry. Also in the 2017 book (p.14) at half the resolution; not extracted twice. Final usage: chapter 5. |
 | AST-0129.24 | Concept sketch in green ink: ruined tower and courtyard with a crow (2017 core p.15) | `assets/art/ast-0129-concept-ruined-parish-green-ink.png` | 465×842 px | DS-Core-Rules-lores.pdf, p.15 | object 1224 (pdfimages #11) | pdfimages -png p.15 image #11 (object 1224, 465×842 rgb, no soft mask); native resolution, no resampling | No catalogue entry of its own: attached to AST-0129 as the closest existing entry. 465 px wide. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0129.25 | Concept painting: ruined gate overgrown with roots, wide framing (2017 core p.16) | `assets/art/ast-0129-concept-ruined-gate-with-roots-wide.jpg` | 984×693 px | DS-Core-Rules-lores.pdf, p.16 | object 1235 (pdfimages #1) | pdfimages -png p.16 image #1 (object 1235, 984×693 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0129 as the closest existing entry. The Darkroot book prints an upright framing at 300 ppi (AST-0130). Final usage: chapter header, chapter 6. |
 | AST-0129.26 | Concept painting: panorama of ruins in mist (2017 core p.23) | `assets/art/ast-0129-concept-misty-ruins-panorama.png` | 984×501 px | DS-Core-Rules-lores.pdf, p.23 | object 1333 (pdfimages #2) | pdfimages -png p.23 image #2 (object 1333, 984×501 rgb, no soft mask); native resolution, no resampling | No catalogue entry of its own: attached to AST-0129 as the closest existing entry. Already about 2:1. Final usage: chapter header, chapter 7. |
@@ -2053,21 +2077,21 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0130.12 | Explorers front cover, art above the logo | `assets/art/ast-0130-cover-explorers-art-only.jpg` | 849×766 px | DS-Explorers-Rules-Web.pdf, p.1 | object 21 (pdfimages #0), crop px (0, 0, 849, 766) | pdfimages -png p.1 image #0 (object 21, 849×1245 rgb + soft mask #1 (opaque everywhere, dropped)); cropped to px box (0, 0, 849, 766) of the object; native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | Text-free crop: the top 61.5 % of the cover image. Final usage: chapter header, chapter 13. |
 | AST-0130.13 | Characters expansion front cover, logo baked in | `assets/art/ast-0130-cover-characters.jpg` | 1754×2551 px | DS-Characters-Rules-lores.pdf, p.1 | object 21 (pdfimages #0) | pdfimages -png p.1 image #0 (object 21, 1754×2551 cmyk + soft mask #1 (opaque everywhere, dropped)); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | The white "DARK SOULS / THE BOARD GAME" logo lock-up is baked into the image (lower third). Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0130.14 | Characters front cover, art above the logo | `assets/art/ast-0130-cover-characters-art-only.jpg` | 1754×1569 px | DS-Characters-Rules-lores.pdf, p.1 | object 21 (pdfimages #0), crop px (0, 0, 1754, 1569) | pdfimages -png p.1 image #0 (object 21, 1754×2551 cmyk + soft mask #1 (opaque everywhere, dropped)); cropped to px box (0, 0, 1754, 1569) of the object; native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | Text-free crop: the top 61.5 % of the cover image; the figure is cut at the knee by the crop. Final usage: chapter header, chapter 4. |
-| AST-0130.15 | Phantoms back cover: red phantom knight on black | `assets/art/ast-0130-backcover-phantoms-red-invader.jpg` | 1754×2489 px | DS-Phantoms-Rules-lores.pdf, p.20 | object 507 (pdfimages #2) | pdfimages -png p.20 image #2 (object 507, 1754×2489 index + soft mask #3 (opaque everywhere, dropped)); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | — Final usage: chapter 9. |
+| AST-0130.15 | Phantoms back cover: red phantom knight on black | `assets/art/ast-0130-backcover-phantoms-red-invader.jpg` | 1754×2489 px | DS-Phantoms-Rules-lores.pdf, p.20 | object 507 (pdfimages #2) | pdfimages -png p.20 image #2 (object 507, 1754×2489 index + soft mask #3 (opaque everywhere, dropped)); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | — Final usage: chapter 19. |
 | AST-0130.16 | Black Dragon Kalameet back cover: the dragon close, fading to black | `assets/art/ast-0130-backcover-kalameet-close.jpg` | 1517×2203 px | DS-BDK-Rules-web.pdf, p.16 | object 2040 (pdfimages #1) | pdfimages -png p.16 image #1 (object 2040, 1517×2203 cmyk + soft mask #2 (opaque everywhere, dropped)); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | The lower third is black (room for back-cover text). Final usage: chapter header, chapter 17. |
 | AST-0130.17 | Executioner's Chariot back cover: torch-bearer on a rope bridge, fading to black | `assets/art/ast-0130-backcover-chariot-rope-bridge.jpg` | 846×1245 px | DS-EC-Rules-Web.pdf, p.20 | object 2937 (pdfimages #1) | pdfimages -png p.20 image #1 (object 2937, 846×1245 rgb + soft mask #2 (opaque everywhere, dropped)); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | In-game render rather than a painting. 846 px wide (150 ppi). The lower third is black. Final usage: chapter 18. |
 | AST-0130.18 | Darkroot back cover: Artorias on black | `assets/art/ast-0130-backcover-darkroot-artorias.jpg` | 1754×2551 px | DS-Darkroot-Rules-web.pdf, p.12 | object 453 (pdfimages #2) | pdfimages -png p.12 image #2 (object 453, 1754×2551 cmyk + soft mask #3 (opaque everywhere, dropped)); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | — Final usage: chapter 17. |
 | AST-0130.19 | Iron Keep back cover: crumbling tower in a lake of fire | `assets/art/ast-0130-backcover-iron-keep-tower.jpg` | 850×1246 px | DS-IronKeep-Rules-Web.pdf, p.8 | object 373 (pdfimages #2) | pdfimages -png p.8 image #2 (object 373, 850×1246 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | 850 px wide (150 ppi). Final usage: chapter 19. |
 | AST-0130.20 | Explorers back cover: ruined stone arch on a mountain path | `assets/art/ast-0130-backcover-explorers-stone-arch.jpg` | 849×1245 px | DS-Explorers-Rules-Web.pdf, p.16 | object 1046 (pdfimages #2) | pdfimages -png p.16 image #2 (object 1046, 849×1245 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | 849 px wide (150 ppi). Final usage: chapter header, Appendix C. |
 | AST-0130.21 | Characters back cover: suit of dark plate armour on black | `assets/art/ast-0130-backcover-characters-armour.jpg` | 1754×2551 px | DS-Characters-Rules-lores.pdf, p.8 | object 200 (pdfimages #1) | pdfimages -png p.8 image #1 (object 200, 1754×2551 cmyk + soft mask #2 (opaque everywhere, dropped)); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | — Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
-| AST-0130.22 | Phantoms p.3: red phantom figure on black | `assets/art/ast-0130-phantoms-red-phantom-smear.jpg` | 1259×2106 px | DS-Phantoms-Rules-lores.pdf, p.3 | object 62 (pdfimages #1) | pdfimages -png p.3 image #1 (object 62, 1259×2106 index + soft mask #2 (opaque everywhere, dropped)); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: chapter 6. |
+| AST-0130.22 | Phantoms p.3: red phantom figure on black | `assets/art/ast-0130-phantoms-red-phantom-smear.jpg` | 1259×2106 px | DS-Phantoms-Rules-lores.pdf, p.3 | object 62 (pdfimages #1) | pdfimages -png p.3 image #1 (object 62, 1259×2106 index + soft mask #2 (opaque everywhere, dropped)); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: chapter 17. |
 | AST-0130.23 | Phantoms p.9: armoured knight silhouetted against blue spirits | `assets/art/ast-0130-phantoms-knight-among-blue-spirits.jpg` | 1559×881 px | DS-Phantoms-Rules-lores.pdf, p.9 | object 265 (pdfimages #5) | pdfimages -png p.9 image #5 (object 265, 1559×881 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: chapter header, chapter 20. |
 | AST-0130.24 | Phantoms p.12: monochrome sketch of warriors on a great stair | `assets/art/ast-0130-phantoms-procession-sketch.jpg` | 1258×760 px | DS-Phantoms-Rules-lores.pdf, p.12 | object 386 (pdfimages #1) | pdfimages -png p.12 image #1 (object 386, 1258×760 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: chapter 17. |
 | AST-0130.25 | Phantoms p.13: ruined castle of spires on a cliff | `assets/art/ast-0130-phantoms-ruined-castle-on-cliff.jpg` | 1416×1287 px | DS-Phantoms-Rules-lores.pdf, p.13 | object 419 (pdfimages #1) | pdfimages -png p.13 image #1 (object 419, 1416×1287 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: chapter header, chapter 2. |
 | AST-0130.26 | Phantoms p.15: shanty town on stilts in a murky cavern | `assets/art/ast-0130-phantoms-shanty-town-in-the-murk.jpg` | 1250×1609 px | DS-Phantoms-Rules-lores.pdf, p.15 | object 440 (pdfimages #1) | pdfimages -png p.15 image #1 (object 440, 1250×1609 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. The 2017 book (p.21) carries a smaller copy inside a photographed art-book spread with caption text; that object was not extracted. Final usage: chapter header, Appendix B. |
 | AST-0130.27 | Kalameet p.3: the black dragon close from below | `assets/art/ast-0130-kalameet-close-from-below.jpg` | 640×1080 px | DS-BDK-Rules-web.pdf, p.3 | object 56 (pdfimages #1) | pdfimages -png p.3 image #1 (object 56, 640×1080 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | In-game render rather than a painting. Uncropped frame of the back-cover image, 640 px wide. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0130.28 | Kalameet p.10: overgrown temple gate in a red-gold forest | `assets/art/ast-0130-kalameet-overgrown-forest-gate.jpg` | 1402×1542 px | DS-BDK-Rules-web.pdf, p.10 | object 1348 (pdfimages #1) | pdfimages -png p.10 image #1 (object 1348, 1402×1542 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: chapter 19. |
-| AST-0130.29 | Executioner's Chariot p.3: knight seated by a bonfire below a cliff fortress | `assets/art/ast-0130-chariot-knight-by-bonfire.jpg` | 626×1063 px | DS-EC-Rules-Web.pdf, p.3 | object 55 (pdfimages #1) | pdfimages -png p.3 image #1 (object 55, 626×1063 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | In-game render rather than a painting. 626 px wide. Final usage: chapter 17. |
+| AST-0130.29 | Executioner's Chariot p.3: knight seated by a bonfire below a cliff fortress | `assets/art/ast-0130-chariot-knight-by-bonfire.jpg` | 626×1063 px | DS-EC-Rules-Web.pdf, p.3 | object 55 (pdfimages #1) | pdfimages -png p.3 image #1 (object 55, 626×1063 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | In-game render rather than a painting. 626 px wide. Final usage: chapter 2. |
 | AST-0130.30 | Executioner's Chariot p.6: rope bridge under a green dusk sky | `assets/art/ast-0130-chariot-rope-bridge-at-dusk.png` | 626×504 px | DS-EC-Rules-Web.pdf, p.6 | object 1151 (pdfimages #1) | pdfimages -png p.6 image #1 (object 1151, 626×504 rgb, no soft mask); native resolution, no resampling | In-game render rather than a painting. 626 px wide. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0130.31 | Executioner's Chariot p.10: the chariot horse breathing mist in the arena | `assets/art/ast-0130-chariot-horse-in-the-arena.png` | 626×691 px | DS-EC-Rules-Web.pdf, p.10 | object 1858 (pdfimages #1) | pdfimages -png p.10 image #1 (object 1858, 626×691 rgb, no soft mask); native resolution, no resampling | In-game render rather than a painting. 626 px wide. Final usage: chapter 16. |
 | AST-0130.32 | Executioner's Chariot p.13: torch-bearer in a fire-lit corridor | `assets/art/ast-0130-chariot-torch-bearer-in-corridor.jpg` | 626×879 px | DS-EC-Rules-Web.pdf, p.13 | object 2731 (pdfimages #1) | pdfimages -png p.13 image #1 (object 2731, 626×879 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | In-game render rather than a painting. 626 px wide. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
@@ -2075,7 +2099,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0130.34 | Darkroot p.3: ink sketch of a great gravestone ringed by planted swords | `assets/art/ast-0130-darkroot-grave-with-planted-swords.jpg` | 1055×1759 px | DS-Darkroot-Rules-web.pdf, p.3 | object 74 (pdfimages #1) | pdfimages -png p.3 image #1 (object 74, 1055×1759 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: chapter header, Appendix A. |
 | AST-0130.35 | Darkroot p.8: ruined gate overgrown with roots, upright framing (300 ppi) | `assets/art/ast-0130-darkroot-ruined-gate-with-roots-upright.jpg` | 1259×1484 px | DS-Darkroot-Rules-web.pdf, p.8 | object 388 (pdfimages #1) | pdfimages -png p.8 image #1 (object 388, 1259×1484 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Upright, sharper framing of the 2017 p.16 painting. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0130.36 | Darkroot p.9: Artorias concept art, front and back views | `assets/art/ast-0130-darkroot-artorias-concept-front-and-back.jpg` | 1250×1480 px | DS-Darkroot-Rules-web.pdf, p.9 | object 409 (pdfimages #1) | pdfimages -png p.9 image #1 (object 409, 1250×1480 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: chapter 19. |
-| AST-0130.37 | Darkroot p.10: sketch of an overgrown arched stone doorway | `assets/art/ast-0130-darkroot-overgrown-stone-doorway.jpg` | 808×1209 px | DS-Darkroot-Rules-web.pdf, p.10 | object 420 (pdfimages #1) | pdfimages -png p.10 image #1 (object 420, 808×1209 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: chapter 5. |
+| AST-0130.37 | Darkroot p.10: sketch of an overgrown arched stone doorway | `assets/art/ast-0130-darkroot-overgrown-stone-doorway.jpg` | 808×1209 px | DS-Darkroot-Rules-web.pdf, p.10 | object 420 (pdfimages #1) | pdfimages -png p.10 image #1 (object 420, 808×1209 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: chapter 6. |
 | AST-0130.38 | Iron Keep p.4: iron throne-keep in clouds of fire, wide | `assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png` | 628×317 px | DS-IronKeep-Rules-Web.pdf, p.4 | object 319 (pdfimages #1) | pdfimages -png p.4 image #1 (object 319, 628×317 rgb, no soft mask); native resolution, no resampling | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. 628 px wide (about 2:1): too small for a full-width strip. Final usage: chapter 10. |
 | AST-0130.39 | Explorers p.3: gothic castle over water in red dusk | `assets/art/ast-0130-explorers-castle-at-dusk.jpg` | 630×1051 px | DS-Explorers-Rules-Web.pdf, p.3 | object 55 (pdfimages #1) | pdfimages -png p.3 image #1 (object 55, 630×1051 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. 630 px wide. Final usage: chapter 19. |
 | AST-0130.40 | Explorers p.7: shrine mirrored in still water under a column of light | `assets/art/ast-0130-explorers-shrine-mirrored-in-water.jpg` | 632×1080 px | DS-Explorers-Rules-Web.pdf, p.7 | object 797 (pdfimages #1) | pdfimages -png p.7 image #1 (object 797, 632×1080 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. 632 px wide. Final usage: chapter 9. |
@@ -2211,14 +2235,14 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Source: DS-TG-Rulebook-Compressed_compressed.pdf, p.6
 - Type: photography
 - Region: “Dice” group (4 masked rasters ~452×452 px)
-- Dimensions: 5 files; 63–1260 px on the long side
+- Dimensions: 6 files; 63–1260 px on the long side
 - Format: png
 - Method: Phase 2B (tools/extract_phase2b.py): see the sub-entries, one per file
-- Cleaned file: assets/photography/ast-0136-*.png (5 files, listed as sub-entries AST-0136.1 to AST-0136.5)
+- Cleaned file: ast-0136-* in assets/icons, assets/photography (6 files, png, listed as sub-entries AST-0136.1 to AST-0136.6)
 - Proposed placement: Combat chapter
-- Final usage: not placed: reserve image, or a component these rules do not use
+- Final usage: 1 of 6 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion
-- Notes: Phase 2B extraction, one file per subject from DS-TG-Rulebook-Compressed_compressed.pdf p.6. Phase 0 note: Also core p.7 (2017 set with green dodge dice).
+- Notes: Phase 2B extraction, one file per subject from DS-TG-Rulebook-Compressed_compressed.pdf p.6; assets/icons/ast-0053-blue-dice.png and ast-0062-dodge.png p.—. Phase 0 note: Also core p.7 (2017 set with green dodge dice).
 
 | Sub-entry | Subject | Cleaned file | Dimensions | Source | Region / image object | Method | Notes |
 |---|---|---|---|---|---|---|---|
@@ -2227,6 +2251,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0136.3 | Orange die (2022 core, p.6) | `assets/photography/ast-0136-dice-orange.png` | 64×62 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.6 | object 627 (pdfimages #7) | pdfimages -png p.6 image #7 (object 627, 64×62 cmyk + soft mask #8 composited to RGBA); trimmed to alpha bounds; native resolution, no resampling | ~63 px at 150 ppi: inline size only. Final usage: not placed: reserve image, or a component these rules do not use. |
 | AST-0136.4 | Green die (2022 core, p.6) | `assets/photography/ast-0136-dice-green.png` | 64×63 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.6 | object 625 (pdfimages #1) | pdfimages -png p.6 image #1 (object 625, 64×63 cmyk + soft mask #2 composited to RGBA); trimmed to alpha bounds; native resolution, no resampling | ~63 px at 150 ppi: inline size only. Final usage: not placed: reserve image, or a component these rules do not use. |
 | AST-0136.5 | Dice set as arranged on p.6 (5 black, 4 blue, 2 orange, 4 green) | `assets/photography/ast-0136-dice-set.png` | 1260×1050 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.6 | objects 625, 627, 629, 631; bbox (pt) x 424.1–581.3, y 90.0–222.0 | composite of 15 placements of 4 embedded image objects (objects 625, 627, 629, 631) decoded with pdfimages -png + soft masks, re-assembled with their page placement matrices in draw order on a transparent ground at 600 px/in of page size (objects are ~151 ppi as placed, i.e. upsampled ×4.0 bicubic); no page render involved | Source objects are only ~150 ppi at page size; this composite is an upsample for layout convenience, keep it small in print (≤ the size it has in the source rulebook, about 2.2 in wide, for full sharpness). Final usage: not placed: reserve image, or a component these rules do not use. |
+| AST-0136.6 | Green die icon (drawn for this book) | `assets/icons/ast-0136-green-dice.png` | 152×156 px | assets/icons/ast-0053-blue-dice.png and ast-0062-dodge.png, p.— | — | cube of the blue die icon recoloured, numeral filled, dodge mark of AST-0062 set in its place (tools/make_extra_icons.py) | The printed cards show dodge dice by the dodge icon alone, so the reference books hold no green cube. Not Steamforged artwork as a whole: a composite of two of its icons. Final usage: icon reference page; inline icon, §2.7. |
 
 ### [AST-0137] Card fan photographs (encounter cards, event cards, treasure decks)
 - Source: DS-TG-Rulebook-Compressed_compressed.pdf, p.6

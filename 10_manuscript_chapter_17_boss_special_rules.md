@@ -43,7 +43,7 @@ One *main-boss*, two models. Dragon Slayer Ornstein and Executioner Smough each 
 
 Where a campaign *section* lists the Twin Gargoyles, two Gargoyles are fought one after the other as one mini-boss encounter. The one model and health dial serve for both.
 
-- When the first Gargoyle falls, return its model to the spawn node, set the dial to its starting health and build a new behaviour deck. Play goes on in the same order.
+- When the first Gargoyle falls, return its model to the spawn node, set the dial to its starting health {{icon:ast-0029-starting-health}} and build a new behaviour deck. Play goes on in the same order.
 - The characters keep their nodes, cubes and tokens, and a dead character stays out.
 - Each Gargoyle heats up at its own heat-up point.
 - The rewards of a defeated boss are given once, when the second Gargoyle falls (see §16.5).
@@ -79,7 +79,7 @@ Limping Strike is neither a standard card nor a *heat-up* card. When Sif's healt
 
 ### Artorias
 
-Artorias has a heat-up of its own. When its health first falls to its heat-up point or below:
+Artorias has a heat-up of its own. When its health first falls to its heat-up point {{icon:ast-0030-heat-up-point}} or below:
 
 1. Gather the behaviour deck and its discard pile.
 2. Remove two of the gathered cards at random and return them to the box.
@@ -90,7 +90,7 @@ Artorias has a heat-up of its own. When its health first falls to its heat-up po
 
 ### Smelter Demon
 
-The Smelter Demon has a *heat-up* of its own. When its health first falls to its heat-up point or below:
+The Smelter Demon has a *heat-up* of its own. When its health first falls to its heat-up point {{icon:ast-0030-heat-up-point}} or below:
 
 1. Return the behaviour deck and its discard pile to the box.
 2. Shuffle the heat-up cards and draw five as the new behaviour deck.
@@ -155,7 +155,7 @@ On its turn the Chariot resolves the top card of the track deck. The track deck 
 
 A model with no unmarked adjacent node to enter stays where it is.
 
-**Chariot Crash.** The Chariot has no heat-up point. It heats up at once when no Black Hollow Mage and no Falchion Skeleton remains on the board.
+**Chariot Crash.** The Chariot has no heat-up point {{icon:ast-0030-heat-up-point}}. It heats up at once when no Black Hollow Mage and no Falchion Skeleton remains on the board.
 
 1. Remove the chariot model from the board. The skeletal horse stays on its node and keeps its facing.
 2. Flip the data card to its heat-up side, the Skeletal Horse.
@@ -188,7 +188,7 @@ The Four Kings are one *mega-boss* with four models, the kings numbered one to f
 
 **Royal Summons.** The first three times the behaviour deck is empty at the start of a boss turn, the next king arrives. Do this in place of turning the discard pile over:
 
-1. Place the next king in numerical order on the mega-boss spawn node, facing as a boss faces at the start of its encounter, and set its health dial to its starting health. The models already on that *node* are *pushed* off it as after a *leap* (see §16.2).
+1. Place the next king in numerical order on the mega-boss spawn node, facing as a boss faces at the start of its encounter, and set its health dial to its starting health {{icon:ast-0029-starting-health}}. The models already on that *node* are *pushed* off it as after a *leap* (see §16.2).
 2. Turn the discard pile face down, remove one of its cards at random without looking at it, and return that card to the box.
 3. Add two cards, taken at random and unseen, from the pile of the king just placed.
 4. Shuffle these cards to form the new behaviour deck.
@@ -220,7 +220,7 @@ The Guardian Dragon stays on the cage node until one of its behaviour cards move
 
 ### The Last Giant
 
-The Last Giant has a heat-up of its own. When its health first falls to its heat-up point or below:
+The Last Giant has a heat-up of its own. When its health first falls to its heat-up point {{icon:ast-0030-heat-up-point}} or below:
 
 1. Gather the behaviour deck and its discard pile.
 2. Remove the three Arm cards and return them to the box.
@@ -230,8 +230,8 @@ The Last Giant has a heat-up of its own. When its health first falls to its heat
 ### Manus, Father of the Abyss
 
 - **Overextended.** At the end of each of Manus's turns, each character may spend one *stamina* to move to an adjacent node. This movement counts as a *run*.
-- An attack with the *shaft* icon does not target a character on Manus's own node (see §10.3), whichever *arc* that character stands in.
-- Manus has a heat-up of its own. When its health first falls to its heat-up point or below, take two of its heat-up cards at random, without looking at them. Place one face down on top of the behaviour deck and the other beneath the discard pile. Do not shuffle. The first is the next card Manus draws; the second is the first card drawn after the discard pile is next turned over.
+- An attack with the *shaft* icon {{icon:ast-0056-shaft}} does not target a character on Manus's own node (see §10.3), whichever *arc* that character stands in.
+- Manus has a heat-up of its own. When its health first falls to its heat-up point {{icon:ast-0030-heat-up-point}} or below, take two of its heat-up cards at random, without looking at them. Place one face down on top of the behaviour deck and the other beneath the discard pile. Do not shuffle. The first is the next card Manus draws; the second is the first card drawn after the discard pile is next turned over.
 
 ### Old Iron King
 
@@ -252,5 +252,5 @@ Vordt draws from two behaviour decks and heats up twice. Frostbreath, the moveme
 
 - Each turn Vordt draws and resolves two cards: the top card of the movement deck, then the top card of the attack deck. Each card goes to the discard pile of its own deck. When a deck is empty as its card is due, turn its own discard pile face down without shuffling. The attack card shows the weak arcs.
 - **Icy Blows.** A character who *blocks* or *resists* one of Vordt's attacks and prevents four or more damage gains a *frostbite* token (see §8.5). The damage prevented is the attack value or the character's block or resist sum, whichever is lower. A character who dodges gains no token.
-- Vordt's data card shows two heat-up points. At the higher, gather the attack deck and its discard pile, add one heat-up attack card taken at random, and shuffle them as the new attack deck. At the lower, do the same for the movement deck with one heat-up movement card.
+- Vordt's data card shows two heat-up points {{icon:ast-0030-heat-up-point}}. At the higher, gather the attack deck and its discard pile, add one heat-up attack card taken at random, and shuffle them as the new attack deck. At the lower, do the same for the movement deck with one heat-up movement card.
 - After each heat-up Vordt resolves Frostbreath once, at the start of its next turn, before it draws its movement card. Frostbreath is then turned face down again and joins neither deck.

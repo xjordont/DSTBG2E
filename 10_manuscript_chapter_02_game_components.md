@@ -21,46 +21,46 @@ The Characters expansion also holds 10x Armour set models, which represent armou
 
 ## 2.2 Enemies
 
-Each enemy has a *data card* and the number of models listed.
+Each enemy has a *data card* and the number of models listed. The icon beside a name is the one the encounter cards show for that enemy.
 
 - 3x Alonne Bow Knight (Iron Keep)
 - 3x Alonne Knight Captain (Iron Keep)
 - 3x Alonne Sword Knight (Iron Keep)
 - 2x Black Hollow Mage (Executioner's Chariot)
-- 2x Bonewheel Skeleton (PWA)
-- 3x Crossbow Hollow (Core)
-- 2x Crow Demon (PWA)
+- 2x Bonewheel Skeleton {{icon:ast-0067-enemy-icon-pwa-bonewheel-skeleton}} (PWA)
+- 3x Crossbow Hollow {{icon:ast-0067-enemy-icon-core-crossbow-hollow}} (Core)
+- 2x Crow Demon {{icon:ast-0067-enemy-icon-pwa-crow-demon}} (PWA)
 - 2x Crystal Lizard (Iron Keep)
-- 2x Demonic Foliage (Darkroot)
-- 2x Engorged Zombie (PWA)
+- 2x Demonic Foliage {{icon:ast-0067-enemy-icon-darkroot-demonic-foliage}} (Darkroot)
+- 2x Engorged Zombie {{icon:ast-0067-enemy-icon-pwa-engorged-zombie}} (PWA)
 - 4x Falchion Skeleton (Executioner's Chariot)
 - 3x Firebomb Hollow (Explorers)
 - 2x Giant Skeleton Archer {{icon:ast-0019-giant-skeleton-archer}} (ToG)
 - 2x Giant Skeleton Soldier {{icon:ast-0016-giant-skeleton-soldier}} (ToG)
-- 3x Hollow Soldier (Core)
+- 3x Hollow Soldier {{icon:ast-0067-enemy-icon-core-hollow-soldier}} (Core)
 - 3x Ironclad Soldier (Iron Keep)
-- 2x Large Hollow Soldier (Core)
+- 2x Large Hollow Soldier {{icon:ast-0067-enemy-icon-core-large-hollow-soldier}} (Core)
 - 2x Mimic (Explorers), with the Hungry Mimic and Voracious Mimic data cards, 14x Mimic *behaviour cards* and 1x Mimic health dial
-- 1x Mushroom Child (Darkroot)
-- 1x Mushroom Parent (Darkroot)
+- 1x Mushroom Child {{icon:ast-0067-enemy-icon-darkroot-mushroom-child}} (Darkroot)
+- 1x Mushroom Parent {{icon:ast-0067-enemy-icon-darkroot-mushroom-parent}} (Darkroot)
 - 2x Necromancer {{icon:ast-0024-necromancer}} (ToG)
-- 5x Phalanx Hollow (three placed together show the Phalanx) (PWA)
-- 3x Plow Scarecrow (Darkroot)
-- 2x Sentinel (Core)
-- 3x Shears Scarecrow (Darkroot)
-- 3x Silver Knight Greatbowman (Core)
+- 5x Phalanx Hollow {{icon:ast-0067-enemy-icon-pwa-phalanx-hollow}} (three placed together show the Phalanx {{icon:ast-0067-enemy-icon-pwa-phalanx}}) (PWA)
+- 3x Plow Scarecrow {{icon:ast-0067-enemy-icon-darkroot-plow-scarecrow}} (Darkroot)
+- 2x Sentinel {{icon:ast-0067-enemy-icon-core-sentinel}} (Core)
+- 3x Shears Scarecrow {{icon:ast-0067-enemy-icon-darkroot-shears-scarecrow}} (Darkroot)
+- 3x Silver Knight Greatbowman {{icon:ast-0067-enemy-icon-core-silver-knight-greatbowman}} (Core)
 - 3x Silver Knight Spearman (Explorers)
-- 3x Silver Knight Swordsman (Core)
+- 3x Silver Knight Swordsman {{icon:ast-0067-enemy-icon-core-silver-knight-swordsman}} (Core)
 - 3x Skeleton Archer {{icon:ast-0012-skeleton-archer}} (ToG)
 - 1x Skeleton Beast {{icon:ast-0022-skeleton-beast}} (ToG)
 - 3x Skeleton Soldier {{icon:ast-0008-skeleton-soldier}} (ToG)
-- 2x Snow Rat (PWA)
-- 2x Stone Guardian (Darkroot)
-- 2x Stone Knight (Darkroot)
+- 2x Snow Rat {{icon:ast-0067-enemy-icon-pwa-snow-rat}} (PWA)
+- 2x Stone Guardian {{icon:ast-0067-enemy-icon-darkroot-stone-guardian}} (Darkroot)
+- 2x Stone Knight {{icon:ast-0067-enemy-icon-darkroot-stone-knight}} (Darkroot)
 
 ## 2.3 Bosses
 
-Each *mini-boss*, *main-boss* and *mega-boss* has a model, a health dial, a *data card*, a deck of *behaviour cards* and two or more *boss treasure* cards.
+Each *mini-boss*, *main-boss* and *mega-boss* has a model, a health dial, a *data card*, a deck of *behaviour cards* and two or more *boss treasure* cards. On a data card a skull {{icon:ast-0069-boss-icon-mini-boss-standard-skull}} marks a mini-boss and a crowned skull {{icon:ast-0069-boss-icon-main-boss-advanced-crowned-skull}} a main-boss.
 
 ### Mini-Bosses
 
@@ -114,37 +114,37 @@ One model serves both Longfinger Kirk and Kirk, Knight of Thorns.
 
 ### Standard Summons
 
-- Eygon of Carim
-- Horace the Hushed
-- Ruined Aflis
-- Siegward of Catarina
-- Sword Master
+- Eygon of Carim {{icon:ast-0072-phantom-icon-summon-eygon-of-carim}}
+- Horace the Hushed {{icon:ast-0072-phantom-icon-summon-horace-the-hushed}}
+- Ruined Aflis {{icon:ast-0072-phantom-icon-summon-ruined-aflis}}
+- Siegward of Catarina {{icon:ast-0072-phantom-icon-summon-siegward-of-catarina}}
+- Sword Master {{icon:ast-0072-phantom-icon-summon-sword-master}}
 
 ### Advanced Summons
 
-- Lucatiel of Mirrah
-- Rogue Witch Beatrice
-- Sellsword Luet
-- Sirris of the Sunless Realms
-- Solaire of Astora
+- Lucatiel of Mirrah {{icon:ast-0072-phantom-icon-summon-lucatiel-of-mirrah}}
+- Rogue Witch Beatrice {{icon:ast-0072-phantom-icon-summon-rogue-witch-beatrice}}
+- Sellsword Luet {{icon:ast-0072-phantom-icon-summon-sellsword-luet}}
+- Sirris of the Sunless Realms {{icon:ast-0072-phantom-icon-summon-sirris-of-the-sunless-realms}}
+- Solaire of Astora {{icon:ast-0072-phantom-icon-summon-solaire-of-astora}}
 
 ### Standard Invaders
 
-- Kirk, Knight of Thorns
-- Maldron the Assassin
-- Maneater Mildred
-- Melinda the Butcher
-- Oliver the Collector
-- Xanthous King Jeremiah
+- Kirk, Knight of Thorns {{icon:ast-0072-phantom-icon-invader-kirk-knight-of-thorns}}
+- Maldron the Assassin {{icon:ast-0072-phantom-icon-invader-maldron-the-assassin}}
+- Maneater Mildred {{icon:ast-0072-phantom-icon-invader-maneater-mildred}}
+- Melinda the Butcher {{icon:ast-0072-phantom-icon-invader-melinda-the-butcher}}
+- Oliver the Collector {{icon:ast-0072-phantom-icon-invader-oliver-the-collector}}
+- Xanthous King Jeremiah {{icon:ast-0072-phantom-icon-invader-xanthous-king-jeremiah}}
 
 ### Advanced Invaders
 
-- Armorer Dennis
-- Fencer Sharron
-- Invader Brylex
-- Longfinger Kirk
-- Marvelous Chester
-- Paladin Leeroy
+- Armorer Dennis {{icon:ast-0072-phantom-icon-invader-armorer-dennis}}
+- Fencer Sharron {{icon:ast-0072-phantom-icon-invader-fencer-sharron}}
+- Invader Brylex {{icon:ast-0072-phantom-icon-invader-invader-brylex}}
+- Longfinger Kirk {{icon:ast-0072-phantom-icon-invader-longfinger-kirk}}
+- Marvelous Chester {{icon:ast-0072-phantom-icon-invader-marvelous-chester}}
+- Paladin Leeroy {{icon:ast-0072-phantom-icon-invader-paladin-leeroy}}
 
 ## 2.5 Treasure Cards
 
@@ -182,7 +182,7 @@ All dice are in the core set.
 - 5x Black dice {{icon:ast-0051-black-dice}}
 - 4x Blue dice {{icon:ast-0053-blue-dice}}
 - 2x Orange dice {{icon:ast-0055-orange-dice}}
-- 4x Green dice
+- 4x Green dice {{icon:ast-0136-green-dice}}
 
 | Die | Faces |
 |---|---|

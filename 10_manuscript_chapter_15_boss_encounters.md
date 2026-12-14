@@ -14,7 +14,7 @@ A boss is a large model, or for a few bosses several (see §17), with far more h
 
 A boss's behaviour deck is built when the boss is set up on its tile, and built afresh each time its encounter is *failed* (see §15.5). It lies face down beside the tile. Some bosses are set up differently (see §17.1).
 
-Each time a boss encounter begins, place the character models on the *entry nodes* of the boss tile, which lie along the wall of its doorway, and the boss model on its *spawn node*, facing the adjacent *node* nearest the entry nodes. Set the boss's health dial to its starting health. Place the *aggro* token as in any encounter (see §7.5).
+Each time a boss encounter begins, place the character models on the *entry nodes* of the boss tile, which lie along the wall of its doorway, and the boss model on its *spawn node*, facing the adjacent *node* nearest the entry nodes. Set the boss's health dial to its starting health {{icon:ast-0029-starting-health}}. Place the *aggro* token as in any encounter (see §7.5).
 
 ## 15.3 Boss Tiles
 
@@ -29,7 +29,7 @@ A boss *data card* holds much the same information as an enemy data card, but it
 1. Name.
 2. *Threat* {{icon:ast-0026-threat-level}}.
 3. Starting health {{icon:ast-0029-starting-health}}.
-4. Boss type icon (mini, main or mega).
+4. Boss type icon: mini {{icon:ast-0069-boss-icon-mini-boss-standard-skull}}, main {{icon:ast-0069-boss-icon-main-boss-advanced-crowned-skull}} or the mega-boss's own, as {{icon:ast-0070-mega-boss-icon-black-dragon-kalameet}} for Black Dragon Kalameet.
 5. Behaviour deck size {{icon:ast-0027-behaviour-deck-size}}.
 6. *Block* {{icon:ast-0028-block-resist-shield}}.
 7. *Resist*.
@@ -61,11 +61,11 @@ A behaviour card that bears the heat-up symbol is a heat-up card. Heat-up cards 
 To build the behaviour deck:
 
 1. Set aside all of the boss's heat-up cards.
-2. Shuffle the other behaviour cards and deal a number of them equal to the boss's behaviour deck size, face down, into a pile. This pile is the behaviour deck.
+2. Shuffle the other behaviour cards and deal a number of them equal to the boss's behaviour deck size {{icon:ast-0027-behaviour-deck-size}}, face down, into a pile. This pile is the behaviour deck.
 3. Return the behaviour cards that were not dealt to the box, face down.
 4. Shuffle the heat-up cards and place them face down beside the boss tile.
 
-When a boss's health first falls to its heat-up point or below, the boss heats up: shuffle one random heat-up card together with its behaviour deck and discard pile to form a new deck. The deck is changed just before the boss next draws a card, by this rule or by a rule of the boss's own, so that the last card resolved shows the weak arcs until then (see §15.6). Some bosses have heat-up rules of their own, which may let them heat up more than once or replace these rules (see §17).
+When a boss's health first falls to its heat-up point {{icon:ast-0030-heat-up-point}} or below, the boss heats up: shuffle one random heat-up card together with its behaviour deck and discard pile to form a new deck. The deck is changed just before the boss next draws a card, by this rule or by a rule of the boss's own, so that the last card resolved shows the weak arcs until then (see §15.6). Some bosses have heat-up rules of their own, which may let them heat up more than once or replace these rules (see §17).
 
 ## 15.6 Arcs and Defence
 

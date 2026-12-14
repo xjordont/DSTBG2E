@@ -2,25 +2,25 @@
 
 Terms set in *italics* in this book are listed here with the section that gives their rule.
 
-**Aggro.** The token that marks one character as the target of every enemy movement and attack that shows the skull icon (see §7.5, §9.2).
+**Aggro.** {{icon:ast-0033-aggro-target-skull}} The token that marks one character as the target of every enemy movement and attack that shows the skull icon (see §7.5, §9.2).
 
 **Ambush card.** An Explorers card, face down beside an encounter tile, that shows whether the tile's chest holds treasure or a mimic (see §13).
 
 **Arc.** One of the four quarters of a boss's base, front, left, right or back, and of the tile around it (see §15.6).
 
-**Area-of-effect.** An icon that makes an attack target every model on one node: every enemy for a character's attack, every character for an enemy's node attack (see §9.3, §10.3).
+**Area-of-effect.** {{icon:ast-0054-node-attack}} An icon that makes an attack target every model on one node: every enemy for a character's attack, every character for an enemy's node attack (see §9.3, §10.3).
 
 **Back-up slot.** The dashboard slot for treasure cards that are kept at hand during an encounter but are not equipped (see §3.2).
 
-**Barrel.** A terrain piece that no model moves onto except by a dodge or a push, which destroys it (see §5.5).
+**Barrel.** {{icon:ast-0013-barrel}} A terrain piece that no model moves onto except by a dodge or a push, which destroys it (see §5.5).
 
 **Basic node.** The most common type of node, a plain one that is neither a spawn node nor a terrain node (see §5.1).
 
 **Behaviour card.** A card from a boss's, mimic's, invader's or summon's deck, whose icons say what that model does on one turn (see §15.5).
 
-**Bleed.** A condition whose token lies on a model until the encounter ends or a second bleed token is due there; the model then suffers damage and the token is removed (see §8.5).
+**Bleed.** {{icon:ast-0063-bleed}} A condition whose token lies on a model until the encounter ends or a second bleed token is due there; the model then suffers damage and the token is removed (see §8.5).
 
-**Block.** The defence against physical attacks: dice on a character's equipped cards, or a value or dice on a data card (see §9.4).
+**Block.** {{icon:ast-0048-block}} The defence against physical attacks: dice on a character's equipped cards, or a value or dice on a data card (see §9.4).
 
 **Bonfire.** The safe tile where the party starts the game and rests, and where the Firekeeper and Blacksmith Andre wait (see §11.1).
 
@@ -30,7 +30,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Calamity.** A Black Dragon Kalameet condition that weakens a model's block, resist and dodge rolls until the encounter ends (see §8.5).
 
-**Chest.** A terrain piece that no model may enter, with a treasure card under it for clearing the encounter (see §5.5).
+**Chest.** {{icon:ast-0009-treasure-chest}} A terrain piece that no model may enter, with a treasure card under it for clearing the encounter (see §5.5).
 
 **Class treasure.** A treasure card marked with a small white class emblem alone; every such card belongs to tier one (see §6.2).
 
@@ -46,7 +46,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Data card.** The card of an enemy, boss, invader or summon that gives its threat, defences, health and other printed values (see §8.2).
 
-**Dodge.** A defence that costs stamina: dodge dice are rolled against a dodge difficulty to avoid an attack altogether (see §9.5).
+**Dodge.** {{icon:ast-0062-dodge}} A defence that costs stamina: dodge dice are rolled against a dodge difficulty to avoid an attack altogether (see §9.5).
 
 **Dodge difficulty.** The number on a data card, behaviour card or trap token that a dodge or parry roll must reach (see §9.5).
 
@@ -72,11 +72,11 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Fog gate.** The token at a boss tile's doorway, which in the standard game becomes a shortcut from the bonfire once the party has passed it (see §15.1).
 
-**Frostbite.** A condition that stops a character recovering stamina and slows an enemy's movement, until the end of the model's turn, or of its next turn if the token was placed during its own (see §8.5).
+**Frostbite.** {{icon:ast-0064-frostbite}} A condition that stops a character recovering stamina and slows an enemy's movement, until the end of the model's turn, or of its next turn if the token was placed during its own (see §8.5).
 
-**Gravestone.** A terrain piece no model may enter, which lets the party inspect a face-down card once its encounter is cleared (see §5.5).
+**Gravestone.** {{icon:ast-0017-gravestone}} A terrain piece no model may enter, which lets the party inspect a face-down card once its encounter is cleared (see §5.5).
 
-**Heat-up.** The moment a boss's health first falls to its heat-up point or below, when a heat-up card is shuffled into its behaviour deck (see §15.5).
+**Heat-up.** {{icon:ast-0030-heat-up-point}} The moment a boss's health first falls to its heat-up point or below, when a heat-up card is shuffled into its behaviour deck (see §15.5).
 
 **Heroic action.** The ability printed on a character's dashboard, used by flipping the heroic action token to its used side (see §3.5).
 
@@ -86,7 +86,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Inventory.** The stack of face-down treasure cards a character keeps beside the dashboard, closed for the length of every encounter (see §3.2).
 
-**Leap.** A movement that places an enemy or a boss directly on its target's node, however far away (see §9.2, §16.2).
+**Leap.** {{icon:ast-0033-leap}} A movement that places an enemy or a boss directly on its target's node, however far away (see §9.2, §16.2).
 
 **Legendary treasure.** A treasure card of the rarest type, marked with an orange light under a treasure chest at its top right (see §6.2).
 
@@ -94,7 +94,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Luck.** The character token, with a ready and a used side, flipped to reroll dice of one attack or defence roll (see §3.5).
 
-**Main-boss.** The boss fought after the mini-boss, on both boss tiles; the final boss unless the party chose a mega-boss (see §7.1, §15.3).
+**Main-boss.** {{icon:ast-0069-boss-icon-main-boss-advanced-crowned-skull}} The boss fought after the mini-boss, on both boss tiles; the final boss unless the party chose a mega-boss (see §7.1, §15.3).
 
 **Major action.** The single main action of a character's turn, such as an attack, a rest, drinking estus or using an ember (see §10.1).
 
@@ -102,7 +102,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Mimic.** An Explorers enemy that may hide in a chest and is fought as a mini-boss when the chest is opened (see §13).
 
-**Mini-boss.** The first boss the party faces, fought at the end of the first road, on the single mini-boss tile unless its own rules name a board (see §15.3).
+**Mini-boss.** {{icon:ast-0069-boss-icon-mini-boss-standard-skull}} The first boss the party faces, fought at the end of the first road, on the single mini-boss tile unless its own rules name a board (see §15.3).
 
 **Minor action.** An action of a character's turn that may be taken beside the major action: walk, run, equip or heroic action (see §10.1).
 
@@ -114,21 +114,21 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Phantom.** A summon or an invader of the Phantoms expansion: a friendly or hostile model that joins one encounter (see §12).
 
-**Poison.** A condition whose tokens stack on a model and deal damage at the end of each of its turns (see §8.5).
+**Poison.** {{icon:ast-0065-poison}} A condition whose tokens stack on a model and deal damage at the end of each of its turns (see §8.5).
 
-**Push.** A forced movement of a model from its node to an adjacent node, which costs no stamina (see §8.4).
+**Push.** {{icon:ast-0058-push-affected-enemies}} A forced movement of a model from its node to an adjacent node, which costs no stamina (see §8.4).
 
 **Push-attack.** An attack marked with the push icon, which pushes each model it hits away from the attacker (see §8.4).
 
 **Push-move.** A movement marked with the push icon, by which an enemy or boss pushes characters out of its way (see §8.4).
 
-**Range.** The greatest distance, counted in nodes from one model to another, at which an attack or effect reaches (see §5.4).
+**Range.** {{icon:ast-0060-attack-range}} The greatest distance, counted in nodes from one model to another, at which an attack or effect reaches (see §5.4).
 
-**Repeat.** An icon that has an attack option, or an enemy's or boss's whole behaviour, resolved the number of times shown (see §9.1, §10.3, §16.3).
+**Repeat.** {{icon:ast-0061-repeat-behaviour-or-attack}} An icon that has an attack option, or an enemy's or boss's whole behaviour, resolved the number of times shown (see §9.1, §10.3, §16.3).
 
 **Reset.** To ready a cleared or failed encounter to be fought again, as every rest does; also said of that encounter (see §11.5).
 
-**Resist.** The defence against magical attacks: dice on a character's equipped cards, or a value or dice on a data card (see §9.4).
+**Resist.** {{icon:ast-0050-resist}} The defence against magical attacks: dice on a character's equipped cards, or a value or dice on a data card (see §9.4).
 
 **Rest.** The party's recovery at the bonfire, which costs a spark; also the major action that removes a character's stamina cubes (see §11.2, §10.1).
 
@@ -138,9 +138,9 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Section.** One stage of a campaign: its encounters, listed by level in order from the bonfire, and any boss it holds (see §18.1).
 
-**Shaft.** An icon on an attack option that forbids the attack to target a model on the attacker's own node (see §10.3).
+**Shaft.** {{icon:ast-0056-shaft}} An icon on an attack option that forbids the attack to target a model on the attacker's own node (see §10.3).
 
-**Shift.** An icon on an attack option that lets the character move, at no stamina cost, as part of the attack (see §10.3).
+**Shift.** {{icon:ast-0057-shift}} An icon on an attack option that lets the character move, at no stamina cost, as part of the attack (see §10.3).
 
 **Shop.** The cards Blacksmith Andre sells, laid face up beside the bonfire tile as tier one and tier two stock (see §11.4).
 
@@ -148,11 +148,11 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Spark.** A unit of the party's shared supply, counted on the spark dial, that is spent to rest at the bonfire (see §7.4).
 
-**Spawn node.** A node marked with a spawn symbol, where an enemy or boss is placed at the start of an encounter (see §5.1).
+**Spawn node.** {{icon:ast-0006-primary-spawn-node}} {{icon:ast-0010-secondary-spawn-node}} A node marked with a spawn symbol, where an enemy or boss is placed at the start of an encounter (see §5.1).
 
 **Spell.** An equipment or upgrade card with a scroll in its art: a pyromancy, a sorcery or a miracle (see §4.3).
 
-**Stagger.** A condition that weakens a model's attack, block, resist and dodge until the end of the model's turn, or of its next turn if the token was placed during its own (see §8.5).
+**Stagger.** {{icon:ast-0066-stagger}} A condition that weakens a model's attack, block, resist and dodge until the end of the model's turn, or of its next turn if the token was placed during its own (see §8.5).
 
 **Stamina.** The effort a character spends to run, dodge and attack, marked by black cubes on the endurance bar (see §3.4).
 
@@ -162,9 +162,9 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Summon.** A friendly phantom that an embered character may call at the fog gate to fight a boss beside the party (see §12.1).
 
-**Terrain node.** A node marked with a terrain symbol, where terrain is placed at the start of an encounter (see §5.1).
+**Terrain node.** {{icon:ast-0014-primary-terrain-node}} {{icon:ast-0018-secondary-terrain-node}} A node marked with a terrain symbol, where terrain is placed at the start of an encounter (see §5.1).
 
-**Threat.** The value on a dashboard or data card that orders enemy turns and decides who first holds the aggro token (see §7.5).
+**Threat.** {{icon:ast-0059-taunt}} {{icon:ast-0026-threat-level}} The value on a dashboard or data card that orders enemy turns and decides who first holds the aggro token (see §7.5).
 
 **Tier one.** The lower of the two grades of treasure deck and shop, in use from the start of the game (see §6.2).
 
@@ -176,12 +176,12 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Transposition.** The campaign exchange, made during a rest, of a boss treasure card and souls for a legendary treasure card (see §18.8).
 
-**Trap.** A token dealt face down to a node, blank or showing damage that strikes when a character enters the node (see §5.5).
+**Trap.** {{icon:ast-0021-trapped-encounter}} A token dealt face down to a node, blank or showing damage that strikes when a character enters the node (see §5.5).
 
-**Two-handed.** Said of a weapon that needs both hands, or of a one-handed weapon held with the other weapon slot empty (see §10.4).
+**Two-handed.** {{icon:ast-0045-two-handed-weapon}} Said of a weapon that needs both hands, or of a one-handed weapon held with the other weapon slot empty (see §10.4).
 
-**Upgrade.** A card, marked with a sword or plate mail, that enhances the weapon or armour card it is fitted to (see §4.2).
+**Upgrade.** {{icon:ast-0044-weapon-upgrade}} {{icon:ast-0046-armour-upgrade}} A card, marked with a sword or plate mail, that enhances the weapon or armour card it is fitted to (see §4.2).
 
 **Walk.** The minor action that moves a character one node, to an adjacent node, at no cost in stamina (see §10.1).
 
-**Weak arc.** An arc marked in red on the boss's latest behaviour card; an attack made from it gains a black die (see §15.6).
+**Weak arc.** {{icon:ast-0041-weak-boss-arc}} An arc marked in red on the boss's latest behaviour card; an attack made from it gains a black die (see §15.6).

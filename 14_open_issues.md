@@ -8,4 +8,5 @@ What remains are facts about printed components that the supplied files cannot c
 
 - **The Painted World of Ariamis rulebook was not supplied.** Crossbreed Priscilla keeps a short entry that plays her from her cards, and that set's share of the card totals rests on a community guide.
 - **Printed card values** used in a few worked examples, and whether any enemy data card prints a repeat icon, could not be checked against the cards themselves.
+- **Enemy icons of three sets.** No file to hand shows the encounter-card icons of the Iron Keep enemies (Alonne Bow Knight, Alonne Knight Captain, Alonne Sword Knight, Ironclad Soldier, Crystal Lizard), of the Explorers enemies (Firebomb Hollow, Silver Knight Spearman) or of the Executioner's Chariot enemies (Black Hollow Mage, Falchion Skeleton) at a size that prints; those nine stand in §2.2 without an icon (section 44.3 of `41_rules_workshop.md`). A scan or photograph of one encounter card or data card of each would supply them.
 - **Image resolution.** The sources are web exports; see `30_pdf_production_notes.md`.

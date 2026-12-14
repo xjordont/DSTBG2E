@@ -12,7 +12,7 @@ The movement icon {{icon:ast-0033-enemy-movement-composite-symbol}} shows how an
 
 - An arrow pointing up moves the enemy towards the target character. An arrow pointing down moves it away from the target character.
 - The number in the arrow is how many *nodes* the enemy moves in that direction.
-- The small icon at the top right gives the target character: a skull for the character with the *aggro* token, a ring {{icon:ast-0032-target-nearest-character}} for the nearest character.
+- The small icon at the top right gives the target character: a skull {{icon:ast-0033-aggro-target-skull}} for the character with the *aggro* token, a ring {{icon:ast-0032-target-nearest-character}} for the nearest character.
 
 An enemy told to move towards a character whose node it already shares does not move, unless the movement is a *push-move*: that one first clears the enemy's own node (see §8.4). An enemy told to move away from a character who is already at the greatest distance does not move. When two nodes would take an enemy equally close to where it is going, the players choose which node it enters. The nearest character is found at the start of a movement, not at each node. If two or more characters are tied for nearest, the target is the one with the aggro token or, if that character is not among them, the one with the highest *threat*.
 
@@ -24,7 +24,7 @@ If the push icon includes a number {{icon:ast-0031-push-with-damage-satellite-gl
 
 ### Leap
 
-Some enemies of Tomb of Giants and Painted World of Ariamis leap. An enemy whose movement icon shows the *leap* icon in place of a number is placed on its target's *node*, however far away the target is. If the leap is also a push-move, it pushes and attacks the characters on that node only.
+Some enemies of Tomb of Giants and Painted World of Ariamis leap. An enemy whose movement icon shows the *leap* icon {{icon:ast-0033-leap}} in place of a number is placed on its target's *node*, however far away the target is. If the leap is also a push-move, it pushes and attacks the characters on that node only.
 
 ## 9.3 Enemy Attacks
 
@@ -32,8 +32,8 @@ The attack icon {{icon:ast-0037-enemy-attack-composite-symbol}} shows the attack
 
 - A skull or a ring gives the target, as it does for movement (see §9.2). If the target is beyond the enemy's *range*, the attack is skipped.
 - The *area-of-effect* icon {{icon:ast-0054-node-attack}} makes a node attack, which targets every character on the target's *node*. Each defends separately.
-- The *push* icon makes a *push-attack* (see §8.4).
-- A *condition* icon marks each character hit with the matching condition token (see §8.5).
+- The *push* icon {{icon:ast-0058-push-affected-enemies}} makes a *push-attack* (see §8.4).
+- A *condition* icon {{icon:ast-0063-bleed}} {{icon:ast-0065-poison}} {{icon:ast-0064-frostbite}} {{icon:ast-0066-stagger}} marks each character hit with the matching condition token (see §8.5).
 
 A character attacked by an enemy must decide how to defend: *block* or *resist*, *dodge*, or *parry*. The enemy's attack value is fixed, so the character's dice decide the result. Only an attack that shows an attack value can be dodged or parried.
 
@@ -67,7 +67,7 @@ The dodge result is the number of dodge icons rolled. If it equals or exceeds th
 
 If the dodge result is less than the dodge difficulty, the attack hits.
 
-- The character rolls only the *block* or *resist* dice of the armour card and its *upgrades*. The dice of weapons, shields and *spells* are left out.
+- The character rolls only the *block* {{icon:ast-0048-block}} or *resist* {{icon:ast-0050-resist}} dice of the armour card and its *upgrades*. The dice of weapons, shields and *spells* are left out.
 - Keep the two highest results and work out the damage as for a block or resist (see §9.4).
 
 *Example.* In a game with two characters, a Hollow Soldier with a dodge difficulty of 1 attacks the Assassin for 5. The Assassin's armour shows one dodge die and one block die, and the Target Shield shows another dodge die. The Assassin places one stamina cube and rolls a result of 1 on the two dodge dice: the attack does not hit, and the Assassin steps to an adjacent node. On a result of 0 the Assassin rolls the armour's one block die and suffers 5 damage less the result.
@@ -83,7 +83,7 @@ A character may *parry* an attack only when all of these hold.
 
 A parry is paid for and rolled as a *dodge* (see §9.5).
 
-If the result equals or exceeds the attacker's *dodge difficulty*, the attack is parried.
+If the result equals or exceeds the attacker's *dodge difficulty* {{icon:ast-0062-dodge}}, the attack is parried.
 
 - No damage is taken.
 - No *condition* is applied.

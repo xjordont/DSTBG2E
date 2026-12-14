@@ -3937,3 +3937,59 @@ A second independent page review was started on the rebuilt book and stopped on 
 - **Version 5 of the book.** `31_final_dark_souls_the_board_game_second_edition_v5.pdf` and `…_v5_print.pdf`: 70 pages each. `tools/qa_pdf.py` passes on both editions, with two checks added in this pass (an even number of pages; no page with only a few lines and no picture): 2,724 internal links, 1,008 manuscript passages found, 35 tables, 143 pictures and none repeated (`32_pdf_qa_report.md`). Every page was looked at as rendered. A scan of every justified line finds two that are looser than any in version 4, both of ordinary looseness (word gaps of 8 pt). Version 4 is in the repository history.
 - What is still for real tables to say is what 42.8 names: the absolute level of difficulty, and the play of terrain, traps, event cards and boss arcs on the table. To that this pass adds one thing: whether the spread between the classes alone (43.3) is felt as the printed game's character or as a fault.
 
+
+---
+
+## 44. Icons made consistent (2026-12-14)
+
+The author found the book inconsistent in its icons: no green die beside the green dice of §2.7, most enemies of §2.2 without their icons, and gaps of the same kind throughout. Version 5 placed 124 icons; an icon followed a name where an earlier pass had happened to have the artwork to hand. No rule changes in this section.
+
+### 44.1 The rule
+
+An icon is shown in three kinds of place, and nowhere else.
+
+1. **Component lists (chapter 2).** Every component that carries an icon of its own shows it after its name: each enemy, each summon and invader, each die, each token and terrain piece.
+2. **Rules text.** Where a rule tells the reader to read an icon or a printed value off a card, tile or die ("the push icon", "the starting health on its data card"), the icon follows the first such mention in each section; in chapter 17, in each boss's own entry. A word used for the thing itself (a staggered character, a chest in the room, enemies in threat order) takes no icon.
+3. **Glossary.** An entry whose headword is an icon shows it after the headword.
+
+The Icon Reference page lists the rules icons. The icons that only name an enemy, a boss or a phantom are not repeated there, since chapter 2 shows each beside its owner; the six Tomb of Giants enemy icons that version 5 listed on that page are gone from it.
+
+### 44.2 What was added
+
+Inline icons: 232, from 124.
+
+| Place | Added |
+|---|---|
+| §2.2 Enemies | 19 icons on 18 entries: the six core enemies, the five of Painted World of Ariamis (the Phalanx as well as the Phalanx Hollow) and the seven of Darkroot. With the six of Tomb of Giants, 24 of 34 entries now carry an icon. A sentence says what the icon is |
+| §2.3 Bosses | The skull of a mini-boss and the crowned skull of a main-boss, in one sentence |
+| §2.4 Phantoms | All ten summons and all twelve invaders |
+| §2.7 Dice | The green die |
+| §7.5 | Spawn node and terrain node, where the tile is set up from the card |
+| §8.2 | The enemy icon in the list of a data card's parts |
+| §9.2, §9.3 | The skull that targets the character with the aggro token; the leap mark; the push icon and the four condition icons on attacks |
+| §9.5, §9.6 | Block and resist dice of the armour card; the dodge difficulty a parry is rolled against |
+| §10.3 | The four condition icons |
+| §15.2, §15.4, §15.5 | Starting health; the three boss type icons; behaviour deck size and heat-up point |
+| Chapter 17 | Starting health and heat-up point in each entry that sends the reader to the data card for them (Gargoyles, Artorias, Smelter Demon, the Chariot, the Four Kings, the Last Giant, Manus, Vordt); the shaft icon under Manus |
+| Glossary | 32 icons on 28 entries |
+
+Artwork made for this pass, 22 files (`tools/make_extra_icons.py`, and records AST-0033.2–.3, AST-0067.7–.25 and AST-0136.6 of the asset manifest):
+
+- **Green die.** The printed cards show dodge dice by the dodge icon alone, so the reference books hold no green cube. It is the cube of the blue die icon in the green of the dice, with the dodge mark where the numeral stood.
+- **Core enemies.** The six icons of the 2017 rulebook were in the repository and unused. They print grey and have no ground; each was darkened and set on the disc and ring of the others.
+- **Painted World of Ariamis.** The six icons of the print-and-play encounter deck, with the ring added.
+- **Darkroot.** Seven icons cut from community encounter cards in the author's collection (the cards themselves are not in the repository). The Mushroom Parent's glyph is taken from the rules text of a card and set on a blank disc. The data cards of the Darkroot rules sheet show one icon for both the Stone Guardian and the Stone Knight; the encounter cards tell them apart, and the list follows the encounter cards (round helm and axe for the Guardian, crested helm and sword for the Knight).
+- **Skull and leap marks.** Cut out of the movement icon diagram, where the 2022 rulebook prints them.
+
+`tools/style_check.py` no longer reads the file name inside an icon token as prose (it had flagged "plow" and "armorer").
+
+### 44.3 What could not be supplied
+
+Nine enemies stand in §2.2 without an icon: Alonne Bow Knight, Alonne Knight Captain, Alonne Sword Knight, Ironclad Soldier and Crystal Lizard (Iron Keep); Firebomb Hollow and Silver Knight Spearman (Explorers); Black Hollow Mage and Falchion Skeleton (Executioner's Chariot). The Mimic has no encounter icon: it comes out of a chest. The Iron Keep data cards in the rules sheet are 127 px wide, which leaves an icon of 16 px in which the bow knight and the sword knight cannot be told apart; the other four enemies have no card in any file to hand. An invented mark would match nothing printed, so none was drawn. One scan or photograph of an encounter card or data card of each set would supply them (`14_open_issues.md`).
+
+Other icons the rules name and the sources do not hold as artwork, left as words: Level 4, the class icons of starting equipment, calamity and corrosion, the boss spawn nodes, the distract icon of the summons, and the icons peculiar to one boss (Wind Up, Strafe, Crawl, Inferno, Beam, Bonus Behaviour, Raise Skeleton, Resurrect). Of the ten mega-boss emblems only two are held (Black Dragon Kalameet and the Executioner's Chariot); the first serves as the example in §15.4 and the list of §2.3 shows none, rather than two of ten.
+
+### 44.4 State
+
+- Manuscript: 28,699 words of 28,905. Style check 0 violations; cross-references 0 broken (133 targets).
+- **Version 6 of the book.** `31_final_dark_souls_the_board_game_second_edition_v6.pdf` and `…_v6_print.pdf`: 70 pages each, built in 6 and 2 passes. `tools/qa_pdf.py` passes on both (232 icon tokens, all placed). The pages of chapter 2, the glossary, chapter 9 and the Icon Reference were read after the build.

@@ -25,7 +25,8 @@ def check(path):
         elif re.match(r"^\s*(>\s*)?[*_]*example\b", low):
             in_example = True
         for m in re.finditer(HEDGE, low): out.append((path, n, "hedge", m.group(0), line.strip()))
-        for m in re.finditer(AMER, re.sub(PRINTED_NAMES, "", low)):
+        # an icon token holds a file name, not prose: it is left out of the spelling check
+        for m in re.finditer(AMER, re.sub(PRINTED_NAMES, "", re.sub(r"\{\{icon:[a-z0-9-]+\}\}", "", low))):
             w = m.group(0)
             if w in AMER_WHITELIST or w.endswith(("size","sizes")): continue
             out.append((path, n, "americanism", w, line.strip()))

@@ -576,9 +576,9 @@ def contents(chapters):
 
 ICON_NAMES = {
     'primary-spawn-node': 'Spawn node', 'encounter-level-1': 'Level 1 encounter', 'encounter-level-2': 'Level 2 encounter',
-    'encounter-level-3': 'Level 3 encounter', 'skeleton-soldier': 'Skeleton Soldier', 'skeleton-archer': 'Skeleton Archer',
-    'giant-skeleton-soldier': 'Giant Skeleton Soldier', 'giant-skeleton-archer': 'Giant Skeleton Archer', 'skeleton-beast': 'Skeleton Beast',
-    'necromancer': 'Necromancer', 'treasure-chest': 'Chest', 'barrel': 'Barrel', 'gravestone': 'Gravestone', 'primary-terrain-node': 'Terrain node',
+    'encounter-level-3': 'Level 3 encounter', 'green-dice': 'Green die', 'aggro-target-skull': 'Character with the aggro token', 'leap': 'Leap',
+    'boss-icon-mini-boss-standard-skull': 'Mini-boss', 'boss-icon-main-boss-advanced-crowned-skull': 'Main-boss',
+    'treasure-chest': 'Chest', 'barrel': 'Barrel', 'gravestone': 'Gravestone', 'primary-terrain-node': 'Terrain node',
     'trapped-encounter': 'Trapped encounter', 'threat-level': 'Threat', 'taunt': 'Threat (dashboard)', 'behaviour-deck-size': 'Behaviour deck size',
     'block-resist-shield': 'Block and resist values', 'starting-health': 'Health', 'heat-up-point': 'Heat-up point',
     'push-with-damage-satellite-glyph': 'Push with a damage value', 'target-nearest-character': 'Nearest character',
@@ -592,7 +592,8 @@ ICON_NAMES = {
 
 
 def icon_reference(chapters):
-    """Back-matter page: every icon used in the rules, with its name and the first section that uses it."""
+    """Back-matter page: every rules icon, with its name and the first section that uses it. The icons that only name
+    an enemy, a boss or a phantom are not repeated here: chapter 2 lists each beside its owner."""
     first = {}
     for c in chapters:
         for img in c.soup.find_all('img', class_='icon'):

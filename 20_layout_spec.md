@@ -84,19 +84,19 @@ Book-specific derivatives: gold accent `#c9ad6a` (badge, cover rule, kicker), da
 
 ## 5. Iconography
 
-The icon set is the 2022 symbol key extracted in Phase 0 (109 icons, `assets/icons/`). Icons are set inline at 1.12 em high, aligned 0.22 em below the baseline, trimmed to their inked bounds (`tools/make_layout_assets.py`). All are placed on the parchment ground; no dark-ground variants are needed because banners carry text only. 57 icons are used in the chapters; the others appear only on the icon reference page.
+The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/icons/`). Icons are set inline at 1.12 em high, aligned 0.22 em below the baseline, trimmed to their inked bounds (`tools/make_layout_assets.py`). All are placed on the parchment ground; no dark-ground variants are needed because banners carry text only. 104 icons are used in the chapters; the others appear only on the icon reference page.
 
 | Asset ID | Icon | Meaning | Uses | Chapters |
 |---|---|---|---|---|
-| AST-0006 | `ast-0006-primary-spawn-node` | Primary spawn node | 2 | 05, 17 |
+| AST-0006 | `ast-0006-primary-spawn-node` | Primary spawn node | 3 | 05, 07, 17 |
 | AST-0007 | `ast-0007-encounter-level-1` | Encounter level 1 | 2 | 02, 06 |
-| AST-0008 | `ast-0008-skeleton-soldier` | Skeleton Soldier | 1 | 02 |
+| AST-0008 | `ast-0008-skeleton-soldier` | Skeleton Soldier | 2 | 02, 08 |
 | AST-0009 | `ast-0009-treasure-chest` | Treasure Chest | 5 | 02, 05, 07, 13, 18 |
 | AST-0010 | `ast-0010-secondary-spawn-node` | Secondary spawn node | 1 | 05 |
 | AST-0011 | `ast-0011-encounter-level-2` | Encounter level 2 | 2 | 02, 06 |
 | AST-0012 | `ast-0012-skeleton-archer` | Skeleton Archer | 1 | 02 |
 | AST-0013 | `ast-0013-barrel` | Barrel | 2 | 02, 05 |
-| AST-0014 | `ast-0014-primary-terrain-node` | Primary terrain node | 2 | 05, 14 |
+| AST-0014 | `ast-0014-primary-terrain-node` | Primary terrain node | 3 | 05, 07, 14 |
 | AST-0015 | `ast-0015-encounter-level-3` | Encounter level 3 | 2 | 02, 06 |
 | AST-0016 | `ast-0016-giant-skeleton-soldier` | Giant Skeleton Soldier | 1 | 02 |
 | AST-0017 | `ast-0017-gravestone` | Gravestone | 2 | 02, 05 |
@@ -109,13 +109,15 @@ The icon set is the 2022 symbol key extracted in Phase 0 (109 icons, `assets/ico
 | AST-0024 | `ast-0024-necromancer` | Necromancer | 1 | 02 |
 | AST-0025 | `ast-0025-torch` | Torch | 0 | reference page only |
 | AST-0026 | `ast-0026-threat-level` | Threat level | 2 | 08, 15 |
-| AST-0027 | `ast-0027-behaviour-deck-size` | Behaviour deck size | 3 | 12, 13, 15 |
+| AST-0027 | `ast-0027-behaviour-deck-size` | Behaviour deck size | 4 | 12, 13, 15 |
 | AST-0028 | `ast-0028-block-resist-shield` | Block / Resist shield (enemy statistics) | 3 | 08, 12, 15 |
-| AST-0029 | `ast-0029-starting-health` | Starting Health | 6 | 08, 12, 13, 15, 17 |
-| AST-0030 | `ast-0030-heat-up-point` | Heat Up Point | 3 | 12, 15, 17 |
+| AST-0029 | `ast-0029-starting-health` | Starting Health | 9 | 08, 12, 13, 15, 17 |
+| AST-0030 | `ast-0030-heat-up-point` | Heat Up Point | 10 | 12, 15, 17 |
 | AST-0031 | `ast-0031-push-with-damage-satellite-glyph` | Push-with-damage satellite glyph (push crest with value) | 1 | 09 |
 | AST-0032 | `ast-0032-target-nearest-character` | Target: nearest character (ring glyph) | 1 | 09 |
+| AST-0033 | `ast-0033-aggro-target-skull` | Enemy Movement composite symbol (Move icon with push, aggro and leap s | 1 | 09 |
 | AST-0033 | `ast-0033-enemy-movement-composite-symbol` | Enemy Movement composite symbol (Move icon with push, aggro and leap s | 3 | 08, 09, 15 |
+| AST-0033 | `ast-0033-leap` | Enemy Movement composite symbol (Move icon with push, aggro and leap s | 1 | 09 |
 | AST-0034 | `ast-0034-turn-90-right` | Turn 90° right | 1 | 16 |
 | AST-0035 | `ast-0035-turn-90-left` | Turn 90° left | 1 | 16 |
 | AST-0036 | `ast-0036-turn-around` | Turn around (180°) | 1 | 16 |
@@ -130,59 +132,78 @@ The icon set is the 2022 symbol key extracted in Phase 0 (109 icons, `assets/ico
 | AST-0045 | `ast-0045-two-handed-weapon` | Two-handed weapon | 3 | 03, 04, 10 |
 | AST-0046 | `ast-0046-armour-upgrade` | Armour upgrade | 2 | 04, 11 |
 | AST-0047 | `ast-0047-armour` | Armour | 2 | 03, 04 |
-| AST-0048 | `ast-0048-block` | Block (vs physical) | 2 | 04, 09 |
+| AST-0048 | `ast-0048-block` | Block (vs physical) | 3 | 04, 09 |
 | AST-0049 | `ast-0049-upgrade-slots` | Upgrade slots | 1 | 04 |
-| AST-0050 | `ast-0050-resist` | Resist (vs magic) | 2 | 04, 09 |
+| AST-0050 | `ast-0050-resist` | Resist (vs magic) | 3 | 04, 09 |
 | AST-0051 | `ast-0051-black-dice` | Black dice | 3 | 02, 04, 15 |
 | AST-0052 | `ast-0052-deal-magical-damage` | Deal magical damage (character attack orb) | 0 | reference page only |
 | AST-0053 | `ast-0053-blue-dice` | Blue dice | 2 | 02, 04 |
 | AST-0054 | `ast-0054-node-attack` | Node attack (damage all enemies on target node) | 2 | 09, 10 |
 | AST-0055 | `ast-0055-orange-dice` | Orange dice | 2 | 02, 04 |
-| AST-0056 | `ast-0056-shaft` | Shaft (cannot attack at Range 0) | 1 | 10 |
+| AST-0056 | `ast-0056-shaft` | Shaft (cannot attack at Range 0) | 2 | 10, 17 |
 | AST-0057 | `ast-0057-shift` | Shift (move indicated number of nodes in any direction) | 2 | 10, 12 |
-| AST-0058 | `ast-0058-push-affected-enemies` | Push affected enemies | 3 | 08, 09, 10 |
+| AST-0058 | `ast-0058-push-affected-enemies` | Push affected enemies | 4 | 08, 09, 10 |
 | AST-0059 | `ast-0059-taunt` | Taunt | 2 | 03, 07 |
 | AST-0060 | `ast-0060-attack-range` | Attack range | 4 | 04, 08, 10, 15 |
 | AST-0061 | `ast-0061-repeat-behaviour-or-attack` | Repeat behaviour or attack | 3 | 09, 10, 16 |
-| AST-0062 | `ast-0062-dodge` | Dodge | 6 | 02, 04, 08, 09, 15, 23 |
-| AST-0063 | `ast-0063-bleed` | Bleed | 2 | 02, 08 |
-| AST-0064 | `ast-0064-frostbite` | Frostbite | 2 | 02, 08 |
-| AST-0065 | `ast-0065-poison` | Poison | 2 | 02, 08 |
-| AST-0066 | `ast-0066-stagger` | Stagger | 5 | 02, 03, 08, 09, 17 |
+| AST-0062 | `ast-0062-dodge` | Dodge | 7 | 02, 04, 08, 09, 15, 23 |
+| AST-0063 | `ast-0063-bleed` | Bleed | 4 | 02, 08, 09, 10 |
+| AST-0064 | `ast-0064-frostbite` | Frostbite | 4 | 02, 08, 09, 10 |
+| AST-0065 | `ast-0065-poison` | Poison | 4 | 02, 08, 09, 10 |
+| AST-0066 | `ast-0066-stagger` | Stagger | 7 | 02, 03, 08, 09, 10, 17 |
 | AST-0067 | `ast-0067-enemy-icon-2017-crossbow-hollow` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 0 | reference page only |
 | AST-0067 | `ast-0067-enemy-icon-2017-hollow-soldier` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 0 | reference page only |
 | AST-0067 | `ast-0067-enemy-icon-2017-large-hollow-soldier` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 0 | reference page only |
 | AST-0067 | `ast-0067-enemy-icon-2017-sentinel` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 0 | reference page only |
 | AST-0067 | `ast-0067-enemy-icon-2017-silver-knight-greatbowman` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 0 | reference page only |
 | AST-0067 | `ast-0067-enemy-icon-2017-silver-knight-swordsman` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 0 | reference page only |
+| AST-0067 | `ast-0067-enemy-icon-core-crossbow-hollow` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-core-hollow-soldier` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-core-large-hollow-soldier` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-core-sentinel` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-core-silver-knight-greatbowman` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-core-silver-knight-swordsman` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-darkroot-demonic-foliage` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-darkroot-mushroom-child` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-darkroot-mushroom-parent` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-darkroot-plow-scarecrow` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-darkroot-shears-scarecrow` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-darkroot-stone-guardian` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-darkroot-stone-knight` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-pwa-bonewheel-skeleton` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-pwa-crow-demon` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-pwa-engorged-zombie` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-pwa-phalanx` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-pwa-phalanx-hollow` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-pwa-snow-rat` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
 | AST-0068 | `ast-0068-trapped-encounter-icon-2017` | Trapped-encounter sword icon (2017 horizontal variant) | 0 | reference page only |
-| AST-0069 | `ast-0069-boss-icon-main-boss-advanced-crowned-skull` | Mini-boss (standard) and Main-boss (advanced) skull icons | 0 | reference page only |
-| AST-0069 | `ast-0069-boss-icon-mini-boss-standard-skull` | Mini-boss (standard) and Main-boss (advanced) skull icons | 0 | reference page only |
-| AST-0070 | `ast-0070-mega-boss-icon-black-dragon-kalameet` | Mega-boss icon (dragon silhouette in flame ring) | 0 | reference page only |
+| AST-0069 | `ast-0069-boss-icon-main-boss-advanced-crowned-skull` | Mini-boss (standard) and Main-boss (advanced) skull icons | 2 | 02, 15 |
+| AST-0069 | `ast-0069-boss-icon-mini-boss-standard-skull` | Mini-boss (standard) and Main-boss (advanced) skull icons | 2 | 02, 15 |
+| AST-0070 | `ast-0070-mega-boss-icon-black-dragon-kalameet` | Mega-boss icon (dragon silhouette in flame ring) | 1 | 15 |
 | AST-0070 | `ast-0070-mega-boss-icon-executioners-chariot` | Mega-boss icon (dragon silhouette in flame ring) | 0 | reference page only |
 | AST-0071 | `ast-0071-set-symbol-universal-icon` | Expansion set symbols (Darkroot wolf, Iron Keep helm, Explorers chest, | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-invader-armorer-dennis` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-invader-fencer-sharron` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-invader-invader-brylex` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-invader-kirk-knight-of-thorns` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-invader-longfinger-kirk` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-invader-maldron-the-assassin` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-invader-maneater-mildred` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-invader-marvelous-chester` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-invader-melinda-the-butcher` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-invader-oliver-the-collector` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-invader-paladin-leeroy` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-invader-xanthous-king-jeremiah` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-summon-eygon-of-carim` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-summon-horace-the-hushed` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-summon-lucatiel-of-mirrah` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-summon-rogue-witch-beatrice` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-summon-ruined-aflis` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-summon-sellsword-luet` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-summon-siegward-of-catarina` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-summon-sirris-of-the-sunless-realms` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-summon-solaire-of-astora` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
-| AST-0072 | `ast-0072-phantom-icon-summon-sword-master` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
+| AST-0072 | `ast-0072-phantom-icon-invader-armorer-dennis` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-invader-fencer-sharron` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-invader-invader-brylex` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-invader-kirk-knight-of-thorns` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-invader-longfinger-kirk` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-invader-maldron-the-assassin` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-invader-maneater-mildred` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-invader-marvelous-chester` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-invader-melinda-the-butcher` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-invader-oliver-the-collector` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-invader-paladin-leeroy` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-invader-xanthous-king-jeremiah` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-summon-eygon-of-carim` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-summon-horace-the-hushed` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-summon-lucatiel-of-mirrah` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-summon-rogue-witch-beatrice` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-summon-ruined-aflis` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-summon-sellsword-luet` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-summon-siegward-of-catarina` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-summon-sirris-of-the-sunless-realms` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-summon-solaire-of-astora` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
+| AST-0072 | `ast-0072-phantom-icon-summon-sword-master` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 1 | 02 |
 | AST-0072 | `ast-0072-phantom-token-01` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
 | AST-0072 | `ast-0072-phantom-token-02` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
 | AST-0072 | `ast-0072-phantom-token-03` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
@@ -197,6 +218,7 @@ The icon set is the 2022 symbol key extracted in Phase 0 (109 icons, `assets/ico
 | AST-0072 | `ast-0072-phantom-token-12` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
 | AST-0072 | `ast-0072-phantom-token-cracked-red-eye-orb` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
 | AST-0072 | `ast-0072-phantom-token-red-eye-orb` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
+| AST-0136 | `ast-0136-green-dice` | Dice photography (black, blue, orange, green) | 1 | 02 |
 
 ## 6. Asset placement
 

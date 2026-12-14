@@ -13,7 +13,7 @@ Each enemy type has a *data card*. It gives what is needed to take that enemy's 
 1. Name.
 2. *Threat* {{icon:ast-0026-threat-level}}. Enemies with higher threat take their turn first.
 3. Starting health {{icon:ast-0029-starting-health}}. The damage that kills the enemy in a game with one character (see §8.3).
-4. Enemy icon.
+4. Enemy icon, as {{icon:ast-0008-skeleton-soldier}} for the Skeleton Soldier.
 5. Attack *range* {{icon:ast-0060-attack-range}}. The maximum range at which the enemy can attack a character.
 6. *Block* {{icon:ast-0028-block-resist-shield}}. Reduces the damage the enemy suffers from physical attacks.
 7. *Resist*. Reduces the damage the enemy suffers from magical attacks.
