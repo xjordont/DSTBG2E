@@ -3808,7 +3808,7 @@ One finding was not taken up: a mark for a stagger token that must outlast the t
 
 - **Appendix C, Changes from the Printed Rules.** One page for players who know the 2017 rulebook: each change in a line, with its section.
 - **Appendix D, Quick Reference.** One page: the round, the turn, the three defences, the party-size table, death, rewards and prices. Both appendices say that they are summaries and not rules.
-- **The play aid** (`pnp/play_aid/`, `tools/build_pnp_aid.py`). The author allowed for added tokens: "strain tokens, and maybe tokens to track difficulty". No rule in the book or the workshop uses the word strain; it is read here as the hollow markers, the one piece the book adds. A party of four has no white cube to spare for them (all sixteen are on its stat tracks), so the sheet has twelve to cut out. The difficulty is tracked by a party card for two, three or four characters, light on one side and dark on the other, turned over when the mini-boss falls.
+- **The play aid** (`pnp/play_aid/`, `tools/build_pnp_aid.py`). The author allowed for added tokens: "strain tokens, and maybe tokens to track difficulty". No rule in the book or the workshop uses the word strain, and the author has since said it was a slip of the keyboard (2026-12-14): nothing is owed under that name. The one piece the book adds is the hollow markers. A party of four has no white cube to spare for them (all sixteen are on its stat tracks), so the sheet has twelve to cut out. The difficulty is tracked by a party card for two, three or four characters, light on one side and dark on the other, turned over when the mini-boss falls.
 
 Left as they are:
 
