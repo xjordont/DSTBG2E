@@ -2388,7 +2388,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: AST-0139 cropped to right half (x 2587–5174 px)
 - Cleaned file: assets/textures/ast-0140-parchment-right-page-bg.png
 - Proposed placement: right-hand (recto) page background
-- Final usage: page ground, screen edition (the leaf redrawn with a narrower edge)
+- Final usage: page ground (the leaf redrawn with a narrower edge)
 - Licensing: authorised under owner's rights assertion
 - Notes: —
 
@@ -2401,7 +2401,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: AST-0139 cropped to left half (x 0–2587 px)
 - Cleaned file: assets/textures/ast-0141-parchment-left-page-bg.png
 - Proposed placement: left-hand (verso) page background
-- Final usage: page ground, screen edition (the leaf redrawn with a narrower edge)
+- Final usage: page ground (the leaf redrawn with a narrower edge)
 - Licensing: authorised under owner's rights assertion
 - Notes: —
 

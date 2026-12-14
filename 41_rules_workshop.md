@@ -4035,3 +4035,12 @@ Every new element takes exactly the room of the one it replaces or takes none: t
 
 - Manuscript unchanged: 28,699 words of 28,905. Style check 0 violations; cross-references 0 broken.
 - **Version 7 of the book.** `31_final_dark_souls_the_board_game_second_edition_v7.pdf` (screen, 19 MB) and `…_v7_print.pdf` (print, 43 MB): 70 pages each, built in 6 and 2 passes. `tools/qa_pdf.py` passes on both (2,723 internal links, 1,009 passages, 232 icon tokens, 145 pictures, none shown twice); the QA now counts the two parchment leaves as placed by the screen edition. All 70 pages of the screen edition were looked at after the final build, and the print edition in contact sheets.
+
+## 46. One edition (2026-12-14)
+
+The author's decision: from now on the book is one file, for screen and for print, in full colour on the parchment ground. The white-ground print edition of versions 1 to 7 is retired.
+
+- **What changed.** `tools/build_pdf.py`, `tools/qa_pdf.py` and `tools/mark_asset_placement.py` lost their edition switch and write and read `build/book.pdf`, `book.html`, `pagemap.json` and `report.json`. `layout/book.css` keeps one set of tints. `…_v7_print.pdf` was removed.
+- **The file.** `31_final_dark_souls_the_board_game_second_edition_v7.pdf` was rebuilt from the saved layout plan as the single edition. The text of every page is the same as before, letter for letter, so the version number stays. Pictures are now kept at up to 300 ppi at placed size (200 before), large opaque ones as JPEG at quality 88, and the two parchment leaves are cut at 250 ppi (2,125 x 2,750 px). The file is 26 MB, where the two files of version 7 were 19 MB and 43 MB.
+- **Printing it.** The ground runs to the edge of the sheet and there is no bleed. A home or office printer leaves its unprintable margin white, which takes a few millimetres off the leather edge of the leaf; the text block stands 46 pt inside the sheet and is not touched. A full-colour ground uses far more ink than the white edition did. For trimmed printing the limits of `30_pdf_production_notes.md` §5 stand.
+- **Checks.** Build: 70 pages, no missing icon, no unresolved reference, 39 illustrations. `tools/qa_pdf.py` passes (2,723 internal links, 1,009 passages, 145 pictures, none shown twice). The cover, an opening page, a table page, a gallery page and the back cover were looked at; the rest was compared with the committed file by its text only.

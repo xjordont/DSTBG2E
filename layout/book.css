@@ -1,8 +1,8 @@
 /* Dark Souls: The Board Game, Second Edition — rulebook stylesheet (WeasyPrint 70).
    Grid: US Letter, two columns, 16 pt gutter. One continuous flow per chapter; nothing spans the
    columns inside a chapter. Wide material sits under the chapter banner, at the chapter's end, or in a
-   reference chapter set as one wide column. Editions: body.screen (the leaves of a tome, set as page grounds by
-   the build) and body.print (white ground); only colours and grounds differ, never metrics.
+   reference chapter set as one wide column. One edition, for the screen and for printing: the leaves of
+   a tome, set as page grounds by the build.
    The look follows the published rulebooks: titles centred between knotted rules, paintings in a keyline with
    compass corners, the folio on a knotted rule, examples in a framed panel. Ornament marks structure only. */
 
@@ -34,8 +34,7 @@
                                 url("../build/tex/ink.png") left 0 top 13.7pt / 244pt 0.45pt no-repeat; } }
 @page cover { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-center { content: none; background: none } }
 @page front { @top-left { content: none } @top-right { content: none } }
-body.screen { --tint: rgba(156, 129, 65, 0.13); --tint2: rgba(35, 31, 32, 0.045); --head: rgba(156, 129, 65, 0.24); --rule: #9c8141; }
-body.print  { --tint: rgba(156, 129, 65, 0.07); --tint2: rgba(35, 31, 32, 0.035); --head: rgba(156, 129, 65, 0.16); --rule: #9c8141; }
+body { --tint: rgba(156, 129, 65, 0.13); --tint2: rgba(35, 31, 32, 0.045); --head: rgba(156, 129, 65, 0.24); --rule: #9c8141; }
 
 /* ---------- type ---------- */
 html { font-family: "Libre Caslon Text", "Liberation Serif", serif; font-size: 8.9pt; line-height: 12.2pt; color: #231f20;

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Automated QA for the built rulebook PDF (Phase 2C).
-Usage: python3 tools/qa_pdf.py [build/book_screen.pdf] [--edition screen] [--target-pages N] [--report FILE]
+Usage: python3 tools/qa_pdf.py [build/book.pdf] [--target-pages N] [--report FILE]
 Checks: placeholders; external citations and purchaser watermarks in the PDF text; fonts embedded and no fallback
 face; internal links resolve; every manuscript passage present; text inside the margins; headings stranded at a
 column foot; short columns mid-chapter; page count against the target; every asset marked 'placed' in the manifest
@@ -11,8 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 args = sys.argv[1:]
 def opt(name, default):
     return args[args.index(name) + 1] if name in args else default
-edition = opt('--edition', 'screen')
-pdf_path = pathlib.Path(next((a for a in args if a.endswith('.pdf')), ROOT / f'build/book_{edition}.pdf'))
+pdf_path = pathlib.Path(next((a for a in args if a.endswith('.pdf')), ROOT / 'build/book.pdf'))
 target = int(opt('--target-pages', json.loads((ROOT / 'layout/tuning.json').read_text()).get('target_pages', 0)) or 0)
 report_path = opt('--report', None)
 doc = fitz.open(pdf_path)
@@ -61,7 +60,7 @@ for p in doc:
         if l.get('kind') in (fitz.LINK_GOTO, fitz.LINK_NAMED):
             n_links += 1
             if l.get('page', -1) is None or not (0 <= l.get('page', -1) < len(doc)): bad_links += 1
-hp = ROOT / f'build/book_{edition}.html'
+hp = ROOT / 'build/book.html'
 html = hp.read_text(encoding='utf-8') if hp.exists() else ''
 ids = set(re.findall(r'\bid="([^"]+)"', html))
 dangling = sorted({h for h in re.findall(r'href="#([^"]+)"', html) if h not in ids})
@@ -102,7 +101,7 @@ for i, p in enumerate(doc, 1):
 add(not outside, 'No text outside the side margins', f'{len(outside)}: {outside[:4]}')
 
 # 7 headings stranded at a column foot; chapter page spans
-pm = json.loads((ROOT / f'build/pagemap_{edition}.json').read_text()) if (ROOT / f'build/pagemap_{edition}.json').exists() else []
+pm = json.loads((ROOT / 'build/pagemap.json').read_text()) if (ROOT / 'build/pagemap.json').exists() else []
 stranded = [(e['id'], e['page']) for e in pm if e['tag'] in ('h2', 'h3') and e['y'] > H - MB - 34]
 add(not stranded, 'No heading within 34 pt of a column foot', f'{stranded[:6]}')
 chap_pages = {}
@@ -149,7 +148,7 @@ add(not thin, 'No page with only a few lines and no picture', f'{thin}')
 
 # 9a references and icons: checked from the build report and, independently, from the assembled HTML, because
 #    the build prints an unresolved reference as plain text and leaves a missing icon out
-rp = ROOT / f'build/report_{edition}.json'
+rp = ROOT / 'build/report.json'
 rep = json.loads(rp.read_text(encoding='utf-8')) if rp.exists() else None
 add(rep is not None and not rep.get('unresolved_refs') and not rep.get('missing_icons'), 'Build report: no unresolved reference and no missing icon',
     'no build report: run tools/build_pdf.py (full build) first' if rep is None else f"unresolved {rep.get('unresolved_refs', [])[:6]}; missing icons {rep.get('missing_icons', [])[:6]}")
@@ -205,7 +204,6 @@ add(not lone, 'No table row alone at the head or foot of a column', f'{len(rows)
 man = list(csv.DictReader(open(ROOT / '21_asset_manifest.csv', encoding='utf-8')))
 css = (ROOT / 'layout/book.css').read_text(encoding='utf-8')
 used_text = html + css
-sp = ROOT / 'build/book_screen.html'; screen_html = sp.read_text(encoding='utf-8') if sp.exists() else ''
 def file_of(r):
     m = re.search(r'\bfile: (assets/\S+?)\.? ', r['Notes'] + ' ')
     return m.group(1) if m else None
@@ -215,9 +213,9 @@ def in_book(path):
         return True
     if 'ast-0142' in name and 'lava_scales_clean' in used_text:        # the cover field is a logo-free crop of AST-0142
         return True
-    # the two parchment leaves are the page grounds of the screen edition only (the print edition is on white)
+    # the two parchment leaves are the page grounds, redrawn as build/tex/leaf_left.jpg and leaf_right.jpg
     leaf = {'ast-0141': 'leaf_left', 'ast-0140': 'leaf_right'}.get(name[:8])
-    return bool(leaf) and leaf in screen_html
+    return bool(leaf) and leaf in used_text
 placed = [r for r in man if r['Status'].strip().lower() == 'placed']
 single = [r for r in placed if file_of(r)]
 absent = [r['Asset ID'] for r in single if not in_book(file_of(r))]

@@ -2,12 +2,13 @@
 """Build the rulebook PDF from the Class B chapter files (Phase 2C).
 
 Usage:
-  python3 tools/build_pdf.py [--edition screen|print] [--only NN[,NN...]] [--out PATH] [--html-only]
+  python3 tools/build_pdf.py [--only NN[,NN...]] [--out PATH] [--html-only]
 
 Pipeline: chapter Markdown -> pandoc (commonmark_x) -> structured HTML (one continuous two-column flow per
 chapter; banner; sections; examples; tables; icons; cross-reference links; glossary keyword links) ->
 WeasyPrint. Layout decisions made by eye live in layout/tuning.json so that the build is repeatable.
-Outputs: build/book_<edition>.html, the PDF, and build/pagemap_<edition>.json (element positions per page).
+Outputs: build/book.html, build/book.pdf and build/pagemap.json (element positions per page). There is one
+edition, in full colour on the parchment ground, for the screen and for printing.
 A chapter file that does not exist yet is skipped with a warning, so partial builds are possible."""
 import argparse, glob, json, os, pathlib, re, subprocess, sys
 from bs4 import BeautifulSoup, NavigableString, Tag
@@ -627,8 +628,10 @@ def back_cover(intro_md):
     return f'<section class="backcover{" withart" if pic else ""}">{pic}<div class="bc"><p class="bc1">{lead}</p><p class="bc2">{last}</p></div></section>'
 
 
-# The screen edition is set on the leaves of a tome (tools/make_layout_assets.py cuts them): a left-hand and a
-# right-hand ground, the page edges on the outer side. The print edition has no ground, to spare the printer's ink.
+# The book is set on the leaves of a tome (tools/make_layout_assets.py cuts them): a left-hand and a right-hand
+# ground, the page edges on the outer side.
+# One edition serves the screen and the printer: pictures at up to 300 ppi at their placed size.
+IMAGE_PPI = 300
 LEAVES = ("<style>@page :left{background:#14110f url('build/tex/leaf_left.jpg') -46pt -52pt/612pt 792pt no-repeat}"
           "@page :right{background:#14110f url('build/tex/leaf_right.jpg') -46pt -52pt/612pt 792pt no-repeat}"
           "@page cover{background:none}@page backcover{background:none}</style>")      # placed from the text block's corner
@@ -813,7 +816,7 @@ def _plan_one(job):
     for _ in range(40):
         ch = Chapter(num, part); ch.structure(_PLAN['heads']); ch.link(_PLAN['all_ids'], _PLAN['heads'], set()); cid = ch.id
         html = ('<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><link rel="stylesheet" href="layout/book.css"></head>'
-                f'<body class="screen">{ch.soup}</body></html>')
+                f'<body>{ch.soup}</body></html>')
         doc = HTML(string=html, base_url=str(ROOT) + '/').render()
         if not decide_breaks(pagemap(doc)):
             break
@@ -830,7 +833,7 @@ def plan_breaks(jobs, heads, all_ids):
             SEC_BREAK.update(br); SEC_FIXED.update(fx)
 
 
-def build(edition='screen', only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False):
+def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False):
     import make_layout_assets
     if not (ROOT / 'build/tex/lava_scales_clean.jpg').exists() or not (ROOT / 'build/icons').exists():
         make_layout_assets.lava(); make_layout_assets.icons()
@@ -854,14 +857,14 @@ def build(edition='screen', only=None, out=None, html_only=False, _phase='plan',
     state = ROOT / 'build/layout_plan.json'
     if _phase == 'plan' and not html_only:
         if reuse and state.exists():
-            # the plan of an earlier build of the same text (the two editions paginate alike)
+            # the plan of an earlier build of the same text
             st = json.loads(state.read_text(encoding='utf-8'))
             SEC_BREAK.update(st['breaks']); SEC_FIXED.update(st['fixed']); PLATES.update(st['plates']); NO_PLATE.update(st['no_plate'])
             END_FREE.update(st['end_free']); NO_ENDMARK.update(st['no_endmark']); NO_PANEL.update(st['no_panel']); ATTOP.update(st.get('attop', [])); ATTOP_FORCE.update(st.get('attop_force', [])); ATTOP_NEVER.update(st.get('attop_never', []))
-            return build(edition, only, out, html_only, _phase='verify', _n=_n + 1)
+            return build(only, out, html_only, _phase='verify', _n=_n + 1)
         if TUNING.get('section_starts', True):
             plan_breaks(jobs, heads, all_ids)
-        return build(edition, only, out, html_only, _phase='breaks', _n=_n + 1)
+        return build(only, out, html_only, _phase='breaks', _n=_n + 1)
     missing = set()
     for c in chapters:
         c.link(all_ids, heads, missing)
@@ -878,25 +881,25 @@ def build(edition='screen', only=None, out=None, html_only=False, _phase='plan',
     tail = (icon_reference(chapters) + (back_cover(intro.read_text(encoding='utf-8')) if intro else '')) if not only else ''
     body = cover + fore + (contents(chapters) if not only else '') + ''.join(str(c.soup) for c in chapters) + tail
     html = f'''<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>{TITLE}</title>
-<link rel="stylesheet" href="layout/book.css">{LEAVES if edition == 'screen' else ''}</head><body class="{edition}">{body}</body></html>'''
+<link rel="stylesheet" href="layout/book.css">{LEAVES}</head><body>{body}</body></html>'''
     (ROOT / 'build').mkdir(exist_ok=True)
     # The saved copy sits in build/, one level below the repository root that every asset URL is relative to.
     # Asset URLs are rewritten for it (fragment-only links are left alone, so the contents, cross-references
     # and glossary links still work in a browser). WeasyPrint is given the root as base_url instead.
     saved = re.sub(r'\b(src|href)="(?!#|[a-z]+:|/|\.\./)([^"]+)"', r'\1="../\2"', html)
     saved = re.sub(r"url\('(assets/[^']+)'\)", r"url('../\1')", saved)
-    hp = ROOT / f'build/book_{edition}.html'; hp.write_text(saved, encoding='utf-8')
-    report = {'edition': edition, 'chapters': len(chapters), 'unresolved_refs': sorted(missing), 'missing_icons': sorted(MISSING_ICONS)}
+    hp = ROOT / 'build/book.html'; hp.write_text(saved, encoding='utf-8')
+    report = {'chapters': len(chapters), 'unresolved_refs': sorted(missing), 'missing_icons': sorted(MISSING_ICONS)}
     if html_only:
         print(json.dumps(report, ensure_ascii=False)); return report
     import wp_patch  # noqa: F401  (column-balancing patch; must precede rendering)
     from weasyprint import HTML
-    # Images are embedded at no more than the edition's resolution at their placed size (none is enlarged).
-    img_opts = dict(optimize_images=True, dpi=300 if edition == 'print' else 200, jpeg_quality=88)
-    doc = HTML(string=html if edition == 'print' else lighter_images(html), base_url=str(ROOT) + '/').render(**img_opts)
+    # Images are embedded at no more than IMAGE_PPI at their placed size (none is enlarged).
+    img_opts = dict(optimize_images=True, dpi=IMAGE_PPI, jpeg_quality=88)
+    doc = HTML(string=lighter_images(html), base_url=str(ROOT) + '/').render(**img_opts)
     pm = pagemap(doc)
     ends = {e['id'][4:]: e for e in pm if e['id'].startswith('end-') and e['tag'] == 'div'}
-    again = lambda phase: build(edition, only, out, html_only, _phase=phase, _n=_n + 1)
+    again = lambda phase: build(only, out, html_only, _phase=phase, _n=_n + 1)
     if _n < 40 and _phase == 'breaks':
         # Passes 1..k: settle where numbered sections start (one new break per chapter per pass).
         if TUNING.get('section_starts', True) and decide_breaks(pm):
@@ -1013,12 +1016,12 @@ def build(edition='screen', only=None, out=None, html_only=False, _phase='plan',
         state.write_text(json.dumps({'breaks': SEC_BREAK, 'fixed': sorted(SEC_FIXED), 'plates': PLATES, 'no_plate': sorted(NO_PLATE),
                                      'end_free': END_FREE, 'no_endmark': sorted(NO_ENDMARK), 'no_panel': sorted(NO_PANEL), 'attop': sorted(ATTOP), 'attop_force': sorted(ATTOP_FORCE), 'attop_never': sorted(ATTOP_NEVER)}, indent=1), encoding='utf-8')
     doc.metadata.title = TITLE; doc.metadata.authors = ['PittedPanda']; doc.metadata.lang = 'en-GB'
-    out = pathlib.Path(out) if out else ROOT / f'build/book_{edition}.pdf'
+    out = pathlib.Path(out) if out else ROOT / 'build/book.pdf'
     doc.write_pdf(str(out), **img_opts)
     report.update(passes=_n + 1, section_breaks={k: sum(1 for v in SEC_BREAK.values() if v == k) for k in ('page', 'column')}, plates=len([s for s in PLATES if s not in NO_PLATE]), no_endmark=sorted(NO_ENDMARK), galleries=sorted(e['id'][6:] for e in pm if e['id'].startswith('panel-')), no_gallery=sorted(NO_PANEL), pages=len(doc.pages), out=str(out.relative_to(ROOT)) if out.is_relative_to(ROOT) else str(out), patch=wp_patch.PATCH_APPLIED)
-    (ROOT / f'build/pagemap_{edition}.json').write_text(json.dumps(pagemap(doc), indent=0), encoding='utf-8')
+    (ROOT / 'build/pagemap.json').write_text(json.dumps(pagemap(doc), indent=0), encoding='utf-8')
     if not only:
-        (ROOT / f'build/report_{edition}.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+        (ROOT / 'build/report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False))
     return report
 
@@ -1027,8 +1030,8 @@ _JPEG = {}
 
 
 def lighter_images(html):
-    """The screen edition embeds each large opaque PNG as a JPEG copy (build/jpg/), a fraction of the size at
-    the same pixel dimensions; pictures with transparency, small pictures and the print edition keep the PNG.
+    """Each large opaque PNG is embedded as a JPEG copy (build/jpg/), a fraction of the size at the same pixel
+    dimensions; pictures with transparency and small pictures keep the PNG.
     Only the copy given to the renderer is changed: the saved HTML still names the asset files."""
     from PIL import Image
     outdir = ROOT / 'build/jpg'; outdir.mkdir(parents=True, exist_ok=True)
@@ -1050,7 +1053,7 @@ def lighter_images(html):
 
     html = re.sub(r'(src=")(assets/[^"]+\.png)(")', swap, html)
     html = re.sub(r"(url\(')(assets/[^']+\.png)('\))", swap, html)
-    # the cover painting is set by the stylesheet: the screen edition overrides it with its JPEG copy
+    # the cover painting is set by the stylesheet: the build overrides it with its JPEG copy
     css = (ROOT / 'layout/book.css').read_text(encoding='utf-8')
     m = re.search(r'\.cover \{[^}]*url\("\.\./(assets/[^"]+\.png)"\)', css)
     cov = copy_of(m.group(1)) if m else None
@@ -1076,11 +1079,10 @@ def pagemap(doc):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--edition', default='screen', choices=['screen', 'print'])
     ap.add_argument('--only'); ap.add_argument('--out'); ap.add_argument('--html-only', action='store_true')
     ap.add_argument('--reuse', action='store_true', help='reuse the layout plan of the last full build (build/layout_plan.json)')
     a = ap.parse_args()
-    r = build(a.edition, set(a.only.split(',')) if a.only else None, a.out, a.html_only, reuse=a.reuse)
+    r = build(set(a.only.split(',')) if a.only else None, a.out, a.html_only, reuse=a.reuse)
     # A full build with an unresolved cross-reference or a missing icon is a failed build: the reference would
     # print as plain text and the icon would be left out. (A partial build cannot resolve other chapters.)
     if not a.only and (r.get('unresolved_refs') or r.get('missing_icons')):

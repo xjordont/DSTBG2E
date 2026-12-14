@@ -3,7 +3,7 @@
  - build/tex/lava_scales_clean.jpg : logo-free crop of AST-0142 (the 2017 lava-scale texture carries the game's
    logo lock-up in its upper half; the wordmark is used nominatively only, so banners and the cover use the
    lower, logo-free field of scales)
- - build/tex/leaf_left.jpg, leaf_right.jpg : the page grounds of the screen edition, cut from the parchment
+ - build/tex/leaf_left.jpg, leaf_right.jpg : the page grounds, cut from the parchment
    leaves of the 2022 rulebook (AST-0141, AST-0140): the leather edge and the stack of page edges on the outer
    side are drawn narrower than in the source, so that they stand clear of a text block with equal side margins
  - build/icons/*.png : each icon in assets/icons trimmed to its inked bounds, so that inline icons share a
@@ -24,8 +24,8 @@ def lava():
     return crop.size
 
 
-def leaves(dpi=150):
-    """Page grounds for the screen edition. Each source leaf is resized in nine parts: the outer edge (leather and
+def leaves(dpi=250):
+    """Page grounds, fine enough for the printer (250 ppi, close to the source's own). Each source leaf is resized in nine parts: the outer edge (leather and
     page stack) and the head and foot bands are set to fixed widths in points, the parchment field fills the rest."""
     (OUT / 'tex').mkdir(parents=True, exist_ok=True)
     k = dpi / 72; W, H = round(612 * k), round(792 * k)
@@ -42,7 +42,7 @@ def leaves(dpi=150):
         for sx0, sx1, dx0, dx1 in cols:
             for sy0, sy1, dy0, dy1 in rows:
                 out.paste(src.crop((sx0, sy0, sx1, sy1)).resize((dx1 - dx0, dy1 - dy0), Image.LANCZOS), (dx0, dy0))
-        r, g, b = out.split()      # a little warmth: the scan is nearly neutral and reads as white on a screen
+        r, g, b = out.split()      # a little warmth: the scan is nearly neutral and reads as white
         out = Image.merge('RGB', (r.point(lambda v: round(v * LEAF['warm'][0])), g.point(lambda v: round(v * LEAF['warm'][1])),
                                   b.point(lambda v: round(v * LEAF['warm'][2]))))
         if not outer_left: out = out.transpose(Image.FLIP_LEFT_RIGHT)

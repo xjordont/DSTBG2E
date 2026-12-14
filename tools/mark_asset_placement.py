@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Record where every asset file is used in the assembled book.
 
-Reads build/book_<edition>.html and layout/book.css and writes work/asset_placement.json:
+Reads build/book.html and layout/book.css and writes work/asset_placement.json:
     {"assets/<kind>/<file>": ["banner, chapter 8", "gallery, end of chapter 1", ...], ...}
 Files the build derives (trimmed icons in build/icons, figure crops in build/fig, the logo-free cover crop in
 build/tex) are recorded under the asset file they are derived from. tools/build_asset_docs.py reads the result
 and sets Status = placed and the real placement in 21_asset_manifest.csv and 22_asset_extraction_log.md.
 
-Usage: python3 tools/mark_asset_placement.py [--edition screen]
+Usage: python3 tools/mark_asset_placement.py
 """
-import argparse, glob, json, pathlib, re
+import glob, json, pathlib, re
 from bs4 import BeautifulSoup
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -63,8 +63,7 @@ def section_label(el):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--edition', default='screen'); a = ap.parse_args()
-    html = (ROOT / f'build/book_{a.edition}.html').read_text(encoding='utf-8')
+    html = (ROOT / 'build/book.html').read_text(encoding='utf-8')
     soup = BeautifulSoup(html, 'html.parser')
     use = {}
 
@@ -108,9 +107,9 @@ def main():
         if '/fonts/' in u:
             continue
         add(u, next((v for k, v in role.items() if k in u), 'stylesheet'))
-    # the page grounds of the screen edition are set by the build, not by the stylesheet
+    # the page grounds are set by the build, not by the stylesheet
     for leaf in ('build/tex/leaf_left.jpg', 'build/tex/leaf_right.jpg'):
-        add(leaf, 'page ground, screen edition (the leaf redrawn with a narrower edge)')
+        add(leaf, 'page ground (the leaf redrawn with a narrower edge)')
     # inline icons are used in many sections: keep the first three and count the rest
     out = {}
     for f, w in sorted(use.items()):

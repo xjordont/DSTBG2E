@@ -4,14 +4,13 @@ How the book in `31_final_dark_souls_the_board_game_second_edition_v7.pdf` is ma
 
 ## 1. What was built
 
-| File | Edition | Ground | Images | Size | Use |
-|---|---|---|---|---|---|
-| `31_final_dark_souls_the_board_game_second_edition_v7.pdf` | screen | the leaves of a tome (parchment pages cut from AST-0141 and AST-0140) | 200 ppi at most at placed size; large opaque pictures as JPEG | 19 MB | reading on screen |
-| `31_final_dark_souls_the_board_game_second_edition_v7_print.pdf` | print | white | 300 ppi at most at placed size; lossless where the source is | 43 MB | home printing, print-on-demand or office printing on white stock |
+| File | Ground | Images | Size | Use |
+|---|---|---|---|---|
+| `31_final_dark_souls_the_board_game_second_edition_v7.pdf` | the leaves of a tome (parchment pages cut from AST-0141 and AST-0140), full colour | 300 ppi at most at placed size; large opaque pictures as JPEG | 26 MB | reading on screen and printing |
 
-Both editions have the same metrics and the same pagination: 70 pages, US Letter (612 x 792 pt), two columns of 252 pt. Only the page ground and the image encoding differ. Internal links (contents, cross-references, glossary keywords, icon reference) and PDF bookmarks are live in both.
+There is one edition, for screen and for print: 70 pages, US Letter (612 x 792 pt), two columns of 252 pt, in full colour on the parchment ground. Internal links (contents, cross-references, glossary keywords, icon reference) and PDF bookmarks are live. Versions 1 to 7 also came as a second file on a white ground for printing; the author retired it on 2026-12-14 (section 46 of `41_rules_workshop.md`), and the file of version 7 was rebuilt as the single edition, with the same text and pagination and its pictures at up to 300 ppi.
 
-Version 7 (2026-12-14) is version 6 in a new dress (section 45 of `41_rules_workshop.md`): the same text, the same pagination, the look of the published rulebooks. The screen edition is set on the leaves of a tome, `build/tex/leaf_left.jpg` and `leaf_right.jpg`, which `tools/make_layout_assets.py` cuts from the two parchment leaves of the 2022 rulebook and the build sets as the grounds of left-hand and right-hand pages; the print edition stays on white. Chapter titles stand between two knotted rules above a framed band of the chapter's painting, every painting has a keyline and compass corners, the folio stands on a knotted rule, tables lose their black header bars and example boxes gain a frame. Three things were learnt about the renderer: a page ground is placed from the corner of the text block, not of the sheet, so the leaves are offset by the margins; a gradient given a size fills its whole box, so hairlines in margin boxes and pseudo-elements are drawn from a one-pixel image (`build/tex/ink.png`); and `calc()` is not taken in a background size, so a rule that must stop short of a knot is given as a share of its box. Blend modes are not supported, which is why the five diagrams scanned on a pale ground are given a transparent one.
+Version 7 (2026-12-14) is version 6 in a new dress (section 45 of `41_rules_workshop.md`): the same text, the same pagination, the look of the published rulebooks. The book is set on the leaves of a tome, `build/tex/leaf_left.jpg` and `leaf_right.jpg`, which `tools/make_layout_assets.py` cuts from the two parchment leaves of the 2022 rulebook and the build sets as the grounds of left-hand and right-hand pages. Chapter titles stand between two knotted rules above a framed band of the chapter's painting, every painting has a keyline and compass corners, the folio stands on a knotted rule, tables lose their black header bars and example boxes gain a frame. Three things were learnt about the renderer: a page ground is placed from the corner of the text block, not of the sheet, so the leaves are offset by the margins; a gradient given a size fills its whole box, so hairlines in margin boxes and pseudo-elements are drawn from a one-pixel image (`build/tex/ink.png`); and `calc()` is not taken in a background size, so a rule that must stop short of a knot is given as a share of its box. Blend modes are not supported, which is why the five diagrams scanned on a pale ground are given a transparent one.
 
 Version 6 (2026-12-14) is version 5 with its icons made consistent (section 44 of `41_rules_workshop.md`): 232 inline icons where version 5 had 124, no rule changed; 28,699 words. Twenty-two icon files were added by `tools/make_extra_icons.py` or cut from cards outside the repository (a green die, enemy icons for the core set, Darkroot and Painted World of Ariamis, the skull and leap marks), and the Icon Reference page now lists rules icons only, since chapter 2 shows each enemy, boss and phantom icon beside its owner. Nine enemies still have no icon in the list, for want of artwork (44.3).
 
@@ -37,16 +36,15 @@ No InDesign-class tool is present in the environment. The book is typeset with t
 python3 tools/make_fonts.py                      # static cuts of Cinzel and Libre Caslon Text, and the Caslon Figures font
 python3 tools/make_layout_assets.py              # trimmed icons and figure crops
 python3 tools/assign_plates.py                   # illustration pools and captions from layout/art_candidates.json
-python3 tools/build_pdf.py                       # build/book_screen.pdf, .html, pagemap_screen.json, layout_plan.json (6 to 15 minutes)
-python3 tools/build_pdf.py --edition print --reuse   # build/book_print.pdf with the same layout plan (about 2 minutes)
+python3 tools/build_pdf.py                       # build/book.pdf, .html, pagemap.json, layout_plan.json (6 to 15 minutes)
+python3 tools/build_pdf.py --reuse               # the same book from the saved layout plan (about 3 minutes)
 python3 tools/mark_asset_placement.py            # work/asset_placement.json: where each asset file is used
 python3 tools/build_asset_docs.py                # 21_asset_manifest.csv and 22_asset_extraction_log.md
-python3 tools/qa_pdf.py                          # automated QA of the screen edition; exits 1 on any failure
-python3 tools/qa_pdf.py --edition print
+python3 tools/qa_pdf.py                          # automated QA; exits 1 on any failure
 python3 tools/build_layout_spec.py               # 20_layout_spec.md
 ```
 
-`build_pdf.py --only 08,09` builds single chapters for proofing. The build exits 1 if a cross-reference does not resolve or an icon is missing. The final files are copies of `build/book_screen.pdf` and `build/book_print.pdf` under the `31_final_…` names.
+`build_pdf.py --only 08,09` builds single chapters for proofing. The build exits 1 if a cross-reference does not resolve or an icon is missing. The final file is a copy of `build/book.pdf` under the `31_final_…` name.
 
 ### How a build runs
 
@@ -84,7 +82,7 @@ Fonts are cut from the variable OFL files by `tools/make_fonts.py`, which also r
 
 ## 4. Automated QA
 
-`tools/qa_pdf.py` reads the finished PDF, the saved HTML, the page map, the build report, and the manifest. Result for both editions: **QA PASSED** (`32_pdf_qa_report.md`).
+`tools/qa_pdf.py` reads the finished PDF, the saved HTML, the page map, the build report, and the manifest. Result: **QA PASSED** (`32_pdf_qa_report.md`).
 
 | Brief criterion | Check | Result |
 |---|---|---|
@@ -111,7 +109,7 @@ An independent page-by-page review followed the automated QA of the first versio
 
 - **Colour.** The files are sRGB. A press needs conversion to its CMYK profile; the palette's CMYK values in `20_layout_spec.md` §4 are the targets for the ink and gold tones. Rich black text will convert to four-colour black unless the conversion maps `#231f20` to K only.
 - **Bleed.** The cover and back cover are drawn to the trim with no bleed, and there are no crop marks. For trimmed printing, add 0.125 in of bleed to the first and last pages.
-- **Image resolution.** The source PDFs are web exports. Measured at placed size in the print edition: of the 147 pictures between the covers (figures, illustrations, galleries, and the paintings behind the chapter titles), 51 are 300 ppi or better, 44 are between 200 and 299, 41 are between 150 and 199, and 11 are between 118 and 149; those 11 are all paintings stretched across the full measure behind a chapter title, softened further by the dark gradient that carries the title. The cover painting is 292 ppi at full page. Six token composites were assembled at four times their native size and are soft at high magnification. Higher-resolution originals would drop in under the same file names.
+- **Image resolution.** The source PDFs are web exports. Measured at placed size: of the 147 pictures between the covers (figures, illustrations, galleries, and the paintings behind the chapter titles), 51 are 300 ppi or better, 44 are between 200 and 299, 41 are between 150 and 199, and 11 are between 118 and 149; those 11 are all paintings stretched across the full measure behind a chapter title, softened further by the dark gradient that carries the title. The cover painting is 292 ppi at full page. Six token composites were assembled at four times their native size and are soft at high magnification. Higher-resolution originals would drop in under the same file names.
 - **Fonts.** Embedded as subsets. Both are OFL.
 - **PDF standard.** Plain PDF 1.7, not PDF/X. WeasyPrint can write PDF/A; a PDF/X file needs a prepress tool.
 
