@@ -48,7 +48,7 @@ add(not wm, 'No purchaser watermark or e-mail address in the PDF text', f'{wm[:3
 out = subprocess.run(['pdffonts', str(pdf_path)], capture_output=True, text=True).stdout.splitlines()[2:]
 fonts = [(l.split()[0], l.split()[-5]) for l in out if l.strip()]
 not_emb = [f for f, emb in fonts if emb != 'yes']
-fallback = [f for f, _ in fonts if not re.search(r'Cinzel|Libre-?Caslon', f, re.I)]
+fallback = [f for f, _ in fonts if not re.search(r'Cinzel|Libre-?Caslon|Caslon-?Figures', f, re.I)]
 synth = [f for f, _ in fonts if re.search(r'Cinzel.*(Oblique|Italic)', f)]
 add(not not_emb, 'All fonts embedded', ', '.join(not_emb))
 add(not fallback, 'No fallback typeface', ', '.join(fallback))

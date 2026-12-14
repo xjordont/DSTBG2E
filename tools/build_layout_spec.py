@@ -73,7 +73,7 @@ for row in [
     ('Example box', 'Libre Caslon Text', '8.5 / 11.6 pt', 'label in Cinzel SemiBold 6.9 pt capitals'),
     ('Table', 'Libre Caslon Text', '8.1 / 10.6 pt', 'header Cinzel SemiBold 6.5 pt capitals, reversed'),
     ('Caption', 'Libre Caslon Text Italic', '7.6 / 10 pt', 'bold roman lead-in; legend captions in two columns'),
-    ('Glossary and F.A.Q.', 'Libre Caslon Text', '8.5 / 11.6 pt', 'bold headword or question'),
+    ('Glossary', 'Libre Caslon Text', '8.5 / 11.6 pt', 'bold headword'),
     ('Running head', 'Cinzel SemiBold', '6.6 pt', 'chapter left, section right; omitted on chapter openers'),
     ('Folio', 'Cinzel SemiBold', '8 pt', 'centred between two knot ornaments (AST-0075)'),
     ('Notes to tables', 'Libre Caslon Text', '8.9 pt', 'the book has no footnotes: a note is a sentence after its table'),
@@ -185,7 +185,7 @@ A('1. Cover (full bleed).')
 A('2. Foreword, with the colophon at the foot of the page.')
 A('3. Contents: three columns, chapter rows in the display face with hanging numbers, section rows beneath, page numbers on dotted leaders in a reserved right gutter.')
 A('4. Chapters 1 to 20.')
-A('5. Glossary (chapter 21) and F.A.Q. (chapter 22), in the two-column flow at 8.5 pt.')
+A('5. Glossary (chapter 21), in the two-column flow at 8.5 pt.')
 A('6. Appendix A and Appendix B.')
 A('7. Icon reference page.')
 A('')

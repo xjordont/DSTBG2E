@@ -1,14 +1,12 @@
 {
  "single_column": [
-  "01",
-  "22"
+  "01"
  ],
  "ref_chapters": [
   "app-b"
  ],
  "small_type": [
-  "21",
-  "22"
+  "21"
  ],
  "toc_no_sections": [
   "21"
@@ -79,6 +77,48 @@
     0.895
    ],
    "caption": "<strong>The boss tiles.</strong> The two boss tiles joined along one edge for a main-boss encounter. Each tile shows its boss spawn node in red."
+  },
+  {
+   "file": "assets/frames/ast-0088-behaviour-card-blade-dance-2017.png",
+   "asset": "AST-0088",
+   "at": "in",
+   "section": "sec-15-5",
+   "after": 2,
+   "width": "108pt",
+   "upscale": 4,
+   "badges": [
+    [
+     0.19,
+     0.105,
+     1,
+     0.052
+    ],
+    [
+     0.285,
+     0.515,
+     2,
+     0.052
+    ],
+    [
+     0.715,
+     0.515,
+     3,
+     0.052
+    ],
+    [
+     0.715,
+     0.31,
+     4,
+     0.052
+    ],
+    [
+     0.17,
+     0.885,
+     5,
+     0.052
+    ]
+   ],
+   "caption": "<strong>A boss behaviour card.</strong> 1 Name. 2 Attack range. 3 Dodge difficulty. 4 Heat-up symbol. 5 Behaviour icons."
   },
   {
    "file": "assets/diagrams/ast-0099-boss-arcs-tile-diagram-a.png",
@@ -168,7 +208,10 @@
    "section": "sec-17-4",
    "width": "151pt",
    "boss": true,
-   "heading": "Great Grey Wolf Sif"
+   "heading": "Great Grey Wolf Sif",
+   "fade": [
+    "right"
+   ]
   },
   {
    "file": "assets/photography/ast-0138-expansion-miniature-artorias.png",
@@ -535,7 +578,7 @@
     "assets/photography/ast-0161-old-iron-king-game-board-boss-side.png",
     "assets/photography/ast-0162-vordt-game-board-boss-side.png"
    ],
-   "caption": "Mega-boss game boards",
+   "caption": "Mega-boss game boards, mega-boss side",
    "max_row": 150,
    "rows": 3
   },
@@ -611,22 +654,6 @@
     "max_h": 330
    }
   },
-  "22": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-summon-siegward-of-catarina.png",
-    "h": 98
-   },
-   "header": {
-    "file": "assets/art/ast-0130-backcover-explorers-stone-arch.jpg",
-    "pos": "center 40%",
-    "h": 150
-   },
-   "end_art": {
-    "file": "assets/art/ast-0159-last-giant-cover-art-only.jpg",
-    "pos": "center 25%",
-    "max_h": 330
-   }
-  },
   "app-a": {
    "banner": {
     "file": "assets/photography/ast-0138-expansion-miniature-summon-sword-master.png",
@@ -671,14 +698,9 @@
     "h": 96
    },
    "header": {
-    "file": "assets/art/ast-0130-cover-darkroot.jpg",
-    "pos": "center 35%",
+    "file": "assets/art/ast-0130-backcover-explorers-stone-arch.jpg",
+    "pos": "center 42%",
     "h": 150
-   },
-   "end_art": {
-    "file": "assets/art/ast-0130-cover-phantoms.jpg",
-    "pos": "center 40%",
-    "max_h": 330
    }
   },
   "app-d": {
@@ -687,14 +709,9 @@
     "h": 96
    },
    "header": {
-    "file": "assets/art/ast-0130-cover-iron-keep.jpg",
-    "pos": "center 35%",
+    "file": "assets/art/ast-0159-last-giant-cover-art-only.jpg",
+    "pos": "center 24%",
     "h": 150
-   },
-   "end_art": {
-    "file": "assets/art/ast-0130-cover-explorers.jpg",
-    "pos": "center 40%",
-    "max_h": 330
    }
   }
  },
@@ -839,20 +856,20 @@
   "gaping-dragon-concept-sheet-on-white": "",
   "four-kings-concept-king-on-white": "",
   "four-kings-game-board-boss-side": "The Four Kings",
-  "guardian-dragon-game-board-encounter-side": "Guardian Dragon game board",
-  "asylum-demon-game-board-encounter-side": "Asylum Demon game board",
-  "last-giant-game-board-encounter-side": "Last Giant game board",
-  "vordt-game-board-encounter-side": "Vordt of the Boreal Valley game board",
-  "gaping-dragon-game-board-encounter-side": "Gaping Dragon game board",
-  "manus-game-board-encounter-side": "Manus game board",
-  "four-kings-game-board-encounter-side": "Four Kings game board",
+  "guardian-dragon-game-board-encounter-side": "Guardian Dragon game board, Level 4 side",
+  "asylum-demon-game-board-encounter-side": "Asylum Demon game board, Level 4 side",
+  "last-giant-game-board-encounter-side": "Last Giant game board, Level 4 side",
+  "vordt-game-board-encounter-side": "Vordt of the Boreal Valley game board, Level 4 side",
+  "gaping-dragon-game-board-encounter-side": "Gaping Dragon game board, Level 4 side",
+  "manus-game-board-encounter-side": "Manus game board, Level 4 side",
+  "four-kings-game-board-encounter-side": "Four Kings game board, Level 4 side",
   "last-giant-concept-front-and-back": "",
   "asylum-demon-concept-stray-demon-on-white": "",
   "guardian-dragon-concept-sketches-on-grey": "",
   "old-iron-king-cover-art-only": "",
   "manus-art-manus-over-small-figure": "",
   "old-iron-king-game-board-boss-side": "Old Iron King",
-  "old-iron-king-game-board-encounter-side": "Old Iron King game board",
+  "old-iron-king-game-board-encounter-side": "Old Iron King game board, Level 4 side",
   "character-board-2017-knight": "The Knight’s dashboard",
   "character-dashboard-whole-pyromancer": "The Pyromancer’s dashboard",
   "character-dashboard-whole-thief": "The Thief’s dashboard",

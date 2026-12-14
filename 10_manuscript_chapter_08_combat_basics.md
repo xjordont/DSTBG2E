@@ -21,13 +21,13 @@ Each enemy type has a *data card*. It gives what is needed to take that enemy's 
 9. Behaviour icons. The movement icons {{icon:ast-0033-enemy-movement-composite-symbol}} and attack icons {{icon:ast-0037-enemy-attack-composite-symbol}} that determine what the enemy does during its turn.
 10. Set symbol.
 
-When an enemy suffers damage, place wound tokens on the base of its model to the value of the damage not prevented by its block or resist. The enemy dies when the value of its wound tokens equals its scaled health (see §8.3) and is removed from the tile. If the wound tokens run short, spare red damage cubes serve.
+When an enemy suffers damage, place wound tokens on the base of its model to the value of the damage not prevented by its block or resist. The enemy dies when the value of its wound tokens equals or exceeds its scaled health (see §8.3) and is removed from the tile. If the wound tokens run short, spare red damage cubes serve.
 
-The Phalanx of Painted World of Ariamis has no model of its own. Three Phalanx Hollow models on one node stand for it, and it moves, attacks and takes wounds as one enemy.
+The Phalanx of Painted World of Ariamis has no model of its own. Three Phalanx Hollow models on one node stand for it. It moves, attacks, takes wounds and is *pushed* as one enemy, and counts as one model for the *node model limit* (see §5.3).
 
 ## 8.3 Scaling
 
-Enemies grow stronger with the number of characters in the game, and stronger again once the *mini-boss* has fallen. Dead characters are counted.
+Enemies grow stronger with the number of characters in the game, and stronger again once the *mini-boss* has fallen. Dead and *lost* characters are counted.
 
 | Characters | Sparks | Enemy health | Enemy attack damage |
 |---|---|---|---|
@@ -50,9 +50,9 @@ Movements and attacks marked with the *push* icon {{icon:ast-0058-push-affected-
 
 A boss cannot be pushed by a character. A boss is pushed only when another boss model moves onto its node.
 
-Each model hit by a push-attack is pushed to the adjacent node most directly opposite the attacker. If several adjacent nodes are equally opposite, the players choose one. A model pushed towards a corner, towards a node it cannot enter or towards a node that already holds three models stays where it is. If the attacker is on the same node as the model it hits, the players choose any adjacent node.
+Each model hit by a push-attack is pushed to the adjacent node most directly opposite the attacker. Only a node further from the attacker than the model's own counts; if several are equally opposite, the players choose one. A model with no such node, as against a wall or in a corner, stays where it is. So does a model pushed towards a node it cannot enter or towards one that already holds three models. If the attacker is on the same node as the model it hits, the players choose any adjacent node.
 
-An enemy making a push-move first moves each character on its own node to an adjacent node chosen by the players. The enemy then moves one node in the direction its card gives. If it enters a node that contains characters, each of them is pushed to the adjacent node most directly opposite the node the enemy came from; if several nodes are equally opposite, the players choose. A push-move of several nodes repeats all of this for each node.
+An enemy making a push-move first moves each character on its own node to an adjacent node chosen by the players. The enemy then moves one node in the direction its card gives. If it enters a node that contains characters, each of them is pushed as by a push-attack made from the node the enemy came from. A push-move of several nodes repeats all of this for each node.
 
 *Example.* An enemy hits the Knight with a push-attack from the node to the Knight's left. The Knight is pushed to the node on the right. Where no node lies directly to the right and the two nodes diagonally to the right are equally opposite the enemy, the players choose between them.
 
@@ -66,7 +66,7 @@ A *frostbite* {{icon:ast-0064-frostbite}} or *stagger* {{icon:ast-0066-stagger}}
 
 - A model holds at most one *bleed* {{icon:ast-0063-bleed}} token.
 - If a second bleed token would be placed on a model, the model suffers three damage and its bleed token is removed.
-- Bleed damage is not reduced by *block* or *resist*.
+- Bleed damage is not reduced by *block*, by *resist* or by an *ember* (see §7.3).
 - A bleed token is not removed at the end of a turn. It stays until the end of the encounter.
 
 ### Poison

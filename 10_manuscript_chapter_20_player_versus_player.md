@@ -1,13 +1,13 @@
 # 20. Player versus Player
 
-After each boss is defeated (*mini-boss*, *main-boss* and *mega-boss*), a player versus player (PvP) encounter is fought on the boss tile if the party has two or more characters (see §16.5).
+After each boss is defeated (*mini-boss*, *main-boss* and *mega-boss*), a player versus player (PvP) encounter is fought on the boss tile or game board if two or more characters can take part (see §16.5).
 
 ## 20.1 Setup
 
 - Remove all enemy models and *trap* tokens from the boss tile.
-- A character who died in the boss encounter, a *summon* and an *invader* are left out of PvP.
+- A character who is dead or *lost* when the boss falls, a *summon* and an *invader* are left out of PvP.
 - Restore each character taking part as a *rest* at the *bonfire* restores them (see §11.2).
-- Place each character's model on a corner *node* of the boss tile, one character to a corner.
+- Each character's model is placed on a corner *node* of the boss tile, one to a corner. The characters choose their corners in ascending *threat* order. Where a corner node may not be entered, the nearest node that may is used.
 - The *aggro* token is not used.
 
 ## 20.2 The Fight
@@ -17,6 +17,7 @@ After each boss is defeated (*mini-boss*, *main-boss* and *mega-boss*), a player
 - Where a card or a *heroic action* names an enemy, it means another character.
 - The attacker's roll is the attack value. The defender *blocks*, *resists*, *dodges* or parries as against an enemy's attack (see §9).
 - A *push* or a *condition* on the attack applies to each character it hits.
+- A choice this book gives to the players is made by the player whose character attacks or moves.
 - The *dodge difficulty* depends on the *stamina* cost of the attack option used:
 
 | Stamina cost | Dodge difficulty |

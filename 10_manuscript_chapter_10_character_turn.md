@@ -15,7 +15,7 @@
    - *Ember*: discard an ember card from the back-up slot to become *embered* (see §7.3).
    - Cast an *upgrade* *spell* (see §4.2).
 
-At the end of the turn the character's *conditions* take effect (see §8.5).
+At the end of the turn *poison* is resolved, and *frostbite* and *stagger* tokens are removed (see §8.5).
 
 ## 10.2 Character Movement
 
@@ -31,7 +31,7 @@ All weapons do physical damage. An attack option marked with the magical damage 
 
 Many weapons simply deal damage. Some have special abilities given in the text on their cards or by icons: the magical damage icon, the *push* icon {{icon:ast-0058-push-affected-enemies}} (see §8.4), the *condition* icons and the icons below.
 
-*Example.* In a game with two characters, the Warrior shares a *node* with a Hollow Soldier that has 2 health and a block of 1. The Warrior holds the Battle Axe, a one-handed weapon with a range of 0, and nothing in the other weapon slot. The Warrior chooses the attack option that costs no stamina and rolls its two black dice, which show 0 and 2. Wielding the axe *two-handed*, the Warrior rerolls the 0 and gets 2. The attack value is 4. Less the block of 1, the Hollow Soldier takes three wounds, more than its health, and dies.
+*Example.* In a game with two characters, the Warrior shares a *node* with a Hollow Soldier that has 2 health and a block of 1. The Warrior holds the Battle Axe, a one-handed weapon with a range of 0, and nothing in the other weapon slot. The Warrior chooses the attack option that costs no stamina and rolls its two black dice, which show 0 and 2. Wielding the axe *two-handed*, the Warrior rerolls the 0 and gets 2. The attack value is 4. Less the block of 1, the Hollow Soldier takes 3 wounds, more than its health, and dies.
 
 ### Range
 

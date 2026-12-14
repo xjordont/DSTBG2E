@@ -25,7 +25,7 @@ Needs the core set. Only its *encounter cards* are used.
 
 ## 19.3 Ambush Lies Ahead
 
-Needs the core set and the Phantoms expansion. No invader tokens are placed. The *invader* in brackets joins that encounter the first time the party enters it and never again, whether it is *cleared* or *failed*.
+Needs the core set and the Phantoms expansion. No *invader* tokens are placed. The invader in brackets joins that encounter the first time the party enters it and never again, whether it is *cleared* or *failed*.
 
 | Section | Encounters | Boss |
 |---|---|---|
@@ -35,7 +35,7 @@ Needs the core set and the Phantoms expansion. No invader tokens are placed. The
 
 ## 19.4 The Gauntlet
 
-Needs the core set and the Phantoms expansion. No invader tokens are placed. The *invader* in brackets joins that encounter every time the party enters it, until that invader is killed.
+Needs the core set and the Phantoms expansion. No *invader* tokens are placed. The invader in brackets joins that encounter every time the party enters it, until that invader is killed.
 
 | Section | Encounters | Boss |
 |---|---|---|
@@ -166,7 +166,7 @@ Needs the core set, the Darkroot expansion and The Last Giant expansion. The Lev
 
 ## 19.15 Treasures of the Ice Cave
 
-Needs the core set and the Phantoms and Vordt of the Boreal Valley expansions. The Level 1 to 3 encounter decks use the core set alone. No invader tokens are placed. Two encounters each have two *invaders*.
+Needs the core set and the Phantoms and Vordt of the Boreal Valley expansions. The Level 1 to 3 encounter decks use the core set alone. No *invader* tokens are placed. Two encounters each have two invaders.
 
 - Both invaders join the encounter every time the party enters it, until both are killed in one visit.
 - An encounter *cleared* before both are killed is fought again, the Level 4 encounter included, and cannot be skipped.

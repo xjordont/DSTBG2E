@@ -14,11 +14,11 @@ The movement icon {{icon:ast-0033-enemy-movement-composite-symbol}} shows how an
 - The number in the arrow is how many *nodes* the enemy moves in that direction.
 - The small icon at the top right gives the target character: a skull for the character with the *aggro* token, a ring {{icon:ast-0032-target-nearest-character}} for the nearest character.
 
-An enemy told to move towards a character whose node it already shares does not move, unless the movement is a push-move: that one first clears the enemy's own node (see §8.4). An enemy told to move away from a character who is already at the greatest distance does not move. When two nodes would take an enemy equally close to where it is going, the players choose which node it enters. The nearest character is found at the start of a movement, not at each node. If two or more characters are tied for nearest, the target is the one with the aggro token or, if that character is not among them, the one with the highest *threat*.
+An enemy told to move towards a character whose node it already shares does not move, unless the movement is a *push-move*: that one first clears the enemy's own node (see §8.4). An enemy told to move away from a character who is already at the greatest distance does not move. When two nodes would take an enemy equally close to where it is going, the players choose which node it enters. The nearest character is found at the start of a movement, not at each node. If two or more characters are tied for nearest, the target is the one with the aggro token or, if that character is not among them, the one with the highest *threat*.
 
 ### Push-Move
 
-If the movement icon includes the *push* icon {{icon:ast-0058-push-affected-enemies}}, the movement is a *push-move* and pushes characters out of the enemy's way (see §8.4).
+If the movement icon includes the *push* icon {{icon:ast-0058-push-affected-enemies}}, the movement is a push-move and pushes characters out of the enemy's way (see §8.4).
 
 If the push icon includes a number {{icon:ast-0031-push-with-damage-satellite-glyph}}, the push-move is also a physical attack with that number as its attack value. It attacks each character it pushes, whether from the enemy's own node or from a node the enemy enters. A character is attacked once for that push-move, however many nodes the movement covers. The character defends before being pushed, and a successful *dodge* avoids the push.
 
@@ -41,7 +41,7 @@ When a character is hit, place the damage, then resolve the push, then place the
 
 ### Resurrect
 
-The Necromancer of Tomb of Giants shows the resurrect icon, a skeletal hand. At the end of each of its turns, place a Skeleton Soldier on the enemy *spawn node* closest to the Necromancer. If all three Skeleton Soldier models are on the tile, nothing is placed. A Skeleton Soldier placed this way must be killed like any other before the encounter is *cleared*. The Black Hollow Mage's Raise Skeleton icon is explained with its boss (see §17.9).
+The Necromancer of Tomb of Giants shows the Resurrect icon, a skeletal hand. At the end of each of its turns, place a Skeleton Soldier on the enemy *spawn node* closest to the Necromancer. If all three Skeleton Soldier models are on the tile, nothing is placed. A Skeleton Soldier placed this way must be killed like any other before the encounter is *cleared*. The Black Hollow Mage's Raise Skeleton icon is explained with its boss (see §17.9).
 
 ## 9.4 Block and Resist
 
@@ -70,7 +70,7 @@ If the dodge result is less than the dodge difficulty, the attack hits.
 - The character rolls only the *block* or *resist* dice of the armour card and its *upgrades*. The dice of weapons, shields and *spells* are left out.
 - Keep the two highest results and work out the damage as for a block or resist (see §9.4).
 
-*Example.* A Hollow Soldier with a dodge difficulty of 1 attacks the Assassin for 5. The Assassin's armour shows one dodge die and one block die, and the Target Shield shows another dodge die. The Assassin places one stamina cube and rolls a result of 1 on the two dodge dice: the attack does not hit, and the Assassin steps to an adjacent node. On a result of 0 the Assassin rolls the armour's one block die and suffers 5 damage less the result.
+*Example.* In a game with two characters, a Hollow Soldier with a dodge difficulty of 1 attacks the Assassin for 5. The Assassin's armour shows one dodge die and one block die, and the Target Shield shows another dodge die. The Assassin places one stamina cube and rolls a result of 1 on the two dodge dice: the attack does not hit, and the Assassin steps to an adjacent node. On a result of 0 the Assassin rolls the armour's one block die and suffers 5 damage less the result.
 
 ## 9.6 Parry and Riposte
 
@@ -79,7 +79,7 @@ A character may *parry* an attack only when all of these hold.
 - The character has a weapon or shield in the left weapon slot and is not wielding a weapon *two-handed* (see §10.4).
 - The attacker is on the character's *node*.
 - The attacker is not a boss.
-- The attack is not a *push-attack*, a *push-move*, an *area-of-effect* attack or a node attack.
+- The attack is not a *push-attack*, a *push-move* or a node attack.
 
 A parry is paid for and rolled as a *dodge* (see §9.5).
 
@@ -95,4 +95,4 @@ If the result is less than the dodge difficulty, the parry fails.
 - The character suffers the full attack value as damage. No dice are rolled.
 - Place a stagger token on the character's dashboard.
 
-*Example.* A Hollow Soldier with a dodge difficulty of 1 attacks the Warrior for 5 from the Warrior's own node. The Warrior carries the Round Shield in the left weapon slot and the Battle Axe in the right, and wears armour that shows one dodge die. The Warrior places one stamina cube and rolls a dodge result of 1: the attack is parried and the Hollow Soldier is staggered. The Warrior then ripostes with the Battle Axe's attack option that costs no stamina. On a result of 0 the Warrior suffers 5 damage and is staggered.
+*Example.* In a game with two characters, a Hollow Soldier with a dodge difficulty of 1 attacks the Warrior for 5 from the Warrior's own node. The Warrior carries the Round Shield in the left weapon slot and the Battle Axe in the right, and wears armour that shows one dodge die. The Warrior places one stamina cube and rolls a dodge result of 1: the attack is parried and the Hollow Soldier is staggered. The Warrior then ripostes with the Battle Axe's attack option that costs no stamina. On a result of 0 the Warrior suffers 5 damage and is staggered.

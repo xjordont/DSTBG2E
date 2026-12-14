@@ -156,7 +156,7 @@ One model serves both Longfinger Kirk and Kirk, Knight of Thorns.
 | *Legendary treasure* | 10 | 20 |
 | *Boss treasure* | 18 | 48 |
 
-In all, 519 treasure cards. The table does not count the 12x *Invader* treasure cards (Phantoms), the 3x Titanite Scale cards (Iron Keep) or the 14x treasure cards of the Events Expansion II. *Ember* cards are common treasure.
+In all, 519 treasure cards. The table does not count the 12x *Invader* treasure cards (Phantoms), the 3x Titanite Scale cards (Iron Keep) or the 14x Treasure cards of the Events Expansion II. *Ember* cards are common treasure.
 
 ## 2.6 Encounter, Event and Ambush Cards
 
@@ -172,7 +172,7 @@ An *encounter card* shows the level, enemies, terrain and *traps* of one encount
 In all, 133 encounter cards. Of each of Levels 1 to 3, Darkroot and Iron Keep hold six cards each, Explorers five and Executioner's Chariot two. Level 4 cards come only with the mega-bosses.
 
 - Events Expansion II, a community expansion printed at home: 49x *Event cards* in three levels, 8x Trap cards and 14x Treasure cards
-- Encounter decks, print-and-play modules of this book: 27x Encounter cards for ToG and 27x for PWA (9 of each level), each with a key card
+- Encounter decks, print-and-play modules of this book: 27x Encounter cards for ToG and 27x for PWA (9 of each level), each with a key card that names its enemy icons
 - 5x *Ambush cards* (Explorers), each showing Treasure or Mimic
 
 ## 2.7 Dice

@@ -11,8 +11,8 @@ Each boss listed here is set up as its entry says, and again each time its encou
 - **Ornstein and Smough.** Deck: the 5 paired cards. Beside it: each model's 5 *heat-up* cards, as a pile of its own.
 - **Great Grey Wolf Sif.** Deck: as the data card. Beside it: Limping Strike.
 - **Asylum Demon, Stray Demon.** Deck: as the data card. On the board: 4 pillar tokens, one on each pillar *node*.
-- **Black Dragon Kalameet.** Deck: 4 of 10 standard cards, Mark of Calamity and Hellfire Blast. Beside it: Hellfire Barrage; the 8 strafe cards as a strafe deck.
-- **Executioner's Chariot.** Track deck: Death Race 1 to 4 in order, 1 on top, not shuffled. Beside it: 4 of 9 standard cards and 1 of 3 heat-up cards, shuffled together as the heat-up deck. On the board: 2x Black Hollow Mage and 4x Falchion Skeleton.
+- **Black Dragon Kalameet.** Deck: 4 of 10 standard cards, Mark of Calamity and Hellfire Blast. Beside it: Hellfire Barrage; the 8 Strafe cards as a Strafe deck.
+- **Executioner's Chariot.** Track deck: Death Race 1 to 4 in order, 1 on top, not shuffled. Beside it: 4 of 9 standard cards and 1 of 3 heat-up cards, shuffled together as the heat-up deck. On the board: 2 Black Hollow Mages and 4 Falchion Skeletons.
 - **The Four Kings.** Deck: 4 of 8 standard cards. Beside it: the second, third and fourth king cards, as three piles of 4.
 - **Gaping Dragon.** Deck: 3 of 7 standard cards, 1 of 4 heat-up cards and both Stomach Slam cards. Beside it: Crawling Charge, face up; the other 3 heat-up cards.
 - **Guardian Dragon.** Deck: 5 of 9 standard cards. Beside it: both Cage Grasp Inferno cards; the 4 Fiery Breath cards as a Fiery Breath deck.
@@ -79,7 +79,7 @@ Limping Strike is neither a standard card nor a *heat-up* card. When Sif's healt
 
 ### Artorias
 
-Artorias has a heat-up of its own. When its health reaches its heat-up point:
+Artorias has a heat-up of its own. When its health first falls to its heat-up point or below:
 
 1. Gather the behaviour deck and its discard pile.
 2. Remove two of the gathered cards at random and return them to the box.
@@ -90,7 +90,7 @@ Artorias has a heat-up of its own. When its health reaches its heat-up point:
 
 ### Smelter Demon
 
-The Smelter Demon has a *heat-up* of its own. When its health reaches its heat-up point:
+The Smelter Demon has a *heat-up* of its own. When its health first falls to its heat-up point or below:
 
 1. Return the behaviour deck and its discard pile to the box.
 2. Shuffle the heat-up cards and draw five as the new behaviour deck.
@@ -113,23 +113,23 @@ The Black Knight and Gravelord Nito are played from their cards, special abiliti
 
 ### Gravelord Nito
 
-- Nito does not fight alone. Set up its encounter with two Skeleton Soldiers and one Giant Skeleton Soldier on the *mini-boss* *spawn node* of the main-boss tile.
-- Before each character's turn, every enemy model takes a turn in descending *threat*: Nito, then its skeletons (see §7.5).
+- Nito does not fight alone. Set up its encounter with two Skeleton Soldiers and one Giant Skeleton Soldier on the *mini-boss* *spawn node* of the main-boss tile. They are not scaled (see §8.3).
+- Before each character's turn, every enemy model takes a turn in descending *threat* order: Nito, then its skeletons (see §7.5).
 - The Gravelord's Call: when Nito heats up, return each of those three enemies that has been killed to the mini-boss spawn node, at full health.
-- The encounter is won when Nito is defeated, whatever enemies remain.
+- The encounter ends when Nito is defeated, whatever enemies remain.
 
 ## 17.8 Black Dragon Kalameet
 
 Kalameet's model starts on the *mega-boss* *spawn node*, facing the centre of the board.
 
 - Hellfire Barrage is Kalameet's only *heat-up* card.
-- The strafe icon is a magical {{icon:ast-0042-deal-magical-damage}} marked-node attack (see §17.1). It uses the attack value and the *dodge difficulty* of the *behaviour card* that shows the icon.
+- The Strafe icon is a magical {{icon:ast-0042-deal-magical-damage}} marked-node attack (see §17.1). It uses the attack value and the *dodge difficulty* of the *behaviour card* that shows the icon.
 
-When a strafe icon is resolved:
+When a Strafe icon is resolved:
 
 1. Remove Kalameet's model from the board. Every other model stays on its *node*.
-2. Reveal the top strafe card and attack every character on a node it marks.
-3. Place Kalameet's model on the landing node shown on the strafe card, facing as it faced before it was removed. Characters on that node are *pushed* off it.
+2. Reveal the top Strafe card and attack every character on a node it marks.
+3. Place Kalameet's model on the landing node shown on the Strafe card, facing as it faced before it was removed. Characters on that node are *pushed* off it.
 
 A character on the landing node is attacked only if the card also marks that node.
 
@@ -139,11 +139,11 @@ The Chariot is a *mega-boss* fought in two parts, before and after its *heat-up*
 
 - Its two models, the skeletal horse and the chariot, share one *node*, move together and count as one boss model. They share one double-sided *data card* and one health dial.
 - The centre of the Chariot's board is a wall. Nodes on opposite sides of it are not adjacent, *range* is counted around it, and no model may move, *dodge* or be *pushed* into it.
-- At setup the data card lies front side up and both models stand on the mega-boss *spawn node*. The Black Hollow Mages and the Falchion Skeletons stand on the enemy spawn nodes {{icon:ast-0006-primary-spawn-node}} shown on the mega-boss setup card. They are enemies and act from their own data cards (see §8.2). The health dial is not used until the heat-up.
+- At setup the data card lies front side up and both models stand on the mega-boss *spawn node*. The Black Hollow Mages and the Falchion Skeletons stand on the enemy spawn nodes {{icon:ast-0006-primary-spawn-node}} shown on the mega-boss setup card. They are enemies, act from their own data cards (see §8.2) and are not scaled (see §8.3). The health dial is not used until the heat-up.
 
 **Before the heat-up.** The front of the data card shows no starting health {{icon:ast-0029-starting-health}}, no *block* and no *resist*. The Chariot cannot be attacked or damaged, and nothing a character does affects it.
 
-Before each character's turn, every enemy model on the board takes a turn, in descending *threat* (see §7.5): the Chariot, each Black Hollow Mage and each Falchion Skeleton.
+Before each character's turn, every enemy model on the board takes a turn, in descending *threat* order (see §7.5): the Chariot, each Black Hollow Mage and each Falchion Skeleton.
 
 On its turn the Chariot resolves the top card of the track deck. The track deck is never shuffled: the four cards are resolved in order, and card 1 follows card 4.
 
@@ -179,7 +179,7 @@ Priscilla begins its encounter invisible, and becomes invisible again each time 
 
 ### The Four Kings
 
-The Four Kings are one *mega-boss* with four models, the kings numbered one to four, who enter the encounter one at a time. Each king has a health dial of its own, and the identifier token on a model's base shows which dial that is. The data card shows no *heat-up* point: the Four Kings never heat up.
+The Four Kings are one *mega-boss* with four models, the kings numbered one to four, which enter the encounter one at a time. Each king has a health dial of its own, and the identifier token on a model's base shows which dial that is. The data card shows no *heat-up* point: the Four Kings never heat up.
 
 - King one starts on the mega-boss *spawn node*. The other three models wait beside the board.
 - Each boss turn draws one behaviour card, and every king in play resolves the whole card, in numerical order.
@@ -193,14 +193,14 @@ The Four Kings are one *mega-boss* with four models, the kings numbered one to f
 3. Add two cards, taken at random and unseen, from the pile of the king just placed.
 4. Shuffle these cards to form the new behaviour deck.
 
-The boss turn then goes on with the new deck. A summons does not wait for the earlier kings to fall.
+The boss turn then goes on with the new deck. A Royal Summons does not wait for the earlier kings to fall.
 
-If no king is in play at the start of a boss turn and no summons is due, draw the top card of the behaviour deck and discard it without effect. Each living character removes one damage cube, and the boss turn ends.
+If no king is in play at the start of a boss turn and no Royal Summons is due, draw the top card of the behaviour deck and discard it without effect. Each living character removes one damage cube, and the boss turn ends.
 
 ### Gaping Dragon
 
 - When the Gaping Dragon heats up, one of the three heat-up cards set out beside it joins the deck in the usual way (see §15.5).
-- Crawling Charge is never part of the behaviour deck. When the crawl icon is resolved, the Gaping Dragon at once resolves every icon on Crawling Charge, from left to right, with the *range* and the *dodge difficulty* printed on that card. Its turn then ends: no further icon of the drawn behaviour card is resolved. The drawn card, and not Crawling Charge, still shows the *weak arcs*.
+- Crawling Charge is never part of the behaviour deck. When the Crawl icon is resolved, the Gaping Dragon at once resolves every icon on Crawling Charge, from left to right, with the *range* and the *dodge difficulty* printed on that card. Its turn then ends: no further icon of the drawn behaviour card is resolved. The drawn card, and not Crawling Charge, still shows the *weak arcs*.
 
 ### Guardian Dragon
 
@@ -220,7 +220,7 @@ The Guardian Dragon stays on the cage node until one of its behaviour cards move
 
 ### The Last Giant
 
-The Last Giant has a heat-up of its own. When its health reaches its heat-up point:
+The Last Giant has a heat-up of its own. When its health first falls to its heat-up point or below:
 
 1. Gather the behaviour deck and its discard pile.
 2. Remove the three Arm cards and return them to the box.
@@ -231,7 +231,7 @@ The Last Giant has a heat-up of its own. When its health reaches its heat-up poi
 
 - **Overextended.** At the end of each of Manus's turns, each character may spend one *stamina* to move to an adjacent node. This movement counts as a *run*.
 - An attack with the *shaft* icon does not target a character on Manus's own node (see §10.3), whichever *arc* that character stands in.
-- Manus has a heat-up of its own. When its health reaches its heat-up point, take two of its heat-up cards at random, without looking at them. Place one face down on top of the behaviour deck and the other beneath the discard pile. Do not shuffle. The first is the next card Manus draws; the second is the first card drawn after the discard pile is next turned over.
+- Manus has a heat-up of its own. When its health first falls to its heat-up point or below, take two of its heat-up cards at random, without looking at them. Place one face down on top of the behaviour deck and the other beneath the discard pile. Do not shuffle. The first is the next card Manus draws; the second is the first card drawn after the discard pile is next turned over.
 
 ### Old Iron King
 

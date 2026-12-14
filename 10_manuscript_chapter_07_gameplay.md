@@ -16,7 +16,7 @@
   - If the character held the *aggro* token, it passes to the living character with the highest *threat*.
 - If the encounter is *cleared*, the characters who died in it return *hollow* (see §7.5).
   - Hollow cubes are removed by a *rest* at the bonfire or by an ember.
-- A hollow character who dies is *lost*: out of play until the party next rests at the bonfire. A lost character still gains the souls of every reward and suffers no damage when an encounter is skipped.
+- A hollow character who dies is *lost*: out of play until the party next rests at the bonfire. A lost character still gains the souls of every reward and suffers no damage when an encounter is skipped. If every character is lost, the party must rest at once, and loses the game if no *spark* remains.
 
 ## 7.3 Embering
 
@@ -58,7 +58,7 @@
 
 An encounter is fought in rounds.
 
-1. Each enemy model takes a turn, one by one, in descending threat.
+1. Each enemy model takes a turn, one by one, in descending threat order.
    - If several enemies share a threat value, the one closest to a character takes its turn first.
    - If those enemies are equally close, the one with the most wounds takes its turn first.
    - If they are still tied, the players decide.
@@ -73,11 +73,11 @@ A boss, a *summon* and an *invader* take their turns between the characters' tur
 
 - An encounter is cleared when every enemy model has been killed.
 - An encounter is failed when two characters have died in it, or when its last character dies. If the last enemy dies at the same moment, the encounter is cleared instead.
-- An encounter is on its first clear while the two treasure cards dealt to its tile still lie there. They stay on the tile until the party takes them.
+- An encounter is on its first clear while the treasure cards dealt to its tile still lie there. They stay on the tile until the party takes them.
 - When an encounter is cleared, resolve it as follows.
   1. Each character takes back their dropped souls (see §7.6).
   2. Each character gains the soul reward for the encounter's level, those who died in the encounter included.
-  3. On a first clear, the party takes the tile's two treasure cards. A reset encounter fought again gives no treasure.
+  3. On a first clear, the party takes the tile's treasure cards. A reset encounter fought again gives no treasure.
   4. The party takes the treasure card under each chest it opens (see §5.5).
   5. Mark the encounter card with a black cube.
   6. The characters recover.
@@ -140,5 +140,5 @@ The Events Expansion II (see §2.6) is in play if the players have it. Its cards
 
 - The party decides which character takes each treasure card it gains. If it cannot agree, the character holding the *aggro* token decides. This holds for every shared reward in the book.
 - A treasure card goes into the *inventory* of the character who takes it.
-- With the Explorers expansion, a *chest* may hide a *mimic*. The party decides whether to open the chest before it recovers or collects any reward (see §13).
+- With the Explorers expansion, a *chest* may hide a *mimic*. Before it recovers or collects any reward, the party decides whether to open the chest (see §13).
 - With the Iron Keep expansion, a *crystal lizard* killed during the encounter gives *Titanite* (see §14).

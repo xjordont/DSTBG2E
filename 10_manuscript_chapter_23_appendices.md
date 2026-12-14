@@ -75,7 +75,7 @@ The cards below are added to the game, or are played with the text given here in
 
 ## Additional Treasure
 
-Only the cards below are added from Tomb of Giants and Painted World of Ariamis (see §6.2).
+Only the cards below are added from Tomb of Giants and Painted World of Ariamis (see §6.2), with any reprint that Revised Treasure gives to a party without the original.
 
 | Added | Cards |
 |---|---|
@@ -103,7 +103,7 @@ Each card below is played with the rules text given here in place of the text pr
 
 ## Enemy Data Cards
 
-The 12 enemies of Tomb of Giants and Painted World of Ariamis are played from their printed *data cards*, with the party-size scaling of every enemy (see §8.3). They appear only on the print-and-play *encounter cards* of their sets (see §6.5) and in Gravelord Nito's encounter (see §17.7).
+The 12 enemies of Tomb of Giants and Painted World of Ariamis are played from their printed *data cards*, with the party-size scaling of every enemy (see §8.3). They appear only on the print-and-play *encounter cards* of their sets (see §6.5) and in Gravelord Nito's encounter, where they are not scaled (see §17.7).
 
 | Enemy | Set | Models | Threat | Health | Block | Resist |
 |---|---|---|---|---|---|---|
@@ -121,7 +121,7 @@ The 12 enemies of Tomb of Giants and Painted World of Ariamis are played from th
 | Snow Rat | Painted World of Ariamis | 2 | 1 | 1 | 0 | 1 |
 
 - The Skeleton Soldier's attack has a *range* of 0, not the 1 first printed.
-- The leap and resurrect icons are explained with the enemy turn (see §9.2, §9.3).
+- The leap and Resurrect icons are explained with the enemy turn (see §9.2, §9.3).
 
 ## Boss Data and Behaviour Cards
 
@@ -129,9 +129,9 @@ The data cards of the four bosses of the same sets print no encounter levels; us
 
 | Boss | Type | Set | Health | Heat-up point | Block | Resist | Deck size | Encounter levels |
 |---|---|---|---|---|---|---|---|---|
-| Black Knight | *Mini-boss* | Tomb of Giants | 20 | 10 | 3 | 2 | 4 | 1, 1, 2, 2 |
+| Black Knight | Mini-boss | Tomb of Giants | 20 | 10 | 3 | 2 | 4 | 1, 1, 2, 2 |
 | Heavy Knight | Mini-boss | Painted World of Ariamis | 25 | 15 | 2 | 2 | 4 | 1, 1, 2, 2 |
-| Gravelord Nito | *Main-boss* | Tomb of Giants | 30 | 15 | 2 | 2 | 5 | 2, 2, 3, 3 |
+| Gravelord Nito | Main-boss | Tomb of Giants | 30 | 15 | 2 | 2 | 5 | 2, 2, 3, 3 |
 | Crossbreed Priscilla | Main-boss | Painted World of Ariamis | 40 | 25 | 2 | 1 | 5 | 2, 2, 3, 3 |
 
 Their special rules are with the bosses (see §17.7, §17.10).
@@ -163,22 +163,22 @@ This appendix is for players who know the rulebook printed with the 2017 core se
 
 ## Death and Defeat
 
-- One death no longer ends an encounter. It is *failed* when two characters have died, or the last one (see §7.5).
+- One death no longer ends an encounter. It is *failed* when two characters have died, or the last one has (see §7.5).
 - A character who died in a *cleared* encounter returns *hollow* (see §7.2).
 - Damage is not healed when an encounter is cleared (see §7.5).
-- An *ember* removes damage and hollowing and softens heavy blows (see §7.3).
+- An *ember* removes damage and *hollow* cubes and softens heavy blows (see §7.3).
 
 ## Souls and Treasure
 
 - Each character holds their own *souls*, and the reward rises with the encounter's level (see §7.6).
-- Treasure is no longer drawn unseen for a soul. Two cards lie on every tile, and the *shop* sells the rest face up (see §7.5, §11.4).
-- Stats are raised only during a *rest* (see §11.3).
+- Treasure is no longer drawn unseen for a soul. Two cards lie on every encounter tile, and the *shop* sells a small stock face up (see §6.3, §7.5, §11.4).
+- Stats are raised only during a *rest* at the bonfire (see §11.3).
 - Many weapons ask for lower stats (see Appendix A).
 
 ## The Bonfire
 
 - The party starts with *sparks* equal to five less the number of characters and gains one for each boss (see §7.4).
-- A cleared encounter may be skipped at the cost of one damage to each character. Fought again, it pays fewer souls and no treasure (see §7.5).
+- A cleared encounter may be skipped at the cost of one damage to each character. Fought again, it pays fewer souls and no treasure (see §7.5, §7.6).
 - Once the party has reached a boss, the *fog gate* leads straight back to it (see §15.1).
 - After each boss, a party of two or more fights a player versus player encounter (see §20).
 
@@ -198,13 +198,13 @@ In a boss encounter the boss takes a turn before each character's turn (see §16
 1. Recover one *stamina*.
 2. *Minor actions*, any of them: *walk* one node, once; *run* one node for each stamina; equip; *heroic action*.
 3. One *major action*: attack with one option from each weapon slot; *rest* (remove all stamina, no run this turn); *drink estus* (remove all damage); *ember*; cast an *upgrade* *spell*.
-4. *Conditions* take effect.
+4. *Poison* is resolved; *frostbite* and *stagger* tokens are removed.
 
 ## Defending (see §9.4 to §9.6)
 
 | Defence | Cost | Success | Failure |
 |---|---|---|---|
-| *Block* or *resist* | none | attack value less the two highest dice | - |
+| *Block* or *resist* | none | attack value less the two highest dice and any modifier | - |
 | *Dodge* | 1 stamina, or 3 with an extra die | no hit; move one node | armour's dice only |
 | *Parry* | as a dodge | no hit; attacker *staggered*; *riposte* | full damage; staggered |
 
@@ -217,21 +217,21 @@ In a boss encounter the boss takes a turn before each character's turn (see §16
 | 3 | 2 | +2 | +1 |
 | 4 | 1 | +2 | +1 |
 
-Once the *mini-boss* has fallen, both additions are doubled. Bosses and the enemies set up with them are never scaled.
+Once the *mini-boss* has fallen, both additions are doubled; in a campaign the *bonfire ascetic* doubles them instead. Bosses, the enemies set up with them, *mimics*, *invaders*, *summons* and *crystal lizards* are never scaled.
 
-## Death (see §7.2, §7.5)
+## Death (see §7.1, §7.2, §7.5)
 
 - The first death: the character returns *hollow* if the encounter is *cleared*.
-- A hollow character who dies is *lost* until the next rest.
-- Two deaths, or the death of the last character: the encounter is *failed*. Drop all *souls*, spend a *spark* and rest. With no spark left, the game is lost.
+- A hollow character who dies is *lost* until the next rest at the bonfire.
+- Two deaths, or the death of the last character: the encounter is *failed*. Drop all *souls*, spend a *spark* and rest at the bonfire. With no spark left, the players lose the game.
 
-## Rewards and Prices (see §7.6, §11)
+## Rewards and Prices (see §7.5, §7.6, §11)
 
 | | Level 1 | Level 2 | Level 3 | Boss |
 |---|---|---|---|---|
 | Souls, first clear | 3 | 4 | 5 | 6 |
 | Souls, fought again | 1 | 2 | 3 | - |
 
-- First clear: two treasure cards. Skipping a cleared encounter: one damage to each character.
-- Stat tiers: 2, 4, 8 and 12 souls, during a rest only.
-- *Shop*: *tier one* 2 souls, *tier two* 4 souls; any card sells for 1.
+- First clear: the tile's two treasure cards. Skipping a cleared encounter: one damage to each character.
+- Stat tiers: 2, 4, 8 and 12 souls, during a rest at the bonfire only.
+- *Shop*: *tier one* 2 souls, *tier two* 4 souls; any card but *starting equipment* sells for 1.

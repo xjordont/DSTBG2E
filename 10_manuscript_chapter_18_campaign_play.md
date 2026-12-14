@@ -15,9 +15,9 @@ Set up as in the standard game (see §6), with these changes.
 
 A Level 4 encounter is fought on the Level 4 side of a *mega-boss* game board, which takes the place of an encounter tile (see §6.7). The board and the Level 4 encounter cards are those of the section's mega-boss. Where the section has no mega-boss, they are those of a mega-boss expansion the campaign needs. The board is dealt treasure cards as any other tile, and no boss treasure card. Two Level 4 encounters in one section are fought on the same board, one after the other. The mega-boss is fought on the other side of the board once the section's last Level 4 encounter is *cleared*.
 
-A section ends when its last boss is defeated. A section that lists no boss ends when its last encounter is first cleared. The party then restocks the *shop* (see §18.6), sets up the next section as it set up the first and *rests* without spending a *spark*. A boss that is not the last of its section is followed by no setup: the party plays on.
+A section ends when its last boss is defeated. A section that lists no boss ends when its last encounter is first cleared. The party then *rests* without spending a *spark*, restocks the *shop* (see §18.6) and lays out the next section by steps 3 and 4 above, in that order. The used encounter cards are first shuffled back into their decks. The setups of §6.6 and §6.7 are not used. A boss that is not the last of its section is followed by no rest and no setup: the characters recover as after a *cleared* encounter (see §7.5) and the party plays on.
 
-The characters keep their stats, treasure cards and *souls* from one section to the next. The players win the campaign when its last section ends.
+The characters keep their stats, treasure cards and *souls* from one section to the next, and the spark dial stays as it stands. The players win the campaign when its last section ends.
 
 With the Phantoms expansion, *embered* characters provoke one *invader* in each section, in place of once before and once after the mini-boss (see §12.2). The token drawn is standard until the *bonfire ascetic* is burnt and advanced afterwards (see §18.7).
 
@@ -88,7 +88,7 @@ In a campaign, defeating a boss does not open *tier two* treasure. The party ope
 - It costs 16 *souls* in all, paid by the characters in any combination.
 - The tier two *shop* is stocked at once. The *tier one* shop is not restocked; both are next restocked when the *section* ends.
 - From then on, treasure cards dealt to tiles and placed under *chests* come from the tier two deck.
-- From then on, the additions for party size are doubled (see §8.3), and the enemies of a lone character have +1 attack damage. Bosses and *invaders* are not affected.
+- From then on, the additions for party size are doubled, and the enemies of a lone character have +1 attack damage. Enemies that are never scaled are not affected (see §8.3).
 
 ## 18.8 Transposition
 

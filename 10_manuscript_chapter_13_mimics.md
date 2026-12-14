@@ -23,7 +23,7 @@ A mimic follows the rules for a mini-boss (see §15, §16), except that it has n
 If the party kills the mimic:
 
 - The party takes two treasure cards in place of one: the card under the chest and the top card of the treasure deck of the current tier.
-- The encounter is cleared and the characters recover. Killing a mimic is not the defeat of a boss, and nothing that follows a boss's defeat applies (see §16.5).
+- The chest returns to its node, open side up. The encounter is cleared and the characters recover. Killing a mimic is not the defeat of a boss, and nothing that follows a boss's defeat applies (see §16.5).
 - The encounter may be fought again like any other, and the mimic does not return.
 
 If the encounter is *failed* against the mimic, the mimic's model is removed, the chest is put back on its node closed side up, and the ambush card stays face up.

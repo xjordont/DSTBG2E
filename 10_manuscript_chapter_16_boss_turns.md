@@ -38,12 +38,12 @@ A *behaviour card* may name as its target the character holding the *aggro* toke
 
 ## 16.5 Boss Death
 
-When the boss's health dial is reduced to zero, the boss is defeated and the encounter ends. Carry out these steps in order.
+When the boss's health dial is reduced to zero, the boss is defeated and the encounter ends. It is not resolved as a *cleared* encounter (see §7.5). Carry out these steps in order.
 
 1. Each character gains six *souls*.
-2. If there are two or more characters, fight the player versus player (PvP) encounter (see §20).
+2. If two or more characters can take part, fight the player versus player (PvP) encounter (see §20).
 3. If this was the final boss, the players win the game (see §7.1).
 4. Add one *spark* to the spark dial.
-5. Give each character an *ember* token: every character is now *embered*.
+5. Place each character's *ember* token on the dashboard: every character is now *embered*.
 6. The party returns to the *bonfire* and *rests* without spending a spark.
 7. Set up the next stage: after the *mini-boss* (see §6.6) or after the *main-boss* (see §6.7).

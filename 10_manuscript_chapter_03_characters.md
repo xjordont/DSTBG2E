@@ -6,17 +6,17 @@ Each character is represented by a model, with their information tracked on a da
 
 The dashboard shows everything specific to the character's class:
 
-1. Name
-2. Illustration
-3. *Heroic action*
-4. Equipment slots
-5. *Endurance bar*
-6. Stat progression track
-7. *Threat* {{icon:ast-0059-taunt}}, printed as the taunt level
-8. Heroic action token slot
-9. *Luck* token slot
-10. *Estus flask* token slot
-11. *Ember* token slot
+1. Name.
+2. Illustration.
+3. *Heroic action*.
+4. Equipment slots.
+5. *Endurance bar*.
+6. Stat progression track.
+7. *Threat* {{icon:ast-0059-taunt}}, printed as the taunt level.
+8. Heroic action token slot.
+9. *Luck* token slot.
+10. *Estus flask* token slot.
+11. *Ember* token slot.
 
 ## 3.2 Equipment Slots
 
@@ -49,7 +49,7 @@ The *endurance bar* tracks a character's *stamina* and damage. It has ten spaces
 - When a character recovers stamina, they remove that number of stamina cubes, starting with the one furthest to the right.
 - When a character is healed, they remove that number of damage cubes, starting with the one furthest to the left.
 
-A *hollow* character has two hollow cubes on the two rightmost spaces of the bar (see §7.2). The hollow cubes are white cubes, or any marker that is neither red nor black; the print-and-play play aid kept with this book has markers to cut out, and a card that shows the party's line of the scaling table (see §8.3). They leave a hollow character eight spaces for stamina and damage.
+A *hollow* character has two hollow cubes on the two rightmost spaces of the bar (see §7.2). The hollow cubes are white cubes, or any marker that is neither red nor black; the print-and-play play aid kept with this book has markers to cut out, and a two-sided card with the party's line of the scaling table, before and after the *mini-boss* falls (see §8.3). The hollow cubes leave a hollow character eight spaces for stamina and damage.
 
 If a character must place a stamina cube and there is no free space, the cube is not placed and the character is *staggered* {{icon:ast-0066-stagger}} instead (see §8.5). A character may never choose to spend more stamina than the bar has room for.
 
@@ -67,7 +67,7 @@ A character may flip their heroic action token to the used side to resolve the h
 
 ### Luck
 
-A character may flip their luck token to the used side to reroll any or all dice of one attack or defence roll. The dice to be rerolled are chosen at once and rolled together. The new results stand.
+A character may flip their luck token to the used side to reroll any or all dice of one attack or defence roll. The dice to be rerolled are all chosen first and then rolled together. The new results stand.
 
 ### Estus Flask
 

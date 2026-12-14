@@ -73,6 +73,8 @@ def figures():
             im = im.crop((int(w * l), int(h * t), int(w * r), int(h * b)))
         if max(im.size) > 1600:
             s = 1600 / max(im.size); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+        if f.get('upscale'):    # a small scan is enlarged first, so that the call-out badges drawn on it are sharp
+            k = f['upscale']; im = im.resize((im.width * k, im.height * k), Image.LANCZOS)
         im = withhold(im, f.get('masks', []), f.get('badges', []))
         for side in f.get('fade', []):
             im = fade_edge(im, side)

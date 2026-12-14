@@ -8,19 +8,19 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Arc.** One of the four quarters of a boss's base, front, left, right or back, and of the tile around it (see §15.6).
 
-**Area-of-effect.** An icon on an attack option that makes the attack target every enemy on one node within range (see §10.3).
+**Area-of-effect.** An icon that makes an attack target every model on one node: every enemy for a character's attack, every character for an enemy's node attack (see §9.3, §10.3).
 
 **Back-up slot.** The dashboard slot for treasure cards that are kept at hand during an encounter but are not equipped (see §3.2).
 
-**Barrel.** A terrain piece that no model walks or runs onto, and that is destroyed by a dodge or a push (see §5.5).
+**Barrel.** A terrain piece that no model moves onto except by a dodge or a push, which destroys it (see §5.5).
 
 **Basic node.** The most common type of node, a plain one that is neither a spawn node nor a terrain node (see §5.1).
 
 **Behaviour card.** A card from a boss's, mimic's, invader's or summon's deck, whose icons say what that model does on one turn (see §15.5).
 
-**Bleed.** A condition whose token lies on a model until a second bleed token is due there; the model then suffers damage and the token is removed (see §8.5).
+**Bleed.** A condition whose token lies on a model until the encounter ends or a second bleed token is due there; the model then suffers damage and the token is removed (see §8.5).
 
-**Block.** The defence against physical attacks: dice on a character's equipped cards, or a value on a data card (see §9.4).
+**Block.** The defence against physical attacks: dice on a character's equipped cards, or a value or dice on a data card (see §9.4).
 
 **Bonfire.** The safe tile where the party starts the game and rests, and where the Firekeeper and Blacksmith Andre wait (see §11.1).
 
@@ -38,7 +38,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Common treasure.** A treasure card with no mark of another type, sorted into tier one or tier two by its stat requirements (see §6.2).
 
-**Condition.** A lasting effect of an attack, shown by a token on a character's dashboard or an enemy's base (see §8.5).
+**Condition.** A lasting effect, most often of an attack, shown by a token on a character's dashboard or an enemy's base (see §8.5).
 
 **Corrosion.** A condition of the Gaping Dragon expansion that weakens a character's block rolls until that character next takes damage (see §8.5).
 
@@ -54,7 +54,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Ember.** A card, bought only in the tier one shop, discarded to become embered; also the token marking an embered character (see §4.4).
 
-**Embered.** Said of a character who holds an ember token, gained by an ember card or by a boss's defeat (see §7.3).
+**Embered.** Said of a character whose ember token lies on the dashboard, placed by an ember card or by a boss's defeat (see §7.3).
 
 **Encounter card.** A card that shows the level, enemies, terrain and traps of one encounter, dealt face down to an encounter tile (see §6.5).
 
@@ -68,11 +68,11 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Event card.** A card of the Events Expansion II, dealt beside an encounter card and revealed when the party enters its tile (see §7.5).
 
-**Failed.** Said of an encounter that the party has lost because two characters have died in it, or its last character (see §7.5).
+**Failed.** Said of an encounter that the party has lost because two characters have died in it, or its last character has (see §7.5).
 
-**Fog gate.** The token at a boss tile's doorway, which becomes a shortcut from the bonfire once the party has passed it (see §15.1).
+**Fog gate.** The token at a boss tile's doorway, which in the standard game becomes a shortcut from the bonfire once the party has passed it (see §15.1).
 
-**Frostbite.** A condition that stops a character recovering stamina and slows an enemy's movement, until the end of the model's turn (see §8.5).
+**Frostbite.** A condition that stops a character recovering stamina and slows an enemy's movement, until the end of the model's turn, or of its next turn if the token was placed during its own (see §8.5).
 
 **Gravestone.** A terrain piece no model may enter, which lets the party inspect a face-down card once its encounter is cleared (see §5.5).
 
@@ -80,7 +80,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Heroic action.** The ability printed on a character's dashboard, used by flipping the heroic action token to its used side (see §3.5).
 
-**Hollow.** Said of a character who has died and returned weaker, with two hollow cubes filling spaces of the endurance bar (see §7.2).
+**Hollow.** Said of a character who has died and returned weaker, with two hollow cubes filling spaces of the endurance bar (see §3.4, §7.2).
 
 **Invader.** A hostile phantom of the Phantoms expansion that joins one encounter and takes a turn after each character's turn (see §12.2).
 
@@ -102,7 +102,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Mimic.** An Explorers enemy that may hide in a chest and is fought as a mini-boss when the chest is opened (see §13).
 
-**Mini-boss.** The first boss the party faces, fought on the single mini-boss tile at the end of the first road (see §15.3).
+**Mini-boss.** The first boss the party faces, fought at the end of the first road, on the single mini-boss tile unless its own rules name a board (see §15.3).
 
 **Minor action.** An action of a character's turn that may be taken beside the major action: walk, run, equip or heroic action (see §10.1).
 
@@ -128,7 +128,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Reset.** To ready a cleared or failed encounter to be fought again, as every rest does; also said of that encounter (see §11.5).
 
-**Resist.** The defence against magical attacks: dice on a character's equipped cards, or a value on a data card (see §9.4).
+**Resist.** The defence against magical attacks: dice on a character's equipped cards, or a value or dice on a data card (see §9.4).
 
 **Rest.** The party's recovery at the bonfire, which costs a spark; also the major action that removes a character's stamina cubes (see §11.2, §10.1).
 
@@ -152,7 +152,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Spell.** An equipment or upgrade card with a scroll in its art: a pyromancy, a sorcery or a miracle (see §4.3).
 
-**Stagger.** A condition that weakens a model's attack, block, resist and dodge until the end of the model's turn (see §8.5).
+**Stagger.** A condition that weakens a model's attack, block, resist and dodge until the end of the model's turn, or of its next turn if the token was placed during its own (see §8.5).
 
 **Stamina.** The effort a character spends to run, dodge and attack, marked by black cubes on the endurance bar (see §3.4).
 

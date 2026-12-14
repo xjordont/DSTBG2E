@@ -10,7 +10,7 @@ The token stays on the bonfire tile until the boss is defeated.
 
 ## 15.2 Overview
 
-A boss is a single large model with far more health and attack power than other enemies and a special ability of its own; it follows the rules for enemies except as chapters 15 to 17 state. There are three types of boss: *mini-boss*, *main-boss* and *mega-boss*.
+A boss is a large model, or for a few bosses several (see §17), with far more health and attack power than other enemies and a special ability of its own; it follows the rules for enemies except as chapters 15 to 17 state. There are three types of boss: *mini-boss*, *main-boss* and *mega-boss*.
 
 A boss's behaviour deck is built when the boss is set up on its tile, and built afresh each time its encounter is *failed* (see §15.5). It lies face down beside the tile. Some bosses are set up differently (see §17.1).
 
@@ -26,16 +26,16 @@ A boss is placed on the *spawn node* of its own type. During a main-boss encount
 
 A boss *data card* holds much the same information as an enemy data card, but it shows no behaviours. A boss's behaviour varies, and is decided by its own deck of *behaviour cards* (see §15.5).
 
-1. Name
-2. *Threat* {{icon:ast-0026-threat-level}}
-3. Starting health {{icon:ast-0029-starting-health}}
-4. Boss type icon (mini, main or mega)
-5. Behaviour deck size {{icon:ast-0027-behaviour-deck-size}}
-6. *Block* {{icon:ast-0028-block-resist-shield}}
-7. *Resist*
-8. *Heat-up* point {{icon:ast-0030-heat-up-point}}
-9. Special ability
-10. Set symbol
+1. Name.
+2. *Threat* {{icon:ast-0026-threat-level}}.
+3. Starting health {{icon:ast-0029-starting-health}}.
+4. Boss type icon (mini, main or mega).
+5. Behaviour deck size {{icon:ast-0027-behaviour-deck-size}}.
+6. *Block* {{icon:ast-0028-block-resist-shield}}.
+7. *Resist*.
+8. *Heat-up* point {{icon:ast-0030-heat-up-point}}.
+9. Special ability.
+10. Set symbol.
 
 - Threat, block and resist work as they do on an enemy data card (see §8.2).
 - A boss's health is tracked on its health dial in place of wound tokens.
@@ -48,11 +48,11 @@ A boss is never scaled (see §8.3).
 
 Every boss *behaviour card* is laid out in the same way.
 
-1. Name
-2. Attack *range* {{icon:ast-0060-attack-range}}
-3. *Dodge difficulty* {{icon:ast-0062-dodge}}
-4. *Heat-up* symbol
-5. Behaviour icons, for movement {{icon:ast-0033-enemy-movement-composite-symbol}} and for attacks {{icon:ast-0037-enemy-attack-composite-symbol}}
+1. Name.
+2. Attack *range* {{icon:ast-0060-attack-range}}.
+3. *Dodge difficulty* {{icon:ast-0062-dodge}}.
+4. *Heat-up* symbol.
+5. Behaviour icons, for movement {{icon:ast-0033-enemy-movement-composite-symbol}} and for attacks {{icon:ast-0037-enemy-attack-composite-symbol}}.
 
 A boss's behaviour is dictated entirely by the behaviour card revealed from the top of its behaviour deck on its turn. The behaviour icons are like those on an enemy *data card*, but they include a few new icons, take account of the way the boss faces and are generally more powerful. Each behaviour card sets the boss's attack range and dodge difficulty until the next card is drawn.
 

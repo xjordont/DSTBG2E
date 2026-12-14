@@ -7,6 +7,8 @@
 @font-face { font-family: "Cinzel"; font-weight: 400; src: url("../assets/fonts/static/Cinzel-Regular.ttf"); }
 @font-face { font-family: "Cinzel"; font-weight: 600; src: url("../assets/fonts/static/Cinzel-SemiBold.ttf"); }
 @font-face { font-family: "Cinzel"; font-weight: 700; src: url("../assets/fonts/static/Cinzel-Bold.ttf"); }
+/* The ten figures of the text face, cut to the display face's height (tools/make_fonts.py): Cinzel's own 1 reads as a Roman I. */
+@font-face { font-family: "Caslon Figures"; src: url("../assets/fonts/static/CaslonFigures.ttf"); }
 @font-face { font-family: "Libre Caslon Text"; font-weight: 400; font-style: normal; src: url("../assets/fonts/static/LibreCaslonText-Regular.ttf"); }
 @font-face { font-family: "Libre Caslon Text"; font-weight: 700; font-style: normal; src: url("../assets/fonts/static/LibreCaslonText-Bold.ttf"); }
 @font-face { font-family: "Libre Caslon Text"; font-weight: 400; font-style: italic; src: url("../assets/fonts/static/LibreCaslonText-Italic.ttf"); }
@@ -16,9 +18,9 @@
 @page {
   size: letter;
   margin: 52pt 46pt 50pt 46pt;
-  @top-left { content: string(chapter, first-except); font: 600 6.6pt "Cinzel"; letter-spacing: 0.09em; color: #5d5349; vertical-align: bottom; padding-bottom: 9pt; }
-  @top-right { content: string(section, first); font: 600 6.6pt "Cinzel"; letter-spacing: 0.09em; color: #5d5349; vertical-align: bottom; padding-bottom: 9pt; }
-  @bottom-center { content: counter(page); font: 600 8pt "Cinzel"; color: #231f20; vertical-align: top; padding-top: 12pt;
+  @top-left { content: string(chapter, first-except); font: 600 6.6pt "Caslon Figures", "Cinzel"; letter-spacing: 0.09em; color: #5d5349; vertical-align: bottom; padding-bottom: 9pt; }
+  @top-right { content: string(section, first); font: 600 6.6pt "Caslon Figures", "Cinzel"; letter-spacing: 0.09em; color: #5d5349; vertical-align: bottom; padding-bottom: 9pt; }
+  @bottom-center { content: counter(page); font: 600 8pt "Caslon Figures", "Cinzel"; color: #231f20; vertical-align: top; padding-top: 12pt;
                    width: 150pt; text-align: center;
                    background: url("../assets/ornaments/ast-0075-knot-square.png") left 26pt top 13pt / 7pt 7pt no-repeat,
                                url("../assets/ornaments/ast-0075-knot-square.png") right 26pt top 13pt / 7pt 7pt no-repeat; }
@@ -33,11 +35,13 @@ html { font-family: "Libre Caslon Text", "Liberation Serif", serif; font-size: 8
        hyphenate-character: "-"; hyphenate-limit-chars: 7 4 4; font-variant-numeric: lining-nums; font-variant-ligatures: common-ligatures no-discretionary-ligatures no-historical-ligatures; font-feature-settings: "dlig" 0, "hlig" 0; }
 body { margin: 0; }
 p, li { margin: 0; orphans: 2; widows: 2; text-align: justify; hyphens: auto; }
+.nh { hyphens: manual; }
 p + p, .keep + p { margin-top: 4.4pt; }
 strong { font-weight: 700; }
-/* On a justified line the renderer sets the word space beside a change of typeface narrower than the others (about 0.7 pt
-   at this size, measured over the book). The margins give that space back. */
-em { font-style: italic; margin-left: 0.07em; margin-right: 0.06em; }
+/* The italic's first letter starts a little to the left of its box, so the word space before an italic run looks
+   narrow; the left margin gives that back. Nothing is added on the right: a margin there parts the run from the
+   punctuation that follows it. */
+em { font-style: italic; margin-left: 0.05em; }
 th em, h1 em, h2 em, h3 em, .toc em, .exlabel em { font-style: normal; }
 .sym { font-family: "Cinzel"; font-weight: 600; font-size: 0.92em; }
 a { color: inherit; text-decoration: none; }
@@ -54,8 +58,8 @@ img.icon { height: 1.12em; width: auto; vertical-align: -0.22em; margin: 0 0.1em
 .banner .badge { font: 700 25pt/1 "Cinzel"; color: #110f0e; background: #c9ad6a; min-width: 42pt; height: 42pt; line-height: 42pt; text-align: center; border-radius: 50%; margin-right: 14pt; flex: none; }
 .banner .badge.letter { font-size: 22pt; }
 .banner .ktitle { flex: 1; }
-.banner .kicker { font: 600 6.8pt "Cinzel"; letter-spacing: 0.22em; text-transform: uppercase; color: #c9ad6a; margin-bottom: 3pt; }
-.banner h1 { font: 700 19pt/1.12 "Cinzel"; letter-spacing: 0.03em; margin: 0; color: #f4f2ea; string-set: chapter attr(data-running), section ""; bookmark-level: 1; bookmark-label: attr(data-bookmark); }
+.banner .kicker { font: 600 6.8pt "Caslon Figures", "Cinzel"; letter-spacing: 0.22em; text-transform: uppercase; color: #c9ad6a; margin-bottom: 3pt; }
+.banner h1 { font: 700 19pt/1.12 "Caslon Figures", "Cinzel"; letter-spacing: 0.03em; margin: 0; color: #f4f2ea; string-set: chapter attr(data-running), section ""; bookmark-level: 1; bookmark-label: attr(data-bookmark); }
 .intro { font-style: italic; font-size: 10pt; line-height: 13.8pt; max-width: 400pt; margin: 2pt auto 12pt auto; text-align: center; hyphens: manual; }
 .intro p { text-align: center; hyphens: manual; }
 .flow { columns: 2; column-gap: 16pt; }
@@ -78,14 +82,14 @@ img.icon { height: 1.12em; width: auto; vertical-align: -0.22em; margin: 0 0.1em
 .pf { display: table-cell; vertical-align: bottom; padding: 0 9pt; text-align: center; }
 .pf img { display: block; margin: 0 auto; }
 .pc.pcall { height: auto; margin-top: 7pt; font-size: 6.2pt; }
-.pc { font: 600 6.1pt/8pt "Cinzel"; letter-spacing: 0.13em; text-transform: uppercase; color: #6b5f4a; margin: 4pt auto 0 auto; height: 15pt; text-align: center; hyphens: none; }
+.pc { font: 600 6.1pt/8pt "Caslon Figures", "Cinzel"; letter-spacing: 0.13em; text-transform: uppercase; color: #6b5f4a; margin: 4pt auto 0 auto; height: 15pt; text-align: center; hyphens: none; }
 
 /* ---------- headings ---------- */
-h2 { font: 600 10.4pt/1.2 "Cinzel"; letter-spacing: 0.02em; margin: 10pt 0 4.4pt 0; padding-bottom: 2.4pt; border-bottom: 0.5pt solid var(--rule);
+h2 { font: 600 10.4pt/1.2 "Caslon Figures", "Cinzel"; letter-spacing: 0.02em; margin: 10pt 0 4.4pt 0; padding-bottom: 2.4pt; border-bottom: 0.5pt solid var(--rule);
      break-after: avoid; string-set: section content(text); bookmark-level: 2; hyphens: manual; text-align: left; }
 h2 .secnum { color: #7a622b; margin-right: 0.2em; }
 .sec:first-child > h2:first-child { margin-top: 0; }
-h3 { font: 600 8.1pt/1.2 "Cinzel"; letter-spacing: 0.07em; text-transform: uppercase; margin: 7.5pt 0 2.8pt 0; break-after: avoid; bookmark-level: 3; hyphens: manual; text-align: left; color: #3a322b; }
+h3 { font: 600 8.1pt/1.2 "Caslon Figures", "Cinzel"; letter-spacing: 0.07em; text-transform: uppercase; margin: 7.5pt 0 2.8pt 0; break-after: avoid; bookmark-level: 3; hyphens: manual; text-align: left; color: #3a322b; }
 h4 { font: italic 700 8.9pt/1.25 "Libre Caslon Text"; margin: 6pt 0 2pt 0; break-after: avoid; bookmark-level: none; }
 h3.long { font-size: 7.7pt; letter-spacing: 0.025em; }
 h2 + p, h3 + p { orphans: 3; }
@@ -106,7 +110,7 @@ h2.forcecol, h3.forcecol { break-before: column; }
 .example { background: var(--tint); border-left: 1.6pt solid var(--rule); padding: 4.4pt 6.5pt 4.6pt 7pt; margin: 5.5pt 0; box-decoration-break: clone; font-size: 8.5pt; line-height: 11.6pt; }
 .example.short { break-inside: avoid; }
 .example p { text-align: left; hyphens: manual; orphans: 4; widows: 4; }
-.exlabel { font: 600 6.9pt "Cinzel"; letter-spacing: 0.12em; text-transform: uppercase; color: #7a622b; margin-right: 0.5em; }
+.exlabel { font: 600 6.9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.12em; text-transform: uppercase; color: #7a622b; margin-right: 0.5em; }
 p.defn > strong:first-child { font-weight: 700; }
 ul, ol { margin: 3.4pt 0 3.4pt 0; padding-left: 13pt; }
 ul { list-style: none; }
@@ -129,7 +133,7 @@ p.keepnext { break-after: avoid; }
 thead { display: table-header-group; }
 tr { break-inside: avoid; }
 tbody tr:last-child, tbody tr:nth-child(2) { break-before: avoid; }
-th { font: 600 6.5pt/1.25 "Cinzel"; letter-spacing: 0.06em; text-transform: uppercase; text-align: left; color: #f4f2ea; background: #231f20; padding: 3.2pt 4.5pt 2.8pt 4.5pt; vertical-align: bottom; hyphens: manual; }
+th { font: 600 6.5pt/1.25 "Caslon Figures", "Cinzel"; letter-spacing: 0.06em; text-transform: uppercase; text-align: left; color: #f4f2ea; background: #231f20; padding: 3.2pt 4.5pt 2.8pt 4.5pt; vertical-align: bottom; hyphens: manual; }
 td { padding: 2.6pt 4.5pt; vertical-align: top; border-bottom: 0.4pt solid rgba(35,31,32,0.28); text-align: left; hyphens: manual; }
 tbody tr:nth-child(even) td { background: var(--tint2); }
 td.num, th.num { text-align: center; }
@@ -151,7 +155,7 @@ p.gloss { margin-top: 3.6pt; text-align: left; hyphens: manual; padding-left: 8p
 p.gloss > strong:first-child { font-weight: 700; }
 p.faq-q { margin-top: 6pt; font-weight: 700; text-align: left; hyphens: manual; break-after: avoid; }
 p.faq-a { margin-top: 1.6pt; }
-p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Cinzel"; color: #7a622b; margin-right: 0.4em; }
+p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7a622b; margin-right: 0.4em; }
 
 /* ---------- cover and front matter ---------- */
 .cover { page: cover; width: 8.5in; height: 11in; background: #070605 url("../assets/art/ast-0118-core-2017-front-cover-composition.png") center top / cover no-repeat; color: #f4f2ea; text-align: center; position: relative; overflow: hidden; }
@@ -167,7 +171,7 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Cinzel"; color: #7a622b; margin-righ
 .cover .c3 { font: 600 12.5pt/1.2 "Cinzel"; letter-spacing: 0.36em; color: #c9ad6a; padding-left: 0.36em; }
 .cover .cfoot { position: absolute; left: 0; right: 0; bottom: 0.62in; font: 400 8pt "Cinzel"; letter-spacing: 0.22em; color: rgba(244,242,234,0.8); }
 .front { page: front; break-before: page; }
-.front h1.ft { font: 700 17pt/1.15 "Cinzel"; letter-spacing: 0.05em; text-align: center; margin: 0 0 4pt 0; string-set: chapter "", section ""; bookmark-level: 1; }
+.front h1.ft { font: 700 17pt/1.15 "Caslon Figures", "Cinzel"; letter-spacing: 0.05em; text-align: center; margin: 0 0 4pt 0; string-set: chapter "", section ""; bookmark-level: 1; }
 .front .ftrule { width: 160pt; margin: 9pt auto 16pt auto; text-align: center; }
 #contents .ftrule { margin-bottom: 11pt; }
 .front .ftrule img { width: 160pt; opacity: 0.8; }
@@ -179,7 +183,7 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Cinzel"; color: #7a622b; margin-righ
 .colophon p + p { margin-top: 5pt; }
 .toc { columns: 3; column-gap: 15pt; margin-top: 4pt; font-size: 7.9pt; line-height: 10.15pt; }
 .toc .tc { break-inside: avoid; margin: 0 0 5.4pt 0; }
-.toc .tch { font: 600 7.5pt/1.25 "Cinzel"; letter-spacing: 0.04em; display: block; position: relative; padding-right: 15pt; padding-left: 15pt; text-indent: 0; margin-bottom: 1.2pt; }
+.toc .tch { font: 600 7.5pt/1.25 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; display: block; position: relative; padding-right: 15pt; padding-left: 15pt; text-indent: 0; margin-bottom: 1.2pt; }
 .toc .tch .tn { position: absolute; left: 0; top: 0; width: 15pt; color: #7a622b; }
 .toc .ts { display: block; padding: 0 15pt 0 15pt; text-align: left; }
 .toc a::after { content: leader(". ") "\00a0" target-counter(attr(href), page); margin-right: -15pt; font-family: "Libre Caslon Text"; font-weight: 400; letter-spacing: 0; }
@@ -195,4 +199,4 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Cinzel"; color: #7a622b; margin-righ
 .backcover img.bcart { position: absolute; left: 2.5in; width: 3.5in; top: 1.55in; border: 0.7pt solid #9c8141; padding: 3pt; background: #110f0e; }
 .backcover.withart .bc { top: 6.25in; }
 .backcover .bc1 { font: italic 400 11.4pt/16.6pt "Libre Caslon Text"; text-align: center; hyphens: manual; }
-.backcover .bc2 { font: 600 9.6pt/14pt "Cinzel"; letter-spacing: 0.08em; text-align: center; margin-top: 22pt; hyphens: manual; }
+.backcover .bc2 { font: 600 9.6pt/14pt "Caslon Figures", "Cinzel"; letter-spacing: 0.08em; text-align: center; margin-top: 22pt; hyphens: manual; }

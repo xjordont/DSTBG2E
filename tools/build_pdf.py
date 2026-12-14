@@ -392,7 +392,7 @@ class Chapter:
         for p in soup.find_all('p'):
             first = next((c for c in p.contents if not (isinstance(c, NavigableString) and not c.strip())), None)
             if isinstance(first, Tag) and first.name == 'em' and first.get_text().strip().lower().startswith('example'):
-                box = soup.new_tag('div'); box['class'] = ['example'] + (['short'] if len(p.get_text()) < 700 else [])
+                box = soup.new_tag('div'); box['class'] = ['example'] + (['short'] if len(p.get_text()) < 480 else [])
                 lab = soup.new_tag('span'); lab['class'] = 'exlabel'; lab.string = 'Example'
                 first.replace_with(lab); p.wrap(box)
             elif isinstance(first, Tag) and first.name == 'strong':
@@ -421,7 +421,8 @@ class Chapter:
             body = [r.find_all('td') for r in rows if r.find('td')]
             for i in range(max((len(r) for r in body), default=0)):
                 col = [r[i] for r in body if i < len(r)]
-                if len(col) > 2 and sum('num' in (c.get('class') or []) for c in col) >= 0.6 * len(col):
+                if (len(col) > 2 and sum('num' in (c.get('class') or []) for c in col) >= 0.6 * len(col)
+                        and not any(',' in c.get_text() for c in col)):     # a column with a list in it ("1, 1, 2, 2") is set left
                     for c in col: c['class'] = 'num'
             for i in range(max((len(r) for r in body), default=0)):
                 col = [r[i] for r in body if i < len(r)]       # a column that mixes numbers and words is set left
@@ -487,6 +488,20 @@ class Chapter:
                 if par is not None and par.get('id') == gid:
                     continue
                 a = soup.new_tag('a', href='#' + gid); a['class'] = 'kw'; em.wrap(a)
+        # words the hyphenation dictionary breaks badly ("beha-viour") and names that should not be broken stay whole
+        whole = re.compile(r'\b([Bb]ehaviours?|Darkroot|Frostbreath)\b')
+        for node in list(soup.find_all(string=True)):
+            if not isinstance(node, NavigableString) or node.find_parent(['h1', 'h2', 'h3', 'h4', 'header', 'th', 'td', 'figcaption']):
+                continue
+            s = str(node)
+            if not whole.search(s):
+                continue
+            parts, last = [], 0
+            for m in whole.finditer(s):
+                parts.append(s[last:m.start()])
+                sp = soup.new_tag('span'); sp['class'] = 'nh'; sp.string = m.group(0); parts.append(sp); last = m.end()
+            parts.append(s[last:])
+            node.replace_with(*[x for x in parts if x != ''])
 
 
 def figures_for(soup, key, where):
@@ -810,7 +825,7 @@ def build(edition='screen', only=None, out=None, html_only=False, _phase='plan',
             # the plan of an earlier build of the same text (the two editions paginate alike)
             st = json.loads(state.read_text(encoding='utf-8'))
             SEC_BREAK.update(st['breaks']); SEC_FIXED.update(st['fixed']); PLATES.update(st['plates']); NO_PLATE.update(st['no_plate'])
-            END_FREE.update(st['end_free']); NO_ENDMARK.update(st['no_endmark']); NO_PANEL.update(st['no_panel']); ATTOP.update(st.get('attop', [])); ATTOP_FORCE.update(st.get('attop_force', []))
+            END_FREE.update(st['end_free']); NO_ENDMARK.update(st['no_endmark']); NO_PANEL.update(st['no_panel']); ATTOP.update(st.get('attop', [])); ATTOP_FORCE.update(st.get('attop_force', [])); ATTOP_NEVER.update(st.get('attop_never', []))
             return build(edition, only, out, html_only, _phase='verify', _n=_n + 1)
         if TUNING.get('section_starts', True):
             plan_breaks(jobs, heads, all_ids)
@@ -946,6 +961,7 @@ def build(edition='screen', only=None, out=None, html_only=False, _phase='plan',
             print(f'[pass {_n}] moved={sorted(moved - NO_PANEL)} slipped={sorted(slipped)} adrift={sorted(adrift)} flush={sorted(flush)} gone={sorted(gone)} attop={sorted(ATTOP)} pinned={sorted(ATTOP_FORCE)}', file=sys.stderr)
         if not ((moved - NO_PANEL) or slipped or adrift) and (flush or gone):
             ATTOP.update(flush); ATTOP.difference_update(gone); ATTOP_FORCE.update(pin)
+            ATTOP_NEVER.update(gone - pin)      # for good: a heading that left the column head is not set flush a second time
             return again('verify')
         if (moved - NO_PANEL) or slipped or adrift:
             NO_PANEL.update(moved | adrift); NO_ENDMARK.update(adrift)
@@ -963,7 +979,7 @@ def build(edition='screen', only=None, out=None, html_only=False, _phase='plan',
             return again('breaks' if back else 'verify')
     if not only:
         state.write_text(json.dumps({'breaks': SEC_BREAK, 'fixed': sorted(SEC_FIXED), 'plates': PLATES, 'no_plate': sorted(NO_PLATE),
-                                     'end_free': END_FREE, 'no_endmark': sorted(NO_ENDMARK), 'no_panel': sorted(NO_PANEL), 'attop': sorted(ATTOP), 'attop_force': sorted(ATTOP_FORCE)}, indent=1), encoding='utf-8')
+                                     'end_free': END_FREE, 'no_endmark': sorted(NO_ENDMARK), 'no_panel': sorted(NO_PANEL), 'attop': sorted(ATTOP), 'attop_force': sorted(ATTOP_FORCE), 'attop_never': sorted(ATTOP_NEVER)}, indent=1), encoding='utf-8')
     doc.metadata.title = TITLE; doc.metadata.authors = ['PittedPanda']; doc.metadata.lang = 'en-GB'
     out = pathlib.Path(out) if out else ROOT / f'build/book_{edition}.pdf'
     doc.write_pdf(str(out), **img_opts)

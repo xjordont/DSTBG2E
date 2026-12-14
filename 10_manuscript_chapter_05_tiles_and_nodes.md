@@ -24,7 +24,7 @@ Models do not block movement. Some terrain does (see §5.5). No model leaves the
 
 At most three models, friendly or enemy, may share a *node*. This is the *node model limit*.
 
-- If a model moves onto a node that already holds three models, the players must *push* one of those three to an adjacent node of their choice (see §8.4).
+- If a model moves onto a node that already holds three models, or is placed on one, the players must *push* one of those three to an adjacent node of their choice (see §8.4).
 - When the model moving in is a character, the players must push a friendly model if there is one.
 - When the model moving in is an enemy, the players must push another enemy model if there is one.
 
@@ -73,4 +73,4 @@ Terrain is placed as the *encounter card* shows. A *rest* at the *bonfire* moves
 - A trap token is blank or shows a damage value and a *dodge difficulty*. Traps do not affect movement.
 - When a character moves or is pushed onto a node with a face-down trap token, flip the token. A blank token does nothing. Otherwise the trap is sprung and hits every model on that node, enemies included, for the damage shown.
 - A character may dodge a trap (see §9.5). The damage of a trap token cannot be *blocked* or *resisted*. A character who dodges a trap stays on the node.
-- With the Events Expansion II, the first trap token of an encounter that is flipped and is not blank is not resolved. Draw the top trap card instead and lay it with its foot towards the *entry nodes*. It hits every model on a node it marks, enemies included, with the damage and dodge difficulty it gives for the encounter's level. A character may dodge it, and a character who dodges stays on the node. A character who does not dodge, or whose dodge fails, blocks or resists with the armour card and its *upgrades* alone. An enemy subtracts its block or resist. A model that is hit takes the condition shown, or is *pushed* to an adjacent node of the players' choice. Then shuffle the card back into the trap deck.
+- With the Events Expansion II, the first trap token of an encounter that is flipped and is not blank is not resolved. Draw the top trap card instead and lay it with its foot towards the *entry nodes*. It hits every model on a node it marks, enemies included, with the damage and dodge difficulty it gives for the encounter's level. A character may dodge it, and a character who dodges stays on the node. A character who does not dodge, or whose dodge fails, blocks or resists with the armour card and its *upgrades* alone. An enemy subtracts its block or resist. A model that is hit takes the condition the card shows or, if the card shows a push, is *pushed* to an adjacent node of the players' choice. Then shuffle the card back into the trap deck.
