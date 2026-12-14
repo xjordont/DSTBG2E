@@ -1,0 +1,12 @@
+# 14 — Open Issues (Class A)
+
+> **Status on 2026-12-14: no rule is open.** Five independent reviews of the finished book found cases it did not cover; each was ruled and the ruling is in section 43.2 of `41_rules_workshop.md`. Section 42.8 says what only real tables can now settle (the absolute level of difficulty). Before that, on 2026-11-25: The list below is that of 2026-11-11, before the rules workshop. What remains now is in section 39.5 of `41_rules_workshop.md`: two cards to be checked against their printed text (Demon Titanite, Four-Pronged Plough), and the Painted World of Ariamis rulebook, never supplied.
+
+Status on 2026-11-11: **no rules question is open.** The 22 lead questions and every item of the per-chapter lists that stood in this file were answered under the author's delegation; the answers, the evidence, and the changes made are in `06_final_rulings.md`, and each change is an entry in `11_change_log.md`. The earlier form of this file is in the repository history, and the per-chapter lists it was built from remain in `work/phase2a/issues/`.
+
+What remains are facts about printed components that the supplied files cannot confirm. None blocks play; each is stated in the book in the safest form the evidence allows. They are listed in `06_final_rulings.md`, section 7. The chief ones:
+
+- **The Painted World of Ariamis rulebook was not supplied.** Crossbreed Priscilla keeps a short entry that plays her from her cards, and that set's share of the card totals rests on a community guide.
+- **Printed card values** used in a few worked examples, and whether any enemy data card prints a repeat icon, could not be checked against the cards themselves.
+- **Enemy icons of three sets.** No file to hand shows the encounter-card icons of the Iron Keep enemies (Alonne Bow Knight, Alonne Knight Captain, Alonne Sword Knight, Ironclad Soldier, Crystal Lizard), of the Explorers enemies (Firebomb Hollow, Silver Knight Spearman) or of the Executioner's Chariot enemies (Black Hollow Mage, Falchion Skeleton) at a size that prints; those nine stand in §2.2 without an icon (section 44.3 of `41_rules_workshop.md`). A scan or photograph of one encounter card or data card of each would supply them.
+- **Image resolution.** The sources are web exports; see `30_pdf_production_notes.md`.
