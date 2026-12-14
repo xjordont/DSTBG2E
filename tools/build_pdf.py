@@ -149,6 +149,32 @@ def cap_width(file):
     return min(104.0, len(hero_caption(file) or '') * 4.75 + 4)
 
 
+TITLE_H = 42.4      # the kicker, the title line and the space under them: what the painting's band loses of the banner
+
+
+def composed(name, art, w, h):
+    """The file of a painting framed on its subject for a slot of w x h pt (build/band/), made when it is missing
+    or older than its recipe. The page names the asset; the renderer is given this file in its place."""
+    import make_layout_assets
+    out = ROOT / 'build/band' / f"{name}--{pathlib.Path(art['file']).stem}.jpg"
+    recipe = json.dumps([art['file'], art['box'], art.get('at', 0.5), round(w / h, 3)])
+    note = out.with_suffix('.txt')
+    if not out.exists() or not note.exists() or note.read_text() != recipe:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        im = make_layout_assets.compose(art['file'], art['box'], w / h, art.get('at', 0.5), px_h=round(h / 72 * IMAGE_PPI))
+        im.save(out, 'JPEG', quality=90, optimize=True); note.write_text(recipe)
+    return str(out.relative_to(ROOT))
+
+
+def framed_copies(html):
+    """Each painting that carries a framed copy (data-band) is given to the renderer as that copy."""
+    def swap(m):
+        tag = m.group(0); band = re.search(r'data-band="([^"]+)"', tag).group(1)
+        tag = re.sub(r"(background-image:url\(')[^']+('\))", lambda u: u.group(1) + band + u.group(2), tag)
+        return re.sub(r'(src=")[^"]+(")', lambda u: u.group(1) + band + u.group(2), tag)
+    return re.sub(r'<(?:div|img)\b[^>]*data-band="[^>]*>', swap, html)
+
+
 def end_panel(soup, cid, key):
     """A gallery of product images that fills the empty foot of a chapter's last page. Its rows are sized from
     the room measured on the first pass (END_FREE), and it is anchored to the foot of the text block."""
@@ -166,6 +192,9 @@ def end_panel(soup, cid, key):
         panel['style'] = f'margin-top:{max(12.0, spare if spare < 70 else 20.0):.1f}pt'
         im = soup.new_tag('img', src=art['file'], alt='')
         im['style'] = f"width:520pt;height:{h:.1f}pt;object-fit:cover;object-position:{art.get('pos', 'center')}"
+        if art.get('box'):
+            im['style'] = f"width:520pt;height:{h:.1f}pt;object-fit:cover;object-position:center"
+            im['data-band'] = composed(f'end-{cid}', art, 520.0, h)
         panel.append(framed(soup, im, 520, h))
         return panel
     if not pool or cid in NO_PANEL or avail < 92:
@@ -309,6 +338,11 @@ class Chapter:
             art = soup.new_tag('div'); art['class'] = ['bart', 'fr']
             art['style'] = (f"background-image:url('{hdr['file']}');background-position:{hdr.get('pos', 'center 40%')};"
                             f"background-size:{hdr.get('size', 'cover')};background-repeat:no-repeat")
+            if hdr.get('box'):
+                # the painting is framed on its subject for the band (see `composed`)
+                art['style'] = (f"background-image:url('{hdr['file']}');background-position:center;"
+                                f"background-size:cover;background-repeat:no-repeat")
+                art['data-band'] = composed(f'band-{key}', hdr, 520.0, hdr.get('h', 150) + 13 - TITLE_H)
             corners(soup, art); banner.append(art)
         # a short lead of plain paragraphs sits under the banner, before the flow; anything else joins the flow
         lead_text = ''.join(n.get_text() for n in lead if isinstance(n, Tag))
@@ -896,7 +930,7 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
     from weasyprint import HTML
     # Images are embedded at no more than IMAGE_PPI at their placed size (none is enlarged).
     img_opts = dict(optimize_images=True, dpi=IMAGE_PPI, jpeg_quality=88)
-    doc = HTML(string=lighter_images(html), base_url=str(ROOT) + '/').render(**img_opts)
+    doc = HTML(string=framed_copies(lighter_images(html)), base_url=str(ROOT) + '/').render(**img_opts)
     pm = pagemap(doc)
     ends = {e['id'][4:]: e for e in pm if e['id'].startswith('end-') and e['tag'] == 'div'}
     again = lambda phase: build(only, out, html_only, _phase=phase, _n=_n + 1)

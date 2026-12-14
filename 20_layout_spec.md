@@ -225,7 +225,7 @@ The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/ico
 | Slot | Asset | Treatment |
 |---|---|---|
 | Cover | AST-0118 (the cover composition: lava scales with the DARK SOULS: THE BOARD GAME logo) | full bleed, anchored to the head; the subtitle in gold capitals on a soft dark ground beneath the logo; the words of the title are kept in the text layer |
-| Chapter header | a painting for each chapter (table below) | the opener is 163 pt high: the kicker and the title between two knotted rules, and beneath them a band of the painting, chosen by `pos`, in a keyline frame with a compass ornament (AST-0077) on each corner |
+| Chapter header | a painting for each chapter (table below) | the opener is 163 pt high: the kicker and the title between two knotted rules, and beneath them a band of the painting, framed on its subject, in a keyline frame with a compass ornament (AST-0077) on each corner |
 | Chapter end | AST-0082 (knot, rule, knot divider) | centred beneath the balanced columns; omitted when it would stand alone on a page |
 | Chapter-end gallery | product images from the chapter's pool (table below) | fills the empty foot of a chapter's last page |
 | Back cover | AST-0143 (dark stone ground with its light panel) | the opening and closing lines of the Introduction, centred in the panel |
@@ -263,35 +263,35 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | in §17.8 | 113pt |  |
 | AST-0138 | in §17.9 | 138pt |  |
 
-Chapter openers: every chapter and appendix opens with a framed band of a painting beneath its title (from `layout/tuning.json`, key `heroes`, entry `header`). `pos` is the CSS background position that chooses the band of the painting.
+Chapter openers: every chapter and appendix opens with a framed band of a painting beneath its title (from `layout/tuning.json`, key `heroes`, entry `header`). The band is 520 x 120.6 pt, far wider than any painting, so each painting is framed for it in one of two ways. A landscape gives a strip across its width, chosen by `pos` (the CSS background position). A figure is framed on its head and shoulders by `box` (the part that must be seen, as fractions of the painting: left, top, right, foot); where the band then reaches past the edge of the painting, the painting's own ground is carried on to either side, as its colour where it is flat and as a darkened blur where it is not, and nothing is stretched (`compose` in `tools/make_layout_assets.py`; the framed copies are written to `build/band/`). The closing paintings of chapters 6, 9, 18 and 21 are framed in the same way.
 
 | Opener | Asset | Painting | Band |
 |---|---|---|---|
-| Chapter 1 | AST-0122 | `ruined-keep-over-graveyard-portrait` | center 16% |
-| Chapter 2 | AST-0130 | `phantoms-ruined-castle-on-cliff` | center 32% |
-| Chapter 3 | AST-0130 | `characters-pilgrim-before-golden-city` | center 68% |
-| Chapter 4 | AST-0130 | `cover-characters-art-only` | center 22% |
-| Chapter 5 | AST-0121 | `tomb-cavern-with-skull-pillar` | center 42% |
-| Chapter 6 | AST-0129 | `concept-ruined-gate-with-roots-wide` | center 45% |
-| Chapter 7 | AST-0129 | `concept-misty-ruins-panorama` | center 50% |
-| Chapter 8 | AST-0124 | `black-knight-in-flames` | center 20% |
-| Chapter 9 | AST-0130 | `backcover-phantoms-red-invader` | center 14% |
-| Chapter 10 | AST-0127 | `knight-kneeling-in-dark-forest` | center 80% |
-| Chapter 11 | AST-0121 | `knight-resting-at-bonfire-wide-2017` | center 52% |
-| Chapter 12 | AST-0130 | `cover-phantoms-art-only` | center 26% |
-| Chapter 13 | AST-0130 | `cover-explorers-art-only` | center 38% |
-| Chapter 14 | AST-0130 | `cover-darkroot-art-only` | center 88% |
-| Chapter 15 | AST-0130 | `kalameet-over-lone-knight` | center 5% |
-| Chapter 16 | AST-0126 | `tomb-colossus-and-lone-knight` | center 55% |
-| Chapter 17 | AST-0130 | `backcover-kalameet-close` | center 30% |
-| Chapter 18 | AST-0129 | `concept-stone-bridge-and-city` | center 6% |
-| Chapter 19 | AST-0123 | `anor-londo-spires-at-sunset` | center 38% |
-| Chapter 20 | AST-0130 | `phantoms-knight-among-blue-spirits` | center 40% |
-| Chapter 21 | AST-0125 | `ruined-cathedral-interior` | center 27% |
-| Appendix A | AST-0130 | `darkroot-grave-with-planted-swords` | center 30% |
-| Appendix B | AST-0130 | `phantoms-shanty-town-in-the-murk` | center 18% |
-| Appendix C | AST-0130 | `backcover-explorers-stone-arch` | center 42% |
-| Appendix D | AST-0159 | `last-giant-cover-art-only` | center 24% |
+| Chapter 1 | AST-0122 | `ruined-keep-over-graveyard-portrait` | box 0, 0.01, 1, 0.165 |
+| Chapter 2 | AST-0130 | `phantoms-ruined-castle-on-cliff` | box 0, 0, 1, 0.25 |
+| Chapter 3 | AST-0130 | `characters-pilgrim-before-golden-city` | strip at center 68% |
+| Chapter 4 | AST-0130 | `backcover-characters-armour` | box 0.3, 0.06, 0.72, 0.36 |
+| Chapter 5 | AST-0121 | `tomb-cavern-with-skull-pillar` | strip at center 42% |
+| Chapter 6 | AST-0129 | `concept-ruined-gate-with-roots-wide` | strip at center 45% |
+| Chapter 7 | AST-0129 | `concept-misty-ruins-panorama` | strip at center 50% |
+| Chapter 8 | AST-0124 | `black-knight-in-flames` | box 0.2, 0.02, 0.85, 0.42 |
+| Chapter 9 | AST-0130 | `backcover-phantoms-red-invader` | box 0.3, 0.11, 0.75, 0.37 |
+| Chapter 10 | AST-0127 | `knight-kneeling-in-dark-forest` | box 0.25, 0.495, 0.8, 0.745 |
+| Chapter 11 | AST-0121 | `knight-resting-at-bonfire-wide-2017` | strip at center 52% |
+| Chapter 12 | AST-0130 | `cover-phantoms-art-only` | box 0.25, 0.17, 0.85, 0.56 |
+| Chapter 13 | AST-0130 | `cover-explorers-art-only` | box 0.15, 0.05, 0.95, 0.66 |
+| Chapter 14 | AST-0130 | `cover-darkroot-art-only` | box 0, 0.675, 1, 0.935 |
+| Chapter 15 | AST-0130 | `kalameet-over-lone-knight` | box 0.1, 0, 0.9, 0.36 |
+| Chapter 16 | AST-0126 | `tomb-colossus-and-lone-knight` | box 0, 0.77, 1, 0.98 |
+| Chapter 17 | AST-0159 | `last-giant-cover-art-only` | box 0.2, 0, 0.85, 0.46 |
+| Chapter 18 | AST-0129 | `concept-stone-bridge-and-city` | strip at center 6% |
+| Chapter 19 | AST-0123 | `anor-londo-spires-at-sunset` | strip at center 38% |
+| Chapter 20 | AST-0130 | `phantoms-knight-among-blue-spirits` | box 0, 0.05, 1, 0.4 |
+| Chapter 21 | AST-0125 | `ruined-cathedral-interior` | box 0, 0.5, 1, 0.66 |
+| Appendix A | AST-0130 | `darkroot-grave-with-planted-swords` | box 0, 0.6, 1, 0.74 |
+| Appendix B | AST-0130 | `phantoms-shanty-town-in-the-murk` | strip at center 18% |
+| Appendix C | AST-0130 | `backcover-explorers-stone-arch` | strip at center 42% |
+| Appendix D | AST-0130 | `cover-characters-art-only` | box 0.27, 0.08, 0.78, 0.56 |
 
 Section-end illustrations: 48 pictures are assigned to chapters and 47 form the general pool (`plates` in the tuning file, written by `tools/assign_plates.py` from `layout/art_candidates.json`). Paintings carry no caption; a card, dashboard or miniature is captioned with what it is.
 

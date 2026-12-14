@@ -1,4 +1,4 @@
-# PDF QA — 31_final_dark_souls_the_board_game_second_edition_v7.pdf
+# PDF QA — 31_final_dark_souls_the_board_game_second_edition_v8.pdf
 
 Pages: 70 · size 612 x 792 pt · links 2723 · passages 1009
 

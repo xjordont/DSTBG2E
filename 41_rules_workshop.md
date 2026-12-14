@@ -4044,3 +4044,57 @@ The author's decision: from now on the book is one file, for screen and for prin
 - **The file.** `31_final_dark_souls_the_board_game_second_edition_v7.pdf` was rebuilt from the saved layout plan as the single edition. The text of every page is the same as before, letter for letter, so the version number stays. Pictures are now kept at up to 300 ppi at placed size (200 before), large opaque ones as JPEG at quality 88, and the two parchment leaves are cut at 250 ppi (2,125 x 2,750 px). The file is 26 MB, where the two files of version 7 were 19 MB and 43 MB.
 - **Printing it.** The ground runs to the edge of the sheet and there is no bleed. A home or office printer leaves its unprintable margin white, which takes a few millimetres off the leather edge of the leaf; the text block stands 46 pt inside the sheet and is not touched. A full-colour ground uses far more ink than the white edition did. For trimmed printing the limits of `30_pdf_production_notes.md` §5 stand.
 - **Checks.** Build: 70 pages, no missing icon, no unresolved reference, 39 illustrations. `tools/qa_pdf.py` passes (2,723 internal links, 1,009 passages, 145 pictures, none shown twice). The cover, an opening page, a table page, a gallery page and the back cover were looked at; the rest was compared with the committed file by its text only.
+
+## 47. The paintings reframed (2026-12-14)
+
+The author's finding on version 7: the framing and cropping of the artwork is poor; the painting over Combat Basics shows the top of a black knight's helmet and not his face.
+
+### 47.1 The audit
+
+Every picture the book crops was set beside its source.
+
+- **Column illustrations (39).** Shown whole, or within a tenth of whole. No fault.
+- **Chapter bands (25).** The band under a title is 520 x 120.6 pt, a shape of 4.3 to 1. Version 7 filled it with a strip across the full width of the painting. That suits a landscape. Across a portrait painting of a figure the strip is a sixth of the height, and it cut 13 bands badly: chapters 4, 8, 9, 10, 12, 13, 15, 16, 17, 20 and 21, and Appendices A and D.
+- **Closing paintings (5).** Three were cut the same way: the Asylum Demon (chapter 6) lost its horns and body, Vordt (chapter 21) was a strip of armour with no head, the Guardian Dragon (chapter 18) lost the top of its wings.
+- **A taller band was weighed and refused.** Chapters 4, 7, 8 and 20 end within 18 pt of the foot of their last page, so a band 60 pt taller would add a page to each.
+
+### 47.2 The remedy
+
+`compose` in `tools/make_layout_assets.py` frames a painting on its subject for a slot of any shape. The tuning file names the part that must be seen (`box`). A box narrower than the slot is given the painting on either side of it; where the slot reaches past the edge of the painting, the painting's own ground is carried on, as its colour where the ground is flat and as a darkened blur where it is not. Nothing is stretched, and no picture is enlarged beyond its pixels.
+
+| Place | Version 7 | Version 8 |
+|---|---|---|
+| 1 Introduction | branches and arches | the bell tower whole against the sky |
+| 2 Game Components | spires cut at the tip | the spires whole |
+| 4 Equipment | hooded figure, cut through the hood and chest | a new painting: the suit of plate armour, helm and shoulders |
+| 8 Combat Basics | the top of the helmet | the Black Knight's helm, horns and shoulders, with the flames |
+| 9 Enemy Turn | half a helm | the red invader's helm, shoulders and sword hilt |
+| 10 Character Turn | a torso with no head | the kneeling knight from helm to the light in his hands |
+| 12 Phantoms | a hat with no face | the duellist's hat, face and shoulders |
+| 13 Mimics | a sword hilt | the knight in the shaft of light, with sword and shield |
+| 14 Crystal Lizards | figure touching the foot | the walking knight whole, with his reflection |
+| 15 Boss Encounters | two horns | Kalameet's head and shoulders against the sky |
+| 16 Boss Turns | machinery | the lone knight wading towards the colossus |
+| 17 Boss Special Rules | an eye in close-up | a new painting: the Last Giant, head and shoulders |
+| 20 Player versus Player | a torso | the knight's helm and shoulders among the spirits |
+| 21 Glossary | a vault and a glare | the arch and the lit doorway |
+| Appendix A | the foot of a monument | the field of planted swords |
+| Appendix D | the Last Giant cut at the mouth | a new painting: the hooded figure of Characters, head to belt |
+| End of 6 | Asylum Demon, a strip | the demon from horns to waist |
+| End of 9 | Gaping Dragon, spikes cut | the whole maw and both wings |
+| End of 18 | Guardian Dragon, wing cut | the whole painting |
+| End of 21 | Vordt, a strip of armour | Vordt whole |
+
+The other nine bands (chapters 3, 5, 6, 7, 11, 18 and 19, Appendices B and C) and the closing painting of chapter 19 were sound and stand as they were. The Kalameet close-up that stood over chapter 17 is no longer placed.
+
+### 47.3 Limits
+
+- A figure in a band this wide stands in the middle of a dark field: on six bands (chapters 4, 8, 9, 12 and 17, Appendix D) the figure takes a sixth to a third of the width. A larger figure needs a taller band, which costs pages (47.1).
+- Four bands and the four reframed closing paintings carry a blurred continuation of the painting at their sides (chapters 8, 10, 13 and 15; the ends of chapters 6, 9, 18 and 21), over three tenths to three fifths of the width. It is shadow, not picture, and darkens towards the edge. The five on a flat black ground (chapters 4, 9, 12 and 17, Appendix D) carry that black on.
+- The Glossary and Appendix A bands are 132 and 141 ppi, as their paintings allow; they were the same in version 7.
+
+### 47.4 State
+
+- Manuscript unchanged: 28,699 words of 28,905. No rule changed.
+- **Version 8 of the book.** `31_final_dark_souls_the_board_game_second_edition_v8.pdf`, 70 pages, 22 MB, built from the saved layout plan in 2 passes: no missing icon, no unresolved reference, 39 illustrations. The text of every page is the same as in version 7. `tools/qa_pdf.py` passes. All 25 bands and the four reframed closing paintings were looked at on the page after the final build; the other pages were compared with version 7 by their text only. No second reader reviewed the pages.
+

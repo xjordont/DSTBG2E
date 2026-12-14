@@ -288,8 +288,13 @@
    ],
    "header": {
     "file": "assets/art/ast-0122-ruined-keep-over-graveyard-portrait.jpg",
-    "pos": "center 16%",
-    "h": 150
+    "h": 150,
+    "box": [
+     0,
+     0.01,
+     1,
+     0.165
+    ]
    }
   },
   "02": {
@@ -307,8 +312,13 @@
    "rows": 2,
    "header": {
     "file": "assets/art/ast-0130-phantoms-ruined-castle-on-cliff.jpg",
-    "pos": "center 32%",
-    "h": 150
+    "h": 150,
+    "box": [
+     0,
+     0.0,
+     1,
+     0.25
+    ]
    }
   },
   "03": {
@@ -340,9 +350,14 @@
     "assets/photography/ast-0138-expansion-miniature-armour-crimson-robes.png"
    ],
    "header": {
-    "file": "assets/art/ast-0130-cover-characters-art-only.jpg",
-    "pos": "center 22%",
-    "h": 150
+    "file": "assets/art/ast-0130-backcover-characters-armour.jpg",
+    "h": 150,
+    "box": [
+     0.3,
+     0.06,
+     0.72,
+     0.36
+    ]
    }
   },
   "05": {
@@ -379,8 +394,13 @@
    },
    "end_art": {
     "file": "assets/art/ast-0163-asylum-demon-cover-art-only.jpg",
-    "pos": "center 30%",
-    "max_h": 330
+    "max_h": 330,
+    "box": [
+     0.05,
+     0.03,
+     0.98,
+     0.78
+    ]
    }
   },
   "07": {
@@ -415,8 +435,13 @@
    "max_row": 250,
    "header": {
     "file": "assets/art/ast-0124-black-knight-in-flames.jpg",
-    "pos": "center 20%",
-    "h": 150
+    "h": 150,
+    "box": [
+     0.2,
+     0.02,
+     0.85,
+     0.42
+    ]
    }
   },
   "09": {
@@ -426,13 +451,23 @@
    },
    "header": {
     "file": "assets/art/ast-0130-backcover-phantoms-red-invader.jpg",
-    "pos": "center 14%",
-    "h": 150
+    "h": 150,
+    "box": [
+     0.3,
+     0.11,
+     0.75,
+     0.37
+    ]
    },
    "end_art": {
     "file": "assets/art/ast-0157-gaping-dragon-cover-art-only.jpg",
-    "pos": "center 45%",
-    "max_h": 330
+    "max_h": 330,
+    "box": [
+     0,
+     0.12,
+     1,
+     0.8
+    ]
    }
   },
   "10": {
@@ -450,8 +485,13 @@
    ],
    "header": {
     "file": "assets/art/ast-0127-knight-kneeling-in-dark-forest.jpg",
-    "pos": "center 80%",
-    "h": 150
+    "h": 150,
+    "box": [
+     0.25,
+     0.495,
+     0.8,
+     0.745
+    ]
    }
   },
   "11": {
@@ -488,8 +528,13 @@
    ],
    "header": {
     "file": "assets/art/ast-0130-cover-phantoms-art-only.jpg",
-    "pos": "center 26%",
-    "h": 150
+    "h": 150,
+    "box": [
+     0.25,
+     0.17,
+     0.85,
+     0.56
+    ]
    }
   },
   "13": {
@@ -503,8 +548,13 @@
    ],
    "header": {
     "file": "assets/art/ast-0130-cover-explorers-art-only.jpg",
-    "pos": "center 38%",
-    "h": 150
+    "h": 150,
+    "box": [
+     0.15,
+     0.05,
+     0.95,
+     0.66
+    ]
    },
    "rows": 1,
    "max_row": 250
@@ -522,8 +572,13 @@
    ],
    "header": {
     "file": "assets/art/ast-0130-cover-darkroot-art-only.jpg",
-    "pos": "center 88%",
-    "h": 150
+    "h": 150,
+    "box": [
+     0,
+     0.675,
+     1,
+     0.935
+    ]
    }
   },
   "15": {
@@ -538,8 +593,13 @@
    ],
    "header": {
     "file": "assets/art/ast-0130-kalameet-over-lone-knight.jpg",
-    "pos": "center 5%",
-    "h": 150
+    "h": 150,
+    "box": [
+     0.1,
+     0.0,
+     0.9,
+     0.36
+    ]
    }
   },
   "16": {
@@ -554,8 +614,13 @@
    ],
    "header": {
     "file": "assets/art/ast-0126-tomb-colossus-and-lone-knight.jpg",
-    "pos": "center 55%",
-    "h": 150
+    "h": 150,
+    "box": [
+     0,
+     0.77,
+     1,
+     0.98
+    ]
    }
   },
   "17": {
@@ -564,9 +629,14 @@
     "h": 96
    },
    "header": {
-    "file": "assets/art/ast-0130-backcover-kalameet-close.jpg",
-    "pos": "center 30%",
-    "h": 150
+    "file": "assets/art/ast-0159-last-giant-cover-art-only.jpg",
+    "h": 150,
+    "box": [
+     0.2,
+     0.0,
+     0.85,
+     0.46
+    ]
    },
    "end": [
     "assets/photography/ast-0163-asylum-demon-game-board-boss-side.png",
@@ -594,8 +664,13 @@
    },
    "end_art": {
     "file": "assets/art/ast-0158-guardian-dragon-cover-art-only.jpg",
-    "pos": "center 100%",
-    "max_h": 330
+    "max_h": 330,
+    "box": [
+     0,
+     0,
+     1,
+     1
+    ]
    }
   },
   "19": {
@@ -634,8 +709,13 @@
    ],
    "header": {
     "file": "assets/art/ast-0130-phantoms-knight-among-blue-spirits.jpg",
-    "pos": "center 40%",
-    "h": 132
+    "h": 132,
+    "box": [
+     0,
+     0.05,
+     1,
+     0.4
+    ]
    }
   },
   "21": {
@@ -645,13 +725,23 @@
    },
    "header": {
     "file": "assets/art/ast-0125-ruined-cathedral-interior.jpg",
-    "pos": "center 27%",
-    "h": 150
+    "h": 150,
+    "box": [
+     0,
+     0.5,
+     1,
+     0.66
+    ]
    },
    "end_art": {
     "file": "assets/art/ast-0162-vordt-cover-art-only.jpg",
-    "pos": "center 65%",
-    "max_h": 330
+    "max_h": 330,
+    "box": [
+     0,
+     0.25,
+     1,
+     0.98
+    ]
    }
   },
   "app-a": {
@@ -671,8 +761,13 @@
    ],
    "header": {
     "file": "assets/art/ast-0130-darkroot-grave-with-planted-swords.jpg",
-    "pos": "center 30%",
-    "h": 150
+    "h": 150,
+    "box": [
+     0,
+     0.6,
+     1,
+     0.74
+    ]
    }
   },
   "app-b": {
@@ -709,9 +804,14 @@
     "h": 96
    },
    "header": {
-    "file": "assets/art/ast-0159-last-giant-cover-art-only.jpg",
-    "pos": "center 24%",
-    "h": 150
+    "file": "assets/art/ast-0130-cover-characters-art-only.jpg",
+    "h": 150,
+    "box": [
+     0.27,
+     0.08,
+     0.78,
+     0.56
+    ]
    }
   }
  },

@@ -219,3 +219,60 @@ def withhold(im, masks, badges):
 
 if __name__ == '__main__':
     print('lava crop', lava(), '· page leaves', leaves(), '· icons trimmed', icons(), '· figures', figures())
+
+
+def compose(src, box, aspect, at=0.5, mode='auto', px_h=503, feather=0.5):
+    """A painting framed on its subject for a slot of a given shape (width / height).
+
+    `box` is the part of the painting that must be seen, as fractions (x0, y0, x1, y1). A box wider than the slot
+    grows upwards and downwards; a box narrower than the slot is given the painting on either side of it, with the
+    box standing at `at` across the slot (0 left, 0.5 centre, 1 right). Where the slot then reaches past the edge
+    of the painting, the painting's own ground is carried on: a flat ground as its colour, any other ground as a
+    blurred mirror of the painting, and the last part of the painting fades into it. Nothing is stretched."""
+    import numpy as np
+    from PIL import ImageFilter
+    im = Image.open(ROOT / src).convert('RGB'); W, H = im.size
+    x0, y0, x1, y1 = box[0] * W, box[1] * H, box[2] * W, box[3] * H
+    if (x1 - x0) / (y1 - y0) > aspect:
+        nh = (x1 - x0) / aspect; c = (y0 + y1) / 2
+        y0 = min(max(c - nh / 2, 0), max(H - nh, 0)); y1 = min(y0 + nh, H)
+    sh = y1 - y0; ww = aspect * sh
+    if W < ww <= W * 1.05:
+        # a strip that asks for a sliver more than the painting has is made a little lower instead
+        c = (y0 + y1) / 2; sh = W / aspect; y0, y1 = c - sh / 2, c + sh / 2; ww = W
+    wx0 = (x0 + x1) / 2 - at * ww
+    if ww <= W:
+        wx0 = min(max(wx0, 0), W - ww)
+    y0, y1 = int(round(y0)), int(round(y1)); sh = y1 - y0; ww = int(round(aspect * sh)); wx0 = int(round(wx0))
+    strip = np.asarray(im.crop((0, y0, W, y1)), dtype=np.float32)
+    left, right = max(0, -wx0), max(0, wx0 + ww - W)
+    if left or right:
+        edge = max(4, W // 50)
+        flat = lambda a: float(a.reshape(-1, 3).std(axis=0).max()) < 7 and float(a.mean()) < 40
+        fl, fr = flat(strip[:, :edge]), flat(strip[:, -edge:])
+        if mode == 'flat' or (mode == 'auto' and (fl or not left) and (fr or not right)):
+            canvas = np.empty((sh, left + W + right, 3), np.float32)
+            canvas[:, :left + W // 2] = np.median(strip[:, :edge].reshape(-1, 3), axis=0)
+            canvas[:, left + W // 2:] = np.median(strip[:, -edge:].reshape(-1, 3), axis=0)
+            fpx = int(edge * 2)
+        else:
+            pad = np.pad(strip, ((0, 0), (left, right), (0, 0)), mode='symmetric')
+            soft = Image.fromarray(pad.astype('uint8')).filter(ImageFilter.GaussianBlur(sh / 7))
+            canvas = np.asarray(soft, dtype=np.float32) * 0.82
+            # the carried-on ground darkens away from the painting, so that it reads as shadow and not as picture
+            fall = np.ones(left + W + right, np.float32)
+            if left: fall[:left] = np.linspace(0.3, 1, left) ** 1.2
+            if right: fall[left + W:] = np.linspace(1, 0.3, right) ** 1.2
+            canvas *= fall[None, :, None]
+            fpx = int(min(W * 0.3, sh * feather))
+        alpha = np.ones(W, np.float32)
+        ramp = np.linspace(0, 1, fpx, dtype=np.float32) ** 1.5
+        if left: alpha[:fpx] = ramp
+        if right: alpha[-fpx:] = np.minimum(alpha[-fpx:], ramp[::-1])
+        a = alpha[None, :, None]
+        canvas[:, left:left + W] = strip * a + canvas[:, left:left + W] * (1 - a)
+        strip = canvas; wx0 += left
+    out = Image.fromarray(strip[:, wx0:wx0 + ww].clip(0, 255).astype('uint8'))
+    if sh > px_h:
+        out = out.resize((int(round(px_h * aspect)), px_h), Image.LANCZOS)
+    return out

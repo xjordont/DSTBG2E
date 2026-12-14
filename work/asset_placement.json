@@ -77,6 +77,9 @@
  "assets/art/ast-0129-env-white-city-spires-phantoms.png": [
   "chapter 19"
  ],
+ "assets/art/ast-0130-backcover-characters-armour.jpg": [
+  "chapter header, chapter 4"
+ ],
  "assets/art/ast-0130-backcover-chariot-rope-bridge.jpg": [
   "chapter 18"
  ],
@@ -88,9 +91,6 @@
  ],
  "assets/art/ast-0130-backcover-iron-keep-tower.jpg": [
   "chapter 19"
- ],
- "assets/art/ast-0130-backcover-kalameet-close.jpg": [
-  "chapter header, chapter 17"
  ],
  "assets/art/ast-0130-backcover-phantoms-red-invader.jpg": [
   "chapter header, chapter 9"
@@ -111,7 +111,7 @@
   "chapter 11"
  ],
  "assets/art/ast-0130-cover-characters-art-only.jpg": [
-  "chapter header, chapter 4"
+  "chapter header, Appendix D"
  ],
  "assets/art/ast-0130-cover-darkroot-art-only.jpg": [
   "chapter header, chapter 14"
@@ -192,7 +192,7 @@
   "gallery, end of chapter 18"
  ],
  "assets/art/ast-0159-last-giant-cover-art-only.jpg": [
-  "chapter header, Appendix D"
+  "chapter header, chapter 17"
  ],
  "assets/art/ast-0160-manus-cover-art-only.jpg": [
   "gallery, end of chapter 19"
