@@ -44,7 +44,7 @@ Target extent: 70 pages (QA tolerance 10%).
 | Example box | Libre Caslon Text | 8.5 / 11.6 pt | label in Cinzel SemiBold 6.9 pt capitals |
 | Table | Libre Caslon Text | 8.1 / 10.6 pt | header Cinzel SemiBold 6.5 pt capitals, reversed |
 | Caption | Libre Caslon Text Italic | 7.6 / 10 pt | bold roman lead-in; legend captions in two columns |
-| Glossary and F.A.Q. | Libre Caslon Text | 8.5 / 11.6 pt | bold headword or question |
+| Glossary | Libre Caslon Text | 8.5 / 11.6 pt | bold headword |
 | Running head | Cinzel SemiBold | 6.6 pt | chapter left, section right; omitted on chapter openers |
 | Folio | Cinzel SemiBold | 8 pt | centred between two knot ornaments (AST-0075) |
 | Notes to tables | Libre Caslon Text | 8.9 pt | the book has no footnotes: a note is a sentence after its table |
@@ -223,6 +223,7 @@ Figures placed (from `layout/tuning.json`):
 | AST-0095 | in §9.2 | 128pt | A movement icon. 1 Target. 2 Nodes moved towards the target. 3 Nodes moved away from the target. 4 Push icon.  |
 | AST-0097 | in §15.4 | 150pt | A boss data card. 1 Name. 2 Threat. 3 Starting health. 4 Boss type icon. 5 Behaviour deck size. 6 Block. 7 Res |
 | AST-0098 | in §15.3 | 190pt | The boss tiles. The two boss tiles joined along one edge for a main-boss encounter. Each tile shows its boss s |
+| AST-0088 | in §15.5 | 108pt | A boss behaviour card. 1 Name. 2 Attack range. 3 Dodge difficulty. 4 Heat-up symbol. 5 Behaviour icons. |
 | AST-0099 | in §15.6 | 178pt | Boss arcs. The lines that divide the boss's base, extended across the tile, divide the nodes among the front,  |
 | AST-0156 | in §17.10 | 110pt |  |
 | AST-0157 | in §17.10 | 120pt |  |
@@ -264,11 +265,10 @@ Chapter openers: every chapter and appendix opens with a painting behind its tit
 | Chapter 19 | AST-0123 | `anor-londo-spires-at-sunset` | center 38% |
 | Chapter 20 | AST-0130 | `phantoms-knight-among-blue-spirits` | center 40% |
 | Chapter 21 | AST-0125 | `ruined-cathedral-interior` | center 27% |
-| Chapter 22 | AST-0130 | `backcover-explorers-stone-arch` | center 40% |
 | Appendix A | AST-0130 | `darkroot-grave-with-planted-swords` | center 30% |
 | Appendix B | AST-0130 | `phantoms-shanty-town-in-the-murk` | center 45% |
-| Appendix C | AST-0130 | `cover-darkroot` | center 35% |
-| Appendix D | AST-0130 | `cover-iron-keep` | center 35% |
+| Appendix C | AST-0130 | `backcover-explorers-stone-arch` | center 42% |
+| Appendix D | AST-0159 | `last-giant-cover-art-only` | center 24% |
 
 Section-end illustrations: 49 pictures are assigned to chapters and 47 form the general pool (`plates` in the tuning file, written by `tools/assign_plates.py` from `layout/art_candidates.json`). Paintings carry no caption; a card, dashboard or miniature is captioned with what it is.
 
@@ -321,7 +321,7 @@ Chapter-end galleries: where the last page of a chapter has 114 pt or more of em
 2. Foreword, with the colophon at the foot of the page.
 3. Contents: three columns, chapter rows in the display face with hanging numbers, section rows beneath, page numbers on dotted leaders in a reserved right gutter.
 4. Chapters 1 to 20.
-5. Glossary (chapter 21) and F.A.Q. (chapter 22), in the two-column flow at 8.5 pt.
+5. Glossary (chapter 21), in the two-column flow at 8.5 pt.
 6. Appendix A and Appendix B.
 7. Icon reference page.
 

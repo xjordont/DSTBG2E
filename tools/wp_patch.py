@@ -49,3 +49,25 @@ if 'PATCHED' not in wcol.__dict__:
         print('wp_patch: WeasyPrint source differs from the tested version; column-balancing patch NOT applied')
 else:
     PATCH_APPLIED = True
+
+
+# Second patch: a first line that overflows by a rounding error.
+# split_text_box can return a first line a fraction of a pixel wider than the room it was given (pango measures in
+# whole units). WeasyPrint then treats the line as overflowing and, when the text follows an inline box that cannot
+# be broken (an italic keyword), moves that box and everything after it to the next line: the line before is left
+# with three or four words stretched across the column. A line that fits within a rounding error is taken as
+# fitting.
+import weasyprint.layout.inline as winline
+
+_split_text_box = winline.split_text_box
+
+
+def _split_text_box_fitting(context, box, available_width, skip, is_line_start=True):
+    result = _split_text_box(context, box, available_width, skip, is_line_start)
+    line = result[0]
+    if line is not None and available_width is not None and 0 < line.width - available_width < 0.75:
+        line.width = available_width
+    return result
+
+
+winline.split_text_box = _split_text_box_fitting

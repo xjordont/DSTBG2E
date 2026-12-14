@@ -132,8 +132,20 @@ note('Columns ending more than 60 pt short mid-chapter', f'{len(short)}: {short[
 if target:
     lo, hi = round(target * 0.9), round(target * 1.1)
     add(lo <= len(doc) <= hi, f'Page count within 10% of the target ({target})', f'{len(doc)} pages; allowed {lo}-{hi}')
+
 else:
     note('Page count', f'{len(doc)} pages (no target set)')
+
+# 9b an even number of pages (the back cover is then the outside of the last leaf), and no page left almost empty:
+# a few lines of a chapter run over onto a page of their own, with no picture on it
+add(len(doc) % 2 == 0, 'An even number of pages', f'{len(doc)} pages')
+thin = []
+for i in range(2, len(doc) - 1):            # the cover, the colophon page and the back cover are excepted
+    page = doc[i]
+    big = [im for im in page.get_image_info() if im['bbox'][2] - im['bbox'][0] > 90 and im['bbox'][3] - im['bbox'][1] > 60]
+    if len(page.get_text().strip()) < 600 and not big:
+        thin.append(i + 1)
+add(not thin, 'No page with only a few lines and no picture', f'{thin}')
 
 # 9a references and icons: checked from the build report and, independently, from the assembled HTML, because
 #    the build prints an unresolved reference as plain text and leaves a missing icon out

@@ -1,17 +1,19 @@
 # 30 — PDF Production Notes (Class A)
 
-How the book in `31_final_dark_souls_the_board_game_second_edition_v4.pdf` is made, what was substituted, what the automated QA covers, and what a printer or a designer still has to do. Everything here can be repeated from the repository with the commands in §2.
+How the book in `31_final_dark_souls_the_board_game_second_edition_v5.pdf` is made, what was substituted, what the automated QA covers, and what a printer or a designer still has to do. Everything here can be repeated from the repository with the commands in §2.
 
 ## 1. What was built
 
 | File | Edition | Ground | Images | Size | Use |
 |---|---|---|---|---|---|
-| `31_final_dark_souls_the_board_game_second_edition_v4.pdf` | screen | parchment `#f4f2ea` | 200 ppi at most at placed size; large opaque pictures as JPEG | 19 MB | reading on screen, home printing |
-| `31_final_dark_souls_the_board_game_second_edition_v4_print.pdf` | print | white | 300 ppi at most at placed size; lossless where the source is | 42 MB | print-on-demand or office printing on white stock |
+| `31_final_dark_souls_the_board_game_second_edition_v5.pdf` | screen | parchment `#f4f2ea` | 200 ppi at most at placed size; large opaque pictures as JPEG | 18 MB | reading on screen, home printing |
+| `31_final_dark_souls_the_board_game_second_edition_v5_print.pdf` | print | white | 300 ppi at most at placed size; lossless where the source is | 42 MB | print-on-demand or office printing on white stock |
 
 Both editions have the same metrics and the same pagination: 70 pages, US Letter (612 x 792 pt), two columns of 252 pt. Only the page ground and the image encoding differ. Internal links (contents, cross-references, glossary keywords, icon reference) and PDF bookmarks are live in both.
 
-Version 4 (2026-12-13) is the book after the design review of section 42 of `41_rules_workshop.md`: the party-size table of §8.3 changed, 22 procedural gaps closed, and two one-page appendices added (C, Changes from the Printed Rules; D, Quick Reference), each with its own title painting; 28,200 words. The layout needed one new setting: §8.3 is listed in `section_starts.never`, so that its table ends the opening page of chapter 8 and the chapter stays on two pages.
+Version 5 (2026-12-14) is the book after five independent reviews (section 43 of `41_rules_workshop.md`): about a hundred sentences changed to close cases the book did not cover, the F.A.Q. chapter removed (its two answers repeat Appendix C), and the page faults of 43.5 repaired; 28,650 words. The layout gained four things. Digits in display lines are set from Caslon Figures, a font cut by `tools/make_fonts.py figures` from Libre Caslon Text at weight 560 and scaled to the capital height of Cinzel, because Cinzel's figure 1 is a plain stem that reads as a capital I. Italics carry no margin: the right one parted a term from the comma after it, and the left one made WeasyPrint misjudge a line that the italic run exactly filled. The colophon has the page behind the cover to itself and the Foreword opens on the right-hand page after it, so that the book has an even number of pages and the back cover is the outside of the last leaf. An example box is kept in one piece only when it is under 480 characters (700 before), so that a long one cannot leave the foot of a column empty. A figure in `layout/tuning.json` may carry `upscale` and `badges`, with which a small card scan is enlarged and numbered call-outs drawn on it (the behaviour card of §15.5). The builder also stops setting a heading flush at a column head once that heading has left the column head: two settings could otherwise alternate until the pass limit.
+
+Version 4 (2026-12-13) was the book after the design review of section 42 of `41_rules_workshop.md`: the party-size table of §8.3 changed, 22 procedural gaps closed, and two one-page appendices added (C, Changes from the Printed Rules; D, Quick Reference), each with its own title painting; 28,200 words. The layout needed one new setting: §8.3 is listed in `section_starts.never`, so that its table ends the opening page of chapter 8 and the chapter stays on two pages.
 
 Version 3 (2026-11-25) was the book of the rules as finalised: the manuscript rewritten to the settled rules and consolidated (26,700 words; sections 22 and 38 of `41_rules_workshop.md`), laid out with the pipeline of version 2. What the layout needed for the shorter text, and what an independent page review found, is in section 39.4 of that record. Versions 3 (68 pages), 2 (124 pages, the 77,500-word text before the rewrite) and 1 (99 pages) are in the repository history; `17_final_report.md` describes version 2.
 
@@ -28,7 +30,7 @@ No InDesign-class tool is present in the environment. The book is typeset with t
 | QA | PyMuPDF | 2.1 |
 
 ```
-python3 tools/make_fonts.py                      # static cuts of Cinzel and Libre Caslon Text
+python3 tools/make_fonts.py                      # static cuts of Cinzel and Libre Caslon Text, and the Caslon Figures font
 python3 tools/make_layout_assets.py              # trimmed icons and figure crops
 python3 tools/assign_plates.py                   # illustration pools and captions from layout/art_candidates.json
 python3 tools/build_pdf.py                       # build/book_screen.pdf, .html, pagemap_screen.json, layout_plan.json (6 to 15 minutes)
@@ -58,12 +60,15 @@ The plan is saved in `build/layout_plan.json`; `--reuse` builds the other editio
 
 WeasyPrint balances the last column set of a multi-column container by growing the trial height by the height of the first leftover block. With sections wrapped in blocks, that step is a whole section, and the last page of a chapter ends with one column far longer than the other. `tools/wp_patch.py` makes the step the first line or first unbreakable block. It is applied at import and reports if the WeasyPrint source no longer matches; the build then runs unpatched and says so (`"patch": false` in the build report).
 
+A second patch in the same file (version 5) concerns a first line that overflows by a rounding error. WeasyPrint's measure of the first line of a text run can exceed the room it was given by a fraction of a pixel. It then treats the line as too long, and where the run follows an italic keyword it moves the keyword and all that follows to the next line, leaving three or four words stretched across the column. A line within 0.75 px of its room is taken as fitting.
+
 ## 3. Substitutions
 
 | Brief or source | Used here | Why |
 |---|---|---|
 | InDesign, or pandoc to LaTeX | pandoc to HTML to WeasyPrint | no InDesign in the environment; WeasyPrint is the brief's named alternative and gives CSS control of the two-column flow |
 | OptimusPrinceps (display face of the source books) | Cinzel, SIL OFL | no font file of the source face was supplied; approved at Gate 1 (OQ-33) |
+| Figures of the display face | Caslon Figures: the digits of Libre Caslon Text, SIL OFL, at the capital height of Cinzel | Cinzel's 1 reads as a capital I in letter-spaced capitals |
 | Adobe Caslon Pro (body) | Libre Caslon Text, SIL OFL | as above |
 | Helvetica (small print) | body face | no sans is needed |
 | Anatomy diagrams redrawn over the extracted plates (OQ-03) | the extracted plates themselves, whole, cropped to the plate, with captions keyed to their printed call-outs | redrawing was not needed to make them legible |
@@ -83,12 +88,12 @@ Fonts are cut from the variable OFL files by `tools/make_fonts.py`, which also r
 | No overflow boxes | no text outside the side margins; all fonts embedded; no fallback typeface | pass |
 | No orphan headings | no heading within 34 pt of a column foot | pass |
 | No widow rows in tables | no body row alone at the head or foot of a column where a table breaks (35 tables, 2 broken) | pass |
-| All cross-references resolve | 2,663 internal links, none dangling; `tools/xref_check.py` reports 0 broken references in the manuscript | pass |
+| All cross-references resolve | 2,724 internal links, none dangling; `tools/xref_check.py` reports 0 broken references in the manuscript | pass |
 | Page count within 10% of target | 70 pages against a target of 70 (the target follows the text: it was 130 for the 77,500 words of version 2) | pass |
 | Style report at zero | `13_style_enforcement_report.md`: 0 violations | pass |
 | No external citation | no rulebook, edition, publisher, or page citation in the PDF text (the colophon's nominative statement is the one permitted mention; Appendix C names "the rulebook printed with the 2017 core set" once, to say whom it is for, and cites no page of it) | pass |
 | Every extracted asset present | see below | pass, with the deviation stated below |
-| (added) completeness | all 1,007 manuscript passages are found in the PDF text | pass |
+| (added) completeness | all 1,008 manuscript passages are found in the PDF text | pass |
 | (added) privacy | no purchaser watermark, name, or e-mail address in the PDF text | pass |
 | (added) no repeats | no painting, miniature, board, or card is shown twice | pass |
 
@@ -128,4 +133,4 @@ A designer who prefers InDesign can work from the same sources without further q
 
 ## 8. Versioning
 
-The file name carries the version. Version 1 (99 pages) was the book before the final rulings; it is in the repository history. Version 2 was the book of the first final rulings (124 pages); it is in the repository history too. Version 3 (68 pages) was the book of the rules as finalised in section 38; it is in the repository history. Version 4 is the finished book, after the review of section 42. A later build with changed content is saved as `_v5` and the change recorded in `41_rules_workshop.md`; a rebuild with unchanged content replaces the file of the same version.
+The file name carries the version. Version 1 (99 pages) was the book before the final rulings; it is in the repository history. Version 2 was the book of the first final rulings (124 pages); it is in the repository history too. Version 3 (68 pages) was the book of the rules as finalised in section 38; it is in the repository history. Version 4 (70 pages) was the book after the review of section 42; it is in the repository history. Version 5 is the finished book, after the reviews of section 43. A later build with changed content is saved as `_v6` and the change recorded in `41_rules_workshop.md`; a rebuild with unchanged content replaces the file of the same version.

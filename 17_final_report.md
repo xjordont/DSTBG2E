@@ -1,6 +1,6 @@
 # 17 — Final Report: the finished book (Class A)
 
-> **This report describes version 2 of the book (2026-11-11), the text before the rules workshop.** The rules were since settled, the manuscript rewritten and consolidated, and the book laid out again as version 3 and then, after a review of the whole design, as version 4 (70 pages). For the book as it now stands see sections 38, 39 and 42 of `41_rules_workshop.md`.
+> **This report describes version 2 of the book (2026-11-11), the text before the rules workshop.** The rules were since settled, the manuscript rewritten and consolidated, and the book laid out again as version 3 and then, after a review of the whole design, as version 4 and, after five independent reviews, version 5 (70 pages). For the book as it now stands see sections 38, 39, 42 and 43 of `41_rules_workshop.md`.
 
 Date: 2026-11-11. This report covers the work done after `16_gate2_report.md`, on the author's instruction of the same date:
 

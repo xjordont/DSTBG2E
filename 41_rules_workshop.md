@@ -3825,3 +3825,115 @@ Left as they are:
 - The simulator's `settled` ruleset is the table of 42.3; `settled38` keeps the table it replaced.
 - What the simulator still cannot say: the absolute level. Its players are calibrated to the printed game as tables report it, and it does not play terrain, traps, event cards or boss arcs drawn on the table. The comparisons between rulesets, party sizes and halves of the game are what the figures above are good for; the first real tables should record where they fail and on which tile.
 - **Version 4 of the book.** `31_final_dark_souls_the_board_game_second_edition_v4.pdf` and `…_v4_print.pdf`: 70 pages each (68 in version 3; the two appendices are a page each). Chapter 8 first ran to a third page with the longer §8.3; listing that section in `section_starts.never` keeps the chapter on two. `tools/qa_pdf.py` passes on both editions: 2,663 internal links, 1,007 manuscript passages found, 35 tables, no picture repeated (`32_pdf_qa_report.md`). The changed pages (chapter 8, the two appendices) and the play aid were looked at as rendered. Version 3 is in the repository history.
+
+## 43. The last pass: five independent reviews, every finding closed (2026-12-14)
+
+The author asked for the revision to be brought to its finished state. Nothing in the rules was reopened. The book was instead read by five reviewers who had not seen it before, each with one job, and the simulator was put to the three questions section 42 had left unmeasured. Every finding was either closed in the text, closed in the layout, or left with a reason given in 43.6.
+
+### 43.1 The reviews
+
+| Review | What it did | Findings | Closed |
+|---|---|---|---|
+| Cold read, one character and a campaign | Played a game alone from the book and then a campaign, stopping wherever the book did not say what to do | 10 | 10 |
+| Cold read, a party and the expansions | The same with three characters, an invader, a summon, a mimic, a mega-boss and player versus player | 17 | 17 |
+| Consistency audit | Set every statement of a rule beside every other statement of it: chapters, glossary, Appendices B, C and D | 28 | 26 |
+| Proofread | Spelling, grammar, punctuation, numbers and names | 23 (8 certain, 15 queries) | 8 and 12 |
+| Page review | Read all 70 pages of version 4 as rendered and ran its own checks on the file | 28 | 43.5 |
+
+The two cold reads found no rule that plays badly. Every finding of theirs was a case the book did not cover or covered in two places differently. About a hundred sentences changed; the manuscript grew by 426 words and stays inside the budget.
+
+### 43.2 Rulings made
+
+Each of these was open in the text. The ruling follows the rule's own purpose and the printed game where it speaks.
+
+| Question the book did not answer | Ruling | Where |
+|---|---|---|
+| A model is pushed and there is no node further from the attacker | It stays where it is. So does a model pushed towards a node it may not enter or one that already holds three models | §8.4 |
+| A push-move meets a character | The character is pushed as by a push-attack made from the node the enemy came from | §8.4 |
+| Is an invader a boss? | No. It has no arcs, counts towards the node model limit, and may be pushed and parried | §12 |
+| An invader is the last enemy and vanishes | That is the fall of the last enemy; the encounter is cleared | §12 |
+| Whom do a boss's escorts attack when a summon is on the tile? | The summon is a target for the boss and for every enemy set up with it | §12 |
+| Are dead and lost characters counted in the party size? | Yes: the scaling table is fixed by the characters in the game, not by those standing | §8.3 |
+| Every character is lost | The party rests at once, and loses the game if no spark remains | §7 |
+| Bleed against block, resist and an ember | Bleed wounds are reduced by none of them | §8 |
+| A Phalanx is pushed | It is pushed as one, and is one model for the node limit | §8.4 |
+| A mimic is killed | The chest returns to its node, open side up | §13 |
+| Treasure under a closed chest when the tile is cleared | It goes to the bottom of its deck | §6.6 |
+| Where does the fog gate of a mega-boss board go? | At the board's doorway, in the step that flips the board to its mega-boss side | §6.7 |
+| A campaign section ends | Rest without spending a spark, restock the shop, lay out the next section, in that order; the used encounter cards are shuffled back first; the spark dial stays as it stands | §18.1 |
+| A campaign boss that is not the last of its section | No rest and no setup: the characters recover as after a cleared encounter and the party plays on | §18.1 |
+| Player versus player with fewer than two characters able to fight | It is not played | §20 |
+| Corners in player versus player | Chosen in ascending threat order; the nearest node that may be entered where a corner may not | §20 |
+| A choice the book gives "to the players" in player versus player | It is made by the player whose character attacks or moves | §20 |
+| Tiles of several sets | Drawn from those of every set the party owns, each laid with either side up | §6 |
+| A spell upgrade in the shop | It counts as a spell for the shop's stock | §6 |
+| Sale price | Any card but starting equipment sells for 1 | Appendix D |
+
+Two statements were left as they were on purpose. A lone character's enemies gain +1 damage after the bonfire ascetic (§18.7): the audit read it as a slip against "a lone character is never scaled", and it is the campaign's one lever for a lone character, kept. The corrosion rule says "model" in one place and "character" in another, and both are right where they stand.
+
+### 43.3 Three measurements that had not been made
+
+**How much does skill matter?** Games won in a hundred, 300 games a cell, 1 / 2 / 3 / 4 characters. Skill 1.0 is the average table of section 13.
+
+| | Skill 0.85 | Skill 1.0 (section 42) | Skill 1.15 | Skill 1.3 |
+|---|---|---|---|---|
+| Every 2017 set | 32 / 25 / 37 / 35 | 56 / 58 / 67 / 62 | 71 / 78 / 88 / 83 | 84 / 92 / 94 / 89 |
+| Core box | 71 / 41 / 33 / 38 | 82 / 60 / 61 / 58 | 90 / 87 / 85 / 81 | 97 / 96 / 94 / 93 |
+
+The average table sits in the band of 50 to 70 and the best in the 80s and 90s, as the brief asks. A table well under the average loses two games in three with a party. That is the slope section 20 recorded, and it is the game's: nothing in the table of 42.3 steepens it.
+
+**Does the class matter?** The simulator's usual parties hold a Knight or a Warrior. With every class drawn at random (600 games a cell) every 2017 set is won 57 / 62 / 67 / 64 and the core box 76 / 59 / 70 / 64. In parties of three and four each class wins between 55 and 78. Alone the classes are far apart: on every set the Warrior wins 80, the Cleric 77, the Thief 73, the Knight 69, the Assassin 64, the Mercenary 52, the Sorcerer 46, the Herald 41, the Pyromancer and the Deprived 33. This is the printed game's own spread (the Deprived is its hard mode and says so), a lone character has no scaling to lean on, and the book changes no class. It is left alone.
+
+**Do the print-and-play decks still fit?** `tools/sim/encounter_score.py` now scores a card under the additions of its own half of the game (Levels 1 and 2 before the mini-boss falls, Level 3 after). Lowest / median / highest:
+
+| | Level 1 | Level 2 | Level 3 |
+|---|---|---|---|
+| Core set | 0.2 / 1.7 / 2.8 | 0.2 / 2.5 / 5.6 | 1.9 / 3.5 / 5.7 |
+| Tomb of Giants | 0.4 / 1.4 / 2.6 | 1.7 / 2.8 / 3.9 | 2.5 / 3.6 / 4.9 |
+| Painted World of Ariamis | 0.2 / 1.0 / 1.7 | 0.7 / 1.7 / 2.6 | 1.6 / 3.0 / 5.5 |
+
+Both decks stay inside the core set's range. The Painted World deck is the softer at Levels 1 and 2 for the reason of section 26 (its enemies other than the Crow Demon are fragile), and Last Rank is still a little under the core set's softest Level 3 card. No card was changed.
+
+### 43.4 The F.A.Q. chapter removed
+
+Chapter 22 held two questions on most of a page. Both answers repeat rules that Appendix C, the list of changes from the printed game, already states where a returning player looks for them. A page of two questions reads as an unfinished chapter, and the page reviewer said so. The chapter is removed; its 400 words of budget go to the appendices. The file is in the repository history, and the builder still sets a chapter 22 if one is put back.
+
+### 43.5 The pages
+
+The page reviewer's verdict on version 4 was "close to a finished book: one real repair and one more round of polish". What was done:
+
+| Fault | Cause | Repair |
+|---|---|---|
+| p. 28: the foot of a column empty under a heading | An example box that may not break did not fit in the last 120 pt | Only boxes under 480 characters are now unbreakable (700 before) |
+| The figure 1 in chapter numbers, headings and folios reads as the letter I | Cinzel's 1 is a plain stem | A small font, Caslon Figures, cut from the text face at the capital height of Cinzel, sets the digits in every display line (`tools/make_fonts.py figures`) |
+| A gap between an italic term and the comma or stop after it, 203 times | The builder's own margins on italics | Removed, both sides (the left one made the renderer misjudge a line the italic run exactly filled) |
+| "beha-viour", four times; Darkroot and Frostbreath broken | The hyphenation dictionary | The words are set whole |
+| §15.5 lists five parts of a behaviour card and shows none | No call-out plate of that card in the sources | A behaviour card scan with five call-outs drawn on it |
+| Board captions: the same name under two different pictures | The two sides of each mega-boss board | "…, Level 4 side" under the one; the gallery of the other is headed "mega-boss side" |
+| Appendix C and D headers repeat paintings used elsewhere; Appendix D's is blurred | The covers with and without the logo are the same paintings | The two pictures freed by 43.4 |
+| p. 43: Sif's sword ends in a straight cut | The source render | Faded at the edge, as Artorias's |
+| §19.12: one table column centred | Three cells of four were numbers | A column with a list in it is set left |
+| Appendix B: "Mini-boss" italic in rows 1 and 3 only | First-use italics inside a table | Roman throughout |
+| Without the F.A.Q. page the book has 69 pages, and the back cover falls on the inside of the last leaf | An odd count | The colophon takes the page behind the cover, as a copyright page does; the Foreword opens on the right-hand page after it. 70 pages |
+
+Three faults of the builder itself came out in the rebuild and were mended. None was caught by the automated QA; the first build of version 5 passed it with three lines of chapter 20 alone on a page, which the removal of the italic margins then drew back. A heading set flush at a column head could leave the column head, get its space back, return and be set flush again without end; it is now set flush once. The renderer's own measure of a first line can exceed the room by a fraction of a pixel, and it then moved a whole phrase to the next line and left three or four words stretched across the column; a line within a rounding error of its room is now taken as fitting (`tools/wp_patch.py`). And the automated QA now accepts the figures font.
+
+A second independent page review was started on the rebuilt book and stopped on a usage limit before it reported. The lead editor read the rebuilt pages instead, with a scan of every justified line for word gaps wider than version 4 had.
+
+### 43.6 Left alone, and why
+
+| Finding | Why it stands |
+|---|---|
+| The dashboard diagram of chapter 3 is soft | It is the only call-out plate of the 2017 dashboard, from a low-resolution rulebook. The sharp plate is of the 2022 dashboard, which is laid out differently |
+| The knight at the bonfire heads chapter 11 and closes the back cover | The back cover is meant to answer the book's central picture |
+| Numerals or words in component counts; American spellings in printed names | Counts follow the printed component lists; a card's name is spelt as the card spells it |
+| A lone character on the core box wins 82 | Section 42.7 |
+| The spread between classes alone | 43.3 |
+| A word broken across a column, a few loose lines | The renderer has no control for either; mending them by hand would not survive the next edit |
+
+### 43.7 State
+
+- Manuscript: 28,649 words of 28,905. Style check 0 violations; cross-references 0 broken (133 targets); `tools/sim/test_sim.py` passes. No rule of section 42 changed: the simulator's `settled` ruleset is still the table of 42.3.
+- **Version 5 of the book.** `31_final_dark_souls_the_board_game_second_edition_v5.pdf` and `…_v5_print.pdf`: 70 pages each. `tools/qa_pdf.py` passes on both editions, with two checks added in this pass (an even number of pages; no page with only a few lines and no picture): 2,724 internal links, 1,008 manuscript passages found, 35 tables, 143 pictures and none repeated (`32_pdf_qa_report.md`). Every page was looked at as rendered. A scan of every justified line finds two that are looser than any in version 4, both of ordinary looseness (word gaps of 8 pt). Version 4 is in the repository history.
+- What is still for real tables to say is what 42.8 names: the absolute level of difficulty, and the play of terrain, traps, event cards and boss arcs on the table. To that this pass adds one thing: whether the spread between the classes alone (43.3) is felt as the printed game's character or as a fault.
+

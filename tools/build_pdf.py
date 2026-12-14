@@ -554,8 +554,10 @@ def front_matter(md):
     cover = f'''<section class="cover"><div class="cscales"></div><div class="ctitle"><div class="c1">{main.strip()}</div><div class="c2">{rest.strip()}</div>
 <div class="crule"></div><div class="c3">{subtitle}</div></div><div class="cfoot">An unofficial, non-commercial fan work</div></section>'''
     rule = '<div class="ftrule"><img src="assets/ornaments/ast-0082-section-divider-knot-rule-knot.png" alt=""></div>'
-    fore = f'''<section class="front" id="foreword"><div class="foreword"><h1 class="ft">Foreword</h1>{rule}{"".join(parts.get("Foreword", []))}</div>
-<div class="colophon">{"".join(parts.get("Colophon", []))}</div></section>'''
+    # The colophon has the page behind the cover to itself, as a copyright page does, and the Foreword opens on the
+    # right-hand page after it. With an even number of pages in all, the back cover is then the outside of the last leaf.
+    fore = f'''<section class="front colophon-page"><div class="colophon">{rule}{"".join(parts.get("Colophon", []))}</div></section>
+<section class="front" id="foreword"><div class="foreword"><h1 class="ft">Foreword</h1>{rule}{"".join(parts.get("Foreword", []))}</div></section>'''
     return cover, fore
 
 
