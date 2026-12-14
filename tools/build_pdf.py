@@ -165,7 +165,7 @@ def end_panel(soup, cid, key):
         panel['style'] = f'margin-top:{max(12.0, spare if spare < 70 else 20.0):.1f}pt'
         im = soup.new_tag('img', src=art['file'], alt='')
         im['style'] = f"width:520pt;height:{h:.1f}pt;object-fit:cover;object-position:{art.get('pos', 'center')}"
-        panel.append(im)
+        panel.append(framed(soup, im, 520, h))
         return panel
     if not pool or cid in NO_PANEL or avail < 92:
         return None
@@ -215,7 +215,7 @@ def end_panel(soup, cid, key):
             im = soup.new_tag('img', src=f, alt=hero_caption(f) or ''); im['style'] = f'width:{dw:.1f}pt;height:{dh:.1f}pt'
             turn = TUNING.get('gallery_rotate', {}).get(re.sub(r'^ast-\d+-', '', pathlib.Path(f).stem))
             if turn: im['style'] += f';transform:rotate({turn}deg)'      # a component photographed upside down
-            cell.append(im)
+            cell.append(framed(soup, im, dw, dh) if '/art/' in f and not is_cutout(f) and not turn else im)
             if caps:
                 c = soup.new_tag('div'); c['class'] = 'pc'; c['style'] = f'width:{cw:.0f}pt'; c.string = hero_caption(f) or '\u00a0'
                 cell.append(c)
@@ -283,29 +283,32 @@ class Chapter:
         if key in TUNING.get('ref_chapters', []): flow_cls.append('ref')
         if key in TUNING.get('small_type', []): flow_cls.append('small')
         sec = soup.new_tag('section', id=self.id); sec['class'] = ['chapter', f'ch{key}']
+        # The opener: the kicker and the title, centred between two knotted rules as in the published rulebooks,
+        # above a band of the chapter's painting in a keyline frame with compass corners. The whole opener has a
+        # fixed height (`h` in the tuning file), so a title that takes two lines shortens the painting, not the page.
         banner = soup.new_tag('header'); banner['class'] = 'banner'
-        badge = soup.new_tag('div'); badge['class'] = ['badge'] + (['letter'] if self.kind == 'appendix' else []); badge.string = self.label
         kt = soup.new_tag('div'); kt['class'] = 'ktitle'
         kick = soup.new_tag('div'); kick['class'] = 'kicker'; kick.string = self.kicker
         nh1 = soup.new_tag('h1'); nh1.string = self.title
         nh1['data-running'] = f'{self.label}  ·  {self.title}' if self.kind == 'chapter' else f'{self.kicker}  ·  {self.title}'
         nh1['data-bookmark'] = f'{self.label}. {self.title}' if self.kind == 'chapter' else f'{self.kicker}. {self.title}'
-        kt.append(kick); kt.append(nh1); banner.append(badge); banner.append(kt); sec.append(banner)
+        row = soup.new_tag('div'); row['class'] = 'trow'
+        for side in ('l', 'r'):
+            arm = soup.new_tag('div'); arm['class'] = ['tarm', side]
+            knot = soup.new_tag('i'); knot['class'] = 'kn'; line = soup.new_tag('span')
+            for part in ((knot, line) if side == 'l' else (line, knot)): arm.append(part)
+            if side == 'l': row.append(arm); row.append(nh1)
+            else: row.append(arm)
+        kt.append(kick); kt.append(row); banner.append(kt); sec.append(banner)
         hdr = TUNING.get('heroes', {}).get(key, {}).get('header')
+        # (`h` is the height the tuning file gives the painting's band and title; 13 pt of foot room go with it, as
+        # they did under the banner of versions 1 to 6, so that the text below starts where it always did)
+        banner['style'] = f"height:{(hdr or {}).get('h', 150) + 13}pt"
         if hdr:
-            # a painting behind the chapter title: the band of the picture is chosen by `pos`, and a dark
-            # gradient rises from the foot so that the badge and the title stay legible
-            banner['class'] = ['banner', 'art']
-            banner['style'] = (f"min-height:{hdr.get('h', 150)}pt;background-image:linear-gradient(to top, rgba(9,8,7,0.94) 0%, rgba(9,8,7,0.66) 30%, "
-                               f"rgba(9,8,7,0.12) 68%, rgba(9,8,7,0) 100%), url('{hdr['file']}');background-position:center, {hdr.get('pos', 'center 40%')};"
-                               f"background-size:cover, {hdr.get('size', 'cover')};background-repeat:no-repeat, no-repeat")
-        hb = None if hdr else TUNING.get('heroes', {}).get(key, {}).get('banner')
-        if hb:
-            pw, ph = img_size(hb['file']); hw = hb['h'] * pw / ph
-            him = soup.new_tag('img', src=hb['file'], alt=''); him['class'] = 'hero'
-            him['style'] = f"height:{hb['h']}pt;width:{hw:.1f}pt;right:{hb.get('right', 16)}pt;bottom:{hb.get('bottom', 0)}pt"
-            banner['class'] = ['banner', 'has-hero']; banner['style'] = f"padding-right:{hw + hb.get('right', 16) + 12:.0f}pt"
-            banner.append(him)
+            art = soup.new_tag('div'); art['class'] = ['bart', 'fr']
+            art['style'] = (f"background-image:url('{hdr['file']}');background-position:{hdr.get('pos', 'center 40%')};"
+                            f"background-size:{hdr.get('size', 'cover')};background-repeat:no-repeat")
+            corners(soup, art); banner.append(art)
         # a short lead of plain paragraphs sits under the banner, before the flow; anything else joins the flow
         lead_text = ''.join(n.get_text() for n in lead if isinstance(n, Tag))
         # the chapter's in-voice opening (its first plain paragraph) is set as a centred lead under the banner;
@@ -619,8 +622,29 @@ def back_cover(intro_md):
     lead = strip(paras[0]) if paras else ''
     last = strip(paras[-1]) if len(paras) > 1 else ''
     art = TUNING.get('back_cover_art')
-    pic = f'<img class="bcart" src="{art}" alt="">' if art and (ROOT / art).exists() else ''
+    ornaments = ''.join(f'<i class="cn c{k}"></i>' for k in '1234')
+    pic = f'<div class="fr bcart"><img src="{art}" alt="">{ornaments}</div>' if art and (ROOT / art).exists() else ''
     return f'<section class="backcover{" withart" if pic else ""}">{pic}<div class="bc"><p class="bc1">{lead}</p><p class="bc2">{last}</p></div></section>'
+
+
+# The screen edition is set on the leaves of a tome (tools/make_layout_assets.py cuts them): a left-hand and a
+# right-hand ground, the page edges on the outer side. The print edition has no ground, to spare the printer's ink.
+LEAVES = ("<style>@page :left{background:#14110f url('build/tex/leaf_left.jpg') -46pt -52pt/612pt 792pt no-repeat}"
+          "@page :right{background:#14110f url('build/tex/leaf_right.jpg') -46pt -52pt/612pt 792pt no-repeat}"
+          "@page cover{background:none}@page backcover{background:none}</style>")      # placed from the text block's corner
+
+
+def corners(soup, box):
+    """The four compass ornaments of a framed painting (placed on its corners by the stylesheet)."""
+    for k in '1234':
+        c = soup.new_tag('i'); c['class'] = ['cn', 'c' + k]; box.append(c)
+    return box
+
+
+def framed(soup, im, w, h, extra=''):
+    """A painting in its frame: a box of the picture's own size (so that nothing moves), a keyline and four corners."""
+    box = soup.new_tag('div'); box['class'] = 'fr'; box['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt{extra}'
+    box.append(im); return corners(soup, box)
 
 
 def plate_tag(soup, sid, plate):
@@ -628,9 +652,12 @@ def plate_tag(soup, sid, plate):
     div = soup.new_tag('div', id='plate-' + sid); div['class'] = 'plate'; div['style'] = f"margin-top:{plate['mt']:.1f}pt"
     for k, it in enumerate(plate['items']):
         im = soup.new_tag('img', src=it['file'], alt=it.get('caption') or '')
-        im['style'] = (f"width:{it['w']:.1f}pt;height:{it['h']:.1f}pt" + (';object-fit:cover' if it.get('cover') else '')
-                       + (';margin-top:12pt' if k else ''))
-        div.append(im)
+        im['style'] = f"width:{it['w']:.1f}pt;height:{it['h']:.1f}pt" + (';object-fit:cover' if it.get('cover') else '')
+        if is_cutout(it['file']):
+            if k: im['style'] += ';margin-top:12pt'
+            div.append(im)
+        else:
+            div.append(framed(soup, im, it['w'], it['h'], ';margin-top:12pt' if k else ''))
         if it.get('caption'):
             c = soup.new_tag('div'); c['class'] = 'pc'; c.string = it['caption']; div.append(c)
     return div
@@ -807,6 +834,8 @@ def build(edition='screen', only=None, out=None, html_only=False, _phase='plan',
     import make_layout_assets
     if not (ROOT / 'build/tex/lava_scales_clean.jpg').exists() or not (ROOT / 'build/icons').exists():
         make_layout_assets.lava(); make_layout_assets.icons()
+    if not (ROOT / 'build/tex/leaf_left.jpg').exists():
+        make_layout_assets.leaves()
     make_layout_assets.figures()
     heads = glossary_heads()
     chapters, cover, fore, jobs = [], '', '', []
@@ -849,7 +878,7 @@ def build(edition='screen', only=None, out=None, html_only=False, _phase='plan',
     tail = (icon_reference(chapters) + (back_cover(intro.read_text(encoding='utf-8')) if intro else '')) if not only else ''
     body = cover + fore + (contents(chapters) if not only else '') + ''.join(str(c.soup) for c in chapters) + tail
     html = f'''<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>{TITLE}</title>
-<link rel="stylesheet" href="layout/book.css"></head><body class="{edition}">{body}</body></html>'''
+<link rel="stylesheet" href="layout/book.css">{LEAVES if edition == 'screen' else ''}</head><body class="{edition}">{body}</body></html>'''
     (ROOT / 'build').mkdir(exist_ok=True)
     # The saved copy sits in build/, one level below the repository root that every asset URL is relative to.
     # Asset URLs are rewritten for it (fragment-only links are left alone, so the contents, cross-references

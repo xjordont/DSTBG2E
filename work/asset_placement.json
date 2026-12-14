@@ -33,7 +33,7 @@
   "chapter header, chapter 10"
  ],
  "assets/art/ast-0129-concept-blood-stained-roots.jpg": [
-  "chapter header, chapter 9"
+  "chapter 6"
  ],
  "assets/art/ast-0129-concept-flooded-cavern-light-shaft.jpg": [
   "chapter 2"
@@ -57,7 +57,7 @@
   "chapter 17"
  ],
  "assets/art/ast-0129-env-burning-town-below-castle.png": [
-  "chapter 2"
+  "chapter 17"
  ],
  "assets/art/ast-0129-env-dancer-flaming-blade.png": [
   "chapter 17"
@@ -66,16 +66,13 @@
   "chapter 19"
  ],
  "assets/art/ast-0129-env-frost-knight.png": [
-  "chapter 5"
+  "chapter 2"
  ],
  "assets/art/ast-0129-env-gate-tower-phantoms.png": [
   "chapter 19"
  ],
  "assets/art/ast-0129-env-kalameet-breath-and-knight.png": [
-  "chapter 11"
- ],
- "assets/art/ast-0129-env-sealed-door-of-light.jpg": [
-  "chapter 19"
+  "chapter 5"
  ],
  "assets/art/ast-0129-env-white-city-spires-phantoms.png": [
   "chapter 19"
@@ -96,7 +93,7 @@
   "chapter header, chapter 17"
  ],
  "assets/art/ast-0130-backcover-phantoms-red-invader.jpg": [
-  "chapter 19"
+  "chapter header, chapter 9"
  ],
  "assets/art/ast-0130-characters-pilgrim-before-golden-city.jpg": [
   "chapter header, chapter 3"
@@ -107,8 +104,11 @@
  "assets/art/ast-0130-chariot-knight-by-bonfire.jpg": [
   "chapter 2"
  ],
- "assets/art/ast-0130-chariot-warrior-against-skeletons.png": [
+ "assets/art/ast-0130-chariot-rope-bridge-at-dusk.png": [
   "chapter 4"
+ ],
+ "assets/art/ast-0130-chariot-warrior-against-skeletons.png": [
+  "chapter 11"
  ],
  "assets/art/ast-0130-cover-characters-art-only.jpg": [
   "chapter header, chapter 4"
@@ -118,6 +118,9 @@
  ],
  "assets/art/ast-0130-cover-explorers-art-only.jpg": [
   "chapter header, chapter 13"
+ ],
+ "assets/art/ast-0130-cover-iron-keep-art-only.jpg": [
+  "chapter 19"
  ],
  "assets/art/ast-0130-cover-phantoms-art-only.jpg": [
   "chapter header, chapter 12"
@@ -147,7 +150,7 @@
   "chapter 18"
  ],
  "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png": [
-  "chapter 10"
+  "chapter 19"
  ],
  "assets/art/ast-0130-kalameet-over-lone-knight.jpg": [
   "chapter header, chapter 15"
@@ -159,7 +162,7 @@
   "chapter header, chapter 20"
  ],
  "assets/art/ast-0130-phantoms-procession-sketch.jpg": [
-  "chapter 17"
+  "chapter 10"
  ],
  "assets/art/ast-0130-phantoms-red-phantom-smear.jpg": [
   "chapter 17"
@@ -195,7 +198,7 @@
   "gallery, end of chapter 19"
  ],
  "assets/art/ast-0161-old-iron-king-cover-art-only.jpg": [
-  "chapter 6"
+  "chapter 19"
  ],
  "assets/art/ast-0162-vordt-cover-art-only.jpg": [
   "gallery, end of chapter 21"
@@ -695,7 +698,10 @@
   "inline icon, §2.7"
  ],
  "assets/ornaments/ast-0075-knot-square.png": [
-  "folio ornament, every page"
+  "knot of the folio rule, the title rules, the section rules and the example frames"
+ ],
+ "assets/ornaments/ast-0077-compass-corner.png": [
+  "corner ornament of every framed painting"
  ],
  "assets/ornaments/ast-0082-section-divider-knot-rule-knot.png": [
   "front-matter rule",
@@ -907,6 +913,12 @@
  ],
  "assets/photography/ast-0163-asylum-demon-miniature.png": [
   "figure, §17.3"
+ ],
+ "assets/textures/ast-0140-parchment-right-page-bg.png": [
+  "page ground, screen edition (the leaf redrawn with a narrower edge)"
+ ],
+ "assets/textures/ast-0141-parchment-left-page-bg.png": [
+  "page ground, screen edition (the leaf redrawn with a narrower edge)"
  ],
  "assets/textures/ast-0142-lava-scale-cover-texture.png": [
   "cover field and chapter banner ground (logo-free crop)"

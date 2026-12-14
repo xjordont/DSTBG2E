@@ -318,7 +318,7 @@
    },
    "header": {
     "file": "assets/art/ast-0130-characters-pilgrim-before-golden-city.jpg",
-    "pos": "center 36%",
+    "pos": "center 68%",
     "h": 150
    },
    "end": [
@@ -425,8 +425,8 @@
     "h": 98
    },
    "header": {
-    "file": "assets/art/ast-0129-concept-blood-stained-roots.jpg",
-    "pos": "center 50%",
+    "file": "assets/art/ast-0130-backcover-phantoms-red-invader.jpg",
+    "pos": "center 14%",
     "h": 150
    },
    "end_art": {
@@ -450,7 +450,7 @@
    ],
    "header": {
     "file": "assets/art/ast-0127-knight-kneeling-in-dark-forest.jpg",
-    "pos": "center 42%",
+    "pos": "center 80%",
     "h": 150
    }
   },
@@ -522,7 +522,7 @@
    ],
    "header": {
     "file": "assets/art/ast-0130-cover-darkroot-art-only.jpg",
-    "pos": "center 62%",
+    "pos": "center 88%",
     "h": 150
    }
   },
@@ -538,7 +538,7 @@
    ],
    "header": {
     "file": "assets/art/ast-0130-kalameet-over-lone-knight.jpg",
-    "pos": "center 27%",
+    "pos": "center 5%",
     "h": 150
    }
   },
@@ -688,7 +688,7 @@
    ],
    "header": {
     "file": "assets/art/ast-0130-phantoms-shanty-town-in-the-murk.jpg",
-    "pos": "center 45%",
+    "pos": "center 18%",
     "h": 150
    }
   },
@@ -1029,7 +1029,6 @@
     "assets/art/ast-0129-env-throne-hall-arches.png"
    ],
    "20": [
-    "assets/art/ast-0130-backcover-phantoms-red-invader.jpg",
     "assets/art/ast-0129-env-greatsword-bearer-above-forest.png"
    ],
    "21": [
@@ -1038,7 +1037,7 @@
   },
   "pool": [
    "assets/art/ast-0130-backcover-darkroot-artorias.jpg",
-   "assets/art/ast-0130-backcover-phantoms-red-invader.jpg",
+   "assets/art/ast-0129-concept-blood-stained-roots.jpg",
    "assets/art/ast-0156-four-kings-cover-art-only.jpg",
    "assets/art/ast-0130-phantoms-red-phantom-smear.jpg",
    "assets/art/ast-0119-tg-2022-cover-art-gravelord-nito.png",

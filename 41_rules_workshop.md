@@ -3993,3 +3993,45 @@ Other icons the rules name and the sources do not hold as artwork, left as words
 
 - Manuscript: 28,699 words of 28,905. Style check 0 violations; cross-references 0 broken (133 targets).
 - **Version 6 of the book.** `31_final_dark_souls_the_board_game_second_edition_v6.pdf` and `…_v6_print.pdf`: 70 pages each, built in 6 and 2 passes. `tools/qa_pdf.py` passes on both (232 icon tokens, all placed). The pages of chapter 2, the glossary, chapter 9 and the Icon Reference were read after the build.
+
+## 45. The look of the book (2026-12-14)
+
+The author supplied three rulebooks as models, two published by Steamforged Games (the 2017 core rulebook and the 2022 Tomb of Giants rulebook) and one made by a fan, and asked that this book look as a publisher's would. No rule and no word of the text changes in this section, and no line of text moves: the pagination of version 6 is kept.
+
+### 45.1 What the models share
+
+All three are set as the leaves of an open tome. The page is aged parchment with a dark leather edge and the stack of page edges on the outer side, mirrored between left-hand and right-hand pages. Titles stand in display capitals, centred between two hairline rules that end in a square knot. The folio stands on a rule at the foot. Paintings sit in a thin keyline with a compass ornament on each corner. Tables and note boxes are framed or tinted panels; nothing is reversed out of black except the covers. Ornament is used only at these few places.
+
+Version 6 shared the grid, the type and the paintings, but its pages were flat and nearly white, each chapter opened on a web-style banner (a title reversed out of a darkened painting beside a gold number disc), the pictures had bare edges, and tables carried black header bars.
+
+### 45.2 What changed
+
+| Element | Version 6 | Version 7 |
+|---|---|---|
+| Page ground, screen edition | flat, nearly white | the leaves of a tome: a left-hand and a right-hand parchment page cut from the 2022 rulebook's own leaves (AST-0141, AST-0140), with the leather edge and the page stack on the outer side. The edge is redrawn narrower than in the source (29 pt, head 13 pt, foot 14 pt), so that it clears a text block with equal side margins, and the scan is warmed a little |
+| Page ground, print edition | white | white, unchanged: it is the edition for home printing, and a full ground costs ink |
+| Chapter opener | title in white on a darkened painting, gold number disc | kicker and title in ink, centred between two knotted rules; beneath them a band of the painting in a keyline frame with compass corners. The opener keeps the banner's height of 163 pt |
+| Section head | rule beneath | the same rule, ending in a knot |
+| Folio | number between two loose knots | number on a rule across the measure, knotted at the outer end of the leaf |
+| Paintings | bare edge | keyline of 0.6 pt and a compass ornament (AST-0077) centred on each corner: the 25 openers, the 38 column plates, the closing paintings and the back cover. Miniatures, tokens, cards and boards are objects and are not framed |
+| Tables | header reversed out of black | header in ink on a gold tint between a heavy and a light rule; a heavy rule closes the table |
+| Example boxes | tint and a side rule | tint, a hairline frame and a knot on each corner, repeated on both parts of a box that breaks |
+| Front-matter titles | rule and knots beneath | the title between two knotted rules, as a chapter title is |
+| Diagrams | five stood on the pale ground of the page they were scanned from | that ground is made transparent (`clear_ground` in `tools/make_layout_assets.py`), so they stand on the leaf |
+
+Five openers show a different band of their painting, because the title no longer covers the lower third: chapters 3, 10, 14, 15 and Appendix B. Chapter 9 takes another painting, the red invader of the Phantoms back cover, which no page used; the painting of the stained roots that it had goes to the pool of column plates.
+
+### 45.3 How it holds the pagination
+
+Every new element takes exactly the room of the one it replaces or takes none: the opener has a fixed height, a frame is an outline on the picture's own edge, the corner ornaments and the section knot are placed out of the flow, the example frame and its padding add up to the old side rule and padding, and the table rules are taken out of the header's padding. Compared page by page, the text of all 70 pages is that of version 6, less the number that stood in the gold disc on the 25 openers. One more column plate is placed than before (39): the painting of the roots, now in the pool, stands in chapter 6.
+
+### 45.4 Limits
+
+- The ornaments and leaves are those extracted from the published rulebooks in the asset pass; none was drawn for this book. The licensing position of the art is unchanged (`14_open_issues.md`).
+- The print edition has no ground. A reader who wants the tome look on paper can print the screen edition, at the cost of ink.
+- Every page of both editions was looked at after the final build, and the automated QA passes. No second reader reviewed the pages in this pass, as one did for version 5.
+
+### 45.5 State
+
+- Manuscript unchanged: 28,699 words of 28,905. Style check 0 violations; cross-references 0 broken.
+- **Version 7 of the book.** `31_final_dark_souls_the_board_game_second_edition_v7.pdf` (screen, 19 MB) and `…_v7_print.pdf` (print, 43 MB): 70 pages each, built in 6 and 2 passes. `tools/qa_pdf.py` passes on both (2,723 internal links, 1,009 passages, 232 icon tokens, 145 pictures, none shown twice); the QA now counts the two parchment leaves as placed by the screen edition. All 70 pages of the screen edition were looked at after the final build, and the print edition in contact sheets.

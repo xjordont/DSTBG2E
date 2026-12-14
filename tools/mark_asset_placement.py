@@ -35,6 +35,9 @@ def source_of(path):
             if (ROOT / f'assets/{folder}/{name}').exists():
                 return f'assets/{folder}/{name}'
         return f'assets/diagrams/{name}'
+    if p.startswith('build/tex/leaf_'):
+        return ('assets/textures/ast-0141-parchment-left-page-bg.png' if 'left' in p
+                else 'assets/textures/ast-0140-parchment-right-page-bg.png')
     if p.startswith('build/tex/lava'):
         hit = sorted(glob.glob(str(ROOT / 'assets/textures/ast-0142-*')))
         return str(pathlib.Path(hit[0]).relative_to(ROOT)) if hit else None
@@ -95,16 +98,19 @@ def main():
     for el in soup.find_all(style=True):
         for u in re.findall(r"url\(['\"]?([^'\")]+)['\"]?\)", el['style']):
             sec = el if el.name == 'section' else el.find_parent('section')
-            where = 'chapter header' if 'banner' in (el.get('class') or []) else 'background'
+            where = 'chapter header' if {'banner', 'bart'} & set(el.get('class') or []) else 'background'
             add(u, f'{where}, {chapter_label(sec)}')
     css = (ROOT / 'layout/book.css').read_text(encoding='utf-8')
-    role = {'ast-0075': 'folio ornament, every page', 'ast-0143': 'back cover ground', 'ast-0118': 'front cover',
+    role = {'ast-0075': 'knot of the folio rule, the title rules, the section rules and the example frames', 'ast-0077': 'corner ornament of every framed painting', 'ast-0143': 'back cover ground', 'ast-0118': 'front cover',
             'lava': 'cover field and chapter banner ground (logo-free crop)'}
     for m in re.finditer(r'url\("?([^")]+)"?\)', css):
         u = m.group(1)
         if '/fonts/' in u:
             continue
         add(u, next((v for k, v in role.items() if k in u), 'stylesheet'))
+    # the page grounds of the screen edition are set by the build, not by the stylesheet
+    for leaf in ('build/tex/leaf_left.jpg', 'build/tex/leaf_right.jpg'):
+        add(leaf, 'page ground, screen edition (the leaf redrawn with a narrower edge)')
     # inline icons are used in many sections: keep the first three and count the rest
     out = {}
     for f, w in sorted(use.items()):

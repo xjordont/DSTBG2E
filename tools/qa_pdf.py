@@ -205,6 +205,7 @@ add(not lone, 'No table row alone at the head or foot of a column', f'{len(rows)
 man = list(csv.DictReader(open(ROOT / '21_asset_manifest.csv', encoding='utf-8')))
 css = (ROOT / 'layout/book.css').read_text(encoding='utf-8')
 used_text = html + css
+sp = ROOT / 'build/book_screen.html'; screen_html = sp.read_text(encoding='utf-8') if sp.exists() else ''
 def file_of(r):
     m = re.search(r'\bfile: (assets/\S+?)\.? ', r['Notes'] + ' ')
     return m.group(1) if m else None
@@ -212,7 +213,11 @@ def in_book(path):
     name = path.rsplit('/', 1)[-1]
     if path in used_text or f'build/icons/{name}' in used_text or f'build/fig/{name}' in used_text:
         return True
-    return 'ast-0142' in name and 'lava_scales_clean' in used_text      # the cover field is a logo-free crop of AST-0142
+    if 'ast-0142' in name and 'lava_scales_clean' in used_text:        # the cover field is a logo-free crop of AST-0142
+        return True
+    # the two parchment leaves are the page grounds of the screen edition only (the print edition is on white)
+    leaf = {'ast-0141': 'leaf_left', 'ast-0140': 'leaf_right'}.get(name[:8])
+    return bool(leaf) and leaf in screen_html
 placed = [r for r in man if r['Status'].strip().lower() == 'placed']
 single = [r for r in placed if file_of(r)]
 absent = [r['Asset ID'] for r in single if not in_book(file_of(r))]

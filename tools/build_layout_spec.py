@@ -37,7 +37,7 @@ A('| Trim size | US Letter, 8.5 x 11 in (612 x 792 pt), portrait | the same |')
 A('| Margins (top, outside, bottom, inside) | 52, 46, 50, 46 pt | the same |')
 A('| Bleed | none (full-bleed cover drawn to the trim) | 0.125 in (9 pt) on the cover and on any full-bleed panel |')
 A('| Safe area | text block 520 x 690 pt; no live text within 36 pt of the trim | the same |')
-A('| Ground | parchment `#f4f2ea` (AST palette: parchment_page_2022) | white |')
+A('| Ground | the leaves of a tome: a left-hand and a right-hand parchment page with the page edges on the outer side, cut from AST-0141 and AST-0140 (`build/tex/leaf_left.jpg`, `leaf_right.jpg`) | white |')
 A('| Colour | sRGB | sRGB master; convert to the printer\'s CMYK profile at export (palette CMYK values in §4) |')
 A('| Image resolution | 150 ppi or more at placed size | 300 ppi or more at placed size; line art 600 ppi |')
 A('| Metrics | identical in both editions: only colours differ, so both paginate alike | |')
@@ -64,18 +64,18 @@ A('|---|---|---|---|')
 for row in [
     ('Cover title', 'Cinzel Bold', '54 / 55 pt', 'letter-spacing 0.07 em; parchment on near-black'),
     ('Cover subtitle', 'Cinzel SemiBold', '20 pt and 12.5 pt', 'letter-spacing 0.32 to 0.36 em; gold rule between'),
-    ('Chapter title (H1, in the banner)', 'Cinzel Bold', '19 / 21 pt', 'with number badge 25 pt and kicker 6.8 pt'),
-    ('Section head (H2)', 'Cinzel SemiBold', '10.4 / 12.5 pt', 'section number in dark gold; hairline rule beneath'),
+    ('Chapter title (H1, in the opener)', 'Cinzel Bold', '20 / 22.4 pt', 'centred between two knotted rules; kicker 7.4 pt in dark gold above it'),
+    ('Section head (H2)', 'Cinzel SemiBold', '10.4 / 12.5 pt', 'section number in dark gold; hairline rule beneath, ending in a knot'),
     ('Sub-section head (H3)', 'Cinzel SemiBold', '8.1 / 9.7 pt', 'capitals, letter-spacing 0.07 em'),
     ('Minor head (H4)', 'Libre Caslon Text Bold Italic', '8.9 / 11 pt', 'run-in labels are bold roman followed by a full sentence'),
     ('Body', 'Libre Caslon Text', '8.9 / 12.2 pt', 'justified, automatic hyphenation (en-GB), lining figures'),
     ('Chapter intro', 'Libre Caslon Text Italic', '10 / 13.8 pt', 'centred, 400 pt measure'),
     ('Example box', 'Libre Caslon Text', '8.5 / 11.6 pt', 'label in Cinzel SemiBold 6.9 pt capitals'),
-    ('Table', 'Libre Caslon Text', '8.1 / 10.6 pt', 'header Cinzel SemiBold 6.5 pt capitals, reversed'),
+    ('Table', 'Libre Caslon Text', '8.1 / 10.6 pt', 'header Cinzel SemiBold 6.5 pt capitals on a gold tint, between a heavy and a light rule'),
     ('Caption', 'Libre Caslon Text Italic', '7.6 / 10 pt', 'bold roman lead-in; legend captions in two columns'),
     ('Glossary', 'Libre Caslon Text', '8.5 / 11.6 pt', 'bold headword'),
     ('Running head', 'Cinzel SemiBold', '6.6 pt', 'chapter left, section right; omitted on chapter openers'),
-    ('Folio', 'Cinzel SemiBold', '8 pt', 'centred between two knot ornaments (AST-0075)'),
+    ('Folio', 'Cinzel SemiBold', '8 pt', 'centred on a rule across the measure, knotted (AST-0075) at the outer end of the leaf'),
     ('Notes to tables', 'Libre Caslon Text', '8.9 pt', 'the book has no footnotes: a note is a sentence after its table'),
 ]:
     A('| ' + ' | '.join(row) + ' |')
@@ -91,7 +91,7 @@ A('|---|---|---|---|')
 for k, v in pal.items():
     A(f"| {k.replace('_', ' ')} | `{v['hex']}` | {v['cmyk']} | {v['use'].split(' (')[0][:80]} |")
 A('')
-A('Book-specific derivatives: gold accent `#c9ad6a` (badge, cover rule, kicker), dark gold `#7a622b` (section numbers, bullets, example labels), cross-reference ink `#5a4416`, example tint 11% node gold on parchment (7% in the print edition).')
+A('Book-specific derivatives: gold accent `#c9ad6a` (cover rule), dark gold `#7a622b` (kickers, section numbers, bullets, example labels and frames), keyline ink `#1c1815` (picture frames), cross-reference ink `#5a4416`, example tint 13% node gold on parchment (7% in the print edition), table-head tint 24% (16%).')
 A('')
 A('## 5. Iconography')
 A('')
@@ -107,13 +107,14 @@ A('')
 A('| Slot | Asset | Treatment |')
 A('|---|---|---|')
 A('| Cover | AST-0118 (the cover composition: lava scales with the DARK SOULS: THE BOARD GAME logo) | full bleed, anchored to the head; the subtitle in gold capitals on a soft dark ground beneath the logo; the words of the title are kept in the text layer |')
-A('| Chapter header | a painting for each chapter (table below) | a band of the painting 150 pt high behind the title, chosen by `pos`; a dark gradient rises from the foot under the gold number badge and the title |')
+A('| Chapter header | a painting for each chapter (table below) | the opener is 163 pt high: the kicker and the title between two knotted rules, and beneath them a band of the painting, chosen by `pos`, in a keyline frame with a compass ornament (AST-0077) on each corner |')
 A('| Chapter end | AST-0082 (knot, rule, knot divider) | centred beneath the balanced columns; omitted when it would stand alone on a page |')
 A('| Chapter-end gallery | product images from the chapter\'s pool (table below) | fills the empty foot of a chapter\'s last page |')
 A('| Back cover | AST-0143 (dark stone ground with its light panel) | the opening and closing lines of the Introduction, centred in the panel |')
-A('| Folio | AST-0075 (knot square) | one either side of the page number |')
+A('| Folio | AST-0075 (knot square) | at the outer end of the folio rule |')
+A('| Framed paintings | AST-0077 (compass corner) | every painting (chapter opener, column plate, closing painting, back cover) stands in a 0.6 pt keyline with the ornament centred on each corner; miniatures, tokens, cards and boards are not framed |')
 A('| Front-matter rule | AST-0082 | under the Foreword and Contents titles |')
-A('| Example box | tint and left rule in node gold | border and tint repeat on both parts when a box breaks |')
+A('| Example box | tint, hairline frame in dark gold and a knot (AST-0075) on each corner | frame, knots and tint repeat on both parts when a box breaks |')
 A('| Anatomy figures | see the figure table below | captions keyed to the numbered call-outs of each plate |')
 A('| Icon reference page | every icon the rules use (see §5) | back matter, after the appendices; each entry links to the first section that uses the icon |')
 A('')
@@ -130,7 +131,7 @@ def _aid(path):
 def _name(path):
     return re.sub(r'^ast-\d{4}-', '', pathlib.Path(path).stem)
 if tun.get('heroes'):
-    A('Chapter openers: every chapter and appendix opens with a painting behind its title (from `layout/tuning.json`, key `heroes`, entry `header`). `pos` is the CSS background position that chooses the band of the painting.')
+    A('Chapter openers: every chapter and appendix opens with a framed band of a painting beneath its title (from `layout/tuning.json`, key `heroes`, entry `header`). `pos` is the CSS background position that chooses the band of the painting.')
     A('')
     A('| Opener | Asset | Painting | Band |')
     A('|---|---|---|---|')
@@ -161,7 +162,7 @@ else:
     A('')
 A('## 7. Tables')
 A('')
-A('- Header row reversed (parchment on `#231f20`), Cinzel capitals; alternate rows banded with a 5% ink tint; hairline rule under every row.')
+A('- Header row in Cinzel capitals on a gold tint, under a 0.8 pt rule and over a 0.5 pt rule in dark gold; a 0.8 pt rule closes the table; alternate rows banded with a 5% ink tint; hairline rule under every row.')
 A('- Numeric cells centred; the first (label) column is never hyphenated.')
 A('- Rows never split. A table of nine rows or fewer stays whole. A longer table may break between rows; its header row repeats, and no single row is left alone on either side of the break.')
 A('- Tables sit inside a column. A table too wide for a column belongs to a chapter listed under `ref_chapters`, which is set as one wide column with running text capped at 430 pt.')
