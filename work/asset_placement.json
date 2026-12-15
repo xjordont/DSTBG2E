@@ -2,209 +2,77 @@
  "assets/art/ast-0118-core-2017-front-cover-composition.png": [
   "front cover"
  ],
- "assets/art/ast-0119-tg-2022-cover-art-gravelord-nito.png": [
-  "chapter 9"
- ],
  "assets/art/ast-0120-knight-resting-at-bonfire.jpg": [
   "back cover"
  ],
  "assets/art/ast-0121-knight-resting-at-bonfire-wide-2017.jpg": [
-  "chapter header, chapter 11"
+  "frontispiece, chapter 11"
  ],
  "assets/art/ast-0121-tomb-cavern-with-skull-pillar.jpg": [
-  "chapter header, chapter 5"
- ],
- "assets/art/ast-0122-ruined-keep-over-graveyard-portrait.jpg": [
-  "chapter header, chapter 1"
+  "frontispiece, chapter 5"
  ],
  "assets/art/ast-0123-anor-londo-spires-at-sunset.jpg": [
-  "chapter header, chapter 19"
+  "frontispiece, chapter 19"
  ],
  "assets/art/ast-0124-black-knight-in-flames.jpg": [
-  "chapter header, chapter 8"
+  "frontispiece, chapter 8"
  ],
  "assets/art/ast-0125-ruined-cathedral-interior.jpg": [
-  "chapter header, chapter 21"
+  "frontispiece, chapter 21"
  ],
  "assets/art/ast-0126-tomb-colossus-and-lone-knight.jpg": [
-  "chapter header, chapter 16"
+  "frontispiece, chapter 16"
  ],
  "assets/art/ast-0127-knight-kneeling-in-dark-forest.jpg": [
-  "chapter header, chapter 10"
+  "frontispiece, chapter 10"
  ],
- "assets/art/ast-0129-concept-blood-stained-roots.jpg": [
-  "chapter 6"
- ],
- "assets/art/ast-0129-concept-flooded-cavern-light-shaft.jpg": [
-  "chapter 2"
- ],
- "assets/art/ast-0129-concept-hooded-figure-and-light-pillars.jpg": [
-  "chapter 5"
+ "assets/art/ast-0128-ashen-one-key-art.jpg": [
+  "frontispiece, chapter 7"
  ],
  "assets/art/ast-0129-concept-misty-ruins-panorama.png": [
-  "chapter header, chapter 7"
- ],
- "assets/art/ast-0129-concept-rose-marble-hall-phantoms.jpg": [
-  "chapter 6"
+  "frontispiece, chapter 1"
  ],
  "assets/art/ast-0129-concept-ruined-gate-with-roots-wide.jpg": [
-  "chapter header, chapter 6"
+  "frontispiece, chapter 6"
  ],
  "assets/art/ast-0129-concept-stone-bridge-and-city.jpg": [
-  "chapter header, chapter 18"
- ],
- "assets/art/ast-0129-env-artorias-crouched.png": [
-  "chapter 17"
- ],
- "assets/art/ast-0129-env-burning-town-below-castle.png": [
-  "chapter 17"
- ],
- "assets/art/ast-0129-env-dancer-flaming-blade.png": [
-  "chapter 17"
- ],
- "assets/art/ast-0129-env-fortress-boulder-engine-phantoms.png": [
-  "chapter 19"
+  "frontispiece, chapter 18"
  ],
  "assets/art/ast-0129-env-frost-knight.png": [
-  "chapter 2"
- ],
- "assets/art/ast-0129-env-gate-tower-phantoms.png": [
-  "chapter 19"
- ],
- "assets/art/ast-0129-env-kalameet-breath-and-knight.png": [
-  "chapter 5"
- ],
- "assets/art/ast-0129-env-white-city-spires-phantoms.png": [
-  "chapter 19"
- ],
- "assets/art/ast-0130-backcover-characters-armour.jpg": [
-  "chapter header, chapter 4"
- ],
- "assets/art/ast-0130-backcover-chariot-rope-bridge.jpg": [
-  "chapter 18"
+  "frontispiece, chapter 4"
  ],
  "assets/art/ast-0130-backcover-darkroot-artorias.jpg": [
-  "chapter 17"
- ],
- "assets/art/ast-0130-backcover-explorers-stone-arch.jpg": [
-  "chapter header, Appendix C"
- ],
- "assets/art/ast-0130-backcover-iron-keep-tower.jpg": [
-  "chapter 19"
- ],
- "assets/art/ast-0130-backcover-phantoms-red-invader.jpg": [
-  "chapter header, chapter 9"
- ],
- "assets/art/ast-0130-characters-pilgrim-before-golden-city.jpg": [
-  "chapter header, chapter 3"
- ],
- "assets/art/ast-0130-chariot-horse-in-the-arena.png": [
-  "chapter 16"
- ],
- "assets/art/ast-0130-chariot-knight-by-bonfire.jpg": [
-  "chapter 2"
- ],
- "assets/art/ast-0130-chariot-rope-bridge-at-dusk.png": [
-  "chapter 4"
+  "frontispiece, chapter 17"
  ],
  "assets/art/ast-0130-chariot-warrior-against-skeletons.png": [
-  "chapter 11"
- ],
- "assets/art/ast-0130-cover-characters-art-only.jpg": [
-  "chapter header, Appendix D"
+  "frontispiece, chapter 9"
  ],
  "assets/art/ast-0130-cover-darkroot-art-only.jpg": [
-  "chapter header, chapter 14"
+  "frontispiece, chapter 14"
  ],
  "assets/art/ast-0130-cover-explorers-art-only.jpg": [
-  "chapter header, chapter 13"
- ],
- "assets/art/ast-0130-cover-iron-keep-art-only.jpg": [
-  "chapter 19"
+  "frontispiece, chapter 13"
  ],
  "assets/art/ast-0130-cover-phantoms-art-only.jpg": [
-  "chapter header, chapter 12"
- ],
- "assets/art/ast-0130-darkroot-artorias-concept-front-and-back.jpg": [
-  "chapter 19"
- ],
- "assets/art/ast-0130-darkroot-grave-with-planted-swords.jpg": [
-  "chapter header, Appendix A"
- ],
- "assets/art/ast-0130-darkroot-overgrown-stone-doorway.jpg": [
-  "chapter 6"
- ],
- "assets/art/ast-0130-explorers-castle-at-dusk.jpg": [
-  "chapter 19"
- ],
- "assets/art/ast-0130-explorers-chapel-with-stained-glass.jpg": [
-  "chapter 4"
- ],
- "assets/art/ast-0130-explorers-rain-lashed-ruined-stair.png": [
-  "chapter 5"
- ],
- "assets/art/ast-0130-explorers-shrine-mirrored-in-water.jpg": [
-  "chapter 9"
- ],
- "assets/art/ast-0130-explorers-wanderer-before-buried-door.jpg": [
-  "chapter 18"
- ],
- "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png": [
-  "chapter 19"
+  "frontispiece, chapter 12"
  ],
  "assets/art/ast-0130-kalameet-over-lone-knight.jpg": [
-  "chapter header, chapter 15"
- ],
- "assets/art/ast-0130-kalameet-overgrown-forest-gate.jpg": [
-  "chapter 19"
+  "frontispiece, chapter 15"
  ],
  "assets/art/ast-0130-phantoms-knight-among-blue-spirits.jpg": [
-  "chapter header, chapter 20"
- ],
- "assets/art/ast-0130-phantoms-procession-sketch.jpg": [
-  "chapter 10"
- ],
- "assets/art/ast-0130-phantoms-red-phantom-smear.jpg": [
-  "chapter 17"
+  "frontispiece, chapter 20"
  ],
  "assets/art/ast-0130-phantoms-ruined-castle-on-cliff.jpg": [
-  "chapter header, chapter 2"
- ],
- "assets/art/ast-0130-phantoms-shanty-town-in-the-murk.jpg": [
-  "chapter header, Appendix B"
- ],
- "assets/art/ast-0138-art-chariot-and-rider.jpg": [
-  "chapter 17"
- ],
- "assets/art/ast-0138-art-chariot-horse.jpg": [
-  "chapter 6"
- ],
- "assets/art/ast-0138-art-mushroom-parent-and-child.jpg": [
-  "chapter 7"
- ],
- "assets/art/ast-0156-four-kings-cover-art-only.jpg": [
-  "chapter 17"
+  "frontispiece, chapter 2"
  ],
  "assets/art/ast-0157-gaping-dragon-cover-art-only.jpg": [
-  "gallery, end of chapter 9"
- ],
- "assets/art/ast-0158-guardian-dragon-cover-art-only.jpg": [
-  "gallery, end of chapter 18"
- ],
- "assets/art/ast-0159-last-giant-cover-art-only.jpg": [
-  "chapter header, chapter 17"
+  "closing painting, chapter 9"
  ],
  "assets/art/ast-0160-manus-cover-art-only.jpg": [
-  "gallery, end of chapter 19"
- ],
- "assets/art/ast-0161-old-iron-king-cover-art-only.jpg": [
-  "chapter 19"
- ],
- "assets/art/ast-0162-vordt-cover-art-only.jpg": [
-  "gallery, end of chapter 21"
+  "closing painting, chapter 19"
  ],
  "assets/art/ast-0163-asylum-demon-cover-art-only.jpg": [
-  "gallery, end of chapter 6"
+  "closing painting, chapter 6"
  ],
  "assets/diagrams/ast-0091-equipment-card-anatomy-2022.png": [
   "figure, §4.1"
@@ -719,32 +587,20 @@
  "assets/photography/ast-0131-miniature-black-knight.png": [
   "gallery, end of chapter 1"
  ],
- "assets/photography/ast-0131-miniature-giant-skeleton-archer.png": [
-  "gallery, end of chapter 1"
- ],
- "assets/photography/ast-0131-miniature-giant-skeleton-soldier.png": [
-  "gallery, end of chapter 1"
- ],
  "assets/photography/ast-0131-miniature-gravelord-nito.png": [
   "gallery, end of chapter 1"
  ],
- "assets/photography/ast-0131-miniature-necromancer.png": [
-  "gallery, end of chapter 2"
- ],
- "assets/photography/ast-0131-miniature-skeleton-archer.png": [
-  "gallery, end of chapter 1"
- ],
- "assets/photography/ast-0131-miniature-skeleton-beast.png": [
-  "gallery, end of chapter 2"
- ],
- "assets/photography/ast-0131-miniature-skeleton-soldier.png": [
-  "gallery, end of chapter 1"
+ "assets/photography/ast-0132-token-array-souls-wounds-conditions-terrain.png": [
+  "gallery, end of chapter 8"
  ],
  "assets/photography/ast-0132-token-spark-dial.png": [
   "gallery, end of chapter 11"
  ],
  "assets/photography/ast-0132-token-terrain-barrels-render.png": [
   "gallery, end of chapter 14"
+ ],
+ "assets/photography/ast-0132-token-terrain-bonfire-render.png": [
+  "gallery, end of chapter 11"
  ],
  "assets/photography/ast-0132-token-terrain-gravestone-render.png": [
   "gallery, end of chapter 14"
@@ -755,29 +611,44 @@
  "assets/photography/ast-0133-game-tile-bonfire-2017.png": [
   "gallery, end of chapter 11"
  ],
- "assets/photography/ast-0133-game-tile-tomb-of-giants-a.png": [
+ "assets/photography/ast-0133-game-tile-tomb-of-giants-fan.png": [
   "gallery, end of chapter 5"
  ],
- "assets/photography/ast-0133-game-tile-tomb-of-giants-b.png": [
-  "gallery, end of chapter 5"
+ "assets/photography/ast-0135-character-dashboard-whole-pyromancer.png": [
+  "gallery, end of chapter 3"
  ],
- "assets/photography/ast-0133-game-tile-tomb-of-giants-c.png": [
-  "gallery, end of chapter 5"
+ "assets/photography/ast-0135-character-dashboard-whole-thief.png": [
+  "gallery, end of chapter 3"
  ],
- "assets/photography/ast-0133-game-tile-tomb-of-giants-d.png": [
-  "gallery, end of chapter 5"
+ "assets/photography/ast-0136-dice-set.png": [
+  "foot gallery, chapter 8"
  ],
- "assets/photography/ast-0138-expansion-miniature-armour-black-iron.png": [
-  "gallery, end of Appendix A"
+ "assets/photography/ast-0137-card-fan-encounter-cards.png": [
+  "foot gallery, chapter 6"
  ],
- "assets/photography/ast-0138-expansion-miniature-armour-black-knight.png": [
-  "gallery, end of Appendix A"
+ "assets/photography/ast-0137-card-fan-event-deck.png": [
+  "foot gallery, chapter 6"
  ],
- "assets/photography/ast-0138-expansion-miniature-armour-embraced-armour-of-favour.png": [
-  "gallery, end of Appendix A"
+ "assets/photography/ast-0137-card-fan-treasure-decks.png": [
+  "foot gallery, chapter 6"
  ],
- "assets/photography/ast-0138-expansion-miniature-armour-gold-trimmed-black-robes.png": [
-  "gallery, end of Appendix A"
+ "assets/photography/ast-0137-card-spread-black-knight.png": [
+  "foot gallery, chapter 8"
+ ],
+ "assets/photography/ast-0137-character-set-cleric.png": [
+  "foot gallery, chapter 6"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-armour-adventurers.png": [
+  "gallery, end of chapter 4"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-armour-catarina.png": [
+  "gallery, end of chapter 4"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-armour-guardian.png": [
+  "gallery, end of chapter 4"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-armour-havels.png": [
+  "gallery, end of chapter 4"
  ],
  "assets/photography/ast-0138-expansion-miniature-artorias.png": [
   "figure, §17.4"
@@ -785,68 +656,71 @@
  "assets/photography/ast-0138-expansion-miniature-black-dragon-kalameet.png": [
   "figure, §17.8"
  ],
- "assets/photography/ast-0138-expansion-miniature-black-hollow-mage.png": [
-  "gallery, end of chapter 2"
- ],
- "assets/photography/ast-0138-expansion-miniature-character-cleric.png": [
-  "gallery, end of chapter 10"
- ],
  "assets/photography/ast-0138-expansion-miniature-character-deprived.png": [
-  "gallery, end of chapter 10"
+  "foot gallery, chapter 10"
  ],
  "assets/photography/ast-0138-expansion-miniature-character-mercenary.png": [
-  "gallery, end of chapter 10"
+  "foot gallery, chapter 10"
  ],
  "assets/photography/ast-0138-expansion-miniature-character-pyromancer.png": [
-  "gallery, end of chapter 10"
+  "foot gallery, chapter 10"
  ],
  "assets/photography/ast-0138-expansion-miniature-character-sorcerer.png": [
-  "gallery, end of chapter 10"
- ],
- "assets/photography/ast-0138-expansion-miniature-character-thief.png": [
-  "gallery, end of chapter 10"
+  "foot gallery, chapter 10"
  ],
  "assets/photography/ast-0138-expansion-miniature-crystal-lizard.png": [
   "gallery, end of chapter 14"
  ],
+ "assets/photography/ast-0138-expansion-miniature-demonic-foliage.png": [
+  "gallery, end of chapter 7"
+ ],
  "assets/photography/ast-0138-expansion-miniature-executioners-chariot.png": [
   "figure, §17.9"
- ],
- "assets/photography/ast-0138-expansion-miniature-falchion-skeleton.png": [
-  "gallery, end of chapter 2"
  ],
  "assets/photography/ast-0138-expansion-miniature-great-grey-wolf-sif.png": [
   "figure, §17.4"
  ],
  "assets/photography/ast-0138-expansion-miniature-ironclad-soldier.png": [
-  "gallery, end of Appendix A"
+  "foot gallery, chapter 9"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-mushroom-child.png": [
+  "gallery, end of chapter 7"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-mushroom-parent.png": [
+  "gallery, end of chapter 7"
  ],
  "assets/photography/ast-0138-expansion-miniature-silver-knight-spearman.png": [
-  "gallery, end of Appendix A"
+  "foot gallery, chapter 9"
  ],
  "assets/photography/ast-0138-expansion-miniature-sir-alonne.png": [
-  "gallery, end of Appendix A"
+  "foot gallery, chapter 9"
  ],
  "assets/photography/ast-0138-expansion-miniature-smelter-demon.png": [
   "figure, §17.5"
  ],
+ "assets/photography/ast-0138-expansion-miniature-stone-guardian.png": [
+  "gallery, end of chapter 7"
+ ],
  "assets/photography/ast-0138-expansion-miniature-stone-knight.png": [
-  "gallery, end of Appendix A"
+  "foot gallery, chapter 9"
  ],
  "assets/photography/ast-0138-expansion-miniature-summon-eygon-of-carim.png": [
+  "foot gallery, chapter 12"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-summon-horace-the-hushed.png": [
   "gallery, end of chapter 12"
  ],
  "assets/photography/ast-0138-expansion-miniature-summon-lucatiel-of-mirrah.png": [
-  "gallery, end of chapter 12"
+  "foot gallery, chapter 12"
  ],
  "assets/photography/ast-0138-expansion-miniature-summon-rogue-witch-beatrice.png": [
   "gallery, end of chapter 12"
  ],
  "assets/photography/ast-0138-expansion-miniature-summon-ruined-aflis.png": [
-  "gallery, end of chapter 12"
+  "foot gallery, chapter 12"
  ],
  "assets/photography/ast-0138-expansion-miniature-summon-sellsword-luet.png": [
-  "gallery, end of chapter 12"
+  "foot gallery, chapter 12"
  ],
  "assets/photography/ast-0138-expansion-miniature-summon-sirris-of-the-sunless-realms.png": [
   "gallery, end of chapter 12"
@@ -855,7 +729,7 @@
   "figure, §17.6"
  ],
  "assets/photography/ast-0156-four-kings-game-board-boss-side.png": [
-  "gallery, end of chapter 17"
+  "foot gallery, chapter 17"
  ],
  "assets/photography/ast-0156-four-kings-game-board-encounter-side.png": [
   "gallery, end of chapter 15"
@@ -864,7 +738,7 @@
   "figure, §17.10"
  ],
  "assets/photography/ast-0157-gaping-dragon-game-board-boss-side.png": [
-  "gallery, end of chapter 17"
+  "foot gallery, chapter 17"
  ],
  "assets/photography/ast-0157-gaping-dragon-game-board-encounter-side.png": [
   "gallery, end of chapter 15"
@@ -874,9 +748,6 @@
  ],
  "assets/photography/ast-0158-guardian-dragon-game-board-boss-side.png": [
   "gallery, end of chapter 17"
- ],
- "assets/photography/ast-0158-guardian-dragon-game-board-encounter-side.png": [
-  "chapter 15"
  ],
  "assets/photography/ast-0158-guardian-dragon-miniature.png": [
   "figure, §17.10"
@@ -906,10 +777,7 @@
   "figure, §17.10"
  ],
  "assets/photography/ast-0163-asylum-demon-game-board-boss-side.png": [
-  "gallery, end of chapter 17"
- ],
- "assets/photography/ast-0163-asylum-demon-game-board-encounter-side.png": [
-  "chapter 15"
+  "foot gallery, chapter 17"
  ],
  "assets/photography/ast-0163-asylum-demon-miniature.png": [
   "figure, §17.3"

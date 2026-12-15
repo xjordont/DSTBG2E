@@ -79,6 +79,12 @@ def main():
             add(img['src'], 'back cover')
         elif 'hero' in cls:
             add(img['src'], f'banner, {chapter_label(chap)}')
+        elif img.find_parent('div', class_='frontis'):
+            add(img['src'], f'frontispiece, {chapter_label(chap)}')
+        elif img.find_parent('div', class_='footgal'):
+            add(img['src'], f'foot gallery, {chapter_label(chap)}')
+        elif img.find_parent('div', class_='endart'):
+            add(img['src'], f'closing painting, {chapter_label(chap)}')
         elif img.find_parent('div', class_='endpanel'):
             add(img['src'], f'gallery, end of {chapter_label(chap)}')
         elif img.find_parent('div', class_='ik'):

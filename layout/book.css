@@ -69,8 +69,10 @@ img.icon { height: 1.12em; width: auto; vertical-align: -0.22em; margin: 0 0.1em
 .tarm .kn { flex: none; width: 8.4pt; height: 8.4pt; background: url("../assets/ornaments/ast-0075-knot-square.png") center / contain no-repeat; }
 .tarm span { flex: 1; height: 0; border-top: 0.5pt solid #3a322b; margin: 0 0 0 2pt; }
 .tarm.r span { margin: 0 2pt 0 0; }
-.banner .bart { flex: 1; margin: 0; }      /* (auto side margins would stop a flex item from stretching) */
-/* a painting in its frame: a keyline on the picture's own edge and a compass ornament on each corner */
+/* the chapter's painting, whole: at the head of the first column, or across the measure */
+.frontis { break-inside: avoid; break-after: avoid; margin: 1pt 0 12pt 0; }
+.frontis.wide { margin: 0 0 13pt 0; }
+.frontis + .sec > h2:first-child { margin-top: 0; }
 .fr { position: relative; margin-left: auto; margin-right: auto; outline: 0.6pt solid #1c1815; }
 .fr > img { display: block; }
 .fr .cn { position: absolute; width: 10.4pt; height: 10.9pt; background: url("../assets/ornaments/ast-0077-compass-corner.png") center / contain no-repeat; }
@@ -112,6 +114,10 @@ h2.forcecol, h3.forcecol { break-before: column; }
 .keep { break-inside: avoid; }
 /* numbered sections that start a new page or column (decided by the build from measured positions) */
 .sec.newpage { break-before: page; }
+/* a flow that begins again on a new page after a foot gallery */
+.flow.cont { break-before: page; }
+.flow.cont > .sec:first-child > h2:first-child { margin-top: 0; }
+.endpanel.footgal { break-before: avoid; }
 .sec.newcol { break-before: column; }
 /* illustration in the room a section break leaves at the foot of a column */
 .plate { break-inside: avoid; break-before: avoid; text-align: center; }

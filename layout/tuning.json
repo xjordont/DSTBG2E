@@ -271,13 +271,9 @@
    "after": 0
   }
  ],
- "target_pages": 70,
+ "target_pages": 64,
  "heroes": {
   "01": {
-   "banner": {
-    "file": "assets/photography/ast-0131-miniature-skeleton-soldier.png",
-    "h": 96
-   },
    "end": [
     "assets/photography/ast-0131-miniature-gravelord-nito.png",
     "assets/photography/ast-0131-miniature-black-knight.png",
@@ -287,22 +283,11 @@
     "assets/photography/ast-0131-miniature-skeleton-archer.png"
    ],
    "header": {
-    "file": "assets/art/ast-0122-ruined-keep-over-graveyard-portrait.jpg",
-    "h": 150,
-    "box": [
-     0,
-     0.01,
-     1,
-     0.165
-    ]
+    "file": "assets/art/ast-0129-concept-misty-ruins-panorama.png",
+    "span": "full"
    }
   },
   "02": {
-   "banner": {
-    "file": "assets/photography/ast-0136-dice-set.png",
-    "h": 58,
-    "bottom": 7
-   },
    "end": [
     "assets/photography/ast-0131-miniature-necromancer.png",
     "assets/photography/ast-0131-miniature-skeleton-beast.png",
@@ -311,36 +296,16 @@
    ],
    "rows": 2,
    "header": {
-    "file": "assets/art/ast-0130-phantoms-ruined-castle-on-cliff.jpg",
-    "h": 150,
-    "box": [
-     0,
-     0.0,
-     1,
-     0.25
-    ]
+    "file": "assets/art/ast-0130-phantoms-ruined-castle-on-cliff.jpg"
    }
   },
   "03": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-character-cleric.png",
-    "h": 98
-   },
-   "header": {
-    "file": "assets/art/ast-0130-characters-pilgrim-before-golden-city.jpg",
-    "pos": "center 68%",
-    "h": 150
-   },
    "end": [
     "assets/photography/ast-0135-character-dashboard-whole-pyromancer.png",
     "assets/photography/ast-0135-character-dashboard-whole-thief.png"
    ]
   },
   "04": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-armour-black-knight.png",
-    "h": 100
-   },
    "end": [
     "assets/photography/ast-0138-expansion-miniature-armour-adventurers.png",
     "assets/photography/ast-0138-expansion-miniature-armour-havels.png",
@@ -350,64 +315,35 @@
     "assets/photography/ast-0138-expansion-miniature-armour-crimson-robes.png"
    ],
    "header": {
-    "file": "assets/art/ast-0130-backcover-characters-armour.jpg",
-    "h": 150,
-    "box": [
-     0.3,
-     0.06,
-     0.72,
-     0.36
-    ]
+    "file": "assets/art/ast-0129-env-frost-knight.png"
    }
   },
   "05": {
-   "banner": {
-    "file": "assets/photography/ast-0133-game-tile-tomb-of-giants-fan.png",
-    "h": 60,
-    "bottom": 6
-   },
    "end": [
-    "assets/photography/ast-0133-game-tile-tomb-of-giants-a.png",
-    "assets/photography/ast-0133-game-tile-tomb-of-giants-b.png",
-    "assets/photography/ast-0133-game-tile-tomb-of-giants-c.png",
-    "assets/photography/ast-0133-game-tile-tomb-of-giants-d.png"
+    "assets/photography/ast-0133-game-tile-tomb-of-giants-fan.png"
    ],
-   "caption": "Encounter tiles",
    "header": {
-    "file": "assets/art/ast-0121-tomb-cavern-with-skull-pillar.jpg",
-    "pos": "center 42%",
-    "h": 150
+    "file": "assets/art/ast-0121-tomb-cavern-with-skull-pillar.jpg"
    },
-   "rows": 2,
-   "max_row": 230
+   "max_row": 250
   },
   "06": {
-   "banner": {
-    "file": "assets/photography/ast-0133-game-tile-bonfire-2017.png",
-    "h": 58,
-    "bottom": 6.5
-   },
    "header": {
-    "file": "assets/art/ast-0129-concept-ruined-gate-with-roots-wide.jpg",
-    "pos": "center 45%",
-    "h": 150
+    "file": "assets/art/ast-0129-concept-ruined-gate-with-roots-wide.jpg"
    },
    "end_art": {
     "file": "assets/art/ast-0163-asylum-demon-cover-art-only.jpg",
-    "max_h": 330,
-    "box": [
-     0.05,
-     0.03,
-     0.98,
-     0.78
-    ]
-   }
+    "max_h": 330
+   },
+   "foot": [
+    "assets/photography/ast-0137-card-fan-treasure-decks.png",
+    "assets/photography/ast-0137-card-fan-encounter-cards.png",
+    "assets/photography/ast-0137-card-fan-event-deck.png",
+    "assets/photography/ast-0137-character-set-cleric.png",
+    "assets/photography/ast-0137-character-set-thief.png"
+   ]
   },
   "07": {
-   "banner": {
-    "file": "assets/photography/ast-0131-miniature-black-knight.png",
-    "h": 96
-   },
    "end": [
     "assets/photography/ast-0138-expansion-miniature-stone-guardian.png",
     "assets/photography/ast-0138-expansion-miniature-mushroom-parent.png",
@@ -418,63 +354,40 @@
     "assets/photography/ast-0138-expansion-miniature-firebomb-hollow.png"
    ],
    "header": {
-    "file": "assets/art/ast-0129-concept-misty-ruins-panorama.png",
-    "pos": "center 50%",
-    "h": 150
+    "file": "assets/art/ast-0128-ashen-one-key-art.jpg"
    }
   },
   "08": {
-   "banner": {
-    "file": "assets/photography/ast-0131-miniature-giant-skeleton-soldier.png",
-    "h": 98
-   },
    "end": [
-    "assets/photography/ast-0136-dice-set.png"
+    "assets/photography/ast-0136-dice-set.png",
+    "assets/photography/ast-0132-token-array-souls-wounds-conditions-terrain.png"
    ],
    "rows": 1,
    "max_row": 250,
    "header": {
-    "file": "assets/art/ast-0124-black-knight-in-flames.jpg",
-    "h": 150,
-    "box": [
-     0.2,
-     0.02,
-     0.85,
-     0.42
-    ]
-   }
+    "file": "assets/art/ast-0124-black-knight-in-flames.jpg"
+   },
+   "foot": [
+    "assets/photography/ast-0136-dice-set.png",
+    "assets/photography/ast-0137-card-spread-black-knight.png"
+   ]
   },
   "09": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-stone-knight.png",
-    "h": 98
-   },
    "header": {
-    "file": "assets/art/ast-0130-backcover-phantoms-red-invader.jpg",
-    "h": 150,
-    "box": [
-     0.3,
-     0.11,
-     0.75,
-     0.37
-    ]
+    "file": "assets/art/ast-0130-chariot-warrior-against-skeletons.png"
    },
    "end_art": {
     "file": "assets/art/ast-0157-gaping-dragon-cover-art-only.jpg",
-    "max_h": 330,
-    "box": [
-     0,
-     0.12,
-     1,
-     0.8
-    ]
-   }
+    "max_h": 330
+   },
+   "foot": [
+    "assets/photography/ast-0138-expansion-miniature-silver-knight-spearman.png",
+    "assets/photography/ast-0138-expansion-miniature-ironclad-soldier.png",
+    "assets/photography/ast-0138-expansion-miniature-stone-knight.png",
+    "assets/photography/ast-0138-expansion-miniature-sir-alonne.png"
+   ]
   },
   "10": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-character-mercenary.png",
-    "h": 98
-   },
    "end": [
     "assets/photography/ast-0138-expansion-miniature-character-sorcerer.png",
     "assets/photography/ast-0138-expansion-miniature-character-deprived.png",
@@ -484,36 +397,20 @@
     "assets/photography/ast-0138-expansion-miniature-character-cleric.png"
    ],
    "header": {
-    "file": "assets/art/ast-0127-knight-kneeling-in-dark-forest.jpg",
-    "h": 150,
-    "box": [
-     0.25,
-     0.495,
-     0.8,
-     0.745
-    ]
+    "file": "assets/art/ast-0127-knight-kneeling-in-dark-forest.jpg"
    }
   },
   "11": {
-   "banner": {
-    "file": "assets/photography/ast-0132-token-terrain-bonfire-render.png",
-    "h": 92
-   },
    "end": [
     "assets/photography/ast-0133-game-tile-bonfire-2017.png",
-    "assets/photography/ast-0132-token-spark-dial.png"
+    "assets/photography/ast-0132-token-spark-dial.png",
+    "assets/photography/ast-0132-token-terrain-bonfire-render.png"
    ],
    "header": {
-    "file": "assets/art/ast-0121-knight-resting-at-bonfire-wide-2017.jpg",
-    "pos": "center 52%",
-    "h": 150
+    "file": "assets/art/ast-0121-knight-resting-at-bonfire-wide-2017.jpg"
    }
   },
   "12": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-summon-solaire-of-astora.png",
-    "h": 100
-   },
    "end": [
     "assets/photography/ast-0138-expansion-miniature-summon-ruined-aflis.png",
     "assets/photography/ast-0138-expansion-miniature-summon-eygon-of-carim.png",
@@ -527,43 +424,21 @@
     "assets/photography/ast-0138-expansion-miniature-summon-solaire-of-astora.png"
    ],
    "header": {
-    "file": "assets/art/ast-0130-cover-phantoms-art-only.jpg",
-    "h": 150,
-    "box": [
-     0.25,
-     0.17,
-     0.85,
-     0.56
-    ]
+    "file": "assets/art/ast-0130-cover-phantoms-art-only.jpg"
    }
   },
   "13": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-mimic.png",
-    "h": 98
-   },
    "end": [
     "assets/photography/ast-0138-expansion-miniature-mimic-closed.png",
     "assets/photography/ast-0138-expansion-miniature-mimic.png"
    ],
    "header": {
-    "file": "assets/art/ast-0130-cover-explorers-art-only.jpg",
-    "h": 150,
-    "box": [
-     0.15,
-     0.05,
-     0.95,
-     0.66
-    ]
+    "file": "assets/art/ast-0130-cover-explorers-art-only.jpg"
    },
    "rows": 1,
    "max_row": 250
   },
   "14": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-ironclad-soldier.png",
-    "h": 96
-   },
    "end": [
     "assets/photography/ast-0138-expansion-miniature-crystal-lizard.png",
     "assets/photography/ast-0132-token-terrain-treasure-chest-render.png",
@@ -571,72 +446,32 @@
     "assets/photography/ast-0132-token-terrain-gravestone-render.png"
    ],
    "header": {
-    "file": "assets/art/ast-0130-cover-darkroot-art-only.jpg",
-    "h": 150,
-    "box": [
-     0,
-     0.675,
-     1,
-     0.935
-    ]
+    "file": "assets/art/ast-0130-cover-darkroot-art-only.jpg"
    }
   },
   "15": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-artorias.png",
-    "h": 96
-   },
    "end": [
     "assets/photography/ast-0156-four-kings-game-board-encounter-side.png",
     "assets/photography/ast-0157-gaping-dragon-game-board-encounter-side.png",
     "assets/photography/ast-0161-old-iron-king-game-board-encounter-side.png"
    ],
    "header": {
-    "file": "assets/art/ast-0130-kalameet-over-lone-knight.jpg",
-    "h": 150,
-    "box": [
-     0.1,
-     0.0,
-     0.9,
-     0.36
-    ]
+    "file": "assets/art/ast-0130-kalameet-over-lone-knight.jpg"
    }
   },
   "16": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-great-grey-wolf-sif.png",
-    "h": 84
-   },
    "end": [
     "assets/photography/ast-0117-mega-boss-board-kalameet-forest.png",
     "assets/photography/ast-0117-mega-boss-board-executioners-chariot-arena.png",
     "assets/photography/ast-0117-mega-boss-board-executioners-chariot-reverse.png"
    ],
    "header": {
-    "file": "assets/art/ast-0126-tomb-colossus-and-lone-knight.jpg",
-    "h": 150,
-    "box": [
-     0,
-     0.77,
-     1,
-     0.98
-    ]
+    "file": "assets/art/ast-0126-tomb-colossus-and-lone-knight.jpg"
    }
   },
   "17": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-black-dragon-kalameet.png",
-    "h": 96
-   },
    "header": {
-    "file": "assets/art/ast-0159-last-giant-cover-art-only.jpg",
-    "h": 150,
-    "box": [
-     0.2,
-     0.0,
-     0.85,
-     0.46
-    ]
+    "file": "assets/art/ast-0130-backcover-darkroot-artorias.jpg"
    },
    "end": [
     "assets/photography/ast-0163-asylum-demon-game-board-boss-side.png",
@@ -653,47 +488,24 @@
    "rows": 3
   },
   "18": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-armour-adventurers.png",
-    "h": 98
-   },
    "header": {
-    "file": "assets/art/ast-0129-concept-stone-bridge-and-city.jpg",
-    "pos": "center 6%",
-    "h": 150
+    "file": "assets/art/ast-0129-concept-stone-bridge-and-city.jpg"
    },
    "end_art": {
     "file": "assets/art/ast-0158-guardian-dragon-cover-art-only.jpg",
-    "max_h": 330,
-    "box": [
-     0,
-     0,
-     1,
-     1
-    ]
+    "max_h": 330
    }
   },
   "19": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-smelter-demon.png",
-    "h": 84
-   },
    "header": {
-    "file": "assets/art/ast-0123-anor-londo-spires-at-sunset.jpg",
-    "pos": "center 38%",
-    "h": 150
+    "file": "assets/art/ast-0123-anor-londo-spires-at-sunset.jpg"
    },
    "end_art": {
     "file": "assets/art/ast-0160-manus-cover-art-only.jpg",
-    "pos": "center 40%",
     "max_h": 330
    }
   },
   "20": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-invader-xanthous-king-jeremiah.png",
-    "h": 100
-   },
    "end": [
     "assets/photography/ast-0138-expansion-miniature-invader-oliver-the-collector.png",
     "assets/photography/ast-0138-expansion-miniature-invader-brylex.png",
@@ -708,116 +520,38 @@
     "assets/photography/ast-0138-expansion-miniature-invader-xanthous-king-jeremiah.png"
    ],
    "header": {
-    "file": "assets/art/ast-0130-phantoms-knight-among-blue-spirits.jpg",
-    "h": 132,
-    "box": [
-     0,
-     0.05,
-     1,
-     0.4
-    ]
+    "file": "assets/art/ast-0130-phantoms-knight-among-blue-spirits.jpg"
    }
   },
   "21": {
-   "banner": {
-    "file": "assets/photography/ast-0131-miniature-necromancer.png",
-    "h": 92
-   },
    "header": {
-    "file": "assets/art/ast-0125-ruined-cathedral-interior.jpg",
-    "h": 150,
-    "box": [
-     0,
-     0.5,
-     1,
-     0.66
-    ]
+    "file": "assets/art/ast-0125-ruined-cathedral-interior.jpg"
    },
    "end_art": {
     "file": "assets/art/ast-0162-vordt-cover-art-only.jpg",
-    "max_h": 330,
-    "box": [
-     0,
-     0.25,
-     1,
-     0.98
-    ]
+    "max_h": 330
    }
   },
   "app-a": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-summon-sword-master.png",
-    "h": 100
-   },
    "end": [
-    "assets/photography/ast-0138-expansion-miniature-silver-knight-spearman.png",
-    "assets/photography/ast-0138-expansion-miniature-ironclad-soldier.png",
-    "assets/photography/ast-0138-expansion-miniature-sir-alonne.png",
-    "assets/photography/ast-0138-expansion-miniature-stone-knight.png",
     "assets/photography/ast-0138-expansion-miniature-armour-black-iron.png",
     "assets/photography/ast-0138-expansion-miniature-armour-embraced-armour-of-favour.png",
     "assets/photography/ast-0138-expansion-miniature-armour-gold-trimmed-black-robes.png",
     "assets/photography/ast-0138-expansion-miniature-armour-black-knight.png"
-   ],
-   "header": {
-    "file": "assets/art/ast-0130-darkroot-grave-with-planted-swords.jpg",
-    "h": 150,
-    "box": [
-     0,
-     0.6,
-     1,
-     0.74
-    ]
-   }
+   ]
   },
   "app-b": {
-   "banner": {
-    "file": "assets/photography/ast-0138-expansion-miniature-the-pursuer.png",
-    "h": 96
-   },
    "end": [
     "assets/frames/ast-0089-card-back-encounter-level-1.png",
-    "assets/frames/ast-0089-card-back-treasure.png",
-    "assets/photography/ast-0137-card-fan-encounter-cards.png",
-    "assets/photography/ast-0137-card-fan-treasure-decks.png"
-   ],
-   "header": {
-    "file": "assets/art/ast-0130-phantoms-shanty-town-in-the-murk.jpg",
-    "pos": "center 18%",
-    "h": 150
-   }
+    "assets/frames/ast-0089-card-back-treasure.png"
+   ]
   },
-  "app-c": {
-   "banner": {
-    "file": "assets/photography/ast-0131-miniature-cleric.png",
-    "h": 96
-   },
-   "header": {
-    "file": "assets/art/ast-0130-backcover-explorers-stone-arch.jpg",
-    "pos": "center 42%",
-    "h": 150
-   }
-  },
-  "app-d": {
-   "banner": {
-    "file": "assets/photography/ast-0131-miniature-thief.png",
-    "h": 96
-   },
-   "header": {
-    "file": "assets/art/ast-0130-cover-characters-art-only.jpg",
-    "h": 150,
-    "box": [
-     0.27,
-     0.08,
-     0.78,
-     0.56
-    ]
-   }
-  }
+  "app-c": {},
+  "app-d": {}
  },
  "captions": {
   "gravelord-nito": "Gravelord Nito",
-  "array-souls-wounds-conditions-terrain": "",
+  "array-souls-wounds-conditions-terrain": "Soul, wound, condition and terrain tokens",
   "row-terrain-tokens": "",
   "dice-set": "The dice",
   "tomb-of-giants-a": "",
@@ -875,7 +609,7 @@
   "campaign-board-right-half": "",
   "card-back-encounter-level-1": "Encounter card, Level 1",
   "card-back-treasure": "Treasure card",
-  "tomb-of-giants-fan": "",
+  "tomb-of-giants-fan": "Encounter tiles",
   "crystal-lizard": "Crystal lizard",
   "backcover-darkroot-artorias": "",
   "backcover-phantoms-red-invader": "",
@@ -976,7 +710,15 @@
   "card-fan-encounter-cards": "Encounter cards",
   "card-fan-treasure-decks": "The treasure decks",
   "backcover-characters-armour": "",
-  "concept-hooded-figure-and-light-pillars": ""
+  "concept-hooded-figure-and-light-pillars": "",
+  "character-set-cleric": "The Cleric’s starting cards",
+  "character-set-thief": "The Thief’s starting cards",
+  "card-fan-event-deck": "The event deck",
+  "card-spread-black-knight": "A data card and a behaviour card",
+  "silver-knight-spearman": "Silver Knight Spearman",
+  "ironclad-soldier": "Ironclad Soldier",
+  "stone-knight": "Stone Knight",
+  "sir-alonne": "Sir Alonne"
  },
  "icon_fixes": {
   "ast-0033-enemy-movement-composite-symbol": {
@@ -1006,191 +748,13 @@
    ]
   }
  },
- "plates": {
-  "min_gap": 104,
-  "min_h": 70,
-  "max_stack": 2,
-  "enlarge": 1.0,
-  "never": [
-   "assets/art/ast-0120-knight-resting-at-bonfire.jpg",
-   "assets/art/ast-0122-ruined-keep-over-graveyard-wide-2017.jpg",
-   "assets/art/ast-0129-concept-rose-marble-hall-2017.jpg",
-   "assets/art/ast-0129-env-bonfire-in-autumn-leaves.png",
-   "assets/art/ast-0129-env-fortress-boulder-engine-2017.png",
-   "assets/art/ast-0129-env-gate-tower-2017.png",
-   "assets/art/ast-0129-env-knight-wading-forest-lake.png",
-   "assets/art/ast-0129-env-white-city-spires-2017.png",
-   "assets/art/ast-0130-backcover-characters-armour.jpg",
-   "assets/art/ast-0130-chariot-torch-bearer-in-corridor.jpg",
-   "assets/art/ast-0130-cover-executioners-chariot-art-only.jpg",
-   "assets/art/ast-0130-kalameet-close-from-below.jpg",
-   "assets/art/ast-0138-art-kalameet-head.png",
-   "assets/art/ast-0138-art-mimic-walking.png",
-   "assets/art/ast-0138-art-phantom-duellist-white.png",
-   "assets/art/ast-0138-art-phantom-red-smear.png",
-   "assets/art/ast-0156-four-kings-concept-king-on-white.jpg",
-   "assets/art/ast-0157-gaping-dragon-concept-sheet-on-white.jpg",
-   "assets/art/ast-0159-last-giant-concept-front-and-back.png",
-   "assets/art/ast-0160-manus-art-manus-over-small-figure.jpg",
-   "assets/art/ast-0162-vordt-art-vordt-on-black.jpg",
-   "assets/art/ast-0163-asylum-demon-concept-stray-demon-on-white.jpg",
-   "assets/photography/ast-0138-expansion-miniature-artorias.png",
-   "assets/photography/ast-0138-expansion-miniature-black-dragon-kalameet.png",
-   "assets/photography/ast-0138-expansion-miniature-executioners-chariot.png",
-   "assets/photography/ast-0138-expansion-miniature-great-grey-wolf-sif.png",
-   "assets/photography/ast-0138-expansion-miniature-smelter-demon.png",
-   "assets/photography/ast-0138-expansion-miniature-the-pursuer.png",
-   "assets/photography/ast-0156-four-kings-miniature.png",
-   "assets/photography/ast-0157-gaping-dragon-miniature.png",
-   "assets/photography/ast-0158-guardian-dragon-miniature.png",
-   "assets/photography/ast-0159-last-giant-miniature.png",
-   "assets/photography/ast-0160-manus-miniature.png",
-   "assets/photography/ast-0161-old-iron-king-miniature.png",
-   "assets/photography/ast-0162-vordt-miniature.png",
-   "assets/photography/ast-0163-asylum-demon-miniature.png",
-   "assets/art/ast-0130-darkroot-ruined-gate-with-roots-upright.jpg",
-   "assets/art/ast-0158-guardian-dragon-concept-sketches-on-grey.jpg",
-   "assets/photography/ast-0160-manus-game-board-encounter-side.png",
-   "assets/photography/ast-0162-vordt-game-board-encounter-side.png",
-   "assets/photography/ast-0159-last-giant-game-board-encounter-side.png"
-  ],
-  "by_chapter": {
-   "04": [
-    "assets/art/ast-0130-explorers-chapel-with-stained-glass.jpg"
-   ],
-   "05": [
-    "assets/art/ast-0130-darkroot-overgrown-stone-doorway.jpg",
-    "assets/art/ast-0130-explorers-rain-lashed-ruined-stair.png",
-    "assets/art/ast-0129-concept-ruined-parish-green-ink.png",
-    "assets/art/ast-0130-chariot-rope-bridge-at-dusk.png",
-    "assets/art/ast-0129-env-torchlit-arena-tunnel.png"
-   ],
-   "06": [],
-   "08": [
-    "assets/art/ast-0128-ashen-one-key-art.jpg",
-    "assets/art/ast-0130-chariot-warrior-against-skeletons.png",
-    "assets/art/ast-0138-art-knight-in-burning-waste.png"
-   ],
-   "09": [
-    "assets/art/ast-0138-art-mushroom-parent-and-child.jpg"
-   ],
-   "10": [
-    "assets/art/ast-0129-concept-flooded-cavern-light-shaft.jpg",
-    "assets/art/ast-0130-explorers-knight-in-golden-hall.png"
-   ],
-   "11": [
-    "assets/art/ast-0130-chariot-knight-by-bonfire.jpg"
-   ],
-   "12": [
-    "assets/art/ast-0130-phantoms-red-phantom-smear.jpg",
-    "assets/art/ast-0130-phantoms-procession-sketch.jpg",
-    "assets/art/ast-0129-concept-rose-marble-hall-phantoms.jpg"
-   ],
-   "14": [
-    "assets/art/ast-0130-explorers-shrine-mirrored-in-water.jpg"
-   ],
-   "15": [
-    "assets/art/ast-0130-backcover-darkroot-artorias.jpg",
-    "assets/art/ast-0119-tg-2022-cover-art-gravelord-nito.png",
-    "assets/art/ast-0130-darkroot-artorias-concept-front-and-back.jpg",
-    "assets/photography/ast-0158-guardian-dragon-game-board-encounter-side.png",
-    "assets/photography/ast-0163-asylum-demon-game-board-encounter-side.png",
-    "assets/art/ast-0138-art-chariot-horse.jpg"
-   ],
-   "16": [
-    "assets/art/ast-0130-chariot-horse-in-the-arena.png",
-    "assets/art/ast-0129-env-frost-knight.png",
-    "assets/art/ast-0129-env-kalameet-breath-and-knight.png"
-   ],
-   "17": [
-    "assets/art/ast-0156-four-kings-cover-art-only.jpg",
-    "assets/art/ast-0138-art-chariot-and-rider.jpg",
-    "assets/art/ast-0161-old-iron-king-cover-art-only.jpg",
-    "assets/art/ast-0129-env-artorias-crouched.png",
-    "assets/art/ast-0129-env-dancer-flaming-blade.png"
-   ],
-   "18": [
-    "assets/art/ast-0130-backcover-chariot-rope-bridge.jpg",
-    "assets/art/ast-0129-env-sealed-door-of-light.jpg",
-    "assets/art/ast-0130-cover-iron-keep-art-only.jpg",
-    "assets/art/ast-0130-explorers-wanderer-before-buried-door.jpg",
-    "assets/art/ast-0129-env-burning-town-below-castle.png"
-   ],
-   "19": [
-    "assets/art/ast-0130-kalameet-overgrown-forest-gate.jpg",
-    "assets/art/ast-0130-backcover-iron-keep-tower.jpg",
-    "assets/art/ast-0130-explorers-castle-at-dusk.jpg",
-    "assets/art/ast-0129-env-fortress-boulder-engine-phantoms.png",
-    "assets/art/ast-0129-env-gate-tower-phantoms.png",
-    "assets/art/ast-0129-env-white-city-spires-phantoms.png",
-    "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png",
-    "assets/art/ast-0129-env-windmill-tower.png",
-    "assets/art/ast-0129-env-iron-keep-forecourt.png",
-    "assets/art/ast-0129-env-throne-hall-arches.png"
-   ],
-   "20": [
-    "assets/art/ast-0129-env-greatsword-bearer-above-forest.png"
-   ],
-   "21": [
-    "assets/art/ast-0129-concept-hooded-figure-and-light-pillars.jpg"
-   ]
-  },
-  "pool": [
-   "assets/art/ast-0130-backcover-darkroot-artorias.jpg",
-   "assets/art/ast-0129-concept-blood-stained-roots.jpg",
-   "assets/art/ast-0156-four-kings-cover-art-only.jpg",
-   "assets/art/ast-0130-phantoms-red-phantom-smear.jpg",
-   "assets/art/ast-0119-tg-2022-cover-art-gravelord-nito.png",
-   "assets/art/ast-0130-kalameet-overgrown-forest-gate.jpg",
-   "assets/art/ast-0138-art-mushroom-parent-and-child.jpg",
-   "assets/art/ast-0130-darkroot-artorias-concept-front-and-back.jpg",
-   "assets/art/ast-0129-concept-flooded-cavern-light-shaft.jpg",
-   "assets/art/ast-0129-concept-hooded-figure-and-light-pillars.jpg",
-   "assets/art/ast-0130-backcover-iron-keep-tower.jpg",
-   "assets/art/ast-0130-backcover-chariot-rope-bridge.jpg",
-   "assets/art/ast-0130-darkroot-overgrown-stone-doorway.jpg",
-   "assets/art/ast-0130-phantoms-procession-sketch.jpg",
-   "assets/art/ast-0138-art-chariot-horse.jpg",
-   "assets/art/ast-0138-art-chariot-and-rider.jpg",
-   "assets/art/ast-0129-env-sealed-door-of-light.jpg",
-   "assets/art/ast-0130-explorers-shrine-mirrored-in-water.jpg",
-   "assets/art/ast-0130-chariot-knight-by-bonfire.jpg",
-   "assets/art/ast-0130-explorers-castle-at-dusk.jpg",
-   "assets/art/ast-0130-cover-iron-keep-art-only.jpg",
-   "assets/art/ast-0161-old-iron-king-cover-art-only.jpg",
-   "assets/art/ast-0129-concept-rose-marble-hall-phantoms.jpg",
-   "assets/art/ast-0128-ashen-one-key-art.jpg",
-   "assets/art/ast-0130-explorers-chapel-with-stained-glass.jpg",
-   "assets/art/ast-0130-explorers-wanderer-before-buried-door.jpg",
-   "assets/art/ast-0129-env-fortress-boulder-engine-phantoms.png",
-   "assets/art/ast-0130-chariot-horse-in-the-arena.png",
-   "assets/art/ast-0130-explorers-rain-lashed-ruined-stair.png",
-   "assets/art/ast-0129-concept-ruined-parish-green-ink.png",
-   "assets/art/ast-0129-env-gate-tower-phantoms.png",
-   "assets/art/ast-0129-env-white-city-spires-phantoms.png",
-   "assets/art/ast-0130-chariot-rope-bridge-at-dusk.png",
-   "assets/art/ast-0130-chariot-warrior-against-skeletons.png",
-   "assets/art/ast-0129-env-artorias-crouched.png",
-   "assets/art/ast-0129-env-frost-knight.png",
-   "assets/art/ast-0129-env-dancer-flaming-blade.png",
-   "assets/art/ast-0129-env-burning-town-below-castle.png",
-   "assets/art/ast-0129-env-kalameet-breath-and-knight.png",
-   "assets/art/ast-0130-explorers-knight-in-golden-hall.png",
-   "assets/art/ast-0138-art-knight-in-burning-waste.png",
-   "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png",
-   "assets/art/ast-0129-env-windmill-tower.png",
-   "assets/art/ast-0129-env-iron-keep-forecourt.png",
-   "assets/art/ast-0129-env-throne-hall-arches.png",
-   "assets/art/ast-0129-env-torchlit-arena-tunnel.png",
-   "assets/art/ast-0129-env-greatsword-bearer-above-forest.png"
-  ]
- },
+ "plates": {},
  "section_starts": {
-  "never": [
-   "sec-20-2",
-   "sec-20-3",
-   "sec-8-3"
-  ]
+  "mode": "whole",
+  "max_blank": 140,
+  "max_band": 340,
+  "cost_page": 110,
+  "cost_split": 100
  },
  "back_cover_art": "assets/art/ast-0120-knight-resting-at-bonfire.jpg",
  "captions_fixed": {

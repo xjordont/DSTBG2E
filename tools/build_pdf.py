@@ -94,6 +94,8 @@ SEC_BREAK = {}        # section id -> 'page' | 'column': numbered sections that 
 SEC_FIXED = set()     # section ids already weighed and left where they fall
 PLATES = {}           # section id -> art plate set in the room left before that section's break
 NO_PLATE = set()      # section ids whose plate did not fit after all
+FRONT = {}            # chapter id -> {'wide', 'h'}: the shape and height chosen for its frontispiece
+FOOT = {}             # section id -> points of room at the foot of the page before its page break, for a foot gallery
 GAPS = {}             # section id -> points of empty column before its break (measured when its picture is chosen)
 ATTOP = set()         # headings that open a column after an unforced break: set flush with the column head
 ATTOP_FORCE = set()   # headings that, once flush, would fit at the foot of the column before: pinned to the column head
@@ -149,78 +151,99 @@ def cap_width(file):
     return min(104.0, len(hero_caption(file) or '') * 4.75 + 4)
 
 
-TITLE_H = 42.4      # the kicker, the title line and the space under them: what the painting's band loses of the banner
+def front_choices(art, wide):
+    """The shapes and heights a chapter's painting may take, the preferred one first. In a column it is as wide as
+    the column or, for an upright painting, up to 400 pt tall; it may be made smaller, down to three fifths. A broad
+    painting may also stand across the measure. Whichever is chosen, the painting is whole."""
+    pw, ph = img_size(art['file'])
+    if wide:
+        h0 = min(float(art.get('max_h', 300)), ph * PT_PER_PX, 520.0 * ph / pw)
+        return [{'wide': True, 'h': round(h0 * k, 1)} for k in (1.0, 0.86, 0.72)]
+    h0 = min(float(art.get('max_h', 400)), ph * PT_PER_PX, COL_W * ph / pw)
+    out = [{'wide': False, 'h': round(h0 * k, 1)} for k in (1.0, 0.86, 0.72, 0.6)]
+    if pw / ph >= 1.3 and pw * PT_PER_PX >= 440:
+        hw = min(300.0, ph * PT_PER_PX, 520.0 * ph / pw)
+        out += [{'wide': True, 'h': round(hw * k, 1)} for k in (1.0, 0.8)]
+    return out
 
 
-def composed(name, art, w, h):
-    """The file of a painting framed on its subject for a slot of w x h pt (build/band/), made when it is missing
-    or older than its recipe. The page names the asset; the renderer is given this file in its place."""
-    import make_layout_assets
-    out = ROOT / 'build/band' / f"{name}--{pathlib.Path(art['file']).stem}.jpg"
-    recipe = json.dumps([art['file'], art['box'], art.get('at', 0.5), round(w / h, 3)])
-    note = out.with_suffix('.txt')
-    if not out.exists() or not note.exists() or note.read_text() != recipe:
-        out.parent.mkdir(parents=True, exist_ok=True)
-        im = make_layout_assets.compose(art['file'], art['box'], w / h, art.get('at', 0.5), px_h=round(h / 72 * IMAGE_PPI))
-        im.save(out, 'JPEG', quality=90, optimize=True); note.write_text(recipe)
-    return str(out.relative_to(ROOT))
+def frontispiece(soup, cid, art, wide):
+    """A chapter's painting, whole and in its own shape: at the head of the first column, or across the measure
+    (`span: full`, or the planner's choice in FRONT). Never cropped and never enlarged beyond 150 ppi; a tall
+    painting is made narrower, not cut."""
+    pw, ph = img_size(art['file'])
+    pick = FRONT.get(cid) or front_choices(art, wide)[0]
+    wide = pick['wide']; h = pick['h']; w = h * pw / ph
+    div = soup.new_tag('div', id=f'front-{cid}'); div['class'] = ['frontis'] + (['wide'] if wide else [])
+    im = soup.new_tag('img', src=art['file'], alt=''); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'
+    div.append(framed(soup, im, w, h)); return div, wide
 
 
-def framed_copies(html):
-    """Each painting that carries a framed copy (data-band) is given to the renderer as that copy."""
-    def swap(m):
-        tag = m.group(0); band = re.search(r'data-band="([^"]+)"', tag).group(1)
-        tag = re.sub(r"(background-image:url\(')[^']+('\))", lambda u: u.group(1) + band + u.group(2), tag)
-        return re.sub(r'(src=")[^"]+(")', lambda u: u.group(1) + band + u.group(2), tag)
-    return re.sub(r'<(?:div|img)\b[^>]*data-band="[^>]*>', swap, html)
-
-
-def end_panel(soup, cid, key):
+def end_panel(soup, cid, key, taken=()):
     """A gallery of product images that fills the empty foot of a chapter's last page. Its rows are sized from
-    the room measured on the first pass (END_FREE), and it is anchored to the foot of the text block."""
+    the room measured on the first pass (END_FREE), and it is anchored to the foot of the text block. Pictures
+    already shown in the chapter's foot galleries (`taken`) are not shown again."""
     spec = TUNING.get('heroes', {}).get(key, {})
-    pool = spec.get('end') or []
+    pool = [f for f in spec.get('end') or [] if f not in taken]
     free = END_FREE.get(cid, 0)
     avail = free - 22
     art = spec.get('end_art')
     if not pool and art and cid not in NO_PANEL and avail >= 130:
-        # a chapter with no product pictures of its own closes on a painting, set across both columns and
-        # cropped to the room left under the closing ornament
-        h = min(avail - 8, float(art.get('max_h', 330)))
+        # a chapter with no product pictures of its own closes on a painting: whole, in its own shape, as large
+        # as the room under the closing ornament allows
+        pw, ph = img_size(art['file'])
+        h = min(avail - 8, float(art.get('max_h', 330)), ph * PT_PER_PX, 520.0 * ph / pw); w = h * pw / ph
         panel = soup.new_tag('div', id=f'panel-{cid}'); panel['class'] = ['endpanel', 'endart']
         spare = free - h - 6
         panel['style'] = f'margin-top:{max(12.0, spare if spare < 70 else 20.0):.1f}pt'
-        im = soup.new_tag('img', src=art['file'], alt='')
-        im['style'] = f"width:520pt;height:{h:.1f}pt;object-fit:cover;object-position:{art.get('pos', 'center')}"
-        if art.get('box'):
-            im['style'] = f"width:520pt;height:{h:.1f}pt;object-fit:cover;object-position:center"
-            im['data-band'] = composed(f'end-{cid}', art, 520.0, h)
-        panel.append(framed(soup, im, 520, h))
+        im = soup.new_tag('img', src=art['file'], alt=''); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'
+        panel.append(framed(soup, im, w, h))
         return panel
     if not pool or cid in NO_PANEL or avail < 92:
         return None
+    got = gallery(soup, f'panel-{cid}', pool, free, spec)
+    return got[0] if got else None
+
+
+def gallery(soup, pid, pool, free, spec, foot=False):
+    """Rows of product images, captioned, centred on the measure, for `free` points of room. Returns the panel and
+    the files it shows, or None. A foot gallery (`foot`) stands in the room a section leaves at the foot of a
+    page when it starts the next one: one row, standing on the foot of the text block."""
+    avail = free - (12 if foot else 22)
     width, pad, cap_h, gap = 520.0, 18.0, 19.0, 12.0
-    nrows = spec.get('rows') or (1 if avail < 250 else 2 if avail < 470 else 3)
-    if spec.get('caption'):
+    nrows = 1 if foot else spec.get('rows') or (1 if avail < 250 else 2 if avail < 470 else 3)
+    if spec.get('caption') and not foot:
         avail -= cap_h
-    row_h = min((avail - nrows * cap_h - (nrows - 1) * gap) / nrows, float(spec.get('max_row', 178.0)))
-    rows, cur, curw = [], [], 0.0
-    scales = TUNING.get('gallery_scale', {})        # a model smaller than its neighbours is shown smaller
-    for f in pool:
-        pw, ph = img_size(f)
-        dh = min(row_h, ph * PT_PER_PX) * scales.get(re.sub(r'^ast-\d+-', '', pathlib.Path(f).stem), 1.0); dw = pw * dh / ph
-        if dw > width - pad:
-            dw = width - pad; dh = ph * dw / pw
-        cw = max(dw, cap_width(f))        # a cell is as wide as its image or its caption, whichever is wider
-        if cur and curw + cw + pad > width:
-            rows.append(cur); cur, curw = [], 0.0
-            if len(rows) == nrows:
-                break
-        cur.append((f, dw, dh, cw)); curw += cw + pad
-    if cur and len(rows) < nrows:
-        rows.append(cur)
-    if not rows:
+    shown_n = None
+    while True:
+        row_h = min((avail - nrows * cap_h - (nrows - 1) * gap) / nrows, float(spec.get('max_row', 178.0)) if not foot else min(float(spec.get('max_row', 150.0)), 190.0))
+        rows, cur, curw = [], [], 0.0
+        scales = TUNING.get('gallery_scale', {})        # a model smaller than its neighbours is shown smaller
+        for f in pool:
+            pw, ph = img_size(f)
+            dh = min(row_h, ph * PT_PER_PX) * scales.get(re.sub(r'^ast-\d+-', '', pathlib.Path(f).stem), 1.0); dw = pw * dh / ph
+            if dw > width - pad:
+                dw = width - pad; dh = ph * dw / pw
+            cw = max(dw, cap_width(f))        # a cell is as wide as its image or its caption, whichever is wider
+            if foot and cur and curw + cw + pad > width:
+                continue                      # a foot gallery is one row: a picture too wide for what is left is passed over
+            if cur and curw + cw + pad > width:
+                rows.append(cur); cur, curw = [], 0.0
+                if len(rows) == nrows:
+                    break
+            cur.append((f, dw, dh, cw)); curw += cw + pad
+        if cur and len(rows) < nrows:
+            rows.append(cur)
+        n_now = sum(len(r) for r in rows)
+        if shown_n is not None and n_now < shown_n[0]:
+            nrows, shown_n = shown_n[1], (0, 0); continue          # larger pictures left one out: as first planned
+        if foot or len(rows) >= nrows or not rows or shown_n is not None:
+            break
+        shown_n, nrows = (n_now, nrows), len(rows)                # once more, sized for the rows used
+    if not rows or row_h < 56:
         return None
+    if foot and sum(d[3] + pad for d in rows[0]) < 0.42 * width:
+        return None                      # one small picture alone at the foot of a page looks lost
     if len(rows) > 1:   # share the images evenly between the rows when the even split also fits the measure
         flat = [d for r in rows for d in r]; n = len(rows); q, rem = divmod(len(flat), n)
         even, i = [], 0
@@ -229,13 +252,13 @@ def end_panel(soup, cid, key):
         if all(r and sum(d[3] + pad for d in r) <= width for r in even):
             rows = even
     total = sum(max(d[2] for d in r) + (cap_h if any(hero_caption(d[0]) for d in r) else 0) for r in rows) + gap * (len(rows) - 1)
-    if spec.get('caption'):
+    if spec.get('caption') and not foot:
         total += cap_h
-    panel = soup.new_tag('div', id=f'panel-{cid}'); panel['class'] = 'endpanel'
+    panel = soup.new_tag('div', id=pid); panel['class'] = ['endpanel'] + (['footgal'] if foot else [])
     spare = free - total - 6
     # a gallery that nearly fills the room stands on the foot of the text block; a smaller one follows the
     # closing ornament, so that the empty room collects at the foot of the page
-    panel['style'] = f'margin-top:{max(12.0, spare if spare < 70 else 20.0):.1f}pt'
+    panel['style'] = f'margin-top:{max(8.0, spare - 2):.1f}pt' if foot else f'margin-top:{max(12.0, spare if spare < 70 else 20.0):.1f}pt'
     for i, r in enumerate(rows):
         row = soup.new_tag('div'); row['class'] = 'prow'
         if i: row['style'] = f'margin-top:{gap}pt'
@@ -251,9 +274,9 @@ def end_panel(soup, cid, key):
                 cell.append(c)
             row.append(cell)
         panel.append(row)
-    if spec.get('caption'):
+    if spec.get('caption') and not foot:
         c = soup.new_tag('div'); c['class'] = ['pc', 'pcall']; c.string = spec['caption']; panel.append(c)
-    return panel
+    return panel, [d[0] for r in rows for d in r]
 
 
 def icon_tag(slug):
@@ -313,9 +336,8 @@ class Chapter:
         if key in TUNING.get('ref_chapters', []): flow_cls.append('ref')
         if key in TUNING.get('small_type', []): flow_cls.append('small')
         sec = soup.new_tag('section', id=self.id); sec['class'] = ['chapter', f'ch{key}']
-        # The opener: the kicker and the title, centred between two knotted rules as in the published rulebooks,
-        # above a band of the chapter's painting in a keyline frame with compass corners. The whole opener has a
-        # fixed height (`h` in the tuning file), so a title that takes two lines shortens the painting, not the page.
+        # The opener: the kicker and the title, centred between two knotted rules as in the published rulebooks.
+        # The chapter's painting follows it whole, as a frontispiece (see `frontispiece`).
         banner = soup.new_tag('header'); banner['class'] = 'banner'
         kt = soup.new_tag('div'); kt['class'] = 'ktitle'
         kick = soup.new_tag('div'); kick['class'] = 'kicker'; kick.string = self.kicker
@@ -331,19 +353,6 @@ class Chapter:
             else: row.append(arm)
         kt.append(kick); kt.append(row); banner.append(kt); sec.append(banner)
         hdr = TUNING.get('heroes', {}).get(key, {}).get('header')
-        # (`h` is the height the tuning file gives the painting's band and title; 13 pt of foot room go with it, as
-        # they did under the banner of versions 1 to 6, so that the text below starts where it always did)
-        banner['style'] = f"height:{(hdr or {}).get('h', 150) + 13}pt"
-        if hdr:
-            art = soup.new_tag('div'); art['class'] = ['bart', 'fr']
-            art['style'] = (f"background-image:url('{hdr['file']}');background-position:{hdr.get('pos', 'center 40%')};"
-                            f"background-size:{hdr.get('size', 'cover')};background-repeat:no-repeat")
-            if hdr.get('box'):
-                # the painting is framed on its subject for the band (see `composed`)
-                art['style'] = (f"background-image:url('{hdr['file']}');background-position:center;"
-                                f"background-size:cover;background-repeat:no-repeat")
-                art['data-band'] = composed(f'band-{key}', hdr, 520.0, hdr.get('h', 150) + 13 - TITLE_H)
-            corners(soup, art); banner.append(art)
         # a short lead of plain paragraphs sits under the banner, before the flow; anything else joins the flow
         lead_text = ''.join(n.get_text() for n in lead if isinstance(n, Tag))
         # the chapter's in-voice opening (its first plain paragraph) is set as a centred lead under the banner;
@@ -359,6 +368,10 @@ class Chapter:
         for fig in figures_for(soup, key, 'top'):
             sec.append(fig)
         flow = soup.new_tag('div', id='flow-' + self.id); flow['class'] = flow_cls
+        if hdr:
+            pic, wide = frontispiece(soup, self.id, hdr, hdr.get('span') == 'full' or 'single' in flow_cls or 'ref' in flow_cls)
+            (sec if wide else flow).append(pic)
+        shown, nflow = [], 1                 # pictures shown in this chapter's foot galleries; flows so far
         if lead:
             d = soup.new_tag('div'); d['class'] = ['sec', 'lead']
             for n in lead: d.append(n)
@@ -375,6 +388,18 @@ class Chapter:
             h2['id'] = sid; self.ids.add(sid); self.sections.append((sid, num, title))
             d = soup.new_tag('div', id='box-' + sid); d['class'] = ['sec'] + ({'page': ['newpage'], 'column': ['newcol']}.get(SEC_BREAK.get(sid), []))
             for n in group: d.append(n)
+            if SEC_BREAK.get(sid) == 'page' and _SS.get('mode') == 'whole' and flow.contents:
+                # A section moved to the next page ends the flow before it, so that the two columns above end
+                # level and the room given up lies across the foot of the page. Where that room is deep (FOOT)
+                # it holds a row of the chapter's components.
+                spec_ = TUNING.get('heroes', {}).get(key, {})
+                got = gallery(soup, 'foot-' + sid, [f for f in spec_.get('foot') or spec_.get('end') or [] if f not in shown], FOOT[sid], spec_, foot=True) if sid in FOOT else None
+                sec.append(flow)
+                if got:
+                    sec.append(got[0]); shown += got[1]
+                nflow += 1
+                flow = soup.new_tag('div', id=f'flow-{self.id}-{nflow}'); flow['class'] = flow_cls + ['cont']
+                d['class'] = ['sec']
             plate = PLATES.get(sid)
             if plate and sid not in NO_PLATE and flow.contents:
                 flow.contents[-1].append(plate_tag(soup, sid, plate))    # stands at the foot of the section before the break
@@ -395,7 +420,7 @@ class Chapter:
             end = soup.new_tag('div', id=f'end-{self.id}'); end['class'] = 'endmark'
             end.append(soup.new_tag('img', src='assets/ornaments/ast-0082-section-divider-knot-rule-knot.png', alt=''))
             sec.append(end)
-            panel = end_panel(soup, self.id, key)
+            panel = end_panel(soup, self.id, key, shown)
             if panel is not None:
                 sec.append(panel)
         soup.append(sec)
@@ -701,7 +726,9 @@ def plate_tag(soup, sid, plate):
 
 
 def decide_breaks(pm):
-    """Weigh, chapter by chapter, the first numbered section not yet weighed. A section that would start part
+    """Weigh, chapter by chapter, the first numbered section not yet weighed. In the `whole` mode (the tuning file's
+    `section_starts.mode`) the starts are settled beforehand, chapter by chapter, in `_plan_whole`, and nothing is
+    added here; the older rule follows. A section that would start part
     way down the right column starts a new page instead, and one that would start low in the left column starts
     the right column, when the room given up is no more than T_PAGE or T_COL. A section already at the head of
     a page or column, or close under it, stays. One new break per chapter per pass, since a break moves
@@ -715,10 +742,12 @@ def decide_breaks(pm):
         elif e['tag'] == 'div' and e['id'].startswith('flow-'):
             col_top.setdefault(e['page'], e['y'])          # where the columns begin on that page
     added = False
-    box_h = {}
+    box_h = {}; box_pages = {}
     for e in pm:
         if e['tag'] == 'div' and e['id'].startswith('box-'):
             box_h[e['id']] = box_h.get(e['id'], 0.0) + e['h']
+            box_pages.setdefault(e['id'], set()).add(e['page'])
+    whole = _SS.get('mode') == 'whole'
     for ch, hs in by_ch.items():
         for i, h in enumerate(hs):
             sid = h['id']
@@ -730,6 +759,8 @@ def decide_breaks(pm):
                 SEC_BREAK[sid] = _SS['force'][sid]; added = True; break
             left = h['x'] < 300; room = PAGE_FOOT - h['y']
             down = h['y'] - col_top.get(h['page'], 52.0)       # distance below the head of the column
+            if whole:
+                SEC_FIXED.add(sid); continue        # settled chapter by chapter in `_plan_whole`
             if down < 90:
                 SEC_FIXED.add(sid); continue                    # heads a page or a column already, or nearly
             if not left and room <= T_PAGE:
@@ -858,6 +889,117 @@ def _plan_one(job):
     return {k: v for k, v in SEC_BREAK.items() if mine(k)}, {k for k in SEC_FIXED if mine(k)}
 
 
+def _measure(pm):
+    """Of one chapter rendered alone: its pages, the fragments of each section box in order, and the foot of the
+    content on each page."""
+    frag, foot, pages = {}, {}, 0
+    for e in pm:
+        pages = max(pages, e['page'])
+        if e['tag'] == 'div' and e['id'].startswith('box-'):
+            frag.setdefault(e['id'][4:], []).append(e)
+        if e['tag'] != 'section' and not e['id'].startswith(('flow-', 'end-', 'panel-', 'foot-')):
+            foot[e['page']] = max(foot.get(e['page'], 0.0), e['y'] + e['h'])
+    return pages, frag, foot
+
+
+ONE_PAGE = 2 * (PAGE_FOOT - 52.0) - 40      # a section no longer than this (both columns together) can stand on one page
+
+
+def _plan_whole(job):
+    """Settle one chapter so that its sections stand whole on their pages wherever that is possible (worker).
+
+    The chapter is rendered alone for each shape and height its frontispiece may take. In each, the first section
+    that runs over the foot of its page, and that is short enough to stand on one page, is tried at the head of the
+    next page. The move is kept if the section then stands whole and the room it leaves at the foot of the page
+    before is small (`max_blank`), or can hold a row of the chapter's component pictures (`max_band`); otherwise
+    the section runs on. The arrangement with the lowest cost is kept: pages, sections still divided, empty room
+    and a frontispiece smaller than preferred all cost."""
+    num, idx = job
+    import wp_patch  # noqa: F401
+    from weasyprint import HTML
+    part = split_h1(chapter_file(num).read_text(encoding='utf-8'))[idx]
+    box = {}
+
+    def render():
+        ch = Chapter(num, part); ch.structure(_PLAN['heads']); ch.link(_PLAN['all_ids'], _PLAN['heads'], set())
+        html = ('<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><link rel="stylesheet" href="layout/book.css"></head>'
+                f'<body>{ch.soup}</body></html>')
+        box['ch'] = ch
+        return _measure(pagemap(HTML(string=html, base_url=str(ROOT) + '/').render()))
+
+    probe = Chapter(num, part); probe.structure(_PLAN['heads']); cid = probe.id
+    key = num if probe.kind != 'appendix' else f'app-{probe.label.lower()}'
+    spec = TUNING.get('heroes', {}).get(key, {})
+    hdr = spec.get('header')
+    flow_cls = probe.soup.find('div', class_='flow')['class']
+    choices = front_choices(hdr, hdr.get('span') == 'full' or 'single' in flow_cls or 'ref' in flow_cls) if hdr else [None]
+    max_blank, max_band = float(_SS.get('max_blank', 140)), float(_SS.get('max_band', 300))
+    c_page, c_split = float(_SS.get('cost_page', 110)), float(_SS.get('cost_split', 100))
+    best, log = None, []
+    mine = lambda d: {k: v for k, v in d.items() if k in order}
+    for n, pick in enumerate(choices):
+        if pick: FRONT[cid] = pick
+        # a frontispiece smaller than preferred costs a little, a much smaller one more
+        small = 0 if not pick else {1.0: 0, 0.86: 8, 0.8: 8, 0.72: 22, 0.6: 45}.get(round(pick['h'] / next(c['h'] for c in choices if c['wide'] == pick['wide']), 2), 30) + (10 if pick['wide'] != choices[0]['wide'] else 0)
+        for d in (SEC_BREAK, FOOT):
+            for k in [k for k in d if k in box.get('order', ())]: d.pop(k)
+        fixed, white, shown, refused = set(), 0.0, [], []
+        pages, frag, foot = render()
+        order = list(frag); box['order'] = order
+        for _ in range(40):
+            cand = None
+            for sid in order[1:]:
+                fr = frag[sid]
+                if sid in SEC_BREAK or sid in fixed or len({f['page'] for f in fr}) < 2:
+                    continue
+                if sum(f['h'] for f in fr) > ONE_PAGE or (fr[0]['x'] < 300 and fr[0]['y'] < 140):
+                    fixed.add(sid); continue            # longer than a page, or at the head of one already
+                cand = sid; break
+            if cand is None:
+                break
+            SEC_BREAK[cand] = 'page'
+            pages2, frag2, foot2 = render()
+            fr = frag2.get(cand, [])
+            band = PAGE_FOOT - foot2.get(fr[0]['page'] - 1, 0.0) if fr else 1e9
+            keep = bool(fr) and len({f['page'] for f in fr}) == 1
+            if keep and band > max_blank:
+                got = gallery(box['ch'].soup, 'x', [f for f in spec.get('foot') or spec.get('end') or [] if f not in shown], band, spec, foot=True) if band <= max_band else None
+                if got: FOOT[cand] = round(band, 1); shown += got[1]
+                else: keep = False; refused.append((cand, round(band)))
+            elif keep:
+                white += band
+            if keep:
+                pages, frag, foot = pages2, frag2, foot2
+            else:
+                SEC_BREAK.pop(cand, None); fixed.add(cand)
+        if any(k in FOOT for k in order):
+            pages, frag, foot = render()                 # with the foot galleries in place
+        split = [sid for sid in order if len({f['page'] for f in frag[sid]}) > 1 and sum(f['h'] for f in frag[sid]) <= ONE_PAGE]
+        lost = [sid for sid in order if sid in SEC_BREAK and len({f['page'] for f in frag[sid]}) > 1]
+        thin = pages > 1 and foot.get(pages, 0.0) < 52.0 + 90        # a last page that holds only a few lines
+        cost = (c_page * pages + c_split * len(split) + 0.35 * white + 18 * sum(1 for k in order if k in FOOT)
+                + 400 * len(lost) + (70 if thin else 0) + small)
+        log.append((round(cost), pick, pages, split, {k: v for k, v in SEC_BREAK.items() if k in order}, round(white), mine(FOOT), refused))
+        if best is None or cost < best[0] - 0.5:
+            best = (cost, pick, mine(SEC_BREAK), mine(FOOT), set(order) - set(mine(SEC_BREAK)))
+    return cid, best, log
+
+
+def plan_whole(jobs, heads, all_ids):
+    import multiprocessing as mp, logging
+    logging.getLogger('weasyprint').setLevel(logging.ERROR)
+    _PLAN.update(heads=heads, all_ids=all_ids)
+    trace = []
+    with mp.get_context('fork').Pool(min(len(jobs), mp.cpu_count() or 1)) as pool:
+        for cid, best, log in pool.map(_plan_whole, jobs, chunksize=1):
+            _, pick, br, ft, fx = best
+            if pick: FRONT[cid] = pick
+            SEC_BREAK.update(br); FOOT.update(ft); SEC_FIXED.update(fx)
+            trace.append({'chapter': cid, 'chosen': pick, 'tried': log})
+    (ROOT / 'build').mkdir(exist_ok=True)
+    (ROOT / 'build/plan_trace.json').write_text(json.dumps(trace, indent=1, default=list), encoding='utf-8')
+
+
 def plan_breaks(jobs, heads, all_ids):
     import multiprocessing as mp, logging
     logging.getLogger('weasyprint').setLevel(logging.ERROR)
@@ -894,9 +1036,11 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
             # the plan of an earlier build of the same text
             st = json.loads(state.read_text(encoding='utf-8'))
             SEC_BREAK.update(st['breaks']); SEC_FIXED.update(st['fixed']); PLATES.update(st['plates']); NO_PLATE.update(st['no_plate'])
-            END_FREE.update(st['end_free']); NO_ENDMARK.update(st['no_endmark']); NO_PANEL.update(st['no_panel']); ATTOP.update(st.get('attop', [])); ATTOP_FORCE.update(st.get('attop_force', [])); ATTOP_NEVER.update(st.get('attop_never', []))
+            FRONT.update(st.get('front', {})); FOOT.update(st.get('foot', {})); END_FREE.update(st['end_free']); NO_ENDMARK.update(st['no_endmark']); NO_PANEL.update(st['no_panel']); ATTOP.update(st.get('attop', [])); ATTOP_FORCE.update(st.get('attop_force', [])); ATTOP_NEVER.update(st.get('attop_never', []))
             return build(only, out, html_only, _phase='verify', _n=_n + 1)
-        if TUNING.get('section_starts', True):
+        if _SS.get('mode') == 'whole':
+            plan_whole(jobs, heads, all_ids)
+        elif TUNING.get('section_starts', True):
             plan_breaks(jobs, heads, all_ids)
         return build(only, out, html_only, _phase='breaks', _n=_n + 1)
     missing = set()
@@ -930,7 +1074,7 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
     from weasyprint import HTML
     # Images are embedded at no more than IMAGE_PPI at their placed size (none is enlarged).
     img_opts = dict(optimize_images=True, dpi=IMAGE_PPI, jpeg_quality=88)
-    doc = HTML(string=framed_copies(lighter_images(html)), base_url=str(ROOT) + '/').render(**img_opts)
+    doc = HTML(string=lighter_images(html), base_url=str(ROOT) + '/').render(**img_opts)
     pm = pagemap(doc)
     ends = {e['id'][4:]: e for e in pm if e['id'].startswith('end-') and e['tag'] == 'div'}
     again = lambda phase: build(only, out, html_only, _phase=phase, _n=_n + 1)
@@ -945,7 +1089,7 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
         NO_ENDMARK.update(stranded)
         END_FREE.clear()
         END_FREE.update({cid: PAGE_FOOT - (e['y'] + e['h']) for cid, e in ends.items() if cid not in stranded})
-        plates = choose_plates(pm)
+        plates = choose_plates(pm) if _SS.get('mode') != 'whole' else False    # no pictures between sections in the whole mode
         # A break is kept only if the room before it is small or a picture fills it. Where neither holds the
         # section runs on, and the pictures and rooms of the sections after it in the chapter are settled afresh.
         limit = float(_SS.get('max_blank', 130))
@@ -960,7 +1104,7 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
                     if later.split('-')[1] == sid.split('-')[1]:
                         PLATES.pop(later, None); NO_PLATE.discard(later); GAPS.pop(later, None)
             return again('breaks')
-        if stranded or plates or (any(v >= 114 for v in END_FREE.values()) and TUNING.get('heroes')):
+        if stranded or plates or FOOT or (any(v >= 114 for v in END_FREE.values()) and TUNING.get('heroes')):
             return again('verify')
     elif _n < 40:
         # Verifying passes: a gallery or a plate that slipped to another page or column is withdrawn.
@@ -985,6 +1129,15 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
             return pl.get('kind') == 'page' and e['x'] >= 300 and any(f['x'] < 300 for f in same)
 
         slipped = {sid for sid, pl in PLATES.items() if sid not in NO_PLATE and not stands(sid, pl)}
+        # a foot gallery stands on the page before its section, above the foot of the text block, or not at all
+        gal = {e['id'][5:]: e for e in pm if e['id'].startswith('foot-')}
+        start = {}
+        for f in frags: start.setdefault(f['id'][4:], f['page'])
+        astray = {sid for sid in FOOT if sid not in gal or gal[sid]['page'] != start.get(sid, -1) - 1 or gal[sid]['y'] + gal[sid]['h'] > PAGE_FOOT + 2}
+        if astray:
+            print('foot galleries withdrawn:', sorted(astray), file=sys.stderr)
+            for sid in astray: FOOT.pop(sid)
+            return again('verify')
         # an illustration set in the last column of a chapter can use the room its closing ornament and gallery
         # were measured for: an ornament that now heads a page is dropped with its gallery
         adrift = {cid for cid, e in ends.items() if e['y'] < 70} - NO_ENDMARK
@@ -1047,11 +1200,12 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
                             PLATES.pop(later, None); NO_PLATE.discard(later); GAPS.pop(later, None)
             return again('breaks' if back else 'verify')
     if not only:
-        state.write_text(json.dumps({'breaks': SEC_BREAK, 'fixed': sorted(SEC_FIXED), 'plates': PLATES, 'no_plate': sorted(NO_PLATE),
+        state.write_text(json.dumps({'breaks': SEC_BREAK, 'fixed': sorted(SEC_FIXED), 'front': FRONT, 'foot': FOOT, 'plates': PLATES, 'no_plate': sorted(NO_PLATE),
                                      'end_free': END_FREE, 'no_endmark': sorted(NO_ENDMARK), 'no_panel': sorted(NO_PANEL), 'attop': sorted(ATTOP), 'attop_force': sorted(ATTOP_FORCE), 'attop_never': sorted(ATTOP_NEVER)}, indent=1), encoding='utf-8')
     doc.metadata.title = TITLE; doc.metadata.authors = ['PittedPanda']; doc.metadata.lang = 'en-GB'
     out = pathlib.Path(out) if out else ROOT / 'build/book.pdf'
     doc.write_pdf(str(out), **img_opts)
+    report.update(foot_galleries=sorted(FOOT), frontispieces={k: ('wide ' if v['wide'] else '') + str(v['h']) for k, v in FRONT.items()})
     report.update(passes=_n + 1, section_breaks={k: sum(1 for v in SEC_BREAK.values() if v == k) for k in ('page', 'column')}, plates=len([s for s in PLATES if s not in NO_PLATE]), no_endmark=sorted(NO_ENDMARK), galleries=sorted(e['id'][6:] for e in pm if e['id'].startswith('panel-')), no_gallery=sorted(NO_PANEL), pages=len(doc.pages), out=str(out.relative_to(ROOT)) if out.is_relative_to(ROOT) else str(out), patch=wp_patch.PATCH_APPLIED)
     (ROOT / 'build/pagemap.json').write_text(json.dumps(pagemap(doc), indent=0), encoding='utf-8')
     if not only:

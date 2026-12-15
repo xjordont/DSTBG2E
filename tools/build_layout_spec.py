@@ -7,6 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 tun = json.loads((ROOT / 'layout/tuning.json').read_text(encoding='utf-8'))
 pal = json.loads((ROOT / 'work/palette.json').read_text(encoding='utf-8'))
 man = {r['Asset ID']: r for r in csv.DictReader(open(ROOT / '21_asset_manifest.csv', encoding='utf-8'))}
+report = json.loads((ROOT / 'build/report.json').read_text(encoding='utf-8')) if (ROOT / 'build/report.json').exists() else {}
 heroes = json.loads((ROOT / 'layout/hero_assets.json').read_text(encoding='utf-8')) if (ROOT / 'layout/hero_assets.json').exists() else {}
 
 use = collections.Counter(); where = collections.defaultdict(set)
@@ -47,15 +48,13 @@ A('')
 A('## 2. Grid')
 A('')
 A('- Two columns of 252 pt with a 16 pt gutter; baseline (body leading) 12.2 pt. Measured line length: about 57 characters (target 50 to 70).')
-A('- One continuous flow per chapter: text runs down the left column to the foot of the page and continues at the top of the right column. No element spans the columns inside a chapter; only the last page of a chapter has balanced columns.')
+A('- One flow per chapter: text runs down the left column to the foot of the page and continues at the top of the right column. Only a full-width picture ends a flow: the frontispiece where it stands across the measure, and the page before a section that was moved to the next page, where the two columns end level and the room given up lies across the foot of the page. The last page of a chapter has balanced columns.')
 A('- Wider material is placed under the chapter banner (before the flow), at the end of the chapter (after the flow), or in a chapter set as one wide column (`ref_chapters` in the tuning file). The chapter intro (60 words or fewer) sits under the banner at a 400 pt measure.')
 A('- Every chapter and appendix starts a new page. The Introduction is set in one column at a 392 pt measure.')
 A('- Headings keep with the text that follows; a heading and a short block after it are bound together so that no heading is stranded at a column foot.')
 ss = tun.get('section_starts') if isinstance(tun.get('section_starts'), dict) else {}
-A(f"- Numbered sections start at the head of a page or column where that costs little. The build weighs each section in order: one that would start part way down the right column, with {ss.get('page', 600)} pt of the column or less still to fill, starts a new page; one that would start low in the left column, with {ss.get('column', 345)} pt or less to fill, starts the right column; one within 90 pt of the head of a column stays. The first section of a chapter always follows the chapter header, and a chapter's closing section shorter than {ss.get('last', 400)} pt never starts a new page.")
-A(f"- A break is kept only if the room it leaves is small or filled: where more than {ss.get('max_blank', 130)} pt of a column would stand empty before a break and no illustration fits it, the section runs on instead.")
-A('- The room a section break leaves at the foot of a column takes an illustration. The largest rooms are served first; a picture is chosen first from the chapter\'s own pictures, then from the general pool. A painting is set at the full column width or not at all, and two may be stacked; none is enlarged beyond 150 ppi. A picture that does not fill its room follows the text, so that the white collects at the foot. A picture that slips to another column when the book is set is withdrawn.')
-A('- Miniatures, tokens and cards are shown in the closing galleries and under the boss headings of chapter 17, not as column illustrations. No picture appears twice in the book; QA fails if one does.')
+A(f"- A numbered section stands whole on one page wherever that is possible. Each chapter is set alone for every shape and height its frontispiece may take; in each, a section that would run over the foot of its page, and that is short enough to stand on one page, is tried at the head of the next page. The move is kept if the room it leaves across the foot of the page before is no more than {ss.get('max_blank', 140)} pt, which is left empty, or no more than {ss.get('max_band', 300)} pt and able to hold a row of the chapter's component pictures (a foot gallery); otherwise the section runs on. The arrangement with the lowest cost is kept: a page costs {ss.get('cost_page', 110)}, a section still divided {ss.get('cost_split', 100)}, empty room and a frontispiece smaller than preferred a little (`_plan_whole` in `tools/build_pdf.py`; what was tried is written to `build/plan_trace.json`).")
+A('- No painting stands between sections. Paintings open chapters (the frontispiece) and close those that have no components of their own (the closing painting); every other picture is a component the players handle, shown whole and captioned. No picture appears twice in the book; QA fails if one does.')
 A('')
 A('## 3. Type scale')
 A('')
@@ -107,12 +106,14 @@ A('')
 A('| Slot | Asset | Treatment |')
 A('|---|---|---|')
 A('| Cover | AST-0118 (the cover composition: lava scales with the DARK SOULS: THE BOARD GAME logo) | full bleed, anchored to the head; the subtitle in gold capitals on a soft dark ground beneath the logo; the words of the title are kept in the text layer |')
-A('| Chapter header | a painting for each chapter (table below) | the opener is 163 pt high: the kicker and the title between two knotted rules, and beneath them a band of the painting, framed on its subject, in a keyline frame with a compass ornament (AST-0077) on each corner |')
+A('| Chapter opener | a painting for each chapter (table below) | the kicker and the title between two knotted rules; the painting follows whole, in its own shape, as a frontispiece at the head of the first column or across the measure, in a keyline frame with a compass ornament (AST-0077) on each corner. No painting is cropped, stretched or enlarged beyond 150 ppi |')
 A('| Chapter end | AST-0082 (knot, rule, knot divider) | centred beneath the balanced columns; omitted when it would stand alone on a page |')
 A('| Chapter-end gallery | product images from the chapter\'s pool (table below) | fills the empty foot of a chapter\'s last page |')
+A('| Foot gallery | product images from the chapter\'s pool | one captioned row across the foot of a page whose next section was moved to the following page |')
+A('| Closing painting | a painting (chapters 6, 9, 18, 19 and 21) | whole, in its own shape, under the closing ornament of a chapter that has no component pictures of its own, where 130 pt or more is free |')
 A('| Back cover | AST-0143 (dark stone ground with its light panel) | the opening and closing lines of the Introduction, centred in the panel |')
 A('| Folio | AST-0075 (knot square) | at the outer end of the folio rule |')
-A('| Framed paintings | AST-0077 (compass corner) | every painting (chapter opener, column plate, closing painting, back cover) stands in a 0.6 pt keyline with the ornament centred on each corner; miniatures, tokens, cards and boards are not framed |')
+A('| Framed paintings | AST-0077 (compass corner) | every painting (frontispiece, closing painting, back cover) stands in a 0.6 pt keyline with the ornament centred on each corner; miniatures, tokens, cards and boards are not framed |')
 A('| Front-matter rule | AST-0082 | under the Foreword and Contents titles |')
 A('| Example box | tint, hairline frame in dark gold and a knot (AST-0075) on each corner | frame, knots and tint repeat on both parts when a box breaks |')
 A('| Anatomy figures | see the figure table below | captions keyed to the numbered call-outs of each plate |')
@@ -131,27 +132,31 @@ def _aid(path):
 def _name(path):
     return re.sub(r'^ast-\d{4}-', '', pathlib.Path(path).stem)
 if tun.get('heroes'):
-    A('Chapter openers: every chapter and appendix opens with a framed band of a painting beneath its title (from `layout/tuning.json`, key `heroes`, entry `header`). The band is 520 x 120.6 pt, far wider than any painting, so each painting is framed for it in one of two ways. A landscape gives a strip across its width, chosen by `pos` (the CSS background position). A figure is framed on its head and shoulders by `box` (the part that must be seen, as fractions of the painting: left, top, right, foot); where the band then reaches past the edge of the painting, the painting\'s own ground is carried on to either side, as its colour where it is flat and as a darkened blur where it is not, and nothing is stretched (`compose` in `tools/make_layout_assets.py`; the framed copies are written to `build/band/`). The closing paintings of chapters 6, 9, 18 and 21 are framed in the same way.')
+    A('Frontispieces: every chapter opens with a painting shown whole (from `layout/tuning.json`, key `heroes`, entry `header`); chapter 3 opens with the dashboard diagram instead, and the appendices carry no painting. At the head of the first column a painting is as wide as the column (252 pt) or, where it is upright, up to 400 pt tall and narrower; across the measure it is up to 300 pt tall. The planner may set it at 86%, 72% or 60% of that, or across the measure where the painting is broad, when that keeps a section whole or saves a page; the size it chose is in the table.')
     A('')
-    A('| Opener | Asset | Painting | Band |')
+    A('| Opener | Asset | Painting | Set at |')
     A('|---|---|---|---|')
+    fr = report.get('frontispieces', {})
     for ch, h in sorted(tun['heroes'].items()):
         hd = h.get('header')
         if hd:
             label = f"Appendix {ch[4:].upper()}" if ch.startswith('app-') else f'Chapter {int(ch)}'
-            A(f"| {label} | {_aid(hd['file'])} | `{_name(hd['file'])}` | {('box ' + ', '.join(f'{v:g}' for v in hd['box'])) if hd.get('box') else 'strip at ' + hd.get('pos', 'center 40%')} |")
+            got = fr.get(f'ch-{int(ch)}' if not ch.startswith('app-') else ch, '')
+            A(f"| {label} | {_aid(hd['file'])} | `{_name(hd['file'])}` | {('across the measure, ' + got[5:] + ' pt high') if got.startswith('wide') else ('in the column, ' + got + ' pt high') if got else ''} |")
     A('')
-    pl = tun.get('plates', {})
-    A(f"Section-end illustrations: {sum(len(v) for v in pl.get('by_chapter', {}).values())} pictures are assigned to chapters and {len(pl.get('pool', []))} form the general pool (`plates` in the tuning file, written by `tools/assign_plates.py` from `layout/art_candidates.json`). Paintings carry no caption; a card, dashboard or miniature is captioned with what it is.")
+    ends = [(ch, h['end_art']) for ch, h in sorted(tun['heroes'].items()) if h.get('end_art')]
+    A('Closing paintings: ' + '; '.join(f"chapter {int(ch)} {_aid(e['file'])} `{_name(e['file'])}`" for ch, e in ends) + '. One is placed only where its chapter ends with 130 pt or more free and has no component gallery there; `work/asset_placement.json` lists those placed in this build.')
+    A('')
+    A(f"Foot galleries in this build: {', '.join('§' + s_[4:].replace('-', '.') for s_ in sorted(report.get('foot_galleries', []), key=lambda x: [int(n) for n in x[4:].split('-')])) or 'none'} (the section named starts the page after the gallery). Their pictures come from the chapter's `foot` pool, or its gallery pool where it has none, and are not shown again at the chapter's end.")
     A('')
     A('Chapter-end galleries: where the last page of a chapter has 114 pt or more of empty text block under the closing ornament, the build fills it with product images from that chapter\'s pool, in one to three centred rows with captions in the display face. The build measures the room on a first pass and sizes the rows on a second; no image is set larger than 150 ppi allows; a gallery that would not fit is withdrawn. A gallery that nearly fills the room stands on the foot of the text block, and a smaller one is centred in the room.')
     A('')
     A('| Chapter | Gallery pool (in order; the build places as many as fit) |')
     A('|---|---|')
     for ch, h in sorted(tun['heroes'].items()):
-        if h.get('end'):
+        if h.get('end') or h.get('foot'):
             label = f"Appendix {ch[4:].upper()}" if ch.startswith('app-') else f'Chapter {int(ch)}'
-            A(f"| {label} | {', '.join(f'{_aid(f)} `{_name(f)}`' for f in h['end'])} |")
+            A(f"| {label} | {', '.join(f'{_aid(f)} `{_name(f)}`' for f in h.get('end', []))}{(' Foot galleries: ' + ', '.join(f'{_aid(f)} `{_name(f)}`' for f in h['foot'])) if h.get('foot') else ''} |")
     A('')
     masked = [f for f in tun.get('figures', []) if f.get('masks')]
     if masked:

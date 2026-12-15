@@ -1,14 +1,16 @@
 # 30 — PDF Production Notes (Class A)
 
-How the book in `31_final_dark_souls_the_board_game_second_edition_v8.pdf` is made, what was substituted, what the automated QA covers, and what a printer or a designer still has to do. Everything here can be repeated from the repository with the commands in §2.
+How the book in `31_final_dark_souls_the_board_game_second_edition_v9.pdf` is made, what was substituted, what the automated QA covers, and what a printer or a designer still has to do. Everything here can be repeated from the repository with the commands in §2.
 
 ## 1. What was built
 
 | File | Ground | Images | Size | Use |
 |---|---|---|---|---|
-| `31_final_dark_souls_the_board_game_second_edition_v8.pdf` | the leaves of a tome (parchment pages cut from AST-0141 and AST-0140), full colour | 300 ppi at most at placed size; large opaque pictures as JPEG | 22 MB | reading on screen and printing |
+| `31_final_dark_souls_the_board_game_second_edition_v9.pdf` | the leaves of a tome (parchment pages cut from AST-0141 and AST-0140), full colour | 300 ppi at most at placed size; large opaque pictures as JPEG | 20 MB | reading on screen and printing |
 
-There is one edition, for screen and for print: 70 pages, US Letter (612 x 792 pt), two columns of 252 pt, in full colour on the parchment ground. Internal links (contents, cross-references, glossary keywords, icon reference) and PDF bookmarks are live. Versions 1 to 7 also came as a second file on a white ground for printing; the author retired it on 2026-12-14 (section 46 of `41_rules_workshop.md`), and the file of version 7 was rebuilt as the single edition, with the same text and pagination and its pictures at up to 300 ppi.
+There is one edition, for screen and for print: 64 pages, US Letter (612 x 792 pt), two columns of 252 pt, in full colour on the parchment ground. Internal links (contents, cross-references, glossary keywords, icon reference) and PDF bookmarks are live. Versions 1 to 7 also came as a second file on a white ground for printing; the author retired it on 2026-12-14 (section 46 of `41_rules_workshop.md`), and the file of version 7 was rebuilt as the single edition, with the same text and pagination and its pictures at up to 300 ppi.
+
+Version 9 (2026-12-15) is the same text in a reconsidered design (section 48 of `41_rules_workshop.md`). A painting is shown whole or not at all: each chapter opens with one as a frontispiece, in its own shape, at the head of the first column or across the measure, and nothing is cropped, stretched or blurred. No painting stands between sections; every other picture is a component, captioned, in the chapter that uses it. A section stands whole on one page wherever it can: `_plan_whole` in `tools/build_pdf.py` sets each chapter alone for every size its frontispiece may take, moves a section to the next page only when it would otherwise run over the foot of its page, leaves room of 140 pt or less empty, and fills deeper room (to 340 pt) with a row of the chapter's components. The book fell from 70 pages to 64 and from 69 paintings to 25; two numbered sections still run over a page, one of them longer than a page. The band compositor of version 8 (`compose`, `build/band/`) is removed. The older rule for section starts and its column illustrations remain in the build, switched off by `section_starts.mode` = `whole` in `layout/tuning.json`; `tools/assign_plates.py` served that rule and is not part of the build now.
 
 Version 8 (2026-12-14) is version 7 with its paintings reframed (section 47 of `41_rules_workshop.md`): the same text and pagination. The band under a chapter title is 520 x 120.6 pt, more than four times as wide as it is high, and a strip that wide across a portrait painting had cut most figures at the brow or the chest. Sixteen of the 25 bands and four of the five closing paintings are now framed on their subject by `compose` in `tools/make_layout_assets.py`: a figure is shown from the crown to the shoulders, and where the band reaches past the edge of the painting, the painting's own ground is carried on to either side. Three bands changed their painting. The framed copies are written to `build/band/`; the saved HTML still names the asset files.
 
@@ -37,8 +39,7 @@ No InDesign-class tool is present in the environment. The book is typeset with t
 ```
 python3 tools/make_fonts.py                      # static cuts of Cinzel and Libre Caslon Text, and the Caslon Figures font
 python3 tools/make_layout_assets.py              # trimmed icons and figure crops
-python3 tools/assign_plates.py                   # illustration pools and captions from layout/art_candidates.json
-python3 tools/build_pdf.py                       # build/book.pdf, .html, pagemap.json, layout_plan.json (6 to 15 minutes)
+python3 tools/build_pdf.py                       # build/book.pdf, .html, pagemap.json, layout_plan.json, plan_trace.json (about 7 minutes)
 python3 tools/build_pdf.py --reuse               # the same book from the saved layout plan (about 3 minutes)
 python3 tools/mark_asset_placement.py            # work/asset_placement.json: where each asset file is used
 python3 tools/build_asset_docs.py                # 21_asset_manifest.csv and 22_asset_extraction_log.md
@@ -78,7 +79,7 @@ A second patch in the same file (version 5) concerns a first line that overflows
 | Anatomy diagrams redrawn over the extracted plates (OQ-03) | the extracted plates themselves, whole, cropped to the plate, with captions keyed to their printed call-outs | redrawing was not needed to make them legible |
 | CMYK print master | sRGB | WeasyPrint writes RGB; see §5 |
 
-The substitutions of version 1 that the rights question had forced are gone: the cover is the painted cover composition with the DARK SOULS logo, every chapter title stands over a painting, and the anatomy plates show their printed illustrations (author's confirmation of 2026-11-11; `05_gate1_decisions.md`, section 4).
+The substitutions of version 1 that the rights question had forced are gone: the cover is the painted cover composition with the DARK SOULS logo, every chapter opens with a painting, and the anatomy plates show their printed illustrations (author's confirmation of 2026-11-11; `05_gate1_decisions.md`, section 4).
 
 Fonts are cut from the variable OFL files by `tools/make_fonts.py`, which also removes the discretionary and historical ligature features and the `s_t` and `s_p` ligatures of the italic. Licence texts are in `assets/fonts/`.
 
@@ -93,7 +94,7 @@ Fonts are cut from the variable OFL files by `tools/make_fonts.py`, which also r
 | No orphan headings | no heading within 34 pt of a column foot | pass |
 | No widow rows in tables | no body row alone at the head or foot of a column where a table breaks (35 tables, 2 broken) | pass |
 | All cross-references resolve | 2,724 internal links, none dangling; `tools/xref_check.py` reports 0 broken references in the manuscript | pass |
-| Page count within 10% of target | 70 pages against a target of 70 (the target follows the text: it was 130 for the 77,500 words of version 2) | pass |
+| Page count within 10% of target | 64 pages against a target of 64 (the target follows the text: it was 130 for the 77,500 words of version 2) | pass |
 | Style report at zero | `13_style_enforcement_report.md`: 0 violations | pass |
 | No external citation | no rulebook, edition, publisher, or page citation in the PDF text (the colophon's nominative statement is the one permitted mention; Appendix C names "the rulebook printed with the 2017 core set" once, to say whom it is for, and cites no page of it) | pass |
 | Every extracted asset present | see below | pass, with the deviation stated below |
@@ -137,4 +138,4 @@ A designer who prefers InDesign can work from the same sources without further q
 
 ## 8. Versioning
 
-The file name carries the version. Version 1 (99 pages) was the book before the final rulings; it is in the repository history. Version 2 was the book of the first final rulings (124 pages); it is in the repository history too. Version 3 (68 pages) was the book of the rules as finalised in section 38; it is in the repository history. Version 4 (70 pages) was the book after the review of section 42; it is in the repository history. Version 5 (70 pages) was the book after the reviews of section 43; it is in the repository history. Version 6 (70 pages) was version 5 with the icons of section 44; it is in the repository history. Version 7 (70 pages) was version 6 in the look of section 45, and from section 46 the only edition; it is in the repository history. Version 8 is the finished book: version 7 with its paintings reframed (section 47). A later build with changed content is saved as `_v9` and the change recorded in `41_rules_workshop.md`; a rebuild with unchanged content replaces the file of the same version.
+The file name carries the version. Version 1 (99 pages) was the book before the final rulings; it is in the repository history. Version 2 was the book of the first final rulings (124 pages); it is in the repository history too. Version 3 (68 pages) was the book of the rules as finalised in section 38; it is in the repository history. Version 4 (70 pages) was the book after the review of section 42; it is in the repository history. Version 5 (70 pages) was the book after the reviews of section 43; it is in the repository history. Version 6 (70 pages) was version 5 with the icons of section 44; it is in the repository history. Version 7 (70 pages) was version 6 in the look of section 45, and from section 46 the only edition; it is in the repository history. Version 8 (70 pages) was version 7 with its paintings reframed (section 47); it is in the repository history. Version 9 is the finished book: the same text in the design of section 48. A later build with changed content is saved as `_v10` and the change recorded in `41_rules_workshop.md`; a rebuild with unchanged content replaces the file of the same version.

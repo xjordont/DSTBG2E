@@ -4098,3 +4098,70 @@ The other nine bands (chapters 3, 5, 6, 7, 11, 18 and 19, Appendices B and C) an
 - Manuscript unchanged: 28,699 words of 28,905. No rule changed.
 - **Version 8 of the book.** `31_final_dark_souls_the_board_game_second_edition_v8.pdf`, 70 pages, 22 MB, built from the saved layout plan in 2 passes: no missing icon, no unresolved reference, 39 illustrations. The text of every page is the same as in version 7. `tools/qa_pdf.py` passes. All 25 bands and the four reframed closing paintings were looked at on the page after the final build; the other pages were compared with version 7 by their text only. No second reader reviewed the pages.
 
+
+## 48. The design reconsidered (2026-12-15)
+
+The author's finding on version 8: the graphic design does not yet convince. Three questions were put. Can the paintings be used without cropping or distorting them? Does the book need this much art to keep sections and tables on one page? Can sections stop running over pages unless they must?
+
+### 48.1 What version 8 did
+
+Every page of version 8 was looked at again, and measured.
+
+- **Art took about 21 of the 70 pages.** 39 column illustrations took 7.9 pages, the chapter-end panels 6.6, the chapter openers 6.4. The book placed 69 paintings.
+- **Most of that art was filler.** The layout started 23 sections on a new page and 21 on a new column, and set a painting in each hole this left. The paintings had nothing to do with the rule beside them, and most were dark.
+- **The openers were the wrong shape for the art.** A band 520 x 120.6 pt holds a sixth of an upright painting. Version 8 framed each on a head and shoulders and carried the ground on to either side, some of it as blur. That is still a crop, and the blur is not the painter's work.
+- **Seven sections still ran over a page** (2.2, 3.2, 6.2, 7.5, 8.3, 9.3, 10.3), not counting a chapter's last.
+
+### 48.2 The new approach
+
+Three rules replace the old ones.
+
+1. **A painting is shown whole or not at all.** Each chapter opens with one painting as a frontispiece: in its own shape, at the head of the first column or across the measure, in the keyline frame. Nothing is cropped, stretched, blurred or enlarged beyond 150 ppi. An upright painting is made narrower, not cut. The band, `compose` and the framed copies of section 47 are gone.
+2. **No painting stands between sections.** Paintings open chapters and close the few that have no components of their own. Every other picture is a thing the players handle (a miniature, a card, a tile, a token, a board), shown whole with a caption, in the chapter that uses it.
+3. **A section stands whole on one page wherever it can.** The layout no longer starts sections on a new page or column for the look of it. It moves a section to the next page only when the section would otherwise run over the foot of its page.
+
+### 48.3 How a section is kept whole
+
+`_plan_whole` in `tools/build_pdf.py` sets each chapter alone, once for every shape and height its frontispiece may take (full size, 86%, 72%, 60%, and across the measure where the painting is broad). In each it finds the first section that runs over a page and is short enough to stand on one, and tries it at the head of the next page.
+
+- The flow ends before a moved section, so the two columns above end level and the room given up lies across the foot of the page.
+- Room of 140 pt or less is left empty.
+- Deeper room, up to 340 pt, takes a foot gallery: one captioned row of the chapter's components. Its pictures are not shown again at the chapter's end.
+- Where neither serves, the section runs on.
+- The arrangement with the lowest cost is kept. A page costs 110, a section still divided 100, empty room 0.35 a point, a foot gallery 18, a smaller frontispiece 8 to 45.
+
+The planner sets 25 chapters 88 ways in under a minute. What it tried is in `build/plan_trace.json`.
+
+### 48.4 The result
+
+| | Version 8 | Version 9 |
+|---|---|---|
+| Pages | 70 | 64 |
+| Paintings placed | 69 | 25 |
+| Paintings cropped | all 25 openers, 4 of 5 closing paintings | none |
+| Component photographs placed | 69 | 69 |
+| Pictures between sections | 39 | 0 |
+| Sections moved to a new page or column | 44 | 19 |
+| Sections that run over a page | 7 | 2 |
+
+- **The two that run over.** 7.5 Encounters is longer than a page. 17.9 Executioner's Chariot would leave 510 pt empty if moved. In the appendices the Revised Treasure table of Appendix B runs over, and 17.10, the last section of its chapter, is longer than two pages.
+- **Seven foot galleries.** Before 6.2 (the treasure decks), 6.6 (encounter cards, the event deck, a starting set), 8.5 (the dice, a data card and a behaviour card), 9.6 (four enemies), 10.3 (four characters), 12.2 (four summons) and 17.4 (three mega-boss boards).
+- **Twelve of the 19 moves left room of 140 pt or less,** which stands empty.
+- **Frontispieces.** Chapters 1 and 6 stand across the measure. Chapter 2 was set at 86% to keep a section whole; the rest stand at full size. Chapter 3 opens with the dashboard diagram and has no painting. The appendices have none.
+- **Equipment has a new painting,** the knight in the frost. The old one was a small figure on black.
+- **Three closing paintings remain,** whole: the Asylum Demon (6), the Gaping Dragon (9), Manus (19).
+- **Chapter ends.** Setup now ends on components and its closing painting; Combat Basics ends on the tokens; Tiles and Nodes on the fanned tiles.
+
+### 48.5 Limits
+
+- Columns before a moved section end level but not always equal: a figure or a table that cannot be divided leaves one column shorter (Equipment, page 11, by 135 pt).
+- Five chapters end with 140 pt or more empty under their last line or picture (14, 16 and 17, Appendices C and D); the most is half a page, after Boss Turns. The room is left empty; version 8 filled such room with paintings.
+- Two frontispieces (Phantoms, Boss Special Rules) and two closing paintings (the Asylum Demon, Manus) are figures on a black ground. They are the paintings as painted.
+- The Setup chapter grew from three pages to four to keep 6.2 and 6.5 whole.
+- The older rule (sections at a column head, pictures in the holes) is still in the build, off: `section_starts.mode` in `layout/tuning.json` is `whole`.
+
+### 48.6 State
+
+- Manuscript unchanged: 28,699 words of 28,905. No rule changed.
+- **Version 9 of the book.** `31_final_dark_souls_the_board_game_second_edition_v9.pdf`, 64 pages, 20 MB: no missing icon, no unresolved reference, no picture shown twice. Every manuscript passage is in the PDF (1,009 checked). `tools/qa_pdf.py` passes. Every page was looked at after the final build.
+- Version 8 is in the repository history.
