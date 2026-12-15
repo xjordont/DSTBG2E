@@ -269,6 +269,15 @@
    "width": "138pt",
    "boss": true,
    "after": 0
+  },
+  {
+   "file": "assets/photography/ast-0136-dice-set.png",
+   "asset": "AST-0136",
+   "at": "in",
+   "section": "sec-2-7",
+   "after": 1,
+   "width": "84pt",
+   "float": "right"
   }
  ],
  "target_pages": 64,
@@ -289,15 +298,18 @@
   },
   "02": {
    "end": [
-    "assets/photography/ast-0131-miniature-necromancer.png",
-    "assets/photography/ast-0131-miniature-skeleton-beast.png",
-    "assets/photography/ast-0138-expansion-miniature-black-hollow-mage.png",
-    "assets/photography/ast-0138-expansion-miniature-falchion-skeleton.png"
+    "assets/frames/ast-0089-card-back-event.png",
+    "assets/frames/ast-0089-card-back-boss-treasure.png",
+    "assets/frames/ast-0089-card-back-mini-boss-black-knight.png",
+    "assets/frames/ast-0089-card-back-main-boss-gravelord-nito.png",
+    "assets/photography/ast-0132-token-terrain-treasure-chest-render.png",
+    "assets/photography/ast-0132-token-terrain-barrels-render.png",
+    "assets/photography/ast-0132-token-terrain-gravestone-render.png"
    ],
-   "rows": 2,
    "header": {
     "file": "assets/art/ast-0130-phantoms-ruined-castle-on-cliff.jpg"
-   }
+   },
+   "rows": 1
   },
   "03": {
    "end": [
@@ -332,14 +344,12 @@
     "file": "assets/art/ast-0129-concept-ruined-gate-with-roots-wide.jpg"
    },
    "end_art": {
-    "file": "assets/art/ast-0163-asylum-demon-cover-art-only.jpg",
+    "file": "assets/art/ast-0130-backcover-chariot-rope-bridge.jpg",
     "max_h": 330
    },
    "foot": [
     "assets/photography/ast-0137-card-fan-treasure-decks.png",
-    "assets/photography/ast-0137-card-fan-encounter-cards.png",
     "assets/photography/ast-0137-card-fan-event-deck.png",
-    "assets/photography/ast-0137-character-set-cleric.png",
     "assets/photography/ast-0137-character-set-thief.png"
    ]
   },
@@ -359,7 +369,6 @@
   },
   "08": {
    "end": [
-    "assets/photography/ast-0136-dice-set.png",
     "assets/photography/ast-0132-token-array-souls-wounds-conditions-terrain.png"
    ],
    "rows": 1,
@@ -368,23 +377,27 @@
     "file": "assets/art/ast-0124-black-knight-in-flames.jpg"
    },
    "foot": [
-    "assets/photography/ast-0136-dice-set.png",
-    "assets/photography/ast-0137-card-spread-black-knight.png"
+    "assets/photography/ast-0137-card-spread-black-knight.png",
+    "assets/photography/ast-0137-card-spread-gravelord-nito.png"
    ]
   },
   "09": {
    "header": {
-    "file": "assets/art/ast-0130-chariot-warrior-against-skeletons.png"
+    "file": "assets/art/ast-0129-env-burning-town-below-castle.png"
    },
    "end_art": {
-    "file": "assets/art/ast-0157-gaping-dragon-cover-art-only.jpg",
+    "file": "assets/art/ast-0130-explorers-rain-lashed-ruined-stair.png",
     "max_h": 330
    },
    "foot": [
     "assets/photography/ast-0138-expansion-miniature-silver-knight-spearman.png",
     "assets/photography/ast-0138-expansion-miniature-ironclad-soldier.png",
     "assets/photography/ast-0138-expansion-miniature-stone-knight.png",
-    "assets/photography/ast-0138-expansion-miniature-sir-alonne.png"
+    "assets/photography/ast-0138-expansion-miniature-sir-alonne.png",
+    "assets/photography/ast-0131-miniature-necromancer.png",
+    "assets/photography/ast-0131-miniature-skeleton-beast.png",
+    "assets/photography/ast-0138-expansion-miniature-black-hollow-mage.png",
+    "assets/photography/ast-0138-expansion-miniature-falchion-skeleton.png"
    ]
   },
   "10": {
@@ -403,7 +416,6 @@
   "11": {
    "end": [
     "assets/photography/ast-0133-game-tile-bonfire-2017.png",
-    "assets/photography/ast-0132-token-spark-dial.png",
     "assets/photography/ast-0132-token-terrain-bonfire-render.png"
    ],
    "header": {
@@ -424,8 +436,10 @@
     "assets/photography/ast-0138-expansion-miniature-summon-solaire-of-astora.png"
    ],
    "header": {
-    "file": "assets/art/ast-0130-cover-phantoms-art-only.jpg"
-   }
+    "file": "assets/art/ast-0130-phantoms-shanty-town-in-the-murk.jpg",
+    "max_h": 280
+   },
+   "max_row": 124
   },
   "13": {
    "end": [
@@ -441,12 +455,10 @@
   "14": {
    "end": [
     "assets/photography/ast-0138-expansion-miniature-crystal-lizard.png",
-    "assets/photography/ast-0132-token-terrain-treasure-chest-render.png",
-    "assets/photography/ast-0132-token-terrain-barrels-render.png",
-    "assets/photography/ast-0132-token-terrain-gravestone-render.png"
+    "assets/frames/ast-0088-enemy-card-crystal-lizard.png"
    ],
    "header": {
-    "file": "assets/art/ast-0130-cover-darkroot-art-only.jpg"
+    "file": "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png"
    }
   },
   "15": {
@@ -457,7 +469,8 @@
    ],
    "header": {
     "file": "assets/art/ast-0130-kalameet-over-lone-knight.jpg"
-   }
+   },
+   "caption": "Mega-boss game boards, Level 4 encounter side"
   },
   "16": {
    "end": [
@@ -467,11 +480,14 @@
    ],
    "header": {
     "file": "assets/art/ast-0126-tomb-colossus-and-lone-knight.jpg"
-   }
+   },
+   "caption": "Mega-boss game boards",
+   "rows": 1,
+   "max_row": 150
   },
   "17": {
    "header": {
-    "file": "assets/art/ast-0130-backcover-darkroot-artorias.jpg"
+    "file": "assets/art/ast-0161-old-iron-king-cover-art-only.jpg"
    },
    "end": [
     "assets/photography/ast-0163-asylum-demon-game-board-boss-side.png",
@@ -485,14 +501,15 @@
    ],
    "caption": "Mega-boss game boards, mega-boss side",
    "max_row": 150,
-   "rows": 3
+   "rows": 3,
+   "end_page": true
   },
   "18": {
    "header": {
     "file": "assets/art/ast-0129-concept-stone-bridge-and-city.jpg"
    },
    "end_art": {
-    "file": "assets/art/ast-0158-guardian-dragon-cover-art-only.jpg",
+    "file": "assets/art/ast-0130-backcover-explorers-stone-arch.jpg",
     "max_h": 330
    }
   },
@@ -501,7 +518,7 @@
     "file": "assets/art/ast-0123-anor-londo-spires-at-sunset.jpg"
    },
    "end_art": {
-    "file": "assets/art/ast-0160-manus-cover-art-only.jpg",
+    "file": "assets/art/ast-0130-characters-pilgrim-before-golden-city.jpg",
     "max_h": 330
    }
   },
@@ -521,14 +538,15 @@
    ],
    "header": {
     "file": "assets/art/ast-0130-phantoms-knight-among-blue-spirits.jpg"
-   }
+   },
+   "max_row": 124
   },
   "21": {
    "header": {
     "file": "assets/art/ast-0125-ruined-cathedral-interior.jpg"
    },
    "end_art": {
-    "file": "assets/art/ast-0162-vordt-cover-art-only.jpg",
+    "file": "assets/art/ast-0130-explorers-chapel-with-stained-glass.jpg",
     "max_h": 330
    }
   },
@@ -602,9 +620,9 @@
   "artorias": "Artorias",
   "mimic-closed": "A mimic at rest",
   "mimic": "A mimic revealed",
-  "mega-boss-board-kalameet-forest": "Black Dragon Kalameet game board",
-  "mega-boss-board-executioners-chariot-arena": "Executioner's Chariot game board",
-  "mega-boss-board-executioners-chariot-reverse": "Executioner's Chariot game board, second side",
+  "mega-boss-board-kalameet-forest": "Black Dragon Kalameet",
+  "mega-boss-board-executioners-chariot-arena": "Executioner’s Chariot",
+  "mega-boss-board-executioners-chariot-reverse": "Executioner’s Chariot, reverse",
   "campaign-board-left-half": "",
   "campaign-board-right-half": "",
   "card-back-encounter-level-1": "Encounter card, Level 1",
@@ -694,16 +712,16 @@
   "asylum-demon-game-board-encounter-side": "Asylum Demon game board, Level 4 side",
   "last-giant-game-board-encounter-side": "Last Giant game board, Level 4 side",
   "vordt-game-board-encounter-side": "Vordt of the Boreal Valley game board, Level 4 side",
-  "gaping-dragon-game-board-encounter-side": "Gaping Dragon game board, Level 4 side",
+  "gaping-dragon-game-board-encounter-side": "Gaping Dragon",
   "manus-game-board-encounter-side": "Manus game board, Level 4 side",
-  "four-kings-game-board-encounter-side": "Four Kings game board, Level 4 side",
+  "four-kings-game-board-encounter-side": "The Four Kings",
   "last-giant-concept-front-and-back": "",
   "asylum-demon-concept-stray-demon-on-white": "",
   "guardian-dragon-concept-sketches-on-grey": "",
   "old-iron-king-cover-art-only": "",
   "manus-art-manus-over-small-figure": "",
   "old-iron-king-game-board-boss-side": "Old Iron King",
-  "old-iron-king-game-board-encounter-side": "Old Iron King game board, Level 4 side",
+  "old-iron-king-game-board-encounter-side": "Old Iron King",
   "character-board-2017-knight": "The Knight’s dashboard",
   "character-dashboard-whole-pyromancer": "The Pyromancer’s dashboard",
   "character-dashboard-whole-thief": "The Thief’s dashboard",
@@ -714,11 +732,20 @@
   "character-set-cleric": "The Cleric’s starting cards",
   "character-set-thief": "The Thief’s starting cards",
   "card-fan-event-deck": "The event deck",
-  "card-spread-black-knight": "A data card and a behaviour card",
+  "card-spread-black-knight": "Black Knight: data card and behaviour card",
   "silver-knight-spearman": "Silver Knight Spearman",
   "ironclad-soldier": "Ironclad Soldier",
   "stone-knight": "Stone Knight",
-  "sir-alonne": "Sir Alonne"
+  "sir-alonne": "Sir Alonne",
+  "card-back-event": "Event card",
+  "card-back-boss-treasure": "Boss treasure card",
+  "card-back-mini-boss-black-knight": "Black Knight behaviour card",
+  "card-back-main-boss-gravelord-nito": "Gravelord Nito behaviour card",
+  "card-spread-gravelord-nito": "Gravelord Nito: data card and behaviour card",
+  "enemy-card-crystal-lizard": "Its data card",
+  "backcover-explorers-stone-arch": "",
+  "characters-pilgrim-before-golden-city": "",
+  "phantoms-shanty-town-in-the-murk": ""
  },
  "icon_fixes": {
   "ast-0033-enemy-movement-composite-symbol": {
@@ -774,8 +801,7 @@
   "card-back-encounter-level-1": "Encounter card, Level 1"
  },
  "gallery_scale": {
-  "expansion-miniature-mushroom-child": 0.6,
-  "expansion-miniature-crystal-lizard": 0.6
+  "expansion-miniature-mushroom-child": 0.6
  },
  "gallery_rotate": {
   "token-spark-dial": 180

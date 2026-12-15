@@ -36,7 +36,7 @@ Outside an encounter, two characters may trade cards between their inventories, 
 
 The stat progression track shows the character's strength (STR), dexterity (DEX), intelligence (INT) and faith (FTH). Each character has their own array of values, which sets out how their skills grow.
 
-Each stat has a row of four spaces: a base space, then one space each for stat tiers one, two and three. Each space is printed with the value of the stat at that tier.
+Each stat has a row of four spaces: a base tier space, then one space each for stat tiers one, two and three. Each space is printed with the value of the stat at that tier.
 
 The value of a stat is the number printed in the space that holds its white stat cube. Each time a stat is raised, its cube moves one space to the right (see §11.3).
 
@@ -67,7 +67,7 @@ A character may flip their heroic action token to the used side to resolve the h
 
 ### Luck
 
-A character may flip their luck token to the used side to reroll any or all dice of one attack or defence roll. The dice to be rerolled are all chosen first and then rolled together. The new results stand.
+A character may flip their luck token to the used side to reroll any or all dice of one of their own attack or defence rolls. The dice to be rerolled are all chosen first and then rolled together. The new results stand.
 
 ### Estus Flask
 

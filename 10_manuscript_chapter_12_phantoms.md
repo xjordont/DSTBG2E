@@ -33,7 +33,7 @@ An *invader* is a hostile *phantom* that joins one encounter and hunts the chara
 
 1. *Embered* characters provoke an invader, once before the *mini-boss* is defeated and once after it. The invader is provoked as soon as any character is embered while a face-down *encounter card* that has never been *cleared* lies on a tile. After the mini-boss that moment is the setup of the new road (see §6.6).
 2. Draw one invader token at random from the supply: a standard invader before the mini-boss is defeated, an advanced invader after it.
-3. Shuffle it with enough blank invader tokens to make one token for each of those encounter cards. If the blank tokens run out, make up the number with invader tokens of the other kind; such a token counts as a blank when flipped.
+3. Shuffle it with enough blank invader tokens to make one token for each such encounter card. If the blank tokens run out, make up the number with invader tokens of the other kind; such a token counts as a blank when flipped.
 4. Place one token face down on each of them.
 5. When the party enters an encounter tile, flip its invader token face up before the encounter card is revealed.
 
@@ -42,7 +42,7 @@ An *invader* is a hostile *phantom* that joins one encounter and hunts the chara
 1. If the token shows an invader, that invader joins the encounter. A blank token is returned to the supply.
 2. Shuffle the invader's *behaviour cards* and deal as many as the deck size {{icon:ast-0027-behaviour-deck-size}} on its *data card* to form its behaviour deck. Set the other cards aside.
 3. Set the invader's health dial to the starting health {{icon:ast-0029-starting-health}} on its data card.
-4. When the encounter has been set up, place the invader's model on the most central *node* of the tile. If terrain blocks that node, the party places the model on an adjacent node of its choice.
+4. When the encounter has been set up, place the invader's model on the most central *node* of the tile. If terrain blocks that node, the players place the model on an adjacent node of their choice.
 
 ### Invader Combat
 
@@ -50,7 +50,7 @@ An *invader* is a hostile *phantom* that joins one encounter and hunts the chara
 - On its turn, draw the top card of the invader's behaviour deck and resolve its icons from left to right, as for a boss (see §16.1).
 - An invader has no *heat-up* cards. When its health first falls to the heat-up point {{icon:ast-0030-heat-up-point}} on its data card or below, one of its unused behaviour cards, taken at random, serves as its heat-up card (see §15.5).
 - Characters attack an invader as any other enemy, against the *block* and *resist* values {{icon:ast-0028-block-resist-shield}} on its data card. Damage is marked on its health dial.
-- An invader is not a boss. It has no arcs, counts towards the *node model limit*, and may be *pushed* and parried (see §9.6).
+- An invader is not a boss. It has no arcs, counts towards the *node model limit*, and may be *pushed* and *parried* (see §9.6).
 - The encounter is not *cleared* while the invader is on the tile.
 - If any character dies, the invader vanishes at once and gives no reward. If it was the last enemy on the tile, its vanishing is the fall of the last enemy.
 - The invader dies when its health dial reaches zero. At once each character gains the invader's *souls* (see §7.6) and the party takes its treasure card.

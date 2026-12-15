@@ -4165,3 +4165,60 @@ The planner sets 25 chapters 88 ways in under a minute. What it tried is in `bui
 - Manuscript unchanged: 28,699 words of 28,905. No rule changed.
 - **Version 9 of the book.** `31_final_dark_souls_the_board_game_second_edition_v9.pdf`, 64 pages, 20 MB: no missing icon, no unresolved reference, no picture shown twice. Every manuscript passage is in the PDF (1,009 checked). `tools/qa_pdf.py` passes. Every page was looked at after the final build.
 - Version 8 is in the repository history.
+
+## 49. The final review (2026-12-15)
+
+The author asked for a final independent review of the rules writing, the graphic design, the typesetting, the layout and the finished PDF, and for a plain answer: is the book ready for publication?
+
+### 49.1 The four reviews
+
+Four reviewers read version 9 cold. None was given the working notes.
+
+- **Two page reviews**, each of all 64 pages. Both gave 6.5 out of 10. The same faults came up in both: lists and lead-in sentences parted at a column foot, short last lines, galleries crowding the folio, pictures too small to read, weak pictures at three chapter heads, a table of contents whose wrapped lines did not hang, and a back cover that was a painting and a paragraph without a title.
+- **A cold read of the rules**, as a player who has never seen the game. No blocker. Two major findings (§18.1 did not say what is dealt when the next section is laid out; §9.1 did not say whether an enemy placed during the enemy turns acts that round) and ten minor ones.
+- **A copy-edit.** No wrong number and no broken reference. Two loose citations, about a dozen slips of consistency, two queries.
+
+Every finding was checked against the manuscript, the source and the simulator before anything was changed.
+
+### 49.2 The text
+
+Twenty-eight sentences changed. No rule changed; each closes a case the book left open or makes two places say the same thing.
+
+- **§18.1.** The next section is laid out and its treasure, event and ambush cards are dealt as at setup. A boss fought in the same sitting is followed by no rest, no setup and no PvP encounter.
+- **§9.1.** An enemy placed on the tile during the enemy turns takes no turn that round. This is what the simulator has always done (`enemy_phase` takes its list of enemies at the start). §9.3: the players choose between nodes equally close for Resurrect.
+- **§10.1.** "Take up to one major action." Two attacks in either order, at the same target or at different ones.
+- **§7.5.** The order of turns with a boss, a summon and an invader is stated in one sentence with its three references.
+- **§6.** The chapter now opens by sending the reader to choose the bosses first, since the decks are built from their sets. Starting souls and the shop refill are stated exactly.
+- **§3.5 and the glossary.** Luck rerolls dice of one of the character's own attack or defence rolls.
+- **Appendices.** The Rewards table says "Level 4 or boss"; the Defending row says which dice are taken off; a reference list gained §6.5.
+- **Italics.** Defined terms that had slipped out of italics (dodged, parries, parried, heat-up point, data card) are back in them.
+
+Left alone, on purpose: "High Wall of Lothric" appears twice in §19.2 because the source has it twice; a few unitalicised words have no glossary entry because the glossary is at its budget and the words are plain English.
+
+### 49.3 The pages
+
+- **Lists hold together.** A sentence that introduces a list stays with it. The first item of a list is not left alone at a column foot nor the last at a column head. A figure is set before a lead-in sentence, not between it and its list.
+- **No short last word.** The last two words of a paragraph are bound, so no line ends a paragraph with one short word. An icon is bound to the word before it and the punctuation after it. "see §x.x" does not break.
+- **Contents.** Wrapped titles hang under their first line.
+- **Galleries.** A foot gallery keeps 26 pt clear of the folio. Captions name what is shown (boards by boss, card backs by deck). A closing painting needs 190 pt of room; below that the chapter ends on its ornament.
+- **Pictures.** Chapters 9, 12, 14 and 17 open on stronger paintings. The four enemy miniatures moved from chapter 2 to chapter 9, where enemies act. Chapter 2 gained the dice, set beside the list of dice. Chapter 14 ends on the crystal lizard and its card. The mega-boss boards of chapter 17 have a plate page of their own, large enough to read.
+- **Campaign tables.** The plain tables of chapter 19 share one grid, so the columns line up down the page.
+- **Back cover.** Title, painting, the two opening paragraphs of the Introduction, the closing line and the legal line, on the back-cover ground with its pale panel warmed to the parchment of the pages.
+- **The planner.** Each frontispiece size is now planned twice, once refusing any move that adds a page, and the cheaper plan is kept. Chapter 17 lost a page by it; the plate page took its place, and the book is still 64 pages.
+
+Tried and rejected: evening out the colours of the miniatures. The colours are those of the plastic (white summons, red invaders, brown characters), so they stay.
+
+### 49.4 What is not perfect
+
+The book is ready to read, to share as a PDF and to print at home or at a copy shop. It is not press-ready for an offset printer, and a few things fall short for want of material.
+
+- **Press.** No bleed, RGB not CMYK, PDF not tagged for accessibility. A printer or a designer does these from the same HTML (see `30_pdf_production_notes.md`).
+- **Source pictures.** The back-cover ground is 154 ppi at page size. The renders of Sif, Artorias and the Guardian Dragon are cut off at the edge of the source and are faded out there. Several bosses have no miniature picture. Nine enemies have no icon (44.3).
+- **Quiet feet.** Chapter 16 ends on a deep empty foot under its boards; appendices C and D end a quarter of a page short; chapter 19 and Appendix B end on the ornament alone. Twenty-eight columns end more than 60 pt short where a section was kept whole; that is the trade made in section 48.
+- **One count unverified.** The component list says 18 terrain models where 17 terrain tokens are listed. The published list could not be checked here; the author should look in the box.
+
+### 49.5 State
+
+- Manuscript: 28,771 words of 28,905. Style check clean; 133 cross-reference targets, none broken. Simulator tests pass.
+- **Version 10 of the book.** `31_final_dark_souls_the_board_game_second_edition_v10.pdf`, 64 pages, 18 MB: no missing icon, no unresolved reference, no picture shown twice, every manuscript passage in the PDF. `tools/qa_pdf.py` passes. Every page was looked at after the final build.
+- Version 9 is in the repository history.

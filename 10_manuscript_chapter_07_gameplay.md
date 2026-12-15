@@ -67,7 +67,7 @@ An encounter is fought in rounds.
 
 Whenever a character deals damage, the aggro token passes to that character. If no character deals damage, it stays where it is.
 
-A boss, a *summon* and an *invader* take their turns between the characters' turns (see §16.1, §12.1, §12.2).
+A boss takes a turn before each character's turn; a *summon* and an *invader* take one after it (see §16.1, §12.1, §12.2).
 
 ### Encounter Resolution
 
@@ -103,7 +103,7 @@ A boss, a *summon* and an *invader* take their turns between the characters' tur
 
 ### Event Cards
 
-The Events Expansion II (see §2.6) is in play if the players have it. Its cards are used as printed, but for five whose text is changed in the print-and-play file kept with this book. A card overrides this book where the two differ.
+The Events Expansion II (see §2.6) is in play if the party owns it. Its cards are used as printed, but for five whose text is changed in the print-and-play file kept with this book. A card overrides this book where the two differ.
 
 - The event card beside an *encounter card* is revealed each time the party enters that tile and is resolved as its text says. Its effect lasts for that encounter unless the card gives another end.
 - When the encounters are *reset*, gather every revealed event card. A card with the discard icon is set aside until a boss is defeated. The others are shuffled back into the decks of their levels. Then deal a new card face down to each of those encounters that has never been *cleared*. A cleared encounter has no event card.
@@ -111,7 +111,7 @@ The Events Expansion II (see §2.6) is in play if the players have it. Its cards
 - The expansion's treasure cards never enter a treasure deck or the *shop*. All six Purging Stones are Yuria's (Maiden of the Sable Church): she sells no more than four for each boss and gives the Irreverent Morion Blade as her card says. Patches (The Great Deceiver) sells the Red Tearstone Ring, Divine Blessing, Great Heal Excerpt and the Horsehoof Ring, and the three Masks once his card allows.
 - A Hollowing card limits each character's *endurance bar* to the number of spaces it names, *hollow* cubes included. Only one Hollowing card applies at a time. A Purging Stone removes that limit, and every hollow cube, from the character who uses it.
 - A node diagram is read with the foot of the card towards the *entry nodes*.
-- A card that calls for an *invader* or a *mimic* is discarded and replaced if the players lack the Phantoms or the Explorers expansion.
+- A card that calls for an *invader* or a *mimic* is discarded and replaced if the party lacks the Phantoms or the Explorers expansion.
 - A cost in *souls* is paid by one character, and a reward in souls goes to each character. The treasure deck is the deck of the current tier. A party that is defeated or perishes has *failed* the encounter. An activation is a turn, health gained is damage removed, a stamina bar is the endurance bar, taunt is *threat*, and both green icons are *poison*.
 - Reparations is fought by the rules of player versus player (see §20.2). Dying in it carries no penalty, and the encounter is then cleared.
 

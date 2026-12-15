@@ -171,7 +171,7 @@ This appendix is for players who know the rulebook printed with the 2017 core se
 ## Souls and Treasure
 
 - Each character holds their own *souls*, and the reward rises with the encounter's level (see §7.6).
-- Treasure is no longer drawn unseen for a soul. Two cards lie on every encounter tile, and the *shop* sells a small stock face up (see §6.3, §7.5, §11.4).
+- Treasure is no longer drawn unseen for a soul. Two cards lie on every encounter tile, and the *shop* sells a small stock face up (see §6.3, §6.5, §11.4).
 - Stats are raised only during a *rest* at the bonfire (see §11.3).
 - Many weapons ask for lower stats (see Appendix A).
 
@@ -204,7 +204,7 @@ In a boss encounter the boss takes a turn before each character's turn (see §16
 
 | Defence | Cost | Success | Failure |
 |---|---|---|---|
-| *Block* or *resist* | none | attack value less the two highest dice and any modifier | - |
+| *Block* or *resist* | none | damage: attack value less the two highest dice and any modifier | - |
 | *Dodge* | 1 stamina, or 3 with an extra die | no hit; move one node | armour's dice only |
 | *Parry* | as a dodge | no hit; attacker *staggered*; *riposte* | full damage; staggered |
 
@@ -227,7 +227,7 @@ Once the *mini-boss* has fallen, both additions are doubled; in a campaign the *
 
 ## Rewards and Prices (see §7.5, §7.6, §11)
 
-| | Level 1 | Level 2 | Level 3 | Boss |
+| | Level 1 | Level 2 | Level 3 | Level 4 or boss |
 |---|---|---|---|---|
 | Souls, first clear | 3 | 4 | 5 | 6 |
 | Souls, fought again | 1 | 2 | 3 | - |

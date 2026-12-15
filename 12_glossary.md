@@ -92,7 +92,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Lost.** Said of a hollow character who has died again and stays out of play until the party next rests (see §7.2).
 
-**Luck.** The character token, with a ready and a used side, flipped to reroll dice of one attack or defence roll (see §3.5).
+**Luck.** The character token, with a ready and a used side, flipped to reroll dice of one of the character's own rolls (see §3.5).
 
 **Main-boss.** {{icon:ast-0069-boss-icon-main-boss-advanced-crowned-skull}} The boss fought after the mini-boss, on both boss tiles; the final boss unless the party chose a mega-boss (see §7.1, §15.3).
 

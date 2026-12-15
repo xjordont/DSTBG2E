@@ -1,5 +1,7 @@
 # 6. Setup
 
+*Choose the bosses first (see §6.5): the treasure decks and the encounter decks are built from their sets.*
+
 ## 6.1 Character Setup
 
 1. Each player places the dashboard of each character they have chosen in front of them.
@@ -8,7 +10,7 @@
 4. Place the *luck*, *heroic action* and *estus flask* tokens ready side up on each character's dashboard.
 5. Place an *ember* token beside each character's dashboard.
 6. Set the red damage cubes and the black stamina cubes within reach of every player.
-7. A character adventuring alone starts with six *souls* on their dashboard.
+7. A character adventuring alone starts with six *souls* on their dashboard; other parties start with none.
 
 ## 6.2 Treasure Deck Setup
 
@@ -79,7 +81,7 @@ Each tier of the *shop* holds the stock in this table.
 ### At the Start of the Game
 
 1. Shuffle the *tier one* and *tier two* treasure decks separately.
-2. Draw tier one treasure cards one at a time. Lay a card face up in the shop if the shop still lacks a card of its kind; set any other aside. Stop when the tier one shop holds its full stock, or when the deck runs out. For the stock, a shield is a card that pictures a shield, any other weapon card that is not a *spell* is a weapon, and an upgrade card that is a spell is a spell.
+2. Draw tier one treasure cards one at a time. Lay a card face up in the shop if the shop is still short of cards of its kind; set any other aside. Stop when the tier one shop holds its full stock, or when the deck runs out. For the stock, a shield is a card that pictures a shield, any other weapon card that is not a *spell* is a weapon, and an upgrade card that is a spell is a spell.
 3. Add *ember* cards to the tier one shop equal to the number of characters.
 4. Shuffle the cards that were drawn and not needed back into the tier one treasure deck.
 
@@ -98,7 +100,7 @@ The shops are restocked at no other time.
 1. Set the *spark* dial to the party's starting sparks (see §7.4).
 2. Place every character model on the *bonfire* tile.
 3. Place the *tier one* and *tier two* treasure decks beside the bonfire tile.
-4. Lay the tier one *shop* cards face up beside the bonfire tile, next to Blacksmith Andre.
+4. Lay the tier one *shop* cards face up beside the bonfire tile.
 
 ## 6.5 Encounter Setup
 

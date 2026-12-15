@@ -227,8 +227,8 @@ The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/ico
 | Chapter end | AST-0082 (knot, rule, knot divider) | centred beneath the balanced columns; omitted when it would stand alone on a page |
 | Chapter-end gallery | product images from the chapter's pool (table below) | fills the empty foot of a chapter's last page |
 | Foot gallery | product images from the chapter's pool | one captioned row across the foot of a page whose next section was moved to the following page |
-| Closing painting | a painting (chapters 6, 9, 18, 19 and 21) | whole, in its own shape, under the closing ornament of a chapter that has no component pictures of its own, where 130 pt or more is free |
-| Back cover | AST-0143 (dark stone ground with its light panel) | the opening and closing lines of the Introduction, centred in the panel |
+| Closing painting | a painting (chapters 6, 9, 18, 19 and 21) | whole, in its own shape, under the closing ornament of a chapter that has no component pictures of its own, where 190 pt or more is free |
+| Back cover | AST-0143 (dark stone ground, its light panel warmed to the parchment by the build) | the title, a framed painting, the first two paragraphs and the last line of the Introduction, and the fan-work notice of the colophon, centred in the panel |
 | Folio | AST-0075 (knot square) | at the outer end of the folio rule |
 | Framed paintings | AST-0077 (compass corner) | every painting (frontispiece, closing painting, back cover) stands in a 0.6 pt keyline with the ornament centred on each corner; miniatures, tokens, cards and boards are not framed |
 | Front-matter rule | AST-0082 | under the Foreword and Contents titles |
@@ -262,6 +262,7 @@ Figures placed (from `layout/tuning.json`):
 | AST-0163 | in §17.3 | 101pt |  |
 | AST-0138 | in §17.8 | 113pt |  |
 | AST-0138 | in §17.9 | 138pt |  |
+| AST-0136 | in §2.7 | 84pt |  |
 
 Frontispieces: every chapter opens with a painting shown whole (from `layout/tuning.json`, key `heroes`, entry `header`); chapter 3 opens with the dashboard diagram instead, and the appendices carry no painting. At the head of the first column a painting is as wide as the column (252 pt) or, where it is upright, up to 400 pt tall and narrower; across the measure it is up to 300 pt tall. The planner may set it at 86%, 72% or 60% of that, or across the measure where the painting is broad, when that keeps a section whole or saves a page; the size it chose is in the table.
 
@@ -271,45 +272,45 @@ Frontispieces: every chapter opens with a painting shown whole (from `layout/tun
 | Chapter 2 | AST-0130 | `phantoms-ruined-castle-on-cliff` | in the column, 197.0 pt high |
 | Chapter 4 | AST-0129 | `env-frost-knight` | in the column, 179.4 pt high |
 | Chapter 5 | AST-0121 | `tomb-cavern-with-skull-pillar` | in the column, 199.0 pt high |
-| Chapter 6 | AST-0129 | `concept-ruined-gate-with-roots-wide` | across the measure, 300.0 pt high |
+| Chapter 6 | AST-0129 | `concept-ruined-gate-with-roots-wide` | in the column, 177.5 pt high |
 | Chapter 7 | AST-0128 | `ashen-one-key-art` | in the column, 315.0 pt high |
 | Chapter 8 | AST-0124 | `black-knight-in-flames` | in the column, 372.6 pt high |
-| Chapter 9 | AST-0130 | `chariot-warrior-against-skeletons` | in the column, 202.1 pt high |
+| Chapter 9 | AST-0129 | `env-burning-town-below-castle` | in the column, 177.9 pt high |
 | Chapter 10 | AST-0127 | `knight-kneeling-in-dark-forest` | in the column, 372.9 pt high |
 | Chapter 11 | AST-0121 | `knight-resting-at-bonfire-wide-2017` | in the column, 293.1 pt high |
-| Chapter 12 | AST-0130 | `cover-phantoms-art-only` | in the column, 225.4 pt high |
+| Chapter 12 | AST-0130 | `phantoms-shanty-town-in-the-murk` | in the column, 280.0 pt high |
 | Chapter 13 | AST-0130 | `cover-explorers-art-only` | in the column, 227.4 pt high |
-| Chapter 14 | AST-0130 | `cover-darkroot-art-only` | in the column, 225.4 pt high |
+| Chapter 14 | AST-0130 | `iron-keep-throne-in-fire-clouds` | in the column, 127.2 pt high |
 | Chapter 15 | AST-0130 | `kalameet-over-lone-knight` | in the column, 400.0 pt high |
 | Chapter 16 | AST-0126 | `tomb-colossus-and-lone-knight` | in the column, 274.3 pt high |
-| Chapter 17 | AST-0130 | `backcover-darkroot-artorias` | in the column, 366.5 pt high |
+| Chapter 17 | AST-0161 | `old-iron-king-cover-art-only` | in the column, 196.2 pt high |
 | Chapter 18 | AST-0129 | `concept-stone-bridge-and-city` | in the column, 236.1 pt high |
 | Chapter 19 | AST-0123 | `anor-londo-spires-at-sunset` | in the column, 371.7 pt high |
 | Chapter 20 | AST-0130 | `phantoms-knight-among-blue-spirits` | in the column, 142.4 pt high |
 | Chapter 21 | AST-0125 | `ruined-cathedral-interior` | in the column, 373.1 pt high |
 
-Closing paintings: chapter 6 AST-0163 `asylum-demon-cover-art-only`; chapter 9 AST-0157 `gaping-dragon-cover-art-only`; chapter 18 AST-0158 `guardian-dragon-cover-art-only`; chapter 19 AST-0160 `manus-cover-art-only`; chapter 21 AST-0162 `vordt-cover-art-only`. One is placed only where its chapter ends with 130 pt or more free and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
+Closing paintings: chapter 6 AST-0130 `backcover-chariot-rope-bridge`; chapter 9 AST-0130 `explorers-rain-lashed-ruined-stair`; chapter 18 AST-0130 `backcover-explorers-stone-arch`; chapter 19 AST-0130 `characters-pilgrim-before-golden-city`; chapter 21 AST-0130 `explorers-chapel-with-stained-glass`. One is placed only where its chapter ends with 130 pt or more free and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
 
-Foot galleries in this build: §6.2, §6.6, §8.5, §9.6, §10.3, §12.2, §17.4 (the section named starts the page after the gallery). Their pictures come from the chapter's `foot` pool, or its gallery pool where it has none, and are not shown again at the chapter's end.
+Foot galleries in this build: §6.2, §6.6, §8.2, §9.6, §10.3, §12.2 (the section named starts the page after the gallery). Their pictures come from the chapter's `foot` pool, or its gallery pool where it has none, and are not shown again at the chapter's end.
 
 Chapter-end galleries: where the last page of a chapter has 114 pt or more of empty text block under the closing ornament, the build fills it with product images from that chapter's pool, in one to three centred rows with captions in the display face. The build measures the room on a first pass and sizes the rows on a second; no image is set larger than 150 ppi allows; a gallery that would not fit is withdrawn. A gallery that nearly fills the room stands on the foot of the text block, and a smaller one is centred in the room.
 
 | Chapter | Gallery pool (in order; the build places as many as fit) |
 |---|---|
 | Chapter 1 | AST-0131 `miniature-gravelord-nito`, AST-0131 `miniature-black-knight`, AST-0131 `miniature-giant-skeleton-archer`, AST-0131 `miniature-giant-skeleton-soldier`, AST-0131 `miniature-skeleton-soldier`, AST-0131 `miniature-skeleton-archer` |
-| Chapter 2 | AST-0131 `miniature-necromancer`, AST-0131 `miniature-skeleton-beast`, AST-0138 `expansion-miniature-black-hollow-mage`, AST-0138 `expansion-miniature-falchion-skeleton` |
+| Chapter 2 | AST-0089 `card-back-event`, AST-0089 `card-back-boss-treasure`, AST-0089 `card-back-mini-boss-black-knight`, AST-0089 `card-back-main-boss-gravelord-nito`, AST-0132 `token-terrain-treasure-chest-render`, AST-0132 `token-terrain-barrels-render`, AST-0132 `token-terrain-gravestone-render` |
 | Chapter 3 | AST-0135 `character-dashboard-whole-pyromancer`, AST-0135 `character-dashboard-whole-thief` |
 | Chapter 4 | AST-0138 `expansion-miniature-armour-adventurers`, AST-0138 `expansion-miniature-armour-havels`, AST-0138 `expansion-miniature-armour-catarina`, AST-0138 `expansion-miniature-armour-guardian`, AST-0138 `expansion-miniature-armour-dark`, AST-0138 `expansion-miniature-armour-crimson-robes` |
 | Chapter 5 | AST-0133 `game-tile-tomb-of-giants-fan` |
-| Chapter 6 |  Foot galleries: AST-0137 `card-fan-treasure-decks`, AST-0137 `card-fan-encounter-cards`, AST-0137 `card-fan-event-deck`, AST-0137 `character-set-cleric`, AST-0137 `character-set-thief` |
+| Chapter 6 |  Foot galleries: AST-0137 `card-fan-treasure-decks`, AST-0137 `card-fan-event-deck`, AST-0137 `character-set-thief` |
 | Chapter 7 | AST-0138 `expansion-miniature-stone-guardian`, AST-0138 `expansion-miniature-mushroom-parent`, AST-0138 `expansion-miniature-mushroom-child`, AST-0138 `expansion-miniature-demonic-foliage`, AST-0138 `expansion-miniature-plow-scarecrow`, AST-0138 `expansion-miniature-shears-scarecrow`, AST-0138 `expansion-miniature-firebomb-hollow` |
-| Chapter 8 | AST-0136 `dice-set`, AST-0132 `token-array-souls-wounds-conditions-terrain` Foot galleries: AST-0136 `dice-set`, AST-0137 `card-spread-black-knight` |
-| Chapter 9 |  Foot galleries: AST-0138 `expansion-miniature-silver-knight-spearman`, AST-0138 `expansion-miniature-ironclad-soldier`, AST-0138 `expansion-miniature-stone-knight`, AST-0138 `expansion-miniature-sir-alonne` |
+| Chapter 8 | AST-0132 `token-array-souls-wounds-conditions-terrain` Foot galleries: AST-0137 `card-spread-black-knight`, AST-0137 `card-spread-gravelord-nito` |
+| Chapter 9 |  Foot galleries: AST-0138 `expansion-miniature-silver-knight-spearman`, AST-0138 `expansion-miniature-ironclad-soldier`, AST-0138 `expansion-miniature-stone-knight`, AST-0138 `expansion-miniature-sir-alonne`, AST-0131 `miniature-necromancer`, AST-0131 `miniature-skeleton-beast`, AST-0138 `expansion-miniature-black-hollow-mage`, AST-0138 `expansion-miniature-falchion-skeleton` |
 | Chapter 10 | AST-0138 `expansion-miniature-character-sorcerer`, AST-0138 `expansion-miniature-character-deprived`, AST-0138 `expansion-miniature-character-mercenary`, AST-0138 `expansion-miniature-character-pyromancer`, AST-0138 `expansion-miniature-character-thief`, AST-0138 `expansion-miniature-character-cleric` |
-| Chapter 11 | AST-0133 `game-tile-bonfire-2017`, AST-0132 `token-spark-dial`, AST-0132 `token-terrain-bonfire-render` |
+| Chapter 11 | AST-0133 `game-tile-bonfire-2017`, AST-0132 `token-terrain-bonfire-render` |
 | Chapter 12 | AST-0138 `expansion-miniature-summon-ruined-aflis`, AST-0138 `expansion-miniature-summon-eygon-of-carim`, AST-0138 `expansion-miniature-summon-lucatiel-of-mirrah`, AST-0138 `expansion-miniature-summon-sellsword-luet`, AST-0138 `expansion-miniature-summon-sirris-of-the-sunless-realms`, AST-0138 `expansion-miniature-summon-rogue-witch-beatrice`, AST-0138 `expansion-miniature-summon-horace-the-hushed`, AST-0138 `expansion-miniature-summon-siegward-of-catarina`, AST-0138 `expansion-miniature-summon-sword-master`, AST-0138 `expansion-miniature-summon-solaire-of-astora` |
 | Chapter 13 | AST-0138 `expansion-miniature-mimic-closed`, AST-0138 `expansion-miniature-mimic` |
-| Chapter 14 | AST-0138 `expansion-miniature-crystal-lizard`, AST-0132 `token-terrain-treasure-chest-render`, AST-0132 `token-terrain-barrels-render`, AST-0132 `token-terrain-gravestone-render` |
+| Chapter 14 | AST-0138 `expansion-miniature-crystal-lizard`, AST-0088 `enemy-card-crystal-lizard` |
 | Chapter 15 | AST-0156 `four-kings-game-board-encounter-side`, AST-0157 `gaping-dragon-game-board-encounter-side`, AST-0161 `old-iron-king-game-board-encounter-side` |
 | Chapter 16 | AST-0117 `mega-boss-board-kalameet-forest`, AST-0117 `mega-boss-board-executioners-chariot-arena`, AST-0117 `mega-boss-board-executioners-chariot-reverse` |
 | Chapter 17 | AST-0163 `asylum-demon-game-board-boss-side`, AST-0156 `four-kings-game-board-boss-side`, AST-0157 `gaping-dragon-game-board-boss-side`, AST-0158 `guardian-dragon-game-board-boss-side`, AST-0159 `last-giant-game-board-boss-side`, AST-0160 `manus-game-board-boss-side`, AST-0161 `old-iron-king-game-board-boss-side`, AST-0162 `vordt-game-board-boss-side` |

@@ -38,6 +38,8 @@ def source_of(path):
     if p.startswith('build/tex/leaf_'):
         return ('assets/textures/ast-0141-parchment-left-page-bg.png' if 'left' in p
                 else 'assets/textures/ast-0140-parchment-right-page-bg.png')
+    if p.startswith('build/tex/back'):
+        return 'assets/textures/ast-0143-back-cover-dark-stone-bg.png'
     if p.startswith('build/tex/lava'):
         hit = sorted(glob.glob(str(ROOT / 'assets/textures/ast-0142-*')))
         return str(pathlib.Path(hit[0]).relative_to(ROOT)) if hit else None
@@ -107,7 +109,7 @@ def main():
             add(u, f'{where}, {chapter_label(sec)}')
     css = (ROOT / 'layout/book.css').read_text(encoding='utf-8')
     role = {'ast-0075': 'knot of the folio rule, the title rules, the section rules and the example frames', 'ast-0077': 'corner ornament of every framed painting', 'ast-0143': 'back cover ground', 'ast-0118': 'front cover',
-            'lava': 'cover field and chapter banner ground (logo-free crop)'}
+            'build/tex/back': 'back cover ground (its panel warmed to the parchment)', 'lava': 'cover field and chapter banner ground (logo-free crop)'}
     for m in re.finditer(r'url\("?([^")]+)"?\)', css):
         u = m.group(1)
         if '/fonts/' in u:

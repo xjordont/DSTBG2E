@@ -36,7 +36,7 @@ add(not ph, 'No unresolved placeholders or tags', f'{len(ph)} found: {ph[:5]}' i
 EXT = re.compile(r'(official rule\s?book|original rule\s?book|rule booklet|core rulebook|\bSFG\b|Steam ?Forged|Kickstarter|first edition|\b1E\b|\bV2\b|see page \d+|\bp\.\s?\d+|\bpp\.\s?\d+|google docs|Hollowed Edition|Extended Rules)', re.I)
 hits = []
 for i, t in enumerate(pages_text, 1):
-    if i <= 4:   # the colophon names the rights holders: that one statement is exempt
+    if i <= 4 or i == len(pages_text):   # the colophon names the rights holders, and the back cover repeats it: that one statement is exempt
         t = re.sub(r'Based on Dark Souls: The Board Game by.*?fan work\.', '', t, flags=re.S)
     for m in EXT.finditer(t): hits.append((i, m.group(0)))
 add(not hits, 'No external rulebook citation in the PDF text', f'{hits[:6]}' if hits else '')
@@ -102,7 +102,11 @@ add(not outside, 'No text outside the side margins', f'{len(outside)}: {outside[
 
 # 7 headings stranded at a column foot; chapter page spans
 pm = json.loads((ROOT / 'build/pagemap.json').read_text()) if (ROOT / 'build/pagemap.json').exists() else []
-stranded = [(e['id'], e['page']) for e in pm if e['tag'] in ('h2', 'h3') and e['y'] > H - MB - 34]
+nfrag = {}
+for e in pm:
+    if e['id'].startswith('box-'): nfrag[e['id'][4:]] = nfrag.get(e['id'][4:], 0) + 1
+# a short section that stands whole at the foot of a column is not a stranded heading
+stranded = [(e['id'], e['page']) for e in pm if e['tag'] in ('h2', 'h3') and e['y'] > H - MB - 34 and not (e['tag'] == 'h2' and nfrag.get(e['id']) == 1)]
 add(not stranded, 'No heading within 34 pt of a column foot', f'{stranded[:6]}')
 chap_pages = {}
 for e in pm:
@@ -210,6 +214,8 @@ def file_of(r):
 def in_book(path):
     name = path.rsplit('/', 1)[-1]
     if path in used_text or f'build/icons/{name}' in used_text or f'build/fig/{name}' in used_text:
+        return True
+    if 'ast-0143' in name and 'build/tex/back.jpg' in used_text:          # the back-cover ground, its panel warmed
         return True
     if 'ast-0142' in name and 'lava_scales_clean' in used_text:        # the cover field is a logo-free crop of AST-0142
         return True

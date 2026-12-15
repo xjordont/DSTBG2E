@@ -56,6 +56,18 @@ def leaves(dpi=250):
 LEAF = {'edge': 29, 'head': 13, 'foot': 14, 'src_x': (72, 285), 'src_y': (62, 128, 128, 56), 'warm': (0.995, 0.975, 0.925)}
 
 
+def back():
+    """The back-cover ground, its pale panel warmed to the parchment of the pages (build/tex/back.jpg). The dark
+    stone around the panel is left as it is: the warmth is given in proportion to the lightness."""
+    import numpy as np
+    from PIL import Image
+    im = np.asarray(Image.open(ROOT / 'assets/textures/ast-0143-back-cover-dark-stone-bg.png').convert('RGB')).astype(np.float32)
+    k = (im.mean(axis=2, keepdims=True) / 255.0) ** 1.5
+    warm = im * (1 - k) + im * np.array([0.975, 0.925, 0.80], np.float32) * k
+    (OUT / 'tex').mkdir(parents=True, exist_ok=True)
+    Image.fromarray(np.clip(warm, 0, 255).astype(np.uint8)).save(OUT / 'tex/back.jpg', quality=92)
+
+
 def icons():
     (OUT / 'icons').mkdir(parents=True, exist_ok=True)
     n = 0

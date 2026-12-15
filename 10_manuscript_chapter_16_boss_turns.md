@@ -12,7 +12,7 @@ If no cards remain in the behaviour deck at the start of a boss's turn, flip the
 
 A boss moves by the rules for enemy movement (see §9.2), with these exceptions.
 
-- **Towards a target.** The boss first turns to line up the centre of its front *arc* with the adjacent *node* closest to the target character. It then moves forward into that node. The boss does this again for each node of movement the *behaviour card* shows.
+- **Towards a target.** The boss first turns to line up the centre of its front *arc* with the adjacent *node* closest to the target character. It then moves forwards into that node. The boss does this again for each node of movement the *behaviour card* shows.
 - **Away from a target.** The boss first turns to line up the centre of its back arc with the adjacent node furthest from the target character. It then moves backwards into that node. The boss does this again for each node of movement the behaviour card shows.
 - **A target on the boss's node.** The boss stays on its node and turns to bring the target into its front arc. The character model stays still while the boss model turns beneath it.
 - **Onto a character's node.** The character is placed on the boss's base in the arc the character was in when the boss's movement began. If the character was on a node split between two arcs, the player chooses either.

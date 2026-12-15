@@ -2,7 +2,7 @@
 
 ## 9.1 Overview
 
-Each round of an encounter begins with every enemy model taking a turn, highest *threat* first (see §7.5), before the characters take theirs.
+Each round of an encounter begins with every enemy model taking a turn, highest *threat* first (see §7.5), before the characters take theirs. An enemy placed on the tile during these turns takes no turn that round.
 
 Non-boss enemies follow the behaviour icons on their *data cards*. Bosses follow the icons on their *behaviour cards* instead. All behaviour icons are resolved from left to right. If an icon has no target or cannot otherwise be carried out, it is skipped and the next icon to the right is resolved. If the data card shows the *repeat* icon {{icon:ast-0061-repeat-behaviour-or-attack}}, the enemy resolves all of its icons the number of times shown. An enemy's turn ends once all of its icons have been resolved.
 
@@ -41,7 +41,7 @@ When a character is hit, place the damage, then resolve the push, then place the
 
 ### Resurrect
 
-The Necromancer of Tomb of Giants shows the Resurrect icon, a skeletal hand. At the end of each of its turns, place a Skeleton Soldier on the enemy *spawn node* closest to the Necromancer. If all three Skeleton Soldier models are on the tile, nothing is placed. A Skeleton Soldier placed this way must be killed like any other before the encounter is *cleared*. The Black Hollow Mage's Raise Skeleton icon is explained with its boss (see §17.9).
+The Necromancer of Tomb of Giants shows the Resurrect icon, a skeletal hand. At the end of each of its turns, place a Skeleton Soldier on the enemy *spawn node* closest to the Necromancer; the players choose between nodes equally close. If all three Skeleton Soldier models are on the tile, nothing is placed. A Skeleton Soldier placed this way must be killed like any other before the encounter is *cleared*. The Black Hollow Mage's Raise Skeleton icon is explained with its boss (see §17.9).
 
 ## 9.4 Block and Resist
 

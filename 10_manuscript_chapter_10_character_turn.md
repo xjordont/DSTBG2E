@@ -8,7 +8,7 @@
    - *Run*: move one further node for each stamina spent.
    - Equip: swap equipment cards among the *back-up slot*, the weapon slots and the armour slot. The *inventory* is closed during an encounter.
    - *Heroic action*: carry out the ability on the dashboard and flip the heroic action token to its used side.
-3. Take one major action.
+3. Take up to one major action.
    - Attack: use one attack option from the left weapon slot, the right, or both.
    - *Rest*: remove all stamina cubes. A character who runs in a turn cannot rest in it, and a character who rests cannot then run.
    - *Drink estus*: remove all damage cubes and flip the *estus flask* token to its used side. Stamina cubes stay.
@@ -23,7 +23,7 @@ During an encounter a character moves from *node* to node by a *walk*, a *run*, 
 
 ## 10.3 Character Attacks
 
-With the attack action a character may make one attack with the weapon or *spell* in each weapon slot. The two attacks are made one after the other, in either order, each with its own target. Spell attacks are limited further (see §4.3).
+With the attack action a character may make one attack with the weapon or *spell* in each weapon slot. The two attacks are made one after the other, in either order, at the same target or at different ones. Spell attacks are limited further (see §4.3).
 
 To attack, choose an attack option on the *equipped* card, pay its *stamina* cost and name an enemy within the weapon's *range* as the target. Roll the dice shown on the attack option, add up the results and apply any modifiers. The result is the attack value. The player may now use any reroll available, from the *luck* token (see §3.5) or otherwise.
 

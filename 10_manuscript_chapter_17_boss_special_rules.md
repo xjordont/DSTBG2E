@@ -2,7 +2,7 @@
 
 ## 17.1 Rules Common to Several Bosses
 
-Every boss is played from its *data card* and its *behaviour cards* (see §15.4). This chapter gives only what those cards do not say. A boss not named here has no rule of its own.
+Every boss is played from its *data card* and its *behaviour cards* (see §15.4, §15.5). This chapter gives only what those cards do not say. A boss not named here has no rule of its own.
 
 ### Setup
 
@@ -36,7 +36,7 @@ One *main-boss*, two models. Dragon Slayer Ornstein and Executioner Smough each 
 - Ornstein starts on the main-boss *spawn node* and Smough on the *mini-boss* spawn node.
 - Each boss turn draws one card. Ornstein resolves the behaviour printed for Ornstein, then Smough the one printed for Smough. The range, the *dodge difficulty*, the arcs and the *weak arcs* {{icon:ast-0041-weak-boss-arc}} printed with a behaviour apply to its model alone.
 - A character's attack is made against one model. A character on a model's node stands in that model's arcs.
-- Neither data card shows a heat-up point {{icon:ast-0030-heat-up-point}}. When the first model falls, remove it and return the deck and its discard pile to the box. Shuffle the survivor's heat-up cards as the new deck, and raise its health by 10 if it is Ornstein or by 15 if it is Smough, never above its starting health.
+- Neither *data card* shows a *heat-up point* {{icon:ast-0030-heat-up-point}}. When the first model falls, remove it and return the deck and its discard pile to the box. Shuffle the survivor's heat-up cards as the new deck, and raise its health by 10 if it is Ornstein or by 15 if it is Smough, never above its starting health.
 - The boss is defeated when both models have fallen.
 
 ### Twin Gargoyles
@@ -59,7 +59,7 @@ Pillars block movement: no model may enter a pillar's *node* or be *pushed* onto
 
 When the Asylum Demon or the Stray Demon makes a physical attack with the area icon {{icon:ast-0038-area-attack-icon}}, check for pillar tokens within the area of the attack: within its *range* and in one of its attack *arcs* (see §16.3).
 
-1. For each such pillar, every character within one node of it suffers one damage and the *stagger* {{icon:ast-0066-stagger}} *condition*. This damage cannot be *blocked*, *resisted* or dodged.
+1. For each such pillar, every character within one node of it suffers one damage and the *stagger* {{icon:ast-0066-stagger}} *condition*. This damage cannot be *blocked*, *resisted* or *dodged*.
 2. Remove those pillar tokens from the board.
 3. Resolve the attack itself, with its dodges and pushes.
 
