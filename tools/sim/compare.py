@@ -101,7 +101,7 @@ SPECS = {
                 dict(PROPOSED_20, boss_add=[0] * 5, boss_atk=[0] * 5, hp_add=[0, 0, 2, 3, 4], atk=[0, 0, 1, 2, 2], move_up=[0, 0, 0, 0, 1])),
     'settled35': ('Section 35, superseded (section 25, with enemy health +2 for each character beyond the first and enemy damage +1 for any party of two or more; bosses not scaled), every 2017 set',
                 dict(PROPOSED_20, boss_add=[0] * 5, boss_atk=[0] * 5, hp_add=[0, 0, 2, 4, 6], atk=[0, 0, 1, 1, 1])),
-    'settled': ('Section 42: the rules as settled (an encounter is failed when two characters are dead; enemy health +1 with two characters and +2 with three or four, enemy damage +1 for any party, both doubled once the mini-boss has fallen; bosses and the enemies set up with them not scaled), every 2017 set',
+    'settled42': ('Section 42, superseded by section 50 (the manuscript\'s card amendments, one encounter deck for the whole game; an encounter is failed when two characters are dead; enemy health +1 with two characters and +2 with three or four, enemy damage +1 for any party, both doubled once the mini-boss has fallen; bosses and the enemies set up with them not scaled), every 2017 set',
                 dict(PROPOSED_20, boss_add=[0] * 5, boss_atk=[0] * 5, hp_add=[0, 0, 1, 2, 2], atk=[0, 0, 1, 1, 1], fail_dead=[0, 1, 2, 2, 2], escort_scaled=False,
                      scale_at={'1': dict(hp_add=[0, 0, 2, 4, 4], atk=[0, 0, 2, 2, 2])})),
     'settled38': ('Section 38: the table before section 42 (enemy health +2 / +3 / +3 and damage +1 throughout the game; a boss\'s escort scaled), every 2017 set',
@@ -117,6 +117,12 @@ SPECS = {
     'A': ('Proposal A of section 13 (Andre and the Firekeeper without a rest)', PROPOSED_A),
     'B': ('Proposal B (Andre only without a rest)', PROPOSED_B),
 }
+
+
+# Section 50: every card as printed, and the encounter decks of each road drawn from the next boss's own set (6.5)
+SPECS['settled'] = ('Section 50: the rules as settled (section 42 with every card as printed and each road\'s encounters from the next boss\'s set), every 2017 set',
+                    dict(SPECS['settled42'][1], revised=False, enc_by='boss', recovery_cards='literal', **RU.SECTION_50))
+SETTLED_CORE = dict(SPECS['settled'][1], sets='core', roster='core', bosses='core', encounters='core')
 
 
 def show(key, skill, games, probe, regrind=0, bank=None):

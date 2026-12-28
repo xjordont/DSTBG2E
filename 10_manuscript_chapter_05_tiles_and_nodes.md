@@ -2,11 +2,11 @@
 
 ## 5.1 Tiles and Nodes
 
-All combat takes place during encounters, which are fought on encounter tiles and boss tiles. Every tile has one or more doorways. Doorways allow the characters to travel between tiles.
+Encounters are fought on encounter tiles and boss tiles. The characters travel between tiles by their doorways.
 
 Every tile except the *bonfire* tile is printed with a number of circular symbols called *nodes*. Each node is one of three types: basic, spawn or terrain.
 
-- *Basic nodes* are the most common type. The basic nodes along the wall that adjoins the tile the characters come from are *entry nodes*, where the characters are placed when they enter the tile.
+- *Basic nodes* are the most common type. The basic nodes along the wall that adjoins the tile the characters come from, corners included, are *entry nodes*, where the characters are placed when they enter the tile.
 - *Spawn nodes* {{icon:ast-0006-primary-spawn-node}} {{icon:ast-0010-secondary-spawn-node}} are where enemy models are placed at the start of an encounter.
 - *Terrain nodes* {{icon:ast-0014-primary-terrain-node}} {{icon:ast-0018-secondary-terrain-node}} are where terrain is placed at the start of an encounter.
 
@@ -16,7 +16,7 @@ Models move onto an empty spawn node or terrain node as onto a basic node.
 
 ## 5.2 Movement
 
-During an encounter each model must always occupy a single *node*. A model moves by being placed on an adjacent node. An adjacent node is any node directly next to another: horizontally, vertically or diagonally.
+During an encounter each model must always occupy a single *node*. A model moves by being placed on an adjacent node. The nodes of a tile stand in staggered rows. The nearest node in each of the eight directions, along the row, along the column and on each diagonal, is adjacent, whatever gap lies between.
 
 Models do not block movement. Some terrain does (see §5.5). No model leaves the tile during an encounter.
 
@@ -73,4 +73,14 @@ Terrain is placed as the *encounter card* shows. A *rest* at the *bonfire* moves
 - A trap token is blank or shows a damage value and a *dodge difficulty*. Traps do not affect movement.
 - When a character moves or is pushed onto a node with a face-down trap token, flip the token. A blank token does nothing. Otherwise the trap is sprung and hits every model on that node, enemies included, for the damage shown.
 - A character may dodge a trap (see §9.5). The damage of a trap token cannot be *blocked* or *resisted*. A character who dodges a trap stays on the node.
-- With the Events Expansion II, the first trap token of an encounter that is flipped and is not blank is not resolved. Draw the top trap card instead and lay it with its foot towards the *entry nodes*. It hits every model on a node it marks, enemies included, with the damage and dodge difficulty it gives for the encounter's level. A character may dodge it, and a character who dodges stays on the node. A character who does not dodge, or whose dodge fails, blocks or resists with the armour card and its *upgrades* alone. An enemy subtracts its block or resist. A model that is hit takes the condition the card shows or, if the card shows a push, is *pushed* to an adjacent node of the players' choice. Then shuffle the card back into the trap deck.
+
+### Trap Cards
+
+With the Events Expansion II, the first trap token of each encounter that is flipped and is not blank is not resolved. A trap card takes its place.
+
+1. Draw the top trap card and lay it with its foot towards the *entry nodes*.
+2. The card hits every model on a node it marks, enemies included, with the damage and dodge difficulty it gives for the encounter's level.
+    - A character may dodge, and one who dodges stays on the node. A character who does not dodge, or whose dodge fails, blocks or resists with the armour card and its *upgrades* alone.
+    - An enemy subtracts its block or resist.
+3. Each model hit takes the *condition* the card shows or, if the card shows a push, is pushed to an adjacent node of the players' choice.
+4. Shuffle the card back into the trap deck.

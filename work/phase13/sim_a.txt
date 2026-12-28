@@ -1,0 +1,8 @@
+print+split+boss       any   core  n=1 won  63% +/-5  turns 211  fights 10.3  dodge 24%  lost before/after mini  6/31  [55s]
+print+split+boss       any   core  n=2 won  54% +/-5  turns 275  fights  9.7  dodge 34%  lost before/after mini 23/23  [102s]
+print+split+boss       any   core  n=3 won  58% +/-5  turns 294  fights  9.3  dodge 31%  lost before/after mini 27/15  [197s]
+print+split+boss       any   core  n=4 won  48% +/-5  turns 366  fights 10.6  dodge 34%  lost before/after mini 44/ 8  [125s]
+print+split+boss       any   every n=1 won  51% +/-5  turns 231  fights 10.1  dodge 32%  lost before/after mini 16/32  [100s]
+print+split+boss       any   every n=2 won  47% +/-5  turns 260  fights  9.4  dodge 45%  lost before/after mini 14/38  [157s]
+print+split+boss       any   every n=3 won  62% +/-5  turns 332  fights  9.7  dodge 44%  lost before/after mini 16/22  [131s]
+print+split+boss       any   every n=4 won  65% +/-5  turns 300  fights 12.7  dodge 45%  lost before/after mini 15/20  [129s]

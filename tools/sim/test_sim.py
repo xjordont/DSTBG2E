@@ -851,10 +851,10 @@ check('a reprint is played with the values of the card it reprints', all(v['req'
       if v['conf'] == 'reprint' and k.split(' [')[0] in CARDS and CARDS[k.split(' [')[0]].get('cls') in (None, v.get('cls'))))
 ry = RU.make(ALL_REQ); ey = Economy([Char('Knight', ry)], ry, random.Random(1)); r7 = RU.make(dict(ALL_REQ, sets='2017')); e7 = Economy([Char('Knight', r7)], r7, random.Random(1))
 n_all = len(ey.t1 + ey.shop1 + ey.t2); n_17 = len(e7.t1 + e7.shop1 + e7.t2)
-check('with every set in the decks the manuscript adds the 25 common, class and transposed cards that are new in the 2022 sets, and no reprint a second time',
-      n_all - n_17 == 25 and not any(i['name'] in Y22 and not Y22[i['name']]['added_ms'] for i in ey.t1 + ey.shop1 + ey.t2), (n_17, n_all))
+check('with every set in the decks the manuscript adds the 27 common, class and transposed cards that are new in the 2022 sets, and no reprint a second time',
+      n_all - n_17 == 27 and not any(i['name'] in Y22 and not Y22[i['name']]['added_ms'] for i in ey.t1 + ey.shop1 + ey.t2), (n_17, n_all))
 rp = RU.make(dict(ALL_REQ, revised=False)); ep = Economy([Char('Knight', rp)], rp, random.Random(1)); rp7 = RU.make(dict(ALL_REQ, sets='2017', revised=False)); ep7 = Economy([Char('Knight', rp7)], rp7, random.Random(1))
-check('with the cards played as printed every 2022 card joins: 145 more than the 2017 sets alone',
+check('before section 50, with the cards played as printed, every 2022 card joined: 145 more than the 2017 sets alone',
       len(ep.t1 + ep.shop1 + ep.t2) - len(ep7.t1 + ep7.shop1 + ep7.t2) == 145, (len(ep7.t1 + ep7.shop1 + ep7.t2), len(ep.t1 + ep.shop1 + ep.t2)))
 c = Char('Knight', RG); c.R = ITEMS['Halberd']; c.L = None; c.tier = [4, 4, 4, 4]; c.refresh(); eco = Economy([c], RG, random.Random(1))
 scale = next(v for v in Y22.values() if v.get('size') == 2); c.bag = [scale, ITEMS['Titanite Shard']]; eco.shop1 = []; eco.shop2 = []; eco.spend()
@@ -910,14 +910,14 @@ k_, w_ = Char('Knight', RG), Char('Warrior', RG); (k_, w_), f = duel(None, RG, p
 f.strike(k_, foe, dict(k_.options['R'][0], dice='', mod=0, fx=['bleed']))
 check('bleed damage set off by an attack that did no damage of its own is the attacker\'s: it is counted and the aggro token follows',
       foe.hp == 47 and f.dealt.get(k_) == 3 and f.aggro is k_, (foe.hp, f.dealt.get(k_), f.aggro.name))
-def parry_cost(armour):
+def parry_cost(armour, rules=RG, dice=1):
     out = set()
     for sd in range(60):
-        c, f = duel('Knight', RG, enemies=['Hollow Soldier'], seed=sd); c.A = CARDS[armour]; c.refresh(); c.blk = c.res = ''; c.dodge = c.parry_n = 1; c.can_parry = True
+        c, f = duel('Knight', rules, enemies=['Hollow Soldier'], seed=sd); c.A = CARDS[armour]; c.refresh(); c.blk = c.res = ''; c.dodge = c.parry_n = dice; c.can_parry = True
         c.luck = c.heroic = False; c._rip = 9.0; c.options = {'R': [], 'L': []}; f.dec = {}; f.defend(f.foes[0], c, 6, False, 1)
         if f.dec.get('parry'): out.add(c.sta)
     return out
-check('a parry costs one stamina whatever the armour says about the price of a dodge',
+check('before section 50 a parry cost one stamina whatever the armour says about the price of a dodge',
       parry_cost('Black Leather Armour') == {1} and parry_cost('Eastern Armour') == {1}, (parry_cost('Black Leather Armour'), parry_cost('Eastern Armour')))
 
 c, f = boss_fight('Ornstein & Smough'); o_, s_ = f.foes; o_.hp = 1; o_.poison = 1; n0 = len(f.pdeck); f.pair_done = False
@@ -1241,6 +1241,228 @@ f.enemy_phase(); f.defend(sen, kl, 3, False, 9); marked = sen in kl.hurt_by; f.e
 f.enemy_phase(); stale = sen in kl.hurt_by
 check('the Old Leo Ring remembers who damaged its wearer in the last enemy phase only: through another character\'s turn, and not into the next enemy phase',
       'leo' in kl.traits and marked and kept and not stale, (marked, kept, stale))
+
+# ---------------------------------------------------------------- section 50: cards as printed, encounters from the next boss's set
+from compare import SETTLED_CORE
+from game import ENCOUNTERS, BOSSES, SETS_2022
+_r50, _r50c = RU.make(dict(_SP['settled'][1])), RU.make(dict(SETTLED_CORE))
+check('section 50: the settled rules play every card as printed (the Halberd asks 18 STR and 31 FTH; Blue Titanite is the Black Knight\'s boss treasure)',
+      req_of(ITEMS['Halberd'], _r50) == [18, 0, 0, 31] and deck_of(bt, _r50) == 'boss' and req_of(bt, _r50) == [0, 0, 20, 0], (req_of(ITEMS['Halberd'], _r50), deck_of(bt, _r50)))
+_e50 = Economy([Char('Knight', _r50c)], _r50c, random.Random(1))
+check('section 50: on the core box the common cards are split at 25 and every class card is in tier one',
+      all(max(i['req']) >= 25 or i['deck'] == 'transposed' for i in _e50.t2 if i['type'] == 'hand') and all(i['deck'] in ('common', 'class') for i in _e50.t1 + _e50.shop1),
+      [i['name'] for i in _e50.t2 if max(i['req']) < 25][:5])
+def roads(spec, seeds):
+    """The set of each boss met and the sets of the encounter cards on the road that leads to it."""
+    r = RU.make(dict(spec)); return [x for s in seeds for x in play(2, r, s)['roads']]
+_rd = roads(_SP['settled'][1], range(40))
+_has = lambda st: st not in SETS_2022 and any(e.get('set', 'Core') == st for e in ENCOUNTERS['1'])
+check('section 50: every encounter of a road is of the next boss\'s own set, or of the core set where that set has none',
+      len(_rd) > 40 and all(st == (home if _has(home) else 'Core') for home, sts in _rd for st in sts) and len({h for h, _ in _rd}) > 2, _rd[:3])
+check('section 50: on the core box every encounter is a core encounter', all(st == 'Core' for _, sts in roads(SETTLED_CORE, range(10)) for st in sts))
+
+def recovered(trait, spec, dmg=2):
+    """Stamina and damage taken off at the start of a turn by a character with this printed trait."""
+    r = RU.make(dict(spec)); c = Char('Knight', r); c.traits = set(c.traits) | ({trait} if trait else set())
+    f = E.Fight([c], r, random.Random(0), enemies=['Hollow Soldier']); c.sta, c.dmg = 5, dmg; got = []
+    class Halt(Exception): pass
+    def stop(x): got.append((5 - x.sta, dmg - x.dmg)); raise Halt()
+    f.incoming = stop
+    try: f.char_turn(c)
+    except Halt: pass
+    return got[0]
+_rc = [recovered(t, _SP['settled'][1]) for t in (None, 'mask', 'chloranthy', 'tinybeing')]
+check('section 50: a turn recovers one stamina; the Mask of the Child and the Chloranthy Ring give the printed three in its place, Tiny Being\'s Ring one stamina and one health',
+      _rc == [(1, 0), (3, 0), (3, 0), (1, 1)], _rc)
+
+# ---------------------------------------------------------------- section 50, the review's faults: each check has the settled rules beside a superseded ruleset
+from characters import joins, school_of, COLOUR, SPELL_UPS, _base as CH_base, swap_of, fits_slots, HEROIC
+_r42 = RU.make(dict(_SP['settled42'][1])); _r42c = RU.make(dict(SETTLED_CORE, **{k: v for k, v in dict(decks=None, parry_as=None, push_once=False, push_own=False, boss_rest='last', spell_kind=None).items()}))
+check('section 50: the settled rules carry the corrections; the calibrated official rulesets and the superseded ones carry none of them',
+      all(getattr(_r50, k) == v == getattr(_r50c, k) for k, v in RU.SECTION_50.items())
+      and all(getattr(r_, k, None) in (None, False) for r_ in (R17, R22, _r42) for k in RU.SECTION_50) and swap_of(_r50) == 'none')
+_all = lambda e: e.t1 + e.shop1 + e.t2 + e.shop2
+_eco = lambda r_, sd=1: Economy([Char('Knight', r_)], r_, random.Random(sd))
+_a50, _a17 = _all(_eco(_r50)), _all(_eco(RU.make(dict(_SP['settled'][1], sets='2017'))))
+_new = {i['name'] for i in _a50 if i['name'] in Y22}
+check('P1: with the cards as printed the decks still take only the 27 cards that are new in the 2022 sets, Demon Titanite and Dragon Scale among them, and one set of Titanite Shards',
+      len(_a50) - len(_a17) == 27 == len(_new) and all(Y22[n]['added_ms'] for n in _new) and {'Demon Titanite [PWA]', 'Dragon Scale [TOG]'} <= _new
+      and sum('Titanite Shard' in i['name'] for i in _a50) == 4, (len(_a17), len(_a50), sum('Titanite Shard' in i['name'] for i in _a50)))
+_off = Economy([Char('Knight', R17)], RU.make({'base': 'official2022', 'sets': 'all'}), random.Random(1))
+check('P1: the official rulesets still deal every 2022 card', all(joins(i, RU.make({'base': b, 'sets': 'all'})) for i in Y22.values() for b in ('official2017', 'official2022'))
+      and any(not Y22[i['name']]['added_ms'] for i in _off.deck + _off.later if i['name'] in Y22))
+_ph = [i for i in MORE.values() if i.get('set') == 'Phantoms']; _bar = {i['name'] for i in _ph} | {'Titanite Scale'}
+check('P3: the twelve invader treasure cards and the Titanite Scale are in no deck; the superseded ruleset dealt them',
+      len(_ph) == 12 and not _bar & {i['name'] for i in _a50} and _bar <= {i['name'] for i in _all(_eco(_r42))}, sorted(_bar & {i['name'] for i in _a50}))
+def loot_of(r_, boss, stage):
+    e = _eco(r_); n0 = len(e.t2); e.boss_named(boss, stage); return len(e.boss_loot) + len(e.t2) - n0
+_b17 = {b: (0 if v['kind'] == 'mini' else 1) for b, v in BOSSES.items() if v.get('set', 'Core') not in SETS_2022 and v['kind'] in ('mini', 'main')}
+_lt = {b: loot_of(_r50, b, st) for b, st in _b17.items()}; _lc = {b: loot_of(_r50c, b, st) for b, st in _b17.items() if BOSSES[b].get('set', 'Core') == 'Core'}
+check('P4: every boss of the 2017 sets brings its own treasure, Ornstein and Smough the cards of both, on the core box as with every set',
+      all(v >= 2 for v in _lt.values()) and all(v >= 2 for v in _lc.values()) and _lc['Ornstein & Smough'] == _lt['Ornstein & Smough'], (_lt, _lc))
+check('P4: the superseded reading dealt none on the core box and none for Ornstein and Smough', loot_of(_r42c, 'Gargoyle', 0) == 0 and loot_of(_r42, 'Ornstein & Smough', 1) == 0)
+_e = _eco(_r50c); _e.boss_named('Gargoyle', 0); _e.after_mini_boss()
+check('P4: on the core box the mini-boss\'s cards and five legendary cards lie in the tier two deck once it falls, and none of them in the shop',
+      sum(i['deck'] == 'boss' for i in _e.t2) == _lc['Gargoyle'] and sum(i['deck'] == 'legendary' for i in _e.t2) == 5 and not any(i['deck'] in ('boss', 'legendary') for i in _e.shop1 + _e.shop2))
+
+check('P5: a parry is paid for as a dodge: free in Black Leather Armour, two stamina in Eastern Armour, one in the Knight\'s own',
+      [parry_cost(a, _r50, 4) for a in ('Black Leather Armour', 'Eastern Armour', 'Knight Armour')] == [{0}, {2}, {1}], [parry_cost(a, _r50, 4) for a in ('Black Leather Armour', 'Eastern Armour', 'Knight Armour')])
+def parries(rules, dice, k, stagger=False, sta=0, trials=300):
+    """A Knight parries an attack of six of difficulty k from its own node, with a riposte worth having: (parries tried, made, stamina spent on each)."""
+    tried = made = 0; paid = set()
+    for sd in range(trials):
+        c, f = duel('Knight', rules, seed=sd); c.blk = c.res = c.arm_blk = c.arm_res = ''; c.dodge = 0; c.parry_n = dice; c.can_parry = True; c.luck = c.heroic = False; c._rip = 30.0
+        c.options = {'R': [], 'L': []}; c.sta = sta; f.foes[0].stagger = stagger; f.dec = {}; hit = f.defend(f.foes[0], c, 6, False, k)
+        if f.dec.get('parry'): tried += 1; made += not hit; paid.add(c.sta - sta)
+    return tried, made, paid
+_p1, _p0, _p6 = parries(_r50, 1, 2), parries(RG, 1, 2), parries(_r50, 6, 4)
+check('P5: a parry may take the extra die for two more stamina: one die against difficulty two is hopeless, two dice make it one time in four',
+      _p1[0] == 300 and _p1[2] == {3} and 50 <= _p1[1] <= 100 and _p0[1] == 0, (_p1, _p0))
+check('P5: no parry is rolled with more than four dice: at difficulty four about one in sixteen, where six dice would make one in three', _p6[0] == 300 and _p6[2] == {1} and 8 <= _p6[1] <= 32, _p6)
+def with_left(rules, name): c = Char('Knight', rules); c.L = CARDS[name]; c.refresh(); return c.can_parry
+check('P5: a spell in the left weapon slot is neither a weapon nor a shield and cannot parry', [with_left(_r50, n) for n in ('Heal Aid', 'Kite Shield (Knight)', 'Dark Sword')] == [False, True, True] and with_left(RG, 'Heal Aid'))
+_d6, _d0 = parries(_r50, 1, 1, stagger=True, sta=8), parries(RG, 1, 1, stagger=True, sta=8)
+check('D6: a parry always needs a result of at least one: against a staggered enemy of difficulty one, one die parries half the time, where it was certain before; a dodge of that attack still is',
+      _d6[0] == 300 and 120 <= _d6[1] <= 180 and _d0[1] == _d0[0] == 300 and E.p_dodge(0, 0) == 1.0, (_d6, _d0))
+_dd = 0
+for sd in range(60):
+    c, f = duel('Knight', _r50, seed=sd); c.blk = c.res = c.arm_blk = c.arm_res = ''; c.dodge = 0; c.can_parry = False; c.luck = c.heroic = False; f.foes[0].stagger = True
+    _dd += not f.defend(f.foes[0], c, 6, False, 1)
+check('D6: the floor is the parry\'s alone: a dodge against difficulty zero needs no roll and no dice', _dd == 60, _dd)
+
+def kinds_of(shop):
+    k = Counter()
+    for i in shop: k['spell' if (i.get('spell') or CH_base(i['name']) in SPELL_UPS) else i['type'] if i['type'] != 'hand' else 'shield' if is_shield(i) else 'weapon'] += 1
+    return dict(k)
+_full = {'weapon': 3, 'spell': 2, 'armour': 3, 'shield': 2, 'upgrade': 2}; _sh = [_eco(r_, sd) for r_ in (_r50, _r50c) for sd in range(40)]
+check('P6: Andre lays out three weapons, two spells, three armour, two shields and two upgrades; before section 50 any five weapons or spells',
+      all(kinds_of(e.shop1) == _full for e in _sh) and len({kinds_of(_eco(_r42c, sd).shop1).get('spell', 0) for sd in range(40)}) > 2, kinds_of(_sh[0].shop1))
+_ok = True
+for e in _sh:
+    left = e.shop1[3:]; del e.shop1[:3]; e.after_mini_boss()
+    _ok &= all(any(x is y for y in e.shop1) for x in left) and kinds_of(e.shop1) == _full and kinds_of(e.shop2) == {k: v for k, v in _full.items() if k in kinds_of(e.shop2)} and kinds_of(e.shop2).get('weapon') == 3
+check('P6: after a boss the tier one shop is topped up and what lay there stays; the tier two shop is stocked in the same numbers', _ok)
+check('P6: an upgrade card that is a spell is stocked as a spell', all(any(CH_base(k) == n for k in CARDS) for n in SPELL_UPS) and all(v['type'] == 'upgrade' for k, v in CARDS.items() if CH_base(k) in SPELL_UPS))
+
+def shove_two(rules, shield=None, trials=60, dodge=0):
+    """A Large Hollow Soldier begins its damaging push-move with a Knight and the Warrior (who holds the aggro token) on its node:
+    (times the Knight was attacked, most attacks on one character, times anyone was left on the node the enemy began on)."""
+    hit = most = stay = 0
+    for sd in range(trials):
+        k_, w_ = Char('Knight', rules), Char('Warrior', rules)
+        if shield: k_.L = CARDS[shield]; k_.refresh()
+        _, f = duel(None, rules, party=[k_, w_], enemies=['Large Hollow Soldier'], seed=sd); foe = f.foes[0]; f.aggro = w_; n0 = Counter(); d0 = f.defend; at = E.IDX[(2, 2)]
+        for x in (k_, w_): x.node = at; x.heroic = x.luck = x.can_parry = False; x.dodge = dodge
+        foe.node = at
+        def spy(src, c, *a, d0=d0, n0=n0, **kw): n0[c.name] += 1; return d0(src, c, *a, **kw)
+        f.defend = spy; card = dict(foe.card, steps=[x for x in foe.card['steps'] if x['k'] == 'move']); foe.card = card; f.enemy_turn(foe)
+        hit += n0['Knight'] > 0; most = max([most] + list(n0.values())); stay += any(x.alive and x.node == at for x in (k_, w_))
+    return hit, most, stay
+_s50, _s42 = shove_two(_r50), shove_two(_r42)
+check('P7: a damaging push-move attacks every character it pushes off the enemy\'s own node, each once, and the node is cleared; before section 50 a companion was pushed for nothing',
+      _s50[0] == 60 and _s50[1] == 1 and _s50[2] == 0 and _s42[0] < 60, (_s50, _s42))
+_sg = shove_two(_r50, 'Black Iron Greatshield')
+check('P7: a card that ignores the push of an enemy\'s attack keeps its bearer on the node; the attack still lands, once', _sg[0] == 60 and _sg[1] == 1 and _sg[2] == 60, _sg)
+_sd = shove_two(_r50, dodge=4)
+check('P7: the node is cleared of one who dodged, too', _sd[1] == 1 and _sd[2] == 0, _sd)
+
+def after_first_boss(spec):
+    """The order of the free rest and the restocking when the mini-boss falls."""
+    seen = []; r_ = RU.make(dict(spec)); m0, s0 = Economy.after_mini_boss, Economy.spend
+    def m1(self): seen.append('shops'); m0(self)
+    def s1(self, levels=True): seen.append('rest' if levels else 'andre'); s0(self, levels)
+    try:
+        Economy.after_mini_boss, Economy.spend = m1, s1
+        for sd in range(40):
+            seen.clear(); play(1, r_, sd, table=Table(skill=1.0, bank=10))
+            if 'shops' in seen: i = seen.index('shops'); return seen[i - 1], seen[i + 1]
+    finally: Economy.after_mini_boss, Economy.spend = m0, s0
+check('P11(b): when the mini-boss falls the party rests first and the shops are restocked after it, so that Andre is the next to be visited; the superseded order was the reverse',
+      after_first_boss(SETTLED_CORE) == ('rest', 'andre') and after_first_boss(_SP['settled42'][1])[1] == 'rest', (after_first_boss(SETTLED_CORE), after_first_boss(_SP['settled42'][1])))
+
+check('spells by colour: the eleven whose requirements and colour disagree are of the kind the author\'s text gives, reprints included; every other keeps its kind, and so does every spell under a superseded ruleset',
+      all(school_of(v, _r50) == COLOUR.get(CH_base(k), v.get('school')) and school_of(v, _r42) == v.get('school') for k, v in CARDS.items() if v.get('spell'))
+      and len(COLOUR) == 11 and all(CARDS[k]['school'] != s_ for k, s_ in COLOUR.items() if k in CARDS and k not in ('Atonement', 'Crystal Hail'))
+      and school_of(CARDS['Soul Spear [PWA]'], _r50) == 'sorcery', {k: school_of(v, _r50) for k, v in CARDS.items() if CH_base(k) in COLOUR and '[' not in k})
+def stores(rules, cls, spell):
+    """Whether this class can cast the spell from the catalyst it starts with, its stats as high as need be."""
+    c = Char(cls, rules); c.tier = [3, 3, 3, 3]; c.spells = [CARDS[spell]]; cat = next(CARDS[n] for n in CLASSES[cls]['start'] if CARDS[n].get('catalyst')); c.R = cat; c.L = None
+    p = c.profile(); return any(o['name'] == spell for h in 'RL' for o in p['options'][h] + p['support'][h])
+_st = [('Cleric', 'Magic Barrier'), ('Cleric', 'Sacred Oath'), ('Sorcerer', 'Soul Greatsword'), ('Pyromancer', 'Fireball'), ('Pyromancer', 'Fire Surge')]
+check('spells by colour: the Sacred Chime holds Magic Barrier and Sacred Oath, the Sorcerer\'s Catalyst Soul Greatsword, the Pyromancy Flame Fireball and Fire Surge; none did before',
+      all(stores(_r50, *x) for x in _st) and not any(stores(_r42, *x) for x in _st), [(x, stores(_r50, *x), stores(_r42, *x)) for x in _st])
+
+# ---------------------------------------------------------------- section 50, the open question of 10.1: swapping equipment during an encounter
+_fr, _sr = RU.make(dict(SETTLED_CORE, swap='free')), RU.make(dict(SETTLED_CORE, swap='start')); _fe = RU.make(dict(_SP['settled'][1], swap='free'))
+_kn = Char('Knight', _r50); _pp = [(_power(c_.profile(), _r50), _power(c_.profile(), _r50, part='atk') + _power(c_.profile(), _r50, part='dfn')) for c_ in (Char(k, _r50) for k in ALL10)]
+check('swap: the attacking and the defending share of a loadout\'s worth add up to the whole, but for what a two-handed grip\'s reroll is judged worth', all(min(abs(a_ - b_), abs(a_ + 0.35 - b_)) < 1e-9 for a_, b_ in _pp) and any(close(a_, b_, 1e-9) for a_, b_ in _pp))
+_n0 = lambda ld: [x and x['name'] for x in ld]
+_kf_ = Char('Knight', _fr)
+check('swap free: from its starting cards the Knight strikes with the sword gripped in both hands and defends behind its shield; without swaps it has one loadout',
+      _n0(_kf_.atk) == ['Long Sword', None, 'Knight Armour'] and _n0((_kf_.R, _kf_.L, _kf_.A)) == ['Long Sword', 'Kite Shield (Knight)', 'Knight Armour']
+      and _kf_.sets['atk']['options']['R'][0]['reroll'] and _kn.atk is None and _kn.sets is None, (_n0(_kf_.atk), _n0((_kf_.R, _kf_.L, _kf_.A))))
+_made = []; _i0 = Char.__init__
+def _keep(self, *a): _i0(self, *a); _made.append(self)
+_badk = []; _chk0 = Char.refresh
+def _legal(ld, c):
+    R, L, A = ld
+    return A['type'] == 'armour' and (L is None or (L['hands'] != 2 and (R['hands'] != 2 or 'offhand' in text_traits(L, c.r)))) and all(c.meets(req_of(x, c.r)) for x in ld if x)
+def _chk(self):
+    _chk0(self)
+    if self.atk is not None:
+        d = (self.R, self.L, self.A)
+        if not (_legal(self.atk, self) and _legal(d, self) and fits_slots(self.atk, d)): _badk.append((_n0(self.atk), _n0(d)))
+try:
+    Char.__init__ = _keep; Char.refresh = _chk; _gf = [play(n, r_, sd, table=Table(skill=1.0, bank=6)) for r_ in (_fr, _fe) for n in (1, 3) for sd in range(10)]
+finally: Char.__init__ = _i0; Char.refresh = _chk0
+_diff = sum(not all(x is y for x, y in zip(c.atk, (c.R, c.L, c.A))) for c in _made)
+check('swap free: through whole games every loadout meets its requirements and the two-handed limits, and no swap needs more than the two cards of the back-up slot',
+      not _badk and len(_made) == 80 and _diff > 40 and all(x['win'] or x['lost_at'] is not None for x in _gf), (_badk[:2], len(_made), _diff))
+_log = []; _st0, _de0 = E.Fight.strike, E.Fight._defend
+def _st1(self, c, f, o): _log.append(('strike', getattr(self, '_mine', None) is c, c.options is c.sets['atk']['options'], c.options is c.sets['dfn']['options'])); return _st0(self, c, f, o)
+def _de1(self, src, c, *a): _log.append(('defend', False, c.options is c.sets['atk']['options'], c.options is c.sets['dfn']['options'] and c.blk == c.sets['dfn']['blk'])); return _de0(self, src, c, *a)
+_ct0 = E.Fight.char_turn
+def _ct1(self, c):
+    self._mine = c
+    try: _ct0(self, c)
+    finally: self._mine = None
+try:
+    E.Fight.strike, E.Fight._defend, E.Fight.char_turn = _st1, _de1, _ct1
+    for sd in range(15): play(2, _fr, sd, table=Table(skill=1.0, bank=6))
+finally: E.Fight.strike, E.Fight._defend, E.Fight.char_turn = _st0, _de0, _ct0
+check('swap free: every attack of a character\'s own turn is made in the attacking loadout; every defence, and every riposte or backstab, in the defending one',
+      all((a_ if mine else d_) for k_, mine, a_, d_ in _log) and sum(k_ == 'strike' for k_, *_ in _log) > 100 and sum(k_ == 'defend' for k_, *_ in _log) > 100, len(_log))
+def havel(swap):
+    """An Assassin who owns Havel's Armour and its own: whether it can walk in its turn, whether it can dodge while the enemies act."""
+    r_ = RU.make(dict(SETTLED_CORE, swap=swap)); c = Char('Assassin', r_); own = c.A
+    if swap == 'free': c.atk = (c.R, c.L, own)
+    c.A = CARDS["Havel's Armour"]; c.refresh(); f = E.Fight([c], r_, random.Random(1), enemies=['Sentinel']); before = c.dodge
+    c.don('atk'); w = f.walk(c, 1); d = c.dodge; f.end_turn(c); return w, d > 0, before == 0 == c.dodge
+check('swap free: armour that forbids walking and dodging does so only while it is worn: put on for the enemies\' turns it costs the wearer no walk; without swaps it does',
+      havel('free')[0] == (0, False) and havel('free')[1:] == (True, True) and havel('none')[0][0] == 1 and havel('none')[1] is False, (havel('free'), havel('none')))
+_ls = Char('Knight', _fr); _ls.sets['dfn'] = dict(_ls.sets['dfn'], traits=_ls.sets['dfn']['traits'] | {'life'}); _cap1 = _ls.cap; _ls.sets['atk'] = dict(_ls.sets['atk'], traits=_ls.sets['atk']['traits'] | {'life'})
+check('swap free: a card that adds a space for a cube counts only if it is never swapped away', (_cap1, _ls.cap) == (10, 11), (_cap1, _ls.cap))
+
+_sl = []; _dr0, _de0 = E.Fight.dress, E.Fight._defend
+def _dr1(self, c):
+    _dr0(self, c); c._put_on = c.blk; ld = [c.sets[i] for i in c.sets]
+    room = [sum(1 for x in {id(p[k]): p[k] for p in ld for k in 'RLA' if p[k]}.values() if not any(x is p2[k] for k in 'RLA')) for p2 in ld]
+    _sl.append(('dress', max(room) <= 2, c.blk != c.sets[0]['blk']))
+def _de2(self, src, c, *a):
+    if hasattr(c, '_put_on'): _sl.append(('defend', c.blk == c._put_on, False))
+    return _de0(self, src, c, *a)
+_en0 = E.Fight.__init__
+def _en1(self, party, *a, **kw):
+    for c in party: c.__dict__.pop('_put_on', None)
+    _en0(self, party, *a, **kw)
+_made.clear()
+try:
+    E.Fight.dress, E.Fight._defend, E.Fight.__init__, Char.__init__ = _dr1, _de2, _en1, _keep
+    for sd in range(15): play(2, _sr, sd, table=Table(skill=1.0, bank=6))
+finally: E.Fight.dress, E.Fight._defend, E.Fight.__init__, Char.__init__ = _dr0, _de0, _en0, _i0
+check('swap start: one loadout is put on at the start of a turn, from cards the back-up slot can hold, and it is the one that defends until the next turn; after the encounter the character travels in its own again',
+      all(ok_ for _, ok_, _x in _sl) and sum(k_ == 'defend' for k_, *_ in _sl) > 100 and sum(x_ for k_, _o, x_ in _sl) > 10 and all(c.sets is None and c.blk == c.profile()['blk'] for c in _made),
+      (len(_sl), sum(x_ for *_, x_ in _sl)))
 
 print()
 print('%d checks failed' % len(FAILS) if FAILS else 'all checks passed')

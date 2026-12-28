@@ -1,0 +1,2 @@
+settled50-n2           any   every n=2 won  56% +/-3  turns 297  fights  9.9  dodge 45%  lost before/after mini 16/29  [310s]
+settled50-n2           usual every n=2 won  58% +/-2  turns 301  fights 10.0  dodge 45%  lost before/after mini 14/28  [373s]

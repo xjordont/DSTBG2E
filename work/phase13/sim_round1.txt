@@ -1,0 +1,83 @@
+SIMULATOR, ROUND 1 (phase 13): the settled rules after the review's corrections, and the swap of 10.1 tested
+Ruleset: 'settled' in tools/sim/compare.py (cards as printed, encounters from the next boss's set, corrections P1, P3 to P7,
+P11(b), D6 and spells by colour). A line gives games won with a 95% interval; "turns" are character turns and enemy turns in
+a game. "core" is the core box, "every" every 2017 set and the new cards of the 2022 sets. The interval covers the games
+played and not the choice of campaign policy by the probe: see block a3.
+
+(a) THE SETTLED RULES, skill 1.0, 600 games
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --probe 100 --procs 3 --games 600 --label a-settled
+a-settled              any   core  n=1 won  67% +/-4  turns 222  fights 10.4  dodge 24%  lost before/after mini  8/25  [34s]
+a-settled              any   core  n=2 won  54% +/-4  turns 277  fights  9.7  dodge 32%  lost before/after mini 21/24  [44s]
+a-settled              any   core  n=3 won  50% +/-4  turns 317  fights  9.1  dodge 30%  lost before/after mini 26/25  [48s]
+a-settled              any   core  n=4 won  51% +/-4  turns 368  fights 10.6  dodge 33%  lost before/after mini 43/ 6  [58s]
+a-settled              any   every n=1 won  53% +/-4  turns 251  fights 10.5  dodge 33%  lost before/after mini 15/32  [37s]
+a-settled              any   every n=2 won  57% +/-4  turns 302  fights  9.9  dodge 46%  lost before/after mini 15/27  [50s]
+a-settled              any   every n=3 won  59% +/-4  turns 340  fights  9.7  dodge 45%  lost before/after mini 16/24  [54s]
+a-settled              any   every n=4 won  64% +/-4  turns 308  fights 12.7  dodge 45%  lost before/after mini 15/21  [60s]
+
+(a, one character, --roster usual, core box)
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster usual --worlds core --chars 1 --probe 100 --games 600 --procs 3 --label a-usual
+a-usual                usual core  n=1 won  74% +/-4  turns 226  fights 10.6  dodge  9%  lost before/after mini  2/24  [32s]
+
+(a2) CELLS OF (a) BELOW 53% OR ABOVE 67%, AND THE TWO ON THE LINE, 1,200 games
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --probe 100 --procs 3 --games 1200 --worlds core --chars 1 3 4 --label a-again
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --probe 100 --procs 3 --games 1200 --worlds every --chars 1 --label a-again
+a-again                any   core  n=1 won  64% +/-3  turns 226  fights 10.3  dodge 23%  lost before/after mini 10/26  [45s]
+a-again                any   core  n=3 won  50% +/-3  turns 311  fights  9.1  dodge 30%  lost before/after mini 26/24  [67s]
+a-again                any   core  n=4 won  49% +/-3  turns 366  fights 10.6  dodge 33%  lost before/after mini 43/ 8  [82s]
+a-again                any   every n=1 won  55% +/-3  turns 248  fights 10.4  dodge 33%  lost before/after mini 15/30  [45s]
+
+(a3) THE CORE BOX WITH A LONGER PROBE (400 games for each of the six policies, not 100), 1,200 games
+With 100 probe games the players of three and four characters were given a policy that is not their best. These are the
+better figures for the core box.
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --worlds core --chars 1 2 3 4 --probe 400 --games 1200 --procs 3 --label a-probe-400
+a-probe-400            any   core  n=1 won  64% +/-3  turns 226  fights 10.3  dodge 23%  lost before/after mini 10/26  [85s]
+a-probe-400            any   core  n=2 won  53% +/-3  turns 277  fights  9.7  dodge 32%  lost before/after mini 22/25  [106s]
+a-probe-400            any   core  n=3 won  57% +/-3  turns 299  fights  9.3  dodge 31%  lost before/after mini 24/19  [128s]
+a-probe-400            any   core  n=4 won  56% +/-3  turns 281  fights 12.5  dodge 32%  lost before/after mini 19/25  [143s]
+
+(b) THE SAME WITH EQUIPMENT SWAPPED AT ANY MOMENT OF THE TURN (swap='free'), skill 1.0, 400 games
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --probe 100 --procs 3 --games 400 --mods '{"swap": "free"}' --label b-swap-free
+b-swap-free            any   core  n=1 won  91% +/-3  turns 180  fights 10.2  dodge 19%  lost before/after mini  6/ 3  [82s]
+b-swap-free            any   core  n=2 won  83% +/-4  turns 208  fights  9.9  dodge 28%  lost before/after mini  8/ 9  [110s]
+b-swap-free            any   core  n=3 won  87% +/-3  turns 250  fights 10.0  dodge 28%  lost before/after mini  8/ 5  [121s]
+b-swap-free            any   core  n=4 won  87% +/-3  turns 248  fights 13.9  dodge 29%  lost before/after mini  5/ 8  [149s]
+b-swap-free            any   every n=1 won  85% +/-3  turns 196  fights 10.5  dodge 34%  lost before/after mini  4/10  [77s]
+b-swap-free            any   every n=2 won  78% +/-4  turns 223  fights  9.9  dodge 43%  lost before/after mini  6/15  [117s]
+b-swap-free            any   every n=3 won  84% +/-4  turns 288  fights 10.2  dodge 44%  lost before/after mini  4/12  [133s]
+b-swap-free            any   every n=4 won  87% +/-3  turns 347  fights 11.5  dodge 44%  lost before/after mini 10/ 2  [129s]
+
+(c) THE SETTLED RULES AT SKILL 0.9, 300 games
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --probe 100 --procs 3 --games 300 --skill 0.9 --label c-skill-0.9
+c-skill-0.9            any   core  n=1 won  49% +/-6  turns 223  fights 10.2  dodge 25%  lost before/after mini 23/28  [25s]
+c-skill-0.9            any   core  n=2 won  28% +/-5  turns 254  fights  9.1  dodge 34%  lost before/after mini 36/36  [30s]
+c-skill-0.9            any   core  n=3 won  36% +/-5  turns 273  fights  8.6  dodge 32%  lost before/after mini 38/26  [34s]
+c-skill-0.9            any   core  n=4 won  38% +/-5  turns 254  fights 11.5  dodge 32%  lost before/after mini 31/32  [36s]
+c-skill-0.9            any   every n=1 won  38% +/-5  turns 224  fights 10.2  dodge 33%  lost before/after mini 22/40  [25s]
+c-skill-0.9            any   every n=2 won  36% +/-5  turns 269  fights  9.6  dodge 44%  lost before/after mini 24/40  [32s]
+c-skill-0.9            any   every n=3 won  37% +/-5  turns 313  fights  9.2  dodge 45%  lost before/after mini 26/37  [38s]
+c-skill-0.9            any   every n=4 won  47% +/-6  turns 287  fights 12.1  dodge 44%  lost before/after mini 23/30  [38s]
+
+(d) ONE LOADOUT CHOSEN AT THE START OF THE TURN (swap='start'), skill 1.0, 400 games
+The simulated choice is crude and loses games to a player who never swaps, above all alone; read it as "no gain shown".
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --probe 100 --procs 3 --games 400 --mods '{"swap": "start"}' --label d-swap-start
+d-swap-start           any   core  n=1 won  55% +/-5  turns 268  fights  9.9  dodge 23%  lost before/after mini 18/26  [79s]
+d-swap-start           any   core  n=2 won  50% +/-5  turns 286  fights  9.6  dodge 33%  lost before/after mini 24/26  [96s]
+d-swap-start           any   core  n=3 won  55% +/-5  turns 299  fights  9.2  dodge 30%  lost before/after mini 28/17  [103s]
+d-swap-start           any   core  n=4 won  54% +/-5  turns 283  fights 12.4  dodge 32%  lost before/after mini 21/25  [116s]
+d-swap-start           any   every n=1 won  42% +/-5  turns 277  fights  9.8  dodge 34%  lost before/after mini 16/42  [62s]
+d-swap-start           any   every n=2 won  54% +/-5  turns 325  fights  9.9  dodge 48%  lost before/after mini 16/30  [74s]
+d-swap-start           any   every n=3 won  56% +/-5  turns 357  fights  9.7  dodge 45%  lost before/after mini 17/27  [96s]
+d-swap-start           any   every n=4 won  63% +/-5  turns 407  fights 11.2  dodge 45%  lost before/after mini 26/11  [103s]
+
+(e) FOR COMPARISON: THE SETTLED RULES BEFORE THE CORRECTIONS OF STEP 1, skill 1.0, 400 games
+(amendments.json as now; the two cards added to its list make no difference here)
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --probe 100 --procs 3 --games 400 --mods '{"decks": null, "parry_as": null, "push_once": false, "push_own": false, "boss_rest": "last", "spell_kind": null}' --label e-before-step-1
+e-before-step-1        any   core  n=1 won  64% +/-5  turns 211  fights 10.3  dodge 24%  lost before/after mini  6/30  [26s]
+e-before-step-1        any   core  n=2 won  57% +/-5  turns 274  fights  9.7  dodge 34%  lost before/after mini 23/20  [35s]
+e-before-step-1        any   core  n=3 won  58% +/-5  turns 294  fights  9.3  dodge 31%  lost before/after mini 27/15  [41s]
+e-before-step-1        any   core  n=4 won  59% +/-5  turns 280  fights 12.9  dodge 32%  lost before/after mini 17/24  [42s]
+e-before-step-1        any   every n=1 won  56% +/-5  turns 244  fights 10.4  dodge 33%  lost before/after mini 16/28  [25s]
+e-before-step-1        any   every n=2 won  48% +/-5  turns 260  fights  9.5  dodge 45%  lost before/after mini 14/38  [38s]
+e-before-step-1        any   every n=3 won  63% +/-5  turns 336  fights  9.8  dodge 44%  lost before/after mini 16/20  [45s]
+e-before-step-1        any   every n=4 won  63% +/-5  turns 376  fights 10.9  dodge 45%  lost before/after mini 32/ 6  [46s]

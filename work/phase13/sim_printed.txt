@@ -1,0 +1,6 @@
+printed                usual core  n=1 won  81% +/-4  turns 241  fights 10.4  dodge  7%  lost before/after mini  2/18  [26s]
+printed                usual core  n=2 won  55% +/-5  turns 286  fights  9.9  dodge 26%  lost before/after mini 15/30  [37s]
+printed                usual core  n=3 won  55% +/-5  turns 317  fights  9.3  dodge 29%  lost before/after mini 24/21  [41s]
+printed                usual core  n=4 won  58% +/-5  turns 282  fights 12.8  dodge 31%  lost before/after mini 18/24  [44s]
+printed                usual every n=1 won  47% +/-5  turns 234  fights 10.0  dodge 31%  lost before/after mini 22/30  [24s]
+printed                usual every n=2 won  52% +/-5  turns 308  fights  9.7  dodge 44%  lost before/after mini 20/28  [54s]

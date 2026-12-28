@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The measurements behind section 38 of 41_rules_workshop.md, kept so that they can be run again.
+"""The measurements behind sections 38 and 50 of 41_rules_workshop.md, kept so that they can be run again.
 
   python3 tools/sim/measure_settled.py game [--games 500] [--probe 300] [--world 'core box'] [--chars 3 4]
                                                                            whole games, every 2017 set and the core box
@@ -12,15 +12,14 @@ import argparse, os, random, sys
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rules as RU
-from compare import SPECS, PROPOSED_20_CORE
+from compare import SPECS, SETTLED_CORE
 from run import batch, summary, GRID
 from engine import Fight, Policy
 from characters import Char, Economy, CORE4
 from fights import BUDGET
 
 SETTLED = SPECS['settled'][1]
-RULE = {k: SETTLED[k] for k in ('boss_add', 'boss_atk', 'hp_add', 'atk', 'fail_dead', 'scale_at', 'escort_scaled')}
-WORLDS = {'every 2017 set': SETTLED, 'core box': dict(PROPOSED_20_CORE, **RULE)}
+WORLDS = {'every 2017 set': SETTLED, 'core box': SETTLED_CORE}
 # how the players run the campaign at each party size (sections 28 to 38): fight reset encounters again or not, and
 # the unspent souls at which they rest to spend
 POL = {1: dict(regrind=0, bank=10), 2: dict(regrind=0, bank=6), 3: dict(regrind=0, bank=6), 4: dict(regrind=2, bank=6)}

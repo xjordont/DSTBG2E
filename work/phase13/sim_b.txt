@@ -1,0 +1,8 @@
+settled50              any   core  n=1 won  64% +/-5  turns 211  fights 10.3  dodge 24%  lost before/after mini  6/30  [118s]
+settled50              any   core  n=2 won  57% +/-5  turns 274  fights  9.7  dodge 34%  lost before/after mini 23/20  [106s]
+settled50              any   core  n=3 won  58% +/-5  turns 294  fights  9.3  dodge 31%  lost before/after mini 27/15  [170s]
+settled50              any   core  n=4 won  59% +/-5  turns 280  fights 12.9  dodge 32%  lost before/after mini 17/24  [159s]
+settled50              any   every n=1 won  56% +/-5  turns 244  fights 10.4  dodge 33%  lost before/after mini 16/28  [68s]
+settled50              any   every n=2 won  48% +/-5  turns 260  fights  9.5  dodge 45%  lost before/after mini 14/38  [101s]
+settled50              any   every n=3 won  63% +/-5  turns 336  fights  9.8  dodge 44%  lost before/after mini 16/20  [95s]
+settled50              any   every n=4 won  63% +/-5  turns 376  fights 10.9  dodge 45%  lost before/after mini 32/ 6  [105s]

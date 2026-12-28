@@ -1,6 +1,6 @@
 # 19. Campaigns
 
-A name in brackets after a level is the *encounter card* placed on that tile, or the *invader* that joins it where the campaign says so. Where a section lists the Twin Gargoyles, two are fought (see §17.2).
+Each entry gives the sets a campaign needs, any rules of its own and a table of its *sections*, played in order (see §18.1). The numbers under Encounters are encounter levels, in order from the *bonfire*. A name in brackets after a level is the *encounter card* placed on that tile, or the *invader* that joins it where the campaign says so. Where a section lists the Twin Gargoyles, two are fought (see §17.2).
 
 ## 19.1 The First Journey
 

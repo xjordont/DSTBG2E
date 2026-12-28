@@ -11,19 +11,28 @@ With the Phantoms expansion, *summons* and *invaders* are in play.
 3. Set the summon's health dial to the starting health {{icon:ast-0029-starting-health}} on its data card.
 4. Shuffle all of the summon's *behaviour cards* to form its behaviour deck.
 5. Place the summon's model on an *entry node* of the boss tile, chosen by the party, after the characters have placed their models.
-6. The summon takes a turn after each character's turn.
-7. On each of its turns, draw and resolve the top card of the summon's behaviour deck as for a boss (see §16.1).
 
-The summon does only what its cards say:
+### The Summon's Turn
+
+The summon takes a turn after each character's turn. Draw the top card of its behaviour deck and resolve it as for a boss (see §16.1). The summon does only what its cards say.
 
 - An attack on a behaviour card is made as a character's attack, with the *range* and dice shown, and costs no *stamina* (see §10.3).
 - A *shift* icon {{icon:ast-0057-shift}} lets the summon move up to the number of *nodes* shown.
 - A distract icon makes the boss, and every enemy set up with it, treat the summon as the holder of the *aggro* token during the boss's next turn.
 - The special ability on its data card applies as printed.
 
-A summon's death never counts towards a *failed* encounter. The boss, and every enemy set up with it, targets a summon as it does a character: the summon counts when a behaviour targets the nearest character or compares *threat*, and a summon that is hit is *pushed* and takes *conditions*. A summon never holds the aggro token, and the damage it deals does not move the token. Against each attack the players choose the summon's defence and roll the dice on its data card: it *blocks* or *resists* with the two highest results, or it *dodges* at no cost and then moves as a character who dodges. A failed dodge lets the full damage through, and each point of damage lowers the health dial by one.
+### Attacks on a Summon
 
-The summon is removed from play when its health dial reaches zero or when the encounter ends.
+The boss, and every enemy set up with it, targets a summon as it does a character. The summon counts when a behaviour targets the nearest character or compares *threat*. It never holds the aggro token, and the damage it deals does not move the token.
+
+Against each attack the players choose the summon's defence and roll the dice on its data card.
+
+- **Block or resist.** Keep the two highest results, as for a character (see §9.4).
+- **Dodge.** The *dodge* costs nothing. If it succeeds, the summon moves as a character who dodges. If it fails, the summon suffers the full damage.
+
+A summon that is hit is *pushed* and takes *conditions*. Each point of damage lowers its health dial by one.
+
+The summon is removed from play when its health dial reaches zero or when the encounter ends. Its death never counts towards a *failed* encounter.
 
 ## 12.2 Invaders
 
@@ -31,11 +40,13 @@ An *invader* is a hostile *phantom* that joins one encounter and hunts the chara
 
 ### Invader Tokens
 
-1. *Embered* characters provoke an invader, once before the *mini-boss* is defeated and once after it. The invader is provoked as soon as any character is embered while a face-down *encounter card* that has never been *cleared* lies on a tile. After the mini-boss that moment is the setup of the new road (see §6.6).
-2. Draw one invader token at random from the supply: a standard invader before the mini-boss is defeated, an advanced invader after it.
-3. Shuffle it with enough blank invader tokens to make one token for each such encounter card. If the blank tokens run out, make up the number with invader tokens of the other kind; such a token counts as a blank when flipped.
-4. Place one token face down on each of them.
-5. When the party enters an encounter tile, flip its invader token face up before the encounter card is revealed.
+*Embered* characters provoke one invader before the *mini-boss* is defeated and one after it. The invader is provoked as soon as any character is embered while a face-down *encounter card* that has never been *cleared* lies on a tile. After the mini-boss, that moment is the setup of the new road (see §6.6).
+
+1. Draw one invader token at random from the supply: a standard invader before the mini-boss is defeated, an advanced invader after it.
+2. Shuffle it with enough blank invader tokens to make one token for each face-down encounter card that has never been cleared. If the blank tokens run out, make up the number with invader tokens of the other kind; such a token counts as a blank when flipped.
+3. Place one token face down on each of those cards.
+
+When the party enters an encounter tile, flip its invader token face up before the encounter card is revealed (see §7.5).
 
 ### Invader Encounter Setup
 
@@ -50,7 +61,7 @@ An *invader* is a hostile *phantom* that joins one encounter and hunts the chara
 - On its turn, draw the top card of the invader's behaviour deck and resolve its icons from left to right, as for a boss (see §16.1).
 - An invader has no *heat-up* cards. When its health first falls to the heat-up point {{icon:ast-0030-heat-up-point}} on its data card or below, one of its unused behaviour cards, taken at random, serves as its heat-up card (see §15.5).
 - Characters attack an invader as any other enemy, against the *block* and *resist* values {{icon:ast-0028-block-resist-shield}} on its data card. Damage is marked on its health dial.
-- An invader is not a boss. It has no arcs, counts towards the *node model limit*, and may be *pushed* and *parried* (see §9.6).
+- An invader is not a boss. It has no arcs, counts towards the *node model limit*, and may be *pushed* and parried (see §9.6).
 - The encounter is not *cleared* while the invader is on the tile.
 - If any character dies, the invader vanishes at once and gives no reward. If it was the last enemy on the tile, its vanishing is the fall of the last enemy.
 - The invader dies when its health dial reaches zero. At once each character gains the invader's *souls* (see §7.6) and the party takes its treasure card.

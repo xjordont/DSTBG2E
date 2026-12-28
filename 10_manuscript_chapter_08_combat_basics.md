@@ -2,7 +2,7 @@
 
 ## 8.1 Target versus Hit
 
-When a character or an enemy attacks, the model defending against the attack is the attack's target. An attack has a single target unless an icon lets it target every model on a *node* or on several nodes. Characters target other characters only in a player versus player (PvP) encounter (see §20). Enemies never target other enemies.
+When a character or an enemy attacks, the model defending against the attack is the attack's target. An attack has a single target unless an icon lets it target every model on a *node* or on several nodes. Characters attack other characters only in a player versus player (PvP) encounter (see §20). Enemies never target other enemies.
 
 A model is hit by an attack so long as the attack was in *range* and the model did not *dodge* or *parry* it. An attack that deals zero damage still hits. A model that is not hit is not *pushed* and receives no *condition* token.
 
@@ -37,30 +37,44 @@ Enemies grow stronger with the number of characters in the game, and stronger ag
 | 4 | 1 | +2 | +1 |
 
 - The *sparks* are those the party starts with (see §7.4).
-- Once the mini-boss has been defeated, both additions are doubled for the rest of the game. In a campaign the *bonfire ascetic* doubles them instead (see §18.7).
+- Once the mini-boss has been defeated, both additions are doubled for the rest of the game. In a campaign they are never doubled; the *bonfire ascetic* adds to attack damage instead (see §18.7).
 - The damage is added to the attack value of every enemy attack, and of a *push-move* that shows one (see §9.2).
 - Bosses, the enemies set up with a boss, *mimics*, *invaders*, *summons* and *crystal lizards* are never scaled.
 - Nothing else printed on a *data card* changes.
+
+The play aid kept with this book has a two-sided card with the party's line of this table, before and after the mini-boss falls.
 
 *Example.* With three characters, a Hollow Soldier printed with 1 health and an attack of 4 has 3 health and an attack of 5. Once the mini-boss has fallen it has 5 health and an attack of 6.
 
 ## 8.4 Pushing
 
-Movements and attacks marked with the *push* icon {{icon:ast-0058-push-affected-enemies}} are *push-moves* and *push-attacks*. A push moves a model from its *node* to an adjacent node. Being pushed costs no *stamina*.
+A push moves a model from its *node* to an adjacent node. Being pushed costs no *stamina*. The *push* icon {{icon:ast-0058-push-affected-enemies}} marks *push-attacks* and *push-moves*.
 
-A boss cannot be pushed by a character. A boss is pushed only when another boss model moves onto its node.
+A boss is pushed only when another boss model moves onto its node. A character cannot push it.
 
-Each model hit by a push-attack is pushed to the adjacent node most directly opposite the attacker. Only a node further from the attacker than the model's own counts; if several are equally opposite, the players choose one. A model with no such node, as against a wall or in a corner, stays where it is. So does a model pushed towards a node it cannot enter or towards one that already holds three models. If the attacker is on the same node as the model it hits, the players choose any adjacent node.
+### Push-Attacks
 
-An enemy making a push-move first moves each character on its own node to an adjacent node chosen by the players. The enemy then moves one node in the direction its card gives. If it enters a node that contains characters, each of them is pushed as by a push-attack made from the node the enemy came from. A push-move of several nodes repeats all of this for each node.
+Push each model hit to the adjacent node most directly opposite the attacker.
+
+- That node must be further from the attacker than the model's own. If several are equally opposite, the players choose one.
+- If the attacker is on the model's own node, the players choose any adjacent node it can enter.
+- The model stays where it is if there is no such node, as against a wall or in a corner, if it cannot enter the node, or if the node already holds three models.
 
 *Example.* An enemy hits the Knight with a push-attack from the node to the Knight's left. The Knight is pushed to the node on the right. Where no node lies directly to the right and the two nodes diagonally to the right are equally opposite the enemy, the players choose between them.
+
+### Push-Moves
+
+Carry out these steps for each node of the movement.
+
+1. Push each character on the enemy's own node to an adjacent node it can enter, chosen by the players.
+2. Move the enemy one node in the direction its card gives (see §9.2).
+3. Push each character on the node it enters, as by a push-attack made from the node the enemy came from.
 
 ## 8.5 Conditions
 
 Some attacks inflict *conditions*. When an attack shows a condition icon, place the matching condition token on each model it hits: on an enemy's base or on a character's dashboard.
 
-A *frostbite* {{icon:ast-0064-frostbite}} or *stagger* {{icon:ast-0066-stagger}} token placed during a model's own turn stays until the end of its next turn.
+A *frostbite* {{icon:ast-0064-frostbite}} or *stagger* {{icon:ast-0066-stagger}} token placed during a model's own turn stays until the end of its next turn, even if the model already held one.
 
 ### Bleed
 
@@ -80,7 +94,7 @@ A *frostbite* {{icon:ast-0064-frostbite}} or *stagger* {{icon:ast-0066-stagger}}
 
 - A model holds at most one frostbite token.
 - A frostbitten character recovers no *stamina* by any means and cannot take the *rest* action.
-- A frostbitten enemy moves one *node* less.
+- Each movement of a frostbitten enemy is one *node* shorter, and a movement cut to nothing is skipped. A *leap* is not shortened.
 - The token is removed at the end of the model's turn.
 
 ### Stagger

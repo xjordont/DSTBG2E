@@ -2,9 +2,11 @@
 
 ## 18.1 Setup
 
-A campaign is set up and played as the standard game, except as this chapter states. Campaigns are longer and harder than the standard game and suit players who have played it a few times. A campaign is played over several sessions, and one *section* is a convenient length for a session.
+A campaign is a longer and harder game, played over several sessions, and suits players who have played the standard game a few times. It is a list of *sections*, played in order; one section is a convenient length for a session. Each section lists its encounters by level, in order from the *bonfire*, and the boss or bosses the party meets.
 
-The party first chooses a campaign (see §19). Two campaigns need only the core set; each of the others names the expansions it needs. A campaign is a list of sections, played in order. Each section lists its encounters by level, in order from the *bonfire*, and the boss or bosses the party meets. A rule given with a campaign replaces the rules of this chapter.
+A campaign is set up and played as the standard game, except as this chapter states. A rule given with a campaign replaces the rules of this chapter.
+
+The party first chooses a campaign (see §19). Two campaigns need only the core set; each of the others names the expansions it needs.
 
 Set up as in the standard game (see §6), with these changes.
 
@@ -13,13 +15,30 @@ Set up as in the standard game (see §6), with these changes.
 3. Draw one encounter tile for each encounter in the first section and lay them in a line from the bonfire tile to the boss tile, or to the last encounter tile where the section lists no boss.
 4. Deal each tile a face-down encounter card of the level the section lists for it. Where the section names an encounter, place that card instead.
 
-A Level 4 encounter is fought on the Level 4 side of a *mega-boss* game board, which takes the place of an encounter tile (see §6.7). The board and the Level 4 encounter cards are those of the section's mega-boss. Where the section has no mega-boss, they are those of a mega-boss expansion the campaign needs. The board is dealt treasure cards as any other tile, and no boss treasure card. Two Level 4 encounters in one section are fought on the same board, one after the other. The mega-boss is fought on the other side of the board once the section's last Level 4 encounter is *cleared*.
+With the Phantoms expansion, *embered* characters provoke one *invader* in each section, in place of once before and once after the *mini-boss* (see §12.2). The token drawn is standard until the *bonfire ascetic* is burnt and advanced afterwards (see §18.7).
 
-A section ends when its last boss is defeated. A section that lists no boss ends when its last encounter is first cleared. The party then *rests* without spending a *spark*, restocks the *shop* (see §18.6) and lays out the next section by steps 3 and 4 above, then deals its treasure, *event* and *ambush* cards as at setup (see §6.5). The used encounter cards are first shuffled back into their decks. The setups of §6.6 and §6.7 are not used. A boss that is not the last of its section is followed by no rest, no setup and no PvP encounter: the characters recover as after a *cleared* encounter (see §7.5) and the party plays on.
+### Level 4 Encounters
 
-The characters keep their stats, treasure cards and *souls* from one section to the next, and the spark dial stays as it stands. The players win the campaign when its last section ends.
+A Level 4 encounter is fought on the Level 4 side of a *mega-boss* game board, which takes the place of an encounter tile (see §6.7).
 
-With the Phantoms expansion, *embered* characters provoke one *invader* in each section, in place of once before and once after the mini-boss (see §12.2). The token drawn is standard until the *bonfire ascetic* is burnt and advanced afterwards (see §18.7).
+- Use the board and the Level 4 encounter cards of the section's mega-boss. Where the section has no mega-boss, use those of a mega-boss expansion the campaign needs.
+- Deal the board its treasure cards as any other tile, and no *boss treasure* card.
+- Fight two Level 4 encounters of one section on the same board, one after the other.
+- Fight the mega-boss on the other side of the board, once the section's last Level 4 encounter is *cleared*.
+
+### The End of a Section
+
+A section ends when its last boss is defeated or, if it lists no boss, when its last encounter is first cleared. The players win the campaign when its last section ends. After any other section:
+
+1. If a boss ended the section, carry out steps 1 to 5 of §16.5.
+2. The party *rests* without spending a *spark*.
+3. Clear the old tiles as after the mini-boss (see §6.6), but shuffle the used encounter cards back into their decks. Every tile may be drawn again.
+4. Restock the *shop* (see §18.6).
+5. Lay out the next section by steps 3 and 4 of the setup above and deal its treasure cards, *event cards* and *ambush cards* as at setup (see §6.5).
+
+The characters keep their stats, treasure cards and *souls*, and the spark dial stays as it stands. The rest of §6.6 and §6.7 is not used.
+
+After the defeat of a boss that is not the last of its section, carry out only steps 1, 4 and 5 of §16.5. The characters then recover as after a cleared encounter (see §7.5) and the party plays on.
 
 ## 18.2 The Fog Gate
 
@@ -33,7 +52,10 @@ Sparks are gained as in the standard game and when a player leaves (see §18.4),
 
 ## 18.4 Adding and Dropping Players
 
-A new player may join a campaign in progress at the cost of one *spark*. The new character begins with starting stats and *starting equipment*. The maximum number of sparks is then set for the new number of characters. When a player leaves, the maximum number of sparks is set for the new number of characters and the party then gains one spark. Each of the departing character's cards goes to the *inventory* of another character, as the party chooses.
+A player may join or leave a campaign in progress.
+
+- **Joining.** The party pays one *spark*, and the maximum number of sparks is then set for the new number of characters. The new character begins with starting stats and *starting equipment*.
+- **Leaving.** The maximum number of sparks is set for the new number of characters, and the party then gains one spark. Each of the departing character's cards goes to the *inventory* of another character, as the party chooses.
 
 ## 18.5 Encounter Rewards
 
@@ -57,7 +79,7 @@ Each reward is paid in *souls* to each character.
 ### Encounter Treasure Rewards
 
 - Treasure cards for tiles and *chests* {{icon:ast-0009-treasure-chest}} come from the *tier one* deck until the *bonfire ascetic* is burnt (see §18.7).
-- A defeated boss gives the party one of its own *boss treasure* cards, drawn at random.
+- A defeated boss gives the party one of its own *boss treasure* cards, drawn at random, together with its souls.
 
 ## 18.6 The Bonfire
 
@@ -88,7 +110,7 @@ In a campaign, defeating a boss does not open *tier two* treasure. The party ope
 - It costs 16 *souls* in all, paid by the characters in any combination.
 - The tier two *shop* is stocked at once. The *tier one* shop is not restocked; both are next restocked when the *section* ends.
 - From then on, treasure cards dealt to tiles and placed under *chests* come from the tier two deck.
-- From then on, the additions for party size are doubled, and the enemies of a lone character have +1 attack damage. Enemies that are never scaled are not affected (see §8.3).
+- From then on, enemies have +1 attack damage on top of the addition for party size. Enemies that are never scaled are not affected (see §8.3).
 
 ## 18.8 Transposition
 

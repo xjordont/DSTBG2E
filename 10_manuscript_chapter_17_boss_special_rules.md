@@ -6,7 +6,7 @@ Every boss is played from its *data card* and its *behaviour cards* (see §15.4,
 
 ### Setup
 
-Each boss listed here is set up as its entry says, and again each time its encounter is *failed*. A behaviour deck given here takes the place of the usual one (see §15.5). "4 of 10" means four cards drawn at random from the ten; the cards not drawn go back to the box. Every deck and pile is shuffled unless its entry says otherwise.
+Each boss listed here is set up as its entry says, and again each time its encounter is *failed* or ended by a card. A behaviour deck given here takes the place of the usual one (see §15.5). "4 of 10" means four cards drawn at random from the ten; the cards not drawn go back to the box. Every deck and pile is shuffled unless its entry says otherwise.
 
 - **Ornstein and Smough.** Deck: the 5 paired cards. Beside it: each model's 5 *heat-up* cards, as a pile of its own.
 - **Great Grey Wolf Sif.** Deck: as the data card. Beside it: Limping Strike.
@@ -22,32 +22,41 @@ Each boss listed here is set up as its entry says, and again each time its encou
 
 ### Marked-Node Attacks
 
-**Marked-node attack.** An attack that strikes the nodes marked on a card, in place of an *arc* and a *range*. Every character on a marked node is attacked, and each defends on their own.
+A marked-node attack strikes the nodes marked on a card, in place of an *arc* and a *range*. Every character on a marked node is attacked, and each defends on their own.
 
-- The cards that mark the nodes form a deck of their own. Each attack reveals the top card and discards it once resolved. When that deck is empty, turn its discard pile face down without shuffling.
-- Where a rule of this chapter places a boss model on a node, the other models on that node are *pushed* off it as after a *leap* (see §16.2).
+The cards that mark the nodes form a deck of their own. Each attack reveals the top card and discards it once resolved. When that deck is empty, turn its discard pile face down without shuffling.
+
+### Placing a Boss Model
+
+Where a rule of this chapter places a boss model on a node, the other models on that node are *pushed* off it as after a *leap* (see §16.2).
 
 ## 17.2 Core Set
 
 ### Ornstein and Smough
 
-One *main-boss*, two models. Dragon Slayer Ornstein and Executioner Smough each have a data card and a health dial of their own.
+One *main-boss*, two models. Dragon Slayer Ornstein and Executioner Smough each have a *data card* and a health dial of their own.
 
 - Ornstein starts on the main-boss *spawn node* and Smough on the *mini-boss* spawn node.
 - Each boss turn draws one card. Ornstein resolves the behaviour printed for Ornstein, then Smough the one printed for Smough. The range, the *dodge difficulty*, the arcs and the *weak arcs* {{icon:ast-0041-weak-boss-arc}} printed with a behaviour apply to its model alone.
 - A character's attack is made against one model. A character on a model's node stands in that model's arcs.
-- Neither *data card* shows a *heat-up point* {{icon:ast-0030-heat-up-point}}. When the first model falls, remove it and return the deck and its discard pile to the box. Shuffle the survivor's heat-up cards as the new deck, and raise its health by 10 if it is Ornstein or by 15 if it is Smough, never above its starting health.
 - The boss is defeated when both models have fallen.
+
+Neither data card shows a *heat-up* point {{icon:ast-0030-heat-up-point}}. When the first model falls:
+
+1. Remove the model.
+2. Return the behaviour deck and its discard pile to the box.
+3. Shuffle the survivor's heat-up cards as the new deck.
+4. Raise the survivor's health by 10 if it is Ornstein or by 15 if it is Smough, never above its starting health.
 
 ### Twin Gargoyles
 
 Where a campaign *section* lists the Twin Gargoyles, two Gargoyles are fought one after the other as one mini-boss encounter. The one model and health dial serve for both.
 
 - When the first Gargoyle falls, return its model to the spawn node, set the dial to its starting health {{icon:ast-0029-starting-health}} and build a new behaviour deck. Play goes on in the same order.
-- The characters keep their nodes, cubes and tokens, and a dead character stays out.
+- A character on the spawn node is *pushed* off it (see §17.1); the others keep their nodes. All keep their cubes and tokens, and a dead character stays out.
 - Each Gargoyle heats up at its own heat-up point.
 - The rewards of a defeated boss are given once, when the second Gargoyle falls (see §16.5).
-- If the encounter is failed, both Gargoyles are fought again.
+- If the encounter is *failed* or ended by a card, both Gargoyles are fought again.
 
 ## 17.3 Asylum Demon and Stray Demon
 
@@ -59,7 +68,7 @@ Pillars block movement: no model may enter a pillar's *node* or be *pushed* onto
 
 When the Asylum Demon or the Stray Demon makes a physical attack with the area icon {{icon:ast-0038-area-attack-icon}}, check for pillar tokens within the area of the attack: within its *range* and in one of its attack *arcs* (see §16.3).
 
-1. For each such pillar, every character within one node of it suffers one damage and the *stagger* {{icon:ast-0066-stagger}} *condition*. This damage cannot be *blocked*, *resisted* or *dodged*.
+1. For each such pillar, every character within one node of it suffers one damage and the *stagger* {{icon:ast-0066-stagger}} *condition*. This damage cannot be *blocked*, *resisted* or dodged.
 2. Remove those pillar tokens from the board.
 3. Resolve the attack itself, with its dodges and pushes.
 
@@ -100,16 +109,16 @@ The Smelter Demon has a *heat-up* of its own. When its health first falls to its
 
 ### Old Dragonslayer
 
-The Old Dragonslayer is played with the Dragon Slayer Ornstein model of the core set. Its *data card* shows no *heat-up* point. The first three times it loses four or more health to a single attack, place one of its heat-up cards, chosen at random, face down on top of its behaviour deck. Do not shuffle: it is the next card drawn. The Old Dragonslayer heats up in no other way.
+The Old Dragonslayer is played with the Dragon Slayer Ornstein model of the core set. Its *data card* shows no *heat-up* point. The first three times it loses four or more health to a single attack, *bleed* damage not counted, place one of its heat-up cards, chosen at random, face down on top of its behaviour deck. Do not shuffle: it is the next card drawn. The Old Dragonslayer heats up in no other way.
 
 ### Pursuer
 
 - Each turn the Pursuer draws and resolves two *behaviour cards*, one after the other. If the deck is empty when either card is due, turn the discard pile over first. The *weak arcs* are those of the second card.
-- From its heat-up until the encounter ends, every attack on its behaviour cards has +1 to the attack value.
+- The Pursuer has no heat-up cards. When it heats up, shuffle its deck and discard pile alone (see §15.5). From then until the encounter ends, every attack on its behaviour cards has +1 to the attack value.
 
 ## 17.7 Tomb of Giants
 
-The Black Knight and Gravelord Nito are played from their cards, special abilities included. Their encounter levels are in Appendix B.
+The Black Knight and Gravelord Nito are played from their cards, special abilities included. Their encounter levels are in Appendix A.
 
 ### Gravelord Nito
 
@@ -167,13 +176,16 @@ From then on the skeletal horse is fought as any boss, against the block and res
 
 **Crush.** When a character's block or resist roll reduces the damage of one of the skeletal horse's attacks to zero, that character suffers one damage. A dodged attack causes none.
 
-**Raise Skeleton.** This icon is printed on the Black Hollow Mage's data card and is resolved the same way in every encounter. Count the enemies on the tile whose names include the word "Skeleton". If there are fewer than at the start of the encounter, the players choose one such enemy killed during the encounter and place its model, with no wound tokens, on the enemy spawn node nearest to that Black Hollow Mage. The players choose between nodes that are equally near. Otherwise the icon has no effect.
+**Raise Skeleton.** This icon is printed on the Black Hollow Mage's data card and is resolved the same way in every encounter. It has an effect only if fewer enemies whose names include the word "Skeleton" stand on the tile than at the start of the encounter.
+
+1. The players choose one such enemy killed during the encounter.
+2. Place its model, with no wound tokens, on the enemy spawn node nearest to that Black Hollow Mage. The players choose between nodes that are equally near.
 
 ## 17.10 Bosses of Other Expansions
 
 ### Heavy Knight and Crossbreed Priscilla
 
-The Heavy Knight and Crossbreed Priscilla, of Painted World of Ariamis, are played from their cards, special abilities included. Their encounter levels are in Appendix B.
+The Heavy Knight and Crossbreed Priscilla, of Painted World of Ariamis, are played from their cards, special abilities included. Their encounter levels are in Appendix A.
 
 Priscilla begins its encounter invisible, and becomes invisible again each time its discard pile is turned over to renew its behaviour deck. It becomes visible the moment an attack damages it. While it is invisible, Snowblind applies: no attack gains the extra die for a *weak arc*.
 

@@ -26,7 +26,7 @@ The block, resist and dodge dice are the card's defence. They are rolled when th
 
 The upgrade slots show how many upgrade cards may be fitted to the card (see §4.2).
 
-Dice are shown by colour, as black {{icon:ast-0051-black-dice}}, blue {{icon:ast-0053-blue-dice}} and orange {{icon:ast-0055-orange-dice}} icons. Some cards carry a modifier beside the dice, which adds a fixed value to the roll or subtracts a fixed value from it.
+Dice are shown by colour, as black {{icon:ast-0051-black-dice}}, blue {{icon:ast-0053-blue-dice}} and orange {{icon:ast-0055-orange-dice}} icons. The number beside the dodge icon is a number of green dice {{icon:ast-0136-green-dice}}. Some cards carry a modifier beside the dice, which adds a fixed value to the roll or subtracts a fixed value from it.
 
 ## 4.2 Upgrades
 
@@ -49,28 +49,42 @@ An upgrade card that shows a magic scroll is a *spell*, and Andre does not fit i
 
 ## 4.3 Spells
 
-- A *spell* is an equipment or upgrade card with a scroll in its art, usually behind a coloured magic effect.
+- A *spell* is an equipment or upgrade card with a scroll in its art.
 - A character is limited to one spell attack option a turn.
 - Spells gain nothing from *stat scaling*.
 - Spells are never *two-handed* and gain no two-handed bonus.
 - A spell is never used for a *riposte*.
-- Every spell is a pyromancy, a sorcery or a miracle.
-    - Pyromancies show red or purple magic effects and have both INT and FTH requirements.
-    - Sorceries show blue or black magic effects and have only INT requirements.
-    - Miracles show yellow or pink magic effects and have only FTH requirements.
-- A catalyst is a weapon card that stores spells of one kind. While a catalyst is in a weapon slot, the attack options of each spell stored in it are used as if the spell were *equipped*.
-    - Pyromancy Flames store up to three pyromancies.
-    - Staves and Catalysts store up to three sorceries.
-    - Talismans and Chimes store up to three miracles.
-    - A spell card is stored by attaching it to the catalyst card.
+- Every spell is a pyromancy, a sorcery or a miracle, as the colour of its magic effect shows.
+- A catalyst is a weapon card that stores up to three spells of one kind. A spell card is stored by attaching it to the catalyst card.
+- While a catalyst is in a weapon slot, the attack options of each spell stored in it are used as if the spell were *equipped*, if the character meets the spell's stat requirements.
 - Spells may be moved freely between a character's catalyst and their *inventory* between encounters.
+
+| Spell | Magic effect | Catalyst |
+|---|---|---|
+| Pyromancy | red or purple | Pyromancy Flame |
+| Sorcery | blue or black | Staff or Catalyst |
+| Miracle | yellow or pink | Talisman or Chime |
 
 ## 4.4 Embers
 
 *Ember* cards are bought only from the *tier one* *shop* and are in limited supply (see §6.3).
 
 - An *embered* character cannot buy or use an ember card. One already held is kept.
-- There is no limit on the number of ember cards a character may carry.
 - An ember card may be kept in the *inventory*, but it must be in the *back-up slot* to be used during an encounter.
 - During an encounter, discarding an ember card is the character's *major action*. Between encounters it may be discarded from the back-up slot at any time. A discarded ember card returns to the box.
 - A character who discards an ember card becomes embered (see §7.3).
+
+## 4.5 Reading Printed Cards
+
+Where the text of a treasure card, an *event card* or a dashboard differs from this book, the card or dashboard is followed. Its terms are read as follows.
+
+- An activation is a turn. An effect "during the next enemy activation" or "until the next character activation" lasts until every enemy has taken its next turn. "During the last enemy activation" means on each enemy's latest turn.
+- Health gained is damage removed; health lost is damage suffered. "Characters within range" include the user.
+- "+1 damage" adds 1 to the attack value, "+1 success" adds 1 to the result of a roll, and "1 dodge" is one dodge die. No cost falls below 0.
+- What a card gives "instead of 2" *stamina* replaces the 1 recovered at the start of a turn.
+- "Once per spark" is once between two *rests* at the *bonfire*. A treasure card so used is turned face down until the next rest.
+- The wearer of a card has it, or the card it is fitted to, *equipped*. An *upgrade* that is not consumed works only while so fitted, and a card that its text discards returns to the box. *Souls* or treasure that a card adds to a reward go to its wearer, the treasure on a first clear only (see §7.5).
+- An event card's cost in souls is paid by one character; its reward in souls goes to each.
+- The treasure deck is the deck of the current tier. A party that is defeated or perishes has *failed* the encounter.
+- Taunt is *threat*, a heroic ability is the *heroic action* and a stamina bar is the *endurance bar*. A green drop and a green cloud are both *poison*.
+- "Any entry node" is any *basic node* along a wall that has a doorway.

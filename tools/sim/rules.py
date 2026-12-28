@@ -164,5 +164,20 @@ ECON_CACHE = dict(pool=True, treasure='row', shop_limit=4, soul_lv=[3, 4, 5, 6],
                   fog_gate=True, boss_spark='plus1', free_visit=True, ember=False)   # shared cache; a card each on a first
                                                                            # clear; four cards face up at Andre's, one soul each
 ATTRITION = dict(recover='sta+1')                                          # one damage healed after a clear, not all
+# Section 50: where the simulator had strayed from the book. The settled rules alone carry these; the calibrated official
+# rulesets and every superseded ruleset keep the reading they were measured with.
+SECTION_50 = dict(
+    decks='book',           # 6.2, 6.3, 6.6: no 2022 reprints, invader treasure or Titanite Scales in the decks; both bosses' treasure
+                            # joins tier two on the core box too; the shop holds three weapons and two spells, and is topped up after a boss
+    parry_as='dodge',       # 9.6: a parry is paid for and rolled as a dodge, needs a result of at least one, and is not made with a spell
+    push_once=True,         # 9.2: a push-move attacks each character once
+    push_own=True,          # 9.2: and it attacks those it pushes off the enemy's own node too
+    boss_rest='first',      # 16.5, 6.6: the free rest after a boss comes before the shops are restocked
+    spell_kind='colour',    # 4.3: the colour of its magic effect says whether a spell is a pyromancy, a sorcery or a miracle
+)
+# How equipment may be swapped among the back-up slot (two cards), the weapon slots and the armour slot during an encounter
+# (section 50, the open question of 10.1; characters.Char.best_kit states the assumptions): swap='none', the default, one
+# loadout for the whole encounter; 'free', at any moment of the turn, so that a character attacks in one loadout and has
+# another on when the enemies act; 'start', once, at the start of the turn, for the attack and the defence that follows
 ECON_MS = dict(pool=False, treasure='author', free_treasure=None, soul_lv=[3, 4, 5, 6], skip_cost=2, fog_gate=True,
                boss_spark='plus1', solo_souls=6, ember=True, free_visit=True)     # personal souls, treasure on the tile, shop

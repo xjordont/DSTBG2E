@@ -1,6 +1,6 @@
 # 2. Game Components
 
-Each entry names the set that supplies it. PWA is the Painted World of Ariamis set and ToG is the Tomb of Giants set. Of those two sets this game uses the characters, the enemies, the bosses and the new treasure cards (see Appendix B); their encounter cards and event cards are not used.
+Each entry names the set that supplies it. PWA is the Painted World of Ariamis set and ToG is the Tomb of Giants set. Of those two sets this game uses the characters, the enemies, the bosses and the treasure cards (see §6.2); their encounter cards and event cards are not used.
 
 ## 2.1 Characters
 
@@ -183,6 +183,8 @@ All dice are in the core set.
 - 4x Blue dice {{icon:ast-0053-blue-dice}}
 - 2x Orange dice {{icon:ast-0055-orange-dice}}
 - 4x Green dice {{icon:ast-0136-green-dice}}
+
+If a roll needs more dice of a colour than there are, roll some of them a second time and count both results.
 
 | Die | Faces |
 |---|---|

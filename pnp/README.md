@@ -24,12 +24,12 @@ Three modules and a play aid, printed at home. None of their cards is ever shuff
 
 ## Encounter decks
 
-- Rules: §6.5 of the rulebook (the choice of decks), §9.2 and §9.3 (leap and resurrect) and Appendix B (the enemies). The cards are in `encounters/*.json`.
+- Rules: §6.5 of the rulebook (the choice of decks), §9.2 and §9.3 (leap and resurrect) and Appendix A (the enemies). The cards are in `encounters/*.json`.
 - The Tomb of Giants cards use the set's own enemy icons. The Painted World icons (`encounters/icons/`) are cut from a community sheet of 2017-style encounter cards.
 - `python3 tools/build_pnp.py encounters` rebuilds the PDFs. `python3 tools/sim/encounter_score.py core` and `... FILE.json` score encounters against the printed core set.
 
 ## Play aid
 
-- One sheet, printed double-sided. A party card shows what every enemy gains for the number of characters (§8.3 of the rulebook): the light side until the mini-boss falls, the dark side afterwards. It lies beside the enemy data cards.
+- One sheet, printed double-sided. A party card shows what every enemy gains for the number of characters (§8.3 of the rulebook): the light side until the mini-boss falls, the dark side afterwards. In a campaign the light side stays up, because the additions are never doubled there (§18.7). It lies beside the enemy data cards.
 - The hollow markers stand in for the white cubes of §3.4; a party of four uses all sixteen white cubes on its stat tracks and has none to spare. The markers are blank on the back.
 - `python3 tools/build_pnp_aid.py` rebuilds the two files.

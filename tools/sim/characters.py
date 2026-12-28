@@ -46,6 +46,19 @@ def beside(char, R, L, r):
     if mode == 'sta2': return True
     if mode == 'str15': return char.value(0, char.tier[0]) >= req_of(R, r)[0] + 15
     return False
+# The kind of the spells whose requirements point to one kind and the colour of whose magic effect points to another
+# (the book, 4.3, goes by the colour alone). Colours as the author's text gives them; no card art is in the repository.
+COLOUR = {'Magic Barrier': 'miracle', 'Sacred Oath': 'miracle', 'Bountiful Sunlight': 'miracle', 'Atonement': 'miracle',
+          'Soul Greatsword': 'sorcery', 'Soul Spear': 'sorcery', 'Crystal Hail': 'sorcery',
+          'Fireball': 'pyromancy', 'Fire Surge': 'pyromancy', 'Rapport': 'pyromancy', 'Poison Mist': 'pyromancy'}
+def school_of(it, r):
+    """Whether a spell is a sorcery, a miracle or a pyromancy: by its colour where the ruleset says so, else by its requirements."""
+    return COLOUR.get(_base(it['name']), it.get('school')) if getattr(r, 'spell_kind', None) == 'colour' else it.get('school')
+def book_decks(r): return getattr(r, 'decks', None) == 'book' and r.treasure == 'author'
+def joins(it, r):
+    """Whether a card of the 2022 sets is dealt: the book (6.2) adds only those that are new in the sets, whether or not the
+    card amendments are played; as measured before section 50, every card joined where the cards were played as printed."""
+    return it['added_ms'] or not (revised(r) or book_decks(r))
 def deck_of(it, r): return it['deck_ms'] if (revised(r) and 'deck_ms' in it) else it['deck']
 CORE4 = ['Knight', 'Warrior', 'Herald', 'Assassin']
 ALL10 = CORE4 + sorted(_MORE['classes'])
@@ -223,11 +236,15 @@ class Char:
                 if best is None or v > best[0] + 1e-9: best = (v, R, L)
         _, self.R, self.L = best
         self.bag = [x for x in hands if x is not self.R and x is not self.L]
+        self.atk = None; self.sets = None             # under swap='free': the loadout attacked in; the two profiles
+        if swap_of(rules) == 'free': self.atk = (self.R, self.L, self.A); self.adopt(self.best_kit())
         self.refresh()
 
     # ---------------------------------------------------------------- stats and requirements
     @property
-    def cap(self): return (self.r.hollow_bar if self.hollow else self.r.bar) + (1 if 'life' in self.traits else 0)
+    def cap(self):
+        life = 'life' in self.traits if self.sets is None else all('life' in x['traits'] for x in self.sets.values())      # the extra space must never be swapped away
+        return (self.r.hollow_bar if self.hollow else self.r.bar) + (1 if life else 0)
 
     def value(self, i, t):
         return self.base[i][min(t, 3)] + (self.r.tier4 if (t >= 4 and self.r.tier4) else 0)
@@ -278,7 +295,7 @@ class Char:
             cards = [it]
             if it.get('catalyst') and getattr(r, 'catalyst', False):
                 # a catalyst gives the attack options of up to three stored spells of its school, if their requirements are met
-                cards += [x for x in spells if x.get('school') == it['catalyst'] and self.meets(req_of(x, r), tiers)][:3]
+                cards += [x for x in spells if school_of(x, r) == it['catalyst'] and self.meets(req_of(x, r), tiers)][:3]
             mine = []
             for card in cards:
                 spell = card['name'] in SPELLS; own = card is it
@@ -335,21 +352,114 @@ class Char:
         p['options'] = opts; p['support'] = sup
         p['mean_blk'] = sum(v * q for v, q in pmf_def(p['blk'], r.block)) - p['blk_pen']
         p['mean_res'] = sum(v * q for v, q in pmf_def(p['res'], r.block)) - p['res_pen']
-        p['can_parry'] = bool(r.parry and L and not p['two'] and (is_shield(L) or r.parry == 'any'))
+        p['can_parry'] = bool(r.parry and L and not p['two'] and (is_shield(L) or r.parry == 'any')
+                              and not (getattr(r, 'parry_as', None) == 'dodge' and L.get('spell')))       # a spell is neither a weapon nor a shield (4.1)
         return p
 
     def refresh(self):
         p = self.profile()
+        self.wear(p); self._power = power(p, self.r)
+        self.sets = None
+        if self.atk is not None:                            # swap='free': two loadouts, and what each is worth for its part of the round
+            pa = self.profile_of(self.atk); self.wear(pa); pa['_rip'] = self._rip
+            self.wear(p); p['_rip'] = self._rip; self.sets = {'atk': pa, 'dfn': p}
+            self._power = power(pa, self.r, part='atk') + power(p, self.r, part='dfn')
+
+    def don(self, which):
+        """Equip one of the loadouts of a character who may swap (None: a ruleset without swaps)."""
+        if self.sets is not None and which in self.sets: self.wear(self.sets[which])
+
+    def guard_now(self):
+        """What the character will have on when the enemies next act: the defending loadout where it may be put on after the attack."""
+        return self if self.sets is None or 'dfn' not in self.sets else _View(self.sets['dfn'])
+
+    def profile_of(self, load, **kw):
+        R, L, A = load
+        return self.profile(R=R, L=L if L is not None else False, A=A, **kw)
+
+    def wear(self, p):
         for k in ('blk', 'res', 'arm_blk', 'arm_res', 'blk_pen', 'res_pen', 'arm_blk_pen', 'arm_res_pen', 'dodge', 'parry_n', 'dodge_pen', 'options',
                   'support', 'mean_blk', 'mean_res', 'can_parry', 'traits'):
             setattr(self, k, p[k])
-        self.two_handed = p['two']; self._power = power(p, self.r)
+        self.two_handed = p['two']
+        if '_rip' in p: self._rip = p['_rip']; return
         best = 0.0
         for o in self.options['R']:
             if o.get('spell'): continue                     # a riposte is never made with a spell
             if o['cost'] <= 2 and o['range'] == 0 or (o['cost'] <= 2 and not o['shaft']):
                 best = max(best, sum(x * q for x, q in attack_pmf(o['dice'], o['mod'], 1, o['repeat'])))
         self._rip = best
+
+    # ---------------------------------------------------------------- swapping equipment during an encounter (section 50, a test)
+    def owned(self):
+        """The hand cards and armour a character may use in an encounter: what it wears and what its stats let it take from its inventory."""
+        out = []
+        for x in (self.R, self.L, self.A) + (self.atk or ()) + tuple(i for i in self.bag if i['type'] in ('hand', 'armour') and self.meets(req_of(i, self.r))):
+            if x is not None and not any(x is y for y in out): out.append(x)
+        return out
+
+    def loadouts(self, hands, arms):
+        """Every way to fill the weapon slots and the armour slot from these cards, within the printed two-handed and off-hand limits."""
+        for a in hands:
+            for b in [None] + [x for x in hands if x is not a]:
+                if b is not None and (b['hands'] == 2 or (a['hands'] == 2 and not beside(self, a, b, self.r))): continue
+                for A in arms: yield (a, b, A)
+
+    def best_kit(self, vs=None):
+        """swap='free': the attacking loadout and the defending loadout worth most together. Assumptions: the two are chosen
+        before the encounter and kept to its end; the cards of one that the other does not use fit in the back-up slot,
+        which holds two (a catalyst and the spells in it are one card); each hand attacks once a turn, in the attacking
+        loadout; stamina and health that a card gives at the start or the end of a turn, and everything that answers an
+        enemy, a riposte included, come from the defending one. Drawbacks such as "you cannot dodge or walk" hold only while
+        the card is worn. The players buy and keep cards for the pair."""
+        own = self.owned(); hands = [x for x in own if x['type'] == 'hand']; arms = [x for x in own if x['type'] == 'armour']
+        now = (self.atk, (self.R, self.L, self.A)); rows = []
+        for ld in self.loadouts(hands, arms):
+            p = self.profile_of(ld)
+            rows.append((ld, power(p, self.r, vs, 'atk'), power(p, self.r, None, 'dfn')))
+        at = lambda ld, i: next((x[i] for x in rows if same(x[0], ld)), -99.0)
+        top = (at(now[0], 1) + at(now[1], 2) + 0.05, now)
+        att = sorted(rows, key=lambda x: -x[1]); dfn = sorted(rows, key=lambda x: -x[2])
+        for a in att:
+            if a[1] + dfn[0][2] <= top[0]: break
+            for d in dfn:
+                if a[1] + d[2] <= top[0]: break
+                if fits_slots(a[0], d[0]): top = (a[1] + d[2], (a[0], d[0])); break
+        return top[1]
+
+    def ready_kits(self, vs=None):
+        """swap='start': the loadouts among which the character chooses at the start of each turn: the one it travels in, its
+        strongest attack and its strongest defence from the cards it owns, two cards at most in the back-up slot at any time."""
+        own = self.owned(); hands = [x for x in own if x['type'] == 'hand']; arms = [x for x in own if x['type'] == 'armour']
+        me = (self.R, self.L, self.A); rows = []
+        for ld in self.loadouts(hands, arms):
+            p = self.profile_of(ld); rows.append((ld, power(p, self.r, vs, 'atk'), power(p, self.r, None, 'dfn')))
+
+        def room(lds):
+            cards = []
+            for x in [y for ld in lds for y in ld if y is not None]:
+                if not any(x is y for y in cards): cards.append(x)
+            return all(sum(1 for x in cards if not any(x is y for y in ld)) <= 2 for ld in lds)
+        att = [x for x in sorted(rows, key=lambda x: -x[1]) if room((me, x[0]))][:12]; dfn = [x for x in sorted(rows, key=lambda x: -x[2]) if room((me, x[0]))][:12]
+        pair = max(((a[1] + d[2], a[0], d[0]) for a in att for d in dfn if room((me, a[0], d[0]))), key=lambda t: t[0], default=(0, me, me))
+        out = [me]
+        for ld in pair[1:]:
+            if not any(same(ld, x) for x in out): out.append(ld)
+        return out
+
+    def pack(self, vs=None):
+        """swap='start': make ready the loadouts of the coming encounter, wearing the one the character travels in."""
+        self.sets = {i: self.profile_of(ld) for i, ld in enumerate(self.ready_kits(vs))}
+        for i in reversed(range(len(self.sets))): self.wear(self.sets[i]); self.sets[i]['_rip'] = self._rip
+
+    def adopt(self, kit):
+        """Take up a pair of loadouts; every other card goes to the inventory."""
+        mine = [x for x in (self.R, self.L, self.A) + self.atk if x is not None] + self.bag
+        self.atk, (self.R, self.L, self.A) = kit; used = [x for x in (self.R, self.L, self.A) + self.atk if x is not None]
+        bag = []
+        for x in mine:
+            if not any(x is y for y in used) and (x in self.bag or not any(x is y for y in bag)): bag.append(x)
+        self.bag = bag; self.refresh()
 
     def scale_bonus(self, o): return 0                # stat scaling is already folded into each option's modifier
 
@@ -358,6 +468,8 @@ class Char:
         cards that serve best against it (outside an encounter cards move freely between the inventory and the slots:
         the manuscript, 3.2). Returns what to hand back to restore() after the fight, or None if nothing changed."""
         r = self.r
+        if self.atk is not None:
+            was = (self.R, self.L, self.A, self.atk, list(self.bag)); self.adopt(self.best_kit(vs=(block, resist))); return was
         pool = [x for x in (self.R, self.L) if x is not None] + [i for i in self.bag if i['type'] == 'hand' and self.meets(req_of(i, r))]
         if len(pool) <= (self.R is not None) + (self.L is not None): return None
         now = power(self.profile(), r, vs=(block, resist)); top = (now + 0.05, None)
@@ -377,7 +489,10 @@ class Char:
 
     def restore(self, was):
         if was is None: return
-        self.R, self.L, self.bag = was; self.refresh()
+        if len(was) == 5: self.R, self.L, self.A, self.atk, self.bag = was
+        else: self.R, self.L, self.bag = was
+        self.refresh()
+
     def riposte_ev(self, foe): return self._rip
 
     def best_option(self, foe, dist, budget, hand='R', spells=True):
@@ -396,6 +511,10 @@ class Char:
         self.stagger = self.frost = self.bleed = False; self.poison = 0
 
 
+LOOT = {'Ornstein & Smough': ('Dragonslayer Ornstein', 'Executioner Smough')}      # whose treasure cards a boss's are filed under
+SPELL_UPS = {'Crystal Magic Weapon', 'Carthus Flame Arc', 'Cathus Flame Arc', 'Faron Flashsword'}      # upgrade cards that are spells (6.3)
+
+
 def sup_worth(o, n=2):
     """What a support action is worth as a standing option, in the units of `power`: healing most, stamina less."""
     v = 0.0
@@ -408,12 +527,37 @@ def sup_worth(o, n=2):
     return v - 0.12 * o['cost']
 
 
-def power(p, r, vs=None):
+def swap_of(r): return getattr(r, 'swap', 'none')
+
+
+def same(a, b): return all(x is y for x, y in zip(a, b))
+
+
+def fits_slots(a, d):
+    """Whether a character can go from either loadout to the other and back with two cards at most in the back-up slot."""
+    out = lambda p, q: sum(1 for x in p if x is not None and not any(x is y for y in q))
+    return out(a, d) <= 2 and out(d, a) <= 2
+
+
+class _View:
+    """A profile read as if it were the character wearing it."""
+    def __init__(self, p): self.__dict__.update(p)
+
+
+# the traits that count while the enemies act, or as a turn starts or ends: the rest count in the character's own turn
+DFN_TRAITS = {'sunprincess', 'sanctus', 'lothric', 'tinybeing', 'tearstone', 'chloranthy', 'favour', 'pontiff', 'thorns', 'sunset', 'faraam', 'wolf',
+              'mon', 'life', 'im_bleed', 'im_poison', 'im_frost', 'im_push', 'vs_hollow', 'vs_boss', 'vs_far', 'alonne', 'dodge2', 'blades', 'mask',
+              'blessing', 'serpent', 'serpent2', 'milk', 'chlor_ms', 'tiny_ms', 'wolf_ms', 'hero_hp', 'hero_sta', 'hero_cleanse'}
+
+
+def power(p, r, vs=None, part=None):
     """A single figure for how strong a loadout is: the damage it deals in a turn against lightly, medium and heavily
     armoured targets, less the damage it lets through from a spread of attacks, plus what its support actions and the
     text of its cards are judged to be worth. Defence counts for more than offence, because a death costs the party
     far more than a slow fight. With vs=(block, resist) the damage is judged against that one target, a boss whose
-    data card the players can see, in place of the spread."""
+    data card the players can see, in place of the spread. part='atk' or 'dfn' gives the share of that sum which belongs to
+    the character's own turn or to the enemies' (for a character who changes equipment between the two)."""
+    if part == 'dfn': return sum(TRAIT_VALUE.get(t, 0.0) for t in p['traits'] if t in DFN_TRAITS) - 1.6 * _taken(p, r)
     one_spell = getattr(r, 'one_spell', False)
 
     def best(block, resist, cap):
@@ -443,9 +587,17 @@ def power(p, r, vs=None):
     for hand in 'RL':                                       # a hand that can heal or steady the party: its best action, and a little for a second
         w = sorted((sup_worth(o) for o in p['support'][hand]), reverse=True)
         if w: off += max(0.0, 0.6 * w[0]) + (max(0.0, 0.2 * w[1]) if len(w) > 1 else 0.0)
-    traits = p['traits']
+    traits = p['traits'] if part is None else {t for t in p['traits'] if t not in DFN_TRAITS}
     off += sum(TRAIT_VALUE.get(t, 0.0) for t in traits if not (t == 'dragoncrest' and p['cls'] != 'Sorcerer') and not (t == 'swamp' and p['cls'] != 'Pyromancer'))
-    taken = 0.0
+    if part == 'atk' and any(o.get('reroll') and o['dice'] for o in p['options']['R']):
+        off += 0.35                                         # the reroll of a weapon gripped in both hands: worth a card's place once the off hand can be filled again before the enemies act
+    if part == 'atk': return off + (0.0 if vs else 0.8 * quick)
+    return off + (0.0 if vs else 0.8 * quick) - 1.6 * _taken(p, r)
+
+
+def _taken(p, r):
+    """The damage a loadout lets through, the mean over the reference attacks."""
+    traits = p['traits']; taken = 0.0
     for dmg, magic, k in REF_HITS:
         dice = p['res'] if magic else p['blk']; pen = p['res_pen'] if magic else p['blk_pen']
         blk = sum(d * q for d, q in hit_stats(dice, r.block, dmg, pen))        # a printed bonus counts as a printed penalty does
@@ -456,7 +608,7 @@ def power(p, r, vs=None):
             price = 0.0 if 'dodge_free' in traits else 0.8 if 'dodge_dear' in traits else 0.4
             blk = min(blk, (1 - ps) * fail + price)
         taken += blk / len(REF_HITS)
-    return off + (0.0 if vs else 0.8 * quick) - 1.6 * taken
+    return taken
 
 
 class Economy:
@@ -477,11 +629,13 @@ class Economy:
         if sets in ('2017', 'all'):
             # every owned set: the other sets' common, class, transposed and legendary cards join the core set's, whoever
             # is playing; the treasure of the two bosses of this game is kept apart until the mini-boss falls
-            cards += [i for i in MORE.values() if i['deck'] != 'boss']
+            # (6.2: invader treasure, which is all the treasure of the Phantoms set, and Titanite Scales join neither deck)
+            barred = lambda i: book_decks(rules) and (i.get('set') == 'Phantoms' or i['name'] == 'Titanite Scale')
+            cards += [i for i in MORE.values() if i['deck'] != 'boss' and not barred(i)]
         if sets == 'all':
             # the 2022 sets' cards. The manuscript adds the cards that are new in those sets (its Additional Treasure)
             # and does not add their reprints of older cards a second time; as printed, every card joins
-            cards += [i for i in Y22.values() if deck_of(i, rules) != 'boss' and (i['added_ms'] or not revised(rules))]
+            cards += [i for i in Y22.values() if deck_of(i, rules) != 'boss' and joins(i, rules)]
         if revised(rules): cards = [dict(i, deck=deck_of(i, rules)) if 'deck_ms' in i else i for i in cards]
         common = [i for i in cards if i['deck'] == 'common']
         legend = rng.sample([i for i in cards if i['deck'] == 'legendary'], 5)
@@ -515,21 +669,29 @@ class Economy:
     def boss_named(self, boss, stage):
         """The boss of this half of the game is chosen: with every set in play its treasure cards join tier two (the
         mini-boss's with the legendaries once it falls, the main boss's as soon as it is known, which is then)."""
-        if getattr(self.r, 'sets', 'core') not in ('2017', 'all') or not getattr(self.r, 'boss_loot', True): return
+        if (getattr(self.r, 'sets', 'core') not in ('2017', 'all') and not book_decks(self.r)) or not getattr(self.r, 'boss_loot', True): return
         if self.r.treasure != 'author' and stage == 1: return       # official: a main boss's treasure is for campaign play only
-        loot = [i for i in MORE.values() if i['deck'] == 'boss' and i['boss'] == boss]
+        names = LOOT.get(boss, (boss,)) if book_decks(self.r) else (boss,)
+        loot = [i for i in MORE.values() if i['deck'] == 'boss' and i['boss'] in names]
         if getattr(self.r, 'sets', 'core') == 'all':    # a 2022 boss's own treasure (as printed, every card; as amended, the cards the manuscript adds)
-            loot += [i for i in Y22.values() if deck_of(i, self.r) == 'boss' and i.get('boss') == boss and (i['added_ms'] or not revised(self.r))]
+            loot += [i for i in Y22.values() if deck_of(i, self.r) == 'boss' and i.get('boss') == boss and joins(i, self.r)]
         if stage == 0: self.boss_loot += loot; return
         deck = (self.t1 if getattr(self.r, 'deck_split', 'req') == 'kind' else self.t2) if self.r.treasure == 'author' else self.deck
         deck += loot; self.rng.shuffle(deck)
 
-    def stock(self, deck):
-        """Andre's shop: three weapons, three armour, two shields, two upgrades, two spells (here: five weapons or spells)."""
-        want = {'weapon': 5, 'armour': 3, 'shield': 2, 'upgrade': 2}; out = []
+    def stock(self, deck, have=()):
+        """Andre's shop: three weapons, three armour, two shields, two upgrades, two spells (before section 50: five weapons or
+        spells). `have` is the stock that still lies there: only what it lacks is laid out."""
+        book = book_decks(self.r)
+        want = {'weapon': 3, 'spell': 2} if book else {'weapon': 5}
+        want.update({'armour': 3, 'shield': 2, 'upgrade': 2}); out = []
+
+        def kind(it):
+            if book and (it.get('spell') or _base(it['name']) in SPELL_UPS): return 'spell'
+            return 'upgrade' if it['type'] == 'upgrade' else 'armour' if it['type'] == 'armour' else 'shield' if is_shield(it) else 'weapon'
+        for x in have: want[kind(x)] -= 1
         for it in list(deck):
-            kind = 'upgrade' if it['type'] == 'upgrade' else 'armour' if it['type'] == 'armour' else 'shield' if is_shield(it) else 'weapon'
-            if want[kind] > 0: want[kind] -= 1; out.append(it); deck.remove(it)
+            if want[kind(it)] > 0: want[kind(it)] -= 1; out.append(it); deck.remove(it)
         return out
 
     def renew_row(self):
@@ -542,6 +704,10 @@ class Economy:
             # and the party's transposed cards laid out as the tier-two shop
             self.t1 += self.shop1 + self.legend + self.boss_loot; self.rng.shuffle(self.t1); self.shop1 = self.stock(self.t1)
             self.shop2 = list(self.t2); self.t2 = []
+        elif book_decks(self.r):
+            # 6.3, 6.6: what is left in the tier one shop stays there and is topped up; tier two is stocked for the first time
+            self.rng.shuffle(self.t1); self.shop1 += self.stock(self.t1, self.shop1); self.shop2 = self.stock(self.t2)
+            self.t2 += self.legend + self.boss_loot; self.boss_loot = []; self.rng.shuffle(self.t2)
         elif self.r.treasure == 'author':
             self.t1 += self.shop1; self.rng.shuffle(self.t1); self.shop1 = self.stock(self.t1); self.shop2 = self.stock(self.t2)
             self.t2 += self.legend + self.boss_loot; self.rng.shuffle(self.t2)
@@ -572,6 +738,7 @@ class Economy:
     # ---------------------------------------------------------------- what a card is worth to a character
     def fit(self, c, it):
         """Best use of card `it` by character c: (gain in power, souls of levelling needed, tiers after, slot)."""
+        if c.atk is not None: return self.fit_free(c, it)[0]
         best = None
         if it['type'] == 'upgrade':
             # an upgrade goes on the right-hand weapon or on the armour, while that card has a free upgrade slot
@@ -603,8 +770,8 @@ class Economy:
         else: tries = [('L', dict(L=it))] if (not c.two_handed or off or (c.R is not None and c.R['hands'] == 2 and beside(c, c.R, it, self.r))) else []
         if it.get('spell') and getattr(self.r, 'catalyst', False) and it not in c.spells:
             # a spell may be stored in a catalyst of its school that the character carries, taking no hand
-            held = [x for x in (c.R, c.L) if x and x.get('catalyst') == it.get('school')]
-            if held and sum(1 for x in c.spells if x.get('school') == it.get('school')) < 3:
+            kind = school_of(it, self.r); held = [x for x in (c.R, c.L) if x and x.get('catalyst') == kind]
+            if held and sum(1 for x in c.spells if school_of(x, self.r) == kind) < 3:
                 gain = power(c.profile(tiers=tiers, spells=c.spells + [it]), c.r) - c._power
                 best = (gain, cost, tiers, 'S')
         plus = None
@@ -615,7 +782,56 @@ class Economy:
             if best is None or gain > best[0]: best = (gain, cost, tiers, slot)
         return best
 
+    def fit_free(self, c, it):
+        """fit() for a character who may swap (swap='free'): the card's best place in the attacking loadout, in the defending
+        one or in both, judged by what the pair is then worth. Returns (what fit() returns, what to do)."""
+        r = self.r; atk, dfn = c.atk, (c.R, c.L, c.A); req = req_of(it, r)
+        if it['type'] == 'upgrade':
+            if not up_of(it, r): return None, None
+            if 'ring_ease' in c.traits and it.get('on') == 'armour': req = [max(0, x - 2) for x in req]
+            tgts = [atk[2], dfn[2]] if it.get('on') == 'armour' else [x for x in (atk[0], atk[1]) if has_dice(x)]
+        got = c.cost_to_meet(req)
+        if got is None: return None, None
+        cost, tiers = got; best = None
+        memo = c.__dict__.setdefault('_memo', {})
+        if len(memo) > 4000: memo.clear()
+
+        def worth(ld, plus=None, spells=None):
+            key = (tuple(x and x['name'] for x in ld), tuple(tiers), tuple(sorted((plus or c.plus).items())), tuple(x['name'] for x in (spells or c.spells)), getattr(c, 'heavy', None))
+            if key not in memo: p = c.profile_of(ld, tiers=tiers, plus=plus, spells=spells); memo[key] = (power(p, r, part='atk'), power(p, r, part='dfn'))
+            return memo[key]
+        if it['type'] == 'upgrade':
+            for tgt in tgts:
+                used = sum(x.get('size', 1) for x in c.up_cards.get(tgt['name'], ()))
+                if tgt.get('slots', 0) - used < it.get('size', 1): continue
+                plus = dict(c.plus); plus[tgt['name']] = plus.get(tgt['name'], ()) + up_of(it, r)
+                g = worth(atk, plus=plus)[0] + worth(dfn, plus=plus)[1] - c._power
+                if best is None or g > best[0]: best = (g, ('U', tgt))
+            return (None, None) if best is None else ((best[0], cost, tiers, 'U'), best[1])
+        if it.get('spell') and getattr(r, 'catalyst', False) and it not in c.spells:
+            kind = school_of(it, r)
+            if any(x and x.get('catalyst') == kind for x in atk + dfn) and sum(1 for x in c.spells if school_of(x, r) == kind) < 3:
+                best = (worth(atk, spells=c.spells + [it])[0] + worth(dfn, spells=c.spells + [it])[1] - c._power, ('S', None))
+        arms = [atk[2]] + ([dfn[2]] if dfn[2] is not atk[2] else [])
+        if it['type'] == 'armour': new = [(h[0], h[1], it) for h in (atk, dfn)]
+        else:
+            held = []
+            for x in atk[:2] + dfn[:2]:
+                if x is not None and x is not it and not any(x is y for y in held): held.append(x)
+            pairs = [(it, b) for b in [None] + held] + [(a, it) for a in held]
+            new = [(a, b, A) for a, b in pairs for A in arms if not (b is not None and (b['hands'] == 2 or (a['hands'] == 2 and not beside(c, a, b, r))))]
+        va = sorted([(worth(ld)[0], ld) for ld in [atk] + new], key=lambda x: -x[0]); vd = sorted([(worth(ld)[1], ld) for ld in [dfn] + new], key=lambda x: -x[0])
+        pair = max(((x + y, a, d) for x, a in va for y, d in vd if not (a is atk and d is dfn) and fits_slots(a, d)), key=lambda t: t[0], default=None)
+        if pair and (best is None or pair[0] - c._power > best[0]): best = (pair[0] - c._power, ('K', (pair[1], pair[2])))
+        return (None, None) if best is None else ((best[0], cost, tiers, best[1][0]), best[1])
+
     def equip(self, c, it, tiers, slot):
+        if c.atk is not None:
+            how, what = self.fit_free(c, it)[1]; c.tier = list(tiers)
+            if how == 'U': c.plus[what['name']] = c.plus.get(what['name'], ()) + up_of(it, self.r); c.up_cards.setdefault(what['name'], []).append(it)
+            elif how == 'S': c.spells.append(it)
+            else: c.bag.append(it); c.adopt(what)
+            return c.refresh()
         c.tier = list(tiers); out = []
         if slot != 'U' and it['name'] in self.carried:  # the upgrade comes with a weapon taken from the shared inventory
             c.plus[it['name']], c.up_cards[it['name']] = self.carried.pop(it['name'])
@@ -646,8 +862,9 @@ class Economy:
         """Treasure cards the party is using: equipped, fitted as upgrades or stored as spells (starting cards apart)."""
         n = 0
         for c in self.party:
-            n += sum(1 for x in (c.R, c.L, c.A) if x and x['name'] not in c.start) + len(c.spells)
-            n += sum(len(c.up_cards.get(x['name'], ())) for x in (c.R, c.L, c.A) if x)
+            worn = [x for x in (c.R, c.L, c.A) if x]; worn += [x for x in (c.atk or ()) if x and not any(x is y for y in worn)]
+            n += sum(1 for x in worn if x['name'] not in c.start) + len(c.spells)
+            n += sum(len(c.up_cards.get(x['name'], ())) for x in worn)
         return n
 
     def up_target(self, c, it):
@@ -721,8 +938,9 @@ class Economy:
                 _, f, it, price, src = max(cands, key=lambda x: x[0])
                 src.remove(it); c.souls -= f[1] + price; self.equip(c, it, f[2], f[3]); self.n_bought += 1 if price else 0
                 if r.treasure == 'row' and src is self.row and self.deck: self.row.append(self.draw())
+            kept = [x for ld in c.ready_kits() for x in ld] if swap_of(r) == 'start' else ()      # what the back-up slot is for
             for it in list(c.bag):                                   # sell what will never be used (never starting equipment)
-                if it['name'] in c.start: continue
+                if it['name'] in c.start or any(it is x for x in kept): continue
                 f = self.fit(c, it)
                 if (not f or f[0] <= 0.05) and it in c.bag: self.sell(c, it)
             # with souls left over and nothing to buy, raise the stat that brings the best card in hand or shop closer

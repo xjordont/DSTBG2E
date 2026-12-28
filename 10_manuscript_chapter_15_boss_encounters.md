@@ -10,11 +10,16 @@ The token stays on the bonfire tile until the boss is defeated.
 
 ## 15.2 Overview
 
-A boss is a large model, or for a few bosses several (see §17), with far more health and attack power than other enemies and a special ability of its own; it follows the rules for enemies except as chapters 15 to 17 state. There are three types of boss: *mini-boss*, *main-boss* and *mega-boss*.
+A boss follows the rules for enemies except as chapters 15 to 17 state. It is a large model, or for a few bosses several (see §17). It has far more health and attack power than other enemies and a special ability of its own. There are three types of boss: *mini-boss*, *main-boss* and *mega-boss*.
 
-A boss's behaviour deck is built when the boss is set up on its tile, and built afresh each time its encounter is *failed* (see §15.5). It lies face down beside the tile. Some bosses are set up differently (see §17.1).
+Each time a boss encounter begins:
 
-Each time a boss encounter begins, place the character models on the *entry nodes* of the boss tile, which lie along the wall of its doorway, and the boss model on its *spawn node*, facing the adjacent *node* nearest the entry nodes. Set the boss's health dial to its starting health {{icon:ast-0029-starting-health}}. Place the *aggro* token as in any encounter (see §7.5).
+1. Place the character models on the *entry nodes* of the boss tile, which lie along the wall of its doorway.
+2. Place the boss model on its *spawn node*, facing the adjacent *node* nearest the entry nodes.
+3. Set the boss's health dial to its starting health {{icon:ast-0029-starting-health}}.
+4. Place the *aggro* token as in any encounter (see §7.5).
+
+The boss's behaviour deck lies face down beside the tile. It is built when the boss is set up on its tile, and built afresh each time its encounter is *failed* or ended by a card (see §7.5, §15.5). Some bosses are set up differently (see §17.1).
 
 ## 15.3 Boss Tiles
 
@@ -40,7 +45,7 @@ A boss *data card* holds much the same information as an enemy data card, but it
 - Threat, block and resist work as they do on an enemy data card (see §8.2).
 - A boss's health is tracked on its health dial in place of wound tokens.
 - The special ability gives the boss a theme and often a power of its own (see §17).
-- A boss data card may also print the levels of the encounters on the road to that boss; for the bosses of Tomb of Giants and Painted World of Ariamis, Appendix B gives them (see §6.5).
+- A boss data card may also print the levels of the encounters on the road to that boss; for the bosses of Tomb of Giants and Painted World of Ariamis, Appendix A gives them (see §6.5).
 
 A boss is never scaled (see §8.3).
 
@@ -65,7 +70,13 @@ To build the behaviour deck:
 3. Return the behaviour cards that were not dealt to the box, face down.
 4. Shuffle the heat-up cards and place them face down beside the boss tile.
 
-When a boss's health first falls to its heat-up point {{icon:ast-0030-heat-up-point}} or below, the boss heats up: shuffle one random heat-up card together with its behaviour deck and discard pile to form a new deck. The deck is changed just before the boss next draws a card, by this rule or by a rule of the boss's own, so that the last card resolved shows the weak arcs until then (see §15.6). Some bosses have heat-up rules of their own, which may let them heat up more than once or replace these rules (see §17).
+A boss heats up when its health first falls to its heat-up point {{icon:ast-0030-heat-up-point}} or below. The change waits until just before the boss next draws a card. Then:
+
+1. Gather the behaviour deck and its discard pile.
+2. Add one heat-up card, taken at random.
+3. Shuffle these cards to form the new behaviour deck.
+
+Until that moment the last card resolved still shows the weak arcs (see §15.6). A deck changed by a rule of the boss's own waits in the same way. Some bosses have heat-up rules of their own, which may let them heat up more than once or replace these steps (see §17).
 
 ## 15.6 Arcs and Defence
 
@@ -82,11 +93,11 @@ In a boss encounter characters move by these further rules.
 - A character on the boss's node may move to an adjacent arc of the base in place of moving off the node. A character who moves more than one node, as with a *run*, may do this more than once: from the front arc to a side arc, for instance, and then to the back arc.
 - A character moving off the boss's node stays in the same arc: a *walk* or a run takes them to an adjacent node within the arc they leave.
 - A character *pushed* off the boss's node moves to the adjacent node at the centre of the arc they are in. If the character cannot enter that node, the players choose any adjacent node.
-- A character who *dodges* a boss's attack moves to an adjacent node as usual, but need not stay in the same arc: the character may move to any adjacent node or onto any arc of the boss's base.
+- A character who *dodges* a boss's attack need not stay in the same arc. The character moves to any adjacent node or, from the boss's node or a node adjacent to it, onto any arc of the boss's base.
 
 ### Attacking Bosses and Weak Arcs
 
-When a character attacks a boss, the *behaviour card* the boss resolved most recently shows which arcs are weak, marked in red {{icon:ast-0041-weak-boss-arc}}. An attack made from a *weak arc* gains one extra black die {{icon:ast-0051-black-dice}}.
+When a character attacks a boss, the *behaviour card* the boss resolved most recently shows which arcs are weak, marked in red {{icon:ast-0041-weak-boss-arc}}. On a card with several attacks, the last one shows them. An attack made from a *weak arc* gains one extra black die {{icon:ast-0051-black-dice}}.
 
 An attack gains one black die only, however many weak arcs the character is in.
 

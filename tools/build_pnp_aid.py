@@ -60,7 +60,7 @@ def build(paper):
     back = ''.join(card(*r, late=True) for r in reversed(ROWS))               # mirrored for a flip on the long edge
     marks = ''.join('<div class="hm">Hollow</div>' for _ in range(MARKERS))
     note = ('<div class="note"><b>Party card.</b> Lay the card for the number of characters beside the enemy data cards. It shows what every enemy gains (§8.3): '
-            'the light side until the mini-boss falls, the dark side afterwards. In a campaign, turn it over when the bonfire ascetic is burnt. Bosses and the enemies set up with them are never scaled.<br>'
+            'the light side until the mini-boss falls, the dark side afterwards. In a campaign the light side stays up; once the bonfire ascetic is burnt, add 1 to every enemy\'s attack damage (§18.7). Bosses and the enemies set up with them are never scaled.<br>'
             '<b>Hollow markers.</b> Two on the rightmost spaces of the endurance bar mark a hollow character (§3.4). A party of four needs eight.</div>')
     html_ = (f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>'
              f'<div class="page"><div class="title">Play aid</div><div class="cards">{front}</div><div class="strip">{marks}</div>{note}</div>'

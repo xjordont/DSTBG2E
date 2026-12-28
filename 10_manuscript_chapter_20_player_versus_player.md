@@ -15,9 +15,10 @@ After each boss is defeated (*mini-boss*, *main-boss* and *mega-boss*), a player
 - Characters take turns in descending *threat* order. A die roll settles each tie before the first turn.
 - A character's turn is the same as in any encounter. Attacks are made against other characters.
 - Where a card or a *heroic action* names an enemy, it means another character.
-- The attacker's roll is the attack value. The defender *blocks*, *resists*, *dodges* or *parries* as against an enemy's attack (see §9).
+- The attacker's roll is the attack value. The defender may *block*, *resist*, *dodge* or *parry* as against an enemy's attack (see §9).
 - A *push* or a *condition* on the attack applies to each character it hits.
 - A choice this book gives to the players is made by the player whose character attacks or moves.
+- A dead character's model is removed from the tile.
 - The *dodge difficulty* depends on the *stamina* cost of the attack option used:
 
 | Stamina cost | Dodge difficulty |
@@ -28,11 +29,13 @@ After each boss is defeated (*mini-boss*, *main-boss* and *mega-boss*), a player
 | 3 or 4 | 1 |
 | 5 or more | 0 |
 
-- After each character's turn, that character's player takes one *trap* token unseen from the shuffled supply and places it face down on an outermost free *node* of the tile.
-- A free node holds no model, token or terrain. The outermost nodes are those along the edges of the tile; once the edges are full, the next ring inwards is used.
-- A character who moves or is pushed onto a face-down trap token flips it. A blank token does nothing; any other must be dodged at its *dodge difficulty* (see §5.5).
+### Traps
+
+After each character's turn, that character's player takes one *trap* token unseen from the shuffled supply and places it face down on a free *node*: one that holds no model, token or terrain. The nodes along the edges of the tile are filled first and, once they are full, the next ring inwards.
+
+- A character who moves or is pushed onto a face-down trap token flips it.
+- A blank token does nothing. Any other must be dodged at its dodge difficulty (see §5.5).
 - A character who fails to dodge a trap dies at once. The damage on the token is not used, and no trap card is drawn.
-- A dead character's model is removed from the tile.
 
 ## 20.3 Victory
 

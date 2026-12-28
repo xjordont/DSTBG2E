@@ -107,7 +107,10 @@ def play(n, rules, seed, table=None, classes=None):
                    g_two1=grip(lambda c: c.R is not None and c.R['hands'] == 2 and c.L is not None),
                    g_two2=grip(lambda c: c.R is not None and c.R['hands'] == 2 and c.L is None),
                    g_shield=grip(lambda c: c.L is not None and c.L.get('shield'))); return out
-    decks = {}
+    decks = {}; used = []
+    # the book, 6.5: the encounter decks of each road are those of the next boss's own set, or the core set's where that
+    # set has none (enc_by='boss'); otherwise one deck of every set in play serves for the whole game
+    by_boss = getattr(r, 'enc_by', 'all') == 'boss'
     for lv in (1, 2, 3):
         pool = [e for e in ENCOUNTERS[str(lv)] if in_play(r, 'encounters', e)]; decks[lv] = rng.sample(pool, len(pool))
     dropped_pool = None                                   # official: the cache lies on the tile where the party fell
@@ -133,11 +136,18 @@ def play(n, rules, seed, table=None, classes=None):
         _ms = BOSSES[boss].get('models') or [BOSSES[boss]]
         for c in party: c.heavy = (max(m['armor'] for m in _ms), max(m['resist'] for m in _ms)); c.refresh()
         out['mini' if stage == 0 else 'main'] = boss
+        if by_boss:
+            home = BOSSES[boss].get('set', 'Core')
+            if home in SETS_2022 or not any(e.get('set', 'Core') == home for e in ENCOUNTERS['1']): home = 'Core'
+            for lv in (1, 2, 3):
+                pool = [e for e in ENCOUNTERS[str(lv)] if e.get('set', 'Core') == home and not any(e is u for u in used)]
+                decks[lv] = rng.sample(pool, len(pool))
         for lv in levels:
-            a = decks[lv].pop()
+            a = decks[lv].pop(); used.append(a)
             if getattr(r, 'choose_of_two', False) and decks[lv]:
                 b = decks[lv].pop(); a, b = sorted((a, b), key=lambda e: danger(e['enemies'])); decks[lv].append(b)
             cards.append(a)
+        out.setdefault('roads', []).append((BOSSES[boss].get('set', 'Core'), [e.get('set', 'Core') for e in cards]))
         clears = [0] * 4; must = [False] * 4; done = [False] * 4; boss_seen = False; pos = 0; walk = 0; fresh = True
         tab = getattr(r, 'soul_tab', None)        # souls a character by which clear this is: first, second, third and later
 
@@ -271,7 +281,8 @@ def play(n, rules, seed, table=None, classes=None):
             if getattr(r, 'ember', False):
                 for c in party: c.ember = True               # the manuscript: each character is embered when a boss falls
             if not r.pool: out['returned'] = return_dropped(party)      # before anything is spent at the bonfire
-            eco.after_mini_boss(); rest(free=True)
+            if getattr(r, 'boss_rest', 'last') == 'first': rest(free=True); eco.after_mini_boss()      # the book: 16.5 step 6, then 6.6
+            else: eco.after_mini_boss(); rest(free=True)
     out['win'] = True; out['sparks_left'] = sparks
     out['power'] = sum(c._power for c in party) / n
     return fin()

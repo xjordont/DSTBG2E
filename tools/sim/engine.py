@@ -182,7 +182,10 @@ class Fight:
         for i, c in enumerate(party):
             c.node = ents[i % 3] if self.pol.spread else ents[0]
             c.alive = True; c.stagger = c.frost = False; c.poison = 0; c.bleed = False; c.ran = False
-            c.guards = []; c.buff = None; c.hurt_by = set(); c.rolls = 0
+            c.guards = []; c.buff = None; c.hurt_by = set(); c.rolls = 0; c.don('dfn')
+        if getattr(r, 'swap', 'none') == 'start':
+            _m = (BOSSES[boss].get('models') or [BOSSES[boss]]) if boss else None
+            for c in party: c.pack((max(m['armor'] for m in _m), max(m['resist'] for m in _m)) if _m else None)
         self.faraam = set()                            # who has used "once per encounter" card text
         self.idle = 0; self._hp = None                 # rounds in a row in which no enemy lost health
         self.hist = []; self.slow = False
@@ -360,13 +363,19 @@ class Fight:
             if wolf and sta + 1 <= room: ps, again = p_dodge_again(dice_n, need_d)
             mixed = ((0, ps),) + tuple((d, p * (1 - ps)) for d, p in fail)
             opts.append((cost(mixed, sta) + pol.w_sta * again, 'dodge', (dice_n, sta)))
-        par_sta, par_n = 1, c.parry_n                   # a parry: one stamina, the dodge dice printed on the equipped cards and no more
-        if (r.parry and parryable and not push and c.can_parry and DIST[src.node][c.node] == 0 and par_sta <= room
-                and not src.boss):
-            ps = p_dodge(par_n, k + pen_d)
-            gain = c.riposte_ev(src) + 1.0                       # the riposte, and the stagger on the attacker
-            mixed = ((0, ps), (dmg, 1 - ps))
-            opts.append((cost(mixed, par_sta) - ps * gain + (1 - ps) * 1.0, 'parry', None))
+        parries = [(c.parry_n, 1)]; k_par = k           # a parry: one stamina, the dodge dice printed on the equipped cards and no more
+        if getattr(r, 'parry_as', None) == 'dodge':
+            # the book, 9.6: paid for and rolled as a dodge, the four-dice limit and the extra die included, and never
+            # against less than one, so that no parry is certain
+            par_n = min(4, c.parry_n); k_par = max(1, k)
+            parries = [(par_n, sta1)] + ([(par_n + 1, sta1 + 2)] if r.dodge_extra and par_n + 1 <= 4 else [])
+        for par_n, par_sta in parries:
+            if (r.parry and parryable and not push and c.can_parry and DIST[src.node][c.node] == 0 and par_sta <= room
+                    and not src.boss):
+                ps = p_dodge(par_n, k_par + pen_d)
+                gain = c.riposte_ev(src) + 1.0                   # the riposte, and the stagger on the attacker
+                mixed = ((0, ps), (dmg, 1 - ps))
+                opts.append((cost(mixed, par_sta) - ps * gain + (1 - ps) * 1.0, 'parry', (par_n, par_sta)))
         _, how, arg = min(opts, key=lambda o: o[0]); pre = None; peek = None
         if 'wolf' in tr and nd > 0 and sta1 <= room and getattr(r, 'defence', 'choice') != 'combined':
             # the dodge dice are rolled before the choice is made: a roll that would dodge is taken, any other is a block
@@ -412,11 +421,11 @@ class Fight:
                 for j in again: faces[j] = rng.choice(DIE[dice[j]])
                 v = total(); taken = max(0, dmg - max(0, v - bpen))
         else:
-            dice_n, sta = arg if how == 'dodge' else (par_n, par_sta)
+            dice_n, sta = arg
             c.sta += sta
             # 2017: having paid for the dodge the character can move one node, before the dice are rolled and whatever they show
             if how == 'dodge' and r.dodge_move == 'before': self.reposition(c, 0, True, count=False, frost=False, dodge=True)   # frostbite is charged on the dodge
-            need = k + pen_d - (mk if how == 'dodge' else 0)
+            need = (k - mk if how == 'dodge' else k_par) + pen_d
             got = sum(rng.random() < 0.5 for _ in range(dice_n)); ok = got >= need
             if peek: ok = True                              # the roll was seen before the dodge was chosen
             if not ok and wolf and how == 'dodge' and dice_n >= need and sta + 1 <= room:
@@ -572,8 +581,16 @@ class Fight:
                         f.node = step_away(f.node, t.node, rng); continue
                     if st.get('push'):
                         for c in self.live():
+                            if c.node == f.node and 'dmg' in st and getattr(r, 'push_own', False) and c not in struck:
+                                # the book, 9.2: a push-move with a number attacks each character it pushes, those on the
+                                # enemy's own node too. Hit or not, the node is then cleared
+                                if f.hp <= 0 or self.failed(): break
+                                struck.add(c)
+                                self.defend(f, c, st['dmg'] + f.atk_bonus - (1 if f.stagger else 0), st['magic'], st['dodge'] + f.dd_bonus,
+                                            push=False, effects=st.get('effects', ()), parryable=False)
                             if 'dmg' in st and 'im_push' in c.traits: continue          # a card that ignores the push of an enemy's attack
-                            if c.node == f.node: c.node = rng.choice(NBR[c.node])       # shoved off the enemy's own node
+                            if c.alive and c.node == f.node: c.node = rng.choice(NBR[c.node])       # shoved off the enemy's own node
+                        if f.hp <= 0 or (getattr(r, 'push_own', False) and self.failed()): break
                     # the target was fixed when the icon began; the enemy follows it wherever a push has sent it
                     if t is None or not t.alive or not self.live(): break
                     if f.node == t.node: break
@@ -708,7 +725,7 @@ class Fight:
     def incoming(self, c, slack=1):
         """Room this character should keep on the bar for the damage due before its next turn: the mean plus 1.3
         standard deviations of that damage, from the attacks that can reach it and the chance each is aimed at it."""
-        r = self.r; n = max(1, len(self.live())); mean = var = 0.0
+        r = self.r; n = max(1, len(self.live())); mean = var = 0.0; on = c.guard_now()
         once = self.is_boss and getattr(r, 'boss_round', 'alternate') == 'once'
         phases = n if ((r.round == 'alternate' and not self.is_boss) or (self.is_boss and not once)) else 1   # enemy phases before this character acts again
 
@@ -716,7 +733,7 @@ class Fight:
             nonlocal mean, var
             share = min(1.0, share)
             if share <= 0 or dmg <= 0: return
-            st = hit_stats(c.res if magic else c.blk, r.block, dmg, c.res_pen if magic else c.blk_pen)
+            st = hit_stats(on.res if magic else on.blk, r.block, dmg, on.res_pen if magic else on.blk_pen)
             e1 = sum(d * p for d, p in st); e2 = sum(d * d * p for d, p in st)
             mean += times * share * e1; var += times * (share * e2 - (share * e1) ** 2)
         for f in self.foes_alive():
@@ -912,6 +929,36 @@ class Fight:
         if (best[2] or best[1] != here) and count:
             self.dec['step'] = self.dec.get('step', 0) + 1; self.say('   ', c.name, 'steps back to', NODES[c.node])
 
+    def dress(self, c):
+        """swap='start': the loadout for this turn and for the enemies' turns that follow it. Each is worth the best attack each
+        hand could make with it now, on the scale of char_turn, less the damage it would let through and the danger of
+        dying. The loadout it travels in is kept unless another is better by `dress`[1] points of damage (a judgement: with no such margin the players hide behind their shields and win less often)."""
+        if len(c.sets) < 2: return
+        room = c.cap - c.dmg - c.sta; best = None; wd = self.pol.w_death * (1.6 if self.fatal(c) else 1.0); foes = self.foes_alive()
+        for i in c.sets:
+            c.don(i); self.incoming(c); left = room; gain = 0.0; step = True
+            for hand in 'RL':
+                top = (0.0, 0, True)
+                for f in foes:
+                    vk = self.kill_value(f, len(foes) == 1)
+                    for o in c.options[hand]:
+                        if o.get('direct'): continue
+                        steps = max(0, DIST[c.node][f.node] - o['range']); w = self.walk(c, steps, 0 if step else -1) if (step or steps == 0) else None
+                        if w is None or o['cost'] + (w[0] if steps else 0) > left: continue
+                        cost = o['cost'] + (w[0] if steps else 0)
+                        pm = attack_pmf(o['dice'], o['mod'], 0 if o.get('ignore') else f.resist if o['magic'] else f.armor, o['repeat'])
+                        ed = sum(min(x, f.hp) * p for x, p in pm); pk = sum(p for x, p in pm if x >= f.hp)
+                        v = (ed if f.boss else ed / f.max * 0.5 * vk) + pk * vk - self.pol.w_sta * cost
+                        if v > top[0]: top = (v, cost, step and steps == 0)
+                for o in c.support[hand]:
+                    if o['cost'] <= left:
+                        v = self.sup_plan(c, o)[0] - self.pol.w_sta * o['cost']
+                        if v > top[0]: top = (v, o['cost'], step)
+                gain += top[0]; left -= top[1]; step = top[2]
+            g, m = getattr(self.r, 'dress', (1.0, 3.0)); v = g * gain - self._ms[0] - wd * self.risk(left) - (m if i else 0.0)
+            if best is None or v > best[0] + 1e-9: best = (v, i)
+        c.don(best[1]); self.dec['swap%d' % best[1]] = self.dec.get('swap%d' % best[1], 0) + 1
+
     def char_turn(self, c):
         r, pol, rng = self.r, self.pol, self.rng
         self.char_turns += 1; tr = c.traits
@@ -920,17 +967,17 @@ class Fight:
         # stamina at the start of the turn: none under the manuscript's frostbite, one less under the 2022 rules
         barred = c.frost and r.frost == 'author'
         if not barred:
-            regen = r.regen
+            regen = r.regen; literal = getattr(r, 'recovery_cards', 'step') == 'literal'
             more = 'mask' in tr or any('chloranthy' in x.traits for x in self.live() if x.node == c.node)
             if more:
                 # "3 stamina (instead of 2)": the printed amount stands in place of the turn's own, so two such cards give
-                # three and not four. Where the turn's recovery is not the printed two (the manuscript's one), a card the
-                # manuscript leaves as printed gives one more than the turn's, the same step up
-                regen = max(regen, 3) if r.regen == 2 else regen + 1
+                # three and not four. Where the turn's recovery is not the printed two, section 50 plays the printed amount
+                # all the same (recovery_cards='literal'); before it such a card gave one more than the turn's
+                regen = max(regen, 3) if (r.regen == 2 or literal) else regen + 1
             regen = max(0, regen - (1 if (c.frost and r.frost == '2022') else 0))
             if 'tinybeing' in tr and c.dmg > 0 and (regen <= 2 or c.sta <= 1):
                 # "1 stamina and 1 health (instead of 2 stamina)": taken in place of the whole of the turn's recovery
-                regen = min(regen, 1 if r.regen >= 2 else 0); c.dmg = max(0, c.dmg - self.mend(c, 1))
+                regen = min(regen, 1 if (r.regen >= 2 or literal) else 0); c.dmg = max(0, c.dmg - self.mend(c, 1))
             c.sta = max(0, c.sta - regen)
         if 'chlor_ms' in tr:
             # the amended Chloranthy Ring: at the start of the wearer's turn the wearer and every other character on its node
@@ -944,6 +991,7 @@ class Fight:
         if 'blades' in tr and not c.luck and c.cap - c.dmg - c.sta >= 4: c.dmg += 1; c.luck = True
         if r.aggro == 'active': self.aggro = c
         c.ran = False
+        if getattr(r, 'swap', 'none') == 'start': self.dress(c); tr = c.traits
         foes = self.foes_alive()
         need = pol.caution * self.incoming(c)
         if self.log is not None:
@@ -974,6 +1022,7 @@ class Fight:
             self.hero(c)                                             # Perseverance: each character gains 2 stamina
             for x in self.live():
                 if not (x.frost and r.frost == 'author'): x.sta = max(0, x.sta - 2)      # frostbite bars any recovery
+        c.don('atk')                                   # swap='free': the attacking loadout, until the turn ends
         attacked = False; moved = False; rested = False
         cast = False                                   # a spell has been used this turn (the manuscript allows one)
         used = set()
@@ -1105,6 +1154,7 @@ class Fight:
             yield dict(o, dice=o['dice'] + ('u' if 'swamp' in c.traits else 'b')), True, 0       # Explosive Firepower: a magic attack, one more die
 
     def end_turn(self, c):
+        c.don('dfn')                                    # swap='free': the defending loadout goes on before the enemies act
         r = self.r; tr = c.traits
         c.buff = None                                   # a weapon made magical "this activation": over with the turn, before any riposte
         if c.alive:
@@ -1235,5 +1285,7 @@ class Fight:
                 if r.aggro == 'most' and self.dealt:
                     top = max(self.dealt.values()); lead = [c for c, v in self.dealt.items() if v == top and c.alive]
                     if len(lead) == 1: self.aggro = lead[0]
-        for c in self.party: c._first = self.turn_i
+        for c in self.party:
+            c._first = self.turn_i
+            if getattr(r, 'swap', 'none') == 'start': c.refresh()
         return (not self.failed()) and self.won()

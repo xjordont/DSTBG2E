@@ -19,7 +19,7 @@ The *bonfire* is a safe haven in an otherwise treacherous world. Two strangers w
   2. Remove all damage cubes and *stamina* cubes from every character.
   3. Remove all *condition* tokens.
   4. Remove all *hollow* cubes.
-  5. Flip *luck*, *estus flask* and *heroic action* tokens to their ready sides.
+  5. Flip *luck*, *estus flask* and *heroic action* tokens to their ready sides, and turn face up each treasure card that was turned face down when used (see §4.5).
   6. The characters may pay the Firekeeper to raise their stats.
   7. *Reset* every *cleared* and failed encounter (see §11.5).
 
