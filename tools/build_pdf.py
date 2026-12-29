@@ -199,7 +199,7 @@ def frontispiece(soup, cid, art, wide):
     pw, ph = img_size(art['file'])
     pick = FRONT.get(cid) or front_choices(art, wide)[0]
     wide = pick['wide']; h = pick['h']; w = h * pw / ph
-    div = soup.new_tag('div', id=f'front-{cid}'); div['class'] = ['frontis'] + (['wide'] if wide else [])
+    div = soup.new_tag('div', id=f'front-{cid}'); div['class'] = ['frontis'] + (['wide'] if wide else []) + (['alone'] if art.get('alone') else [])
     im = soup.new_tag('img', src=art['file'], alt=alt_for(art['file'], art)); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'
     div.append(framed(soup, im, w, h)); return div, wide
 
@@ -213,14 +213,15 @@ def end_panel(soup, cid, key, taken=()):
     free = END_FREE.get(cid, 0)
     avail = free - 22
     art = spec.get('end_art')
-    if not pool and art and cid not in NO_PANEL and free > T_END:
-        # a chapter whose last page is more than `end_min` empty closes on a painting: whole, in its own shape, and in
-        # one of two widths (`w`), the measure or 288 pt. All stand on one line, just above the foot of the text block
+    if not pool and art and not art.get('column') and cid not in NO_PANEL and free > float(art.get('min', T_END)):
+        # a chapter whose last page is more than `end_min` empty (or its own `min`, for a shallow painting) closes on a
+        # painting: whole, in its own shape, and in one of two widths (`w`), the measure or 288 pt. All stand on one line,
+        # just above the foot of the text block. It may take the room of the ornament that is not drawn (12 pt of it)
         pw, ph = img_size(art['file'])
-        h = min(free - 6, ph * PT_PER_PX, float(art.get('w', 288)) * ph / pw); w = h * pw / ph
+        h = min(free + 8, ph * PT_PER_PX, float(art.get('w', 288)) * ph / pw); w = h * pw / ph
         panel = soup.new_tag('div', id=f'panel-{cid}'); panel['class'] = ['endpanel', 'endart']
         # the painting is the close: the ornament before it is not drawn (its room stays)
-        panel['style'] = f'margin-top:{max(0.0, free - h - 4):.1f}pt'
+        panel['style'] = f'margin-top:{free - h - 4:.1f}pt'
         im = soup.new_tag('img', src=art['file'], alt=alt_for(art['file'], art)); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'
         panel.append(framed(soup, im, w, h))
         return panel
@@ -339,14 +340,41 @@ def gallery(soup, pid, pool, free, spec, foot=False):
 
 
 LOOSE, TIGHT = set(), set()
+SNUG = {}            # paragraph -> 1: set a hair closer, so that a word or two alone on the last line is taken in (0: tried in vain)
 GLOSS = {}           # the terms of the glossary, by anchor
+
+
+def take_in(stubs):
+    """The paragraphs that end in a word or two alone, set once more by themselves at their width: as they are, and with
+    the words so little closer that the eye does not see it. What saves the last line is kept in SNUG."""
+    import copy
+    from xml.etree import ElementTree as ET
+    from weasyprint import HTML
+    tests = []
+    for key, (el, width, style) in stubs.items():
+        q = copy.deepcopy(el); q.tag = 'p'; q.tail = None; own = [c.tag for c in q]
+        cut = next((i for i, t in enumerate(own) if t in ('ul', 'ol')), None)
+        if cut is not None:
+            for c in list(q)[cut:]: q.remove(c)
+        inner = ET.tostring(q, encoding='unicode', method='html'); inner = inner[inner.index('>') + 1:inner.rindex('<')]
+        for n in (0, 1):
+            tests.append(f'<p data-t="{key} {n}" class="{"snug%d" % n if n else ""}" style="width:{width:.4f}px;margin:0;font-size:{style["font_size"]:.4f}px;text-align:{style["text_align_all"]};hyphens:{style["hyphens"]};text-indent:0">{inner}</p>')
+    html = '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><link rel="stylesheet" href="layout/book.css"></head><body>' + ''.join(tests) + '</body></html>'
+    count = {}
+    def walk(b):
+        el = getattr(b, 'element', None); t = el.get('data-t') if el is not None else None
+        if t: count[t] = count.get(t, 0) + sum(type(c).__name__ == 'LineBox' for c in b.children); return
+        for c in getattr(b, 'children', []): walk(c)
+    for page in HTML(string=html, base_url=str(ROOT) + '/').render().pages: walk(page._page_box)
+    for key in stubs:
+        SNUG[key] = next((n for n in (1,) if count[f'{key} {n}'] < count[f'{key} 0']), 0)
 
 
 def line_ends(doc):
     """Look at the last two lines of every paragraph, step and point (`data-k`) in a render, and settle its binding afresh:
-    LOOSE if the two bound words leave the line above under 84 % of its measure; TIGHT if a reference alone makes the last
+    LOOSE if the two bound words leave the line above under 84 % of its measure (76 % where lines are set flush left, and there never for two short words); TIGHT if a reference alone makes the last
     line and the line above can give it a word and stay as full as that. Each is settled once. True if any is new."""
-    new = False
+    new = False; stubs = {}
     def text(b): return b.text if hasattr(b, 'text') else ''.join(text(c) for c in getattr(b, 'children', []))
     def reach(line):
         ends = []
@@ -362,13 +390,17 @@ def line_ends(doc):
         kids = getattr(box, 'children', []) or []; lines = [c for c in kids if type(c).__name__ == 'LineBox']
         if key and key not in LOOSE and key not in TIGHT and len(lines) > 1 and getattr(lines[-1], 'resume_at', None) is None:
             above, last = lines[-2], lines[-1]; full = box.width; w = reach(above) - above.position_x; t = ' '.join(text(last).split())
-            if re.fullmatch(r'\((?:see )?\u00a7[^()]*\)[.;:]?', t):
+            if key not in SNUG and reach(last) - last.position_x < .21 * full and len(t.split()) <= 3:
+                stubs[key] = (el if el.get('data-k') == key else box.element, full, box.style)
+            if key in stubs or SNUG.get(key): pass            # tried first, or settled
+            elif re.fullmatch(r'\((?:see )?\u00a7[^()]*\)[.;:]?', t):
                 word = text(above).split()[-1:] or ['']; share = len(word[0]) + 1
                 if w - share * w / max(1, len(text(above).strip())) * 1.05 >= .8 * full and '\u00a7' not in word[0]: TIGHT.add(key); new = True
-            elif w < .84 * full and len(re.split(r'[ \u00a0]', t)) == 2 and len(t) <= 26 and '\u00a7' not in t:
+            elif w < (.84 if box.style['text_align_all'] == 'justify' else .76 if len(t) > 10 else 0) * full and len(re.split(r'[ \u00a0]', t)) == 2 and len(t) <= 26 and '\u00a7' not in t:
                 LOOSE.add(key); new = True
         for c in kids: walk(c, key)
     for page in doc.pages: walk(page._page_box, None)
+    if stubs: take_in(stubs); return True
     return new
 
 
@@ -469,7 +501,7 @@ class Chapter:
         nh1 = soup.new_tag('h1'); nh1.string = self.title
         cut = TUNING.get('title_breaks', {}).get(key)
         if cut and self.title.startswith(cut + ' '):           # a title of two lines is broken by hand
-            nh1.clear(); nh1.append(cut + ' '); nh1.append(soup.new_tag('br')); nh1.append(self.title[len(cut) + 1:])
+            nh1.clear(); nh1.append(cut); nh1.append(soup.new_tag('br')); nh1.append(self.title[len(cut) + 1:])
         nh1['data-running'] = f'{self.label}  ·  {self.title}' if self.kind == 'chapter' else f'{self.kicker}  ·  {self.title}'
         nh1['data-bookmark'] = f'{self.label}. {self.title}' if self.kind == 'chapter' else f'{self.kicker}. {self.title}'
         kt.append(kick); kt.append(self.title_row(nh1)); banner.append(kt); sec.append(banner)
@@ -507,7 +539,7 @@ class Chapter:
             if m:
                 sid = 'sec-' + m.group(1).replace('.', '-'); num, title = m.group(1), m.group(2)
                 h2.clear(); sp = soup.new_tag('span'); sp['class'] = 'secnum'; sp.string = num; h2.append(sp); h2.append(' ' + title)
-                if len(text) >= 34: h2['class'] = 'long'
+                if len(text) >= 37: h2['class'] = 'long'
                 # the running head: the first section of a page names the span of sections the page holds; the
                 # number resets it, so that a later page the section runs on to names that section alone
                 h2['data-own'] = f'{num} {title}'; h2['data-run'] = RUN.get(sid, f'{num} {title}'); sp['data-own'] = f'{num} {title}'
@@ -534,8 +566,10 @@ class Chapter:
             for h3 in d.find_all('h3'):
                 h3['id'] = f'{sid}-{slugify(h3.get_text(" ", strip=True))}'; self.ids.add(h3['id'])
                 if {key, sid} & set(TUNING.get('toc_entries', [])):          # a sub-heading is a boss, or a rule (`rule_heads`), which looks otherwise
-                    if plain(h3.get_text()) in TUNING.get('rule_heads', []): h3['class'] = 'rule'
-                    else: self.entries.setdefault(sid, []).append((h3['id'], h3.get_text(' ', strip=True)))
+                    if plain(h3.get_text()) in TUNING.get('rule_heads', []): h3['class'] = ['rule']
+                    else:
+                        self.entries.setdefault(sid, []).append((h3['id'], h3.get_text(' ', strip=True)))
+                        if key == '17': h3['class'] = ['bossname']
             flow.append(d)
             for fig in figures_for(soup, sid, 'in'):
                 place_in_section(d, fig)
@@ -555,14 +589,20 @@ class Chapter:
                 d = soup.new_tag('div', id=f'box-{sid}-{slugify(want)}'); d['class'] = ['sec']; flow.append(d)
                 for n in rest: d.append(n.extract())
         sec.append(flow)
-        spec_h = TUNING.get('heroes', {}).get(key, {})
+        spec_h = TUNING.get('heroes', {}).get(key, {}); low = spec_h.get('end_art') or {}
+        if low.get('column'):              # a wide, low painting that closes the last column, not the page
+            pw, ph = img_size(low['file']); w = float(low.get('w', COL_W)); h = w * ph / pw
+            box = soup.new_tag('div', id=f'panel-{self.id}'); box['class'] = ['endart', 'incol']; box['style'] = f"margin-top:{low.get('space', 16)}pt"
+            im = soup.new_tag('img', src=low['file'], alt=alt_for(low['file'], low)); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'
+            box.append(framed(soup, im, w, h)); d.append(box)
         for fig in figures_for(soup, key, 'end'):
             sec.append(fig)
         if self.id not in NO_ENDMARK:
             end = soup.new_tag('div', id=f'end-{self.id}'); end['class'] = 'endmark'
             end.append(soup.new_tag('i'))              # the ornament is a background of the stylesheet, not a picture to be read
             panel = end_panel(soup, self.id, key, shown) if not spec_h.get('end_page') else None
-            if panel is None: sec.append(end)
+            if low.get('column'): end['class'] = ['endmark', 'gone']; sec.append(end)
+            elif panel is None: sec.append(end)
             elif 'endart' in panel['class']: end['class'] = ['endmark', 'gone']; sec.append(end); sec.append(panel)      # a painting takes the place of the ornament
             else: sec.append(panel); sec.append(end)       # pictures of components belong to the chapter, which the ornament closes
         if spec_h.get('end_page'):
@@ -577,6 +617,7 @@ class Chapter:
         self.decorate(heads)
         self.keep_headings()
         self.keep_parts()
+        self.give_air()
 
     def quick_reference(self, lead, secs, heads):
         """The quick reference: one page of panels. The text is the manuscript's, word for word; the sections named in
@@ -637,7 +678,25 @@ class Chapter:
         if panels:
             raise SystemExit(f'quick reference: panels without a row in the tuning file: {sorted(panels)}')
         soup.append(sec)
+        self.plain_corners()
         self.bind()
+
+    def give_air(self):
+        """A long section that runs over a leaf (`air`: its id -> the words that open the next page): the leaf is turned
+        there, and what stands before it is set with a little more room between its parts."""
+        for sid, words in TUNING.get('air', {}).items():
+            box = self.soup.find(id=f'box-{sid}')
+            if box is None: continue
+            p = next((p for p in box.find_all('p') if p.get_text().startswith(words)), None)
+            if p is None: raise SystemExit(f'tuning.json, air: no paragraph of {sid} begins "{words}"')
+            for e in p.find_previous_siblings(): e['class'] = ([e['class']] if isinstance(e.get('class'), str) else e.get('class') or []) + ['air']
+            p['class'] = (p.get('class') or []) + ['newleaf']
+        for sid, words in TUNING.get('column_at', {}).items():      # a list or sub-head that begins the second column, set by hand
+            box = self.soup.find(id=f'box-{sid}')
+            if box is None: continue
+            lst = next((l for l in box.find_all(['ul', 'ol', 'h3']) if l.get_text().strip().startswith(words)), None)
+            if lst is None: raise SystemExit(f'tuning.json, column_at: no list or sub-head of {sid} begins "{words}"')
+            lst['class'] = (lst.get('class') or []) + ['newcolumn']
 
     def keep_parts(self):
         """In the sections named by `keep_parts` (the bosses) every sub-section, head to end, stays in one column."""
@@ -753,16 +812,21 @@ class Chapter:
                     if cells: cells[0]['style'] = 'width:46%'
             heads = [th.get_text(strip=True) for th in t.find_all('th')]
             if heads == ['Section', 'Encounters', 'Boss']:       # the campaign tables share one grid
-                t['class'] = ([t['class']] if isinstance(t.get('class'), str) else (t.get('class') or [])) + ['camp']
+                # `camp` where the encounters are numbers alone, `camp named` where some have a name: two grids, no more
                 lists = [r[1] for r in body if len(r) > 1]
-                for c in lists:                                  # "2 (Maneater Mildred)" is one thing: a line ends after a comma, not within it
-                    items = re.split(r'(?<=,) (?=\d)', c.get_text().strip())
-                    if '(' in c.get_text() and not c.find(True):
-                        c.clear()
-                        for i, it in enumerate(items):
-                            if i: c.append(' ')
-                            if len(it) > 24: c.append(re.sub(r' \(', '\u00a0(', it)); continue        # too long for one line: it may break within the name
-                            sp = soup.new_tag('span'); sp['class'] = 'enc'; sp.string = it; c.append(sp)
+                t['class'] = ([t['class']] if isinstance(t.get('class'), str) else (t.get('class') or [])) + ['camp'] + (['named'] if any('(' in c.get_text() for c in lists) else [])
+                for c in lists:                                  # a cell with a name in it: each named encounter has a line of its own, and so has each run of bare levels
+                    if '(' not in c.get_text() or c.find(True): continue
+                    items = re.split(r'(?<=,) (?=\d)', c.get_text().strip()); c.clear()
+                    for i in range(len(items) - 1, 0, -1):
+                        if '(' not in items[i - 1] + items[i]: items[i - 1:i + 1] = [items[i - 1] + ' ' + items[i]]
+                    for i, it in enumerate(items):
+                        # an entry too long for a line goes on under its name, not under its level
+                        first = True
+                        for part in re.split(r' (?=(?:and|with) )', it.replace('(Gallery of the Hidden', '(Gallery of the\nHidden')):
+                            for part in part.split('\n'):
+                                if i or not first: c.append(' ')
+                                sp = soup.new_tag('span'); sp['class'] = ['enc'] + ([] if first else ['more']); sp.string = part; c.append(sp); first = False
                 for c in t.find_all('td'):
                     if 'nw' in (c.get('class') or []): c['class'] = [k for k in c['class'] if k != 'nw']
                 before = t.find_previous_sibling()               # a campaign of two or three lines goes with its table
@@ -771,8 +835,14 @@ class Chapter:
             for c in t.find_all('td'):
                 if c.get_text().strip() == '-': c.string = '\u2013'      # an empty entry: a dash, as in the quick reference
             w = soup.new_tag('div'); w['class'] = 'tablewrap'; t.wrap(w)
+        self.plain_corners()
         self.setup_entries()
         self.bind()
+
+    def plain_corners(self):
+        """The empty head cell over a column of names heads nothing: it is tagged as a cell and looks as before."""
+        for th in self.soup.find_all('th'):
+            if not th.get_text(strip=True): th.name = 'td'; th['class'] = 'corner'
 
     def setup_entries(self):
         """The boss entries of the set-up list (chapter 17): the name, then each deck and pile on a line of its own
@@ -786,6 +856,7 @@ class Chapter:
             parts = [re.sub(r'(\S+) (\S+)$', '\\1\u00a0\\2', q) if i and len(q) > 40 and not re.search(r'<[^>]*$', q[:q.rfind(' ')]) else q for i, q in enumerate(parts)]      # no last word alone on a line
             html = parts[0] + ''.join(' <span class="su">' + re.sub('^' + label, r'<span class="sl">\1:</span>', p) + '</span>' for p in parts[1:])
             li.clear(); li.append(BeautifulSoup(html, 'html.parser')); li['class'] = 'setup'
+            if parts[0].startswith('<strong>') and li.strong.get_text().rstrip('.') in TUNING.get('no_rule', []): li['class'] = ['setup', 'head']      # it stands at the head of a column
 
     def bind(self):
         """Small bindings a compositor makes by hand: a sentence that introduces a list stays with it; an icon is
@@ -822,7 +893,7 @@ class Chapter:
             elif isinstance(prev, NavigableString) and str(prev) == ' ':      # the word before it is in italics
                 prev.replace_with('\u00a0')
         for blk in soup.find_all(['p', 'li']):
-            if blk.find_parent(['table', 'figure']) or len(blk.get_text()) < 46:
+            if blk.find_parent(['table', 'figure']) or len(blk.get_text()) < 30:
                 continue
             if blk.name == 'li' and blk.find('p'):
                 continue
@@ -836,6 +907,10 @@ class Chapter:
             # last line and the line above can spare a word (TIGHT), the word joins it
             full = ''.join(c.get_text() if isinstance(c, Tag) else str(c) for c in own); m = re.search(r'\S+\s\S+\s*$', full)
             k = hashlib.sha1(re.sub(r'\s+', ' ', full).strip().encode()).hexdigest()[:12]; blk['data-k'] = k
+            if SNUG.get(k): blk['class'] = [c for c in [blk.get('class')] if isinstance(c, str)] + [c for c in blk.get('class') or [] if not isinstance(blk.get('class'), str)] + [f'snug{SNUG[k]}']
+            tail = own[-1] if own and isinstance(own[-1], NavigableString) else None      # "it (see §5.5)": the short word keeps the one before it
+            if tail is not None and re.search(r' \w{1,3}[ \u00a0]\((?:see )?\u00a7[^()]*\)[.;:]?\s*$', str(tail)):
+                new = NavigableString(re.sub(r' (\w{1,3}[ \u00a0]\((?:see )?\u00a7[^()]*\)[.;:]?\s*)$', '\u00a0\\1', str(tail))); tail.replace_with(new); own[-1] = new
             if k in LOOSE: continue
             if k in TIGHT:
                 tail = own[-1] if isinstance(own[-1], NavigableString) else None
@@ -938,7 +1013,12 @@ def figure_files(f):
     return [r['file'] for r in f['row']] if f.get('row') else [f['file']]
 
 
-def even_lines(html, width, size=7.6):
+def text_width(s, size=8.1):
+    from PIL import ImageFont
+    return ImageFont.truetype(str(ROOT / 'assets/fonts/static/LibreCaslonText-Regular.ttf'), 1000).getlength(s) * size / 1000
+
+
+def even_lines(html, width, size=8.0):
     """A caption set in a strip beside its figure: its lines are broken here, as few as the strip allows and as even as
     they can be, so that none ends on a word alone."""
     from PIL import ImageFont
@@ -991,7 +1071,7 @@ def figures_for(soup, key, where):
             # a boss: its model on a tinted panel at the left, its game board or data card at the right, one height. A
             # model whose picture is cut at the right (`cut`) meets the frame there, as a figure leaves a painting
             m, b = (f['row'] + [None])[:2]; H = float(f['unit']); cut = m.get('cut')
-            B = H * (lambda s: s[0] / s[1])(svg_size(b['file']) if b['file'].endswith('.svg') else img_size(b['file'])) if b else 0; P = COL_W - (8 + B if b else 0)
+            B = H * (lambda s: s[0] / s[1])(svg_size(b['file']) if b['file'].endswith('.svg') else img_size(b['file'])) if b else 0; P = COL_W - 8 - (B if b else H)      # (a model alone has the panel it would have beside a board)
             mw, mh = img_size(m['file']); w = min(P - (6 if cut else 12), (H - 12) * mw / mh, mw * PT_PER_PX) * m.get('scale', 1)
             row = soup.new_tag('div'); row['class'] = 'urow'
             pan = soup.new_tag('div'); pan['class'] = ['upan'] + (['cut'] if cut else []); pan['style'] = f'width:{P:.1f}pt;height:{H:.1f}pt'
@@ -1000,7 +1080,8 @@ def figures_for(soup, key, where):
             if b:
                 im = soup.new_tag('img', src='build/fig/' + pathlib.Path(b['file']).name, alt=alt_for(b['file'], b)); im['style'] = f'width:{B:.1f}pt;height:{H:.1f}pt'; row.append(im)
                 im['class'] = 'ubd' if not b['file'].endswith('.svg') else 'udr'
-            fig['class'] = cls + ['unit']; fig.append(row)
+            if b: fig['class'] = cls + ['unit']; fig.append(row)
+            else: cls += ['unit', 'beside', 'solo']; fig['class'] = cls; fig.append(pan.extract())
         elif f.get('row'):
             row = soup.new_tag('div'); row['class'] = 'frow'; share = 252 / len(f['row']) - 4
             tight = 'float' not in cls and any(len(r.get('label') or '') * 5.1 > share for r in f['row'])      # some names take two lines: all keep the room of two
@@ -1026,7 +1107,7 @@ def figures_for(soup, key, where):
             ctext = parts[0].rstrip() + ''.join(f' <span class="cstep"><b class="cdisc">{n}</b> {t.strip()}</span>' for n, t in zip(parts[1::2], parts[2::2]))
             ctext = re.sub(r' (\S+)$', lambda m: '\u00a0' + m.group(1) if len(m.group(1)) <= 12 and '<' not in m.group(1) else m.group(0), ctext.rstrip()) if len(parts) == 1 else re.sub(r' (\S{1,12})</span>', '\u00a0\\1</span>', ctext)      # no last word alone on a line
             if 'beside' in cls:
-                room = COL_W - float(f['width'].rstrip('pt')) - 10 - 1.5
+                room = COL_W - (P if 'solo' in cls else float(f['width'].rstrip('pt'))) - 10 - 1.5
                 ctext = even_lines(parts[0].strip(), room) + ''.join(f' <span class="cstep"><b class="cdisc">{n}</b> {even_lines(t.strip(), room - 12.5)}</span>' for n, t in zip(parts[1::2], parts[2::2]))
             cap = soup.new_tag('figcaption'); cap.append(BeautifulSoup(ctext, 'html.parser')); fig.append(cap)
             if len(cap.get_text()) < 48 and 'beside' not in (fig.get('class') or []): cap['class'] = 'title'      # a name alone stands under the middle of its picture
@@ -1081,7 +1162,7 @@ def front_matter(md):
     subtitle = next((k for k in parts if not parts[k]), 'Second Edition Rulebook')
     main, _, rest = title.partition(':')
     nobreak = lambda h: re.sub(r'\b(non-commercial)\b', r'<span class="xl">\1</span>', h)
-    cover = f'''<section class="cover"><div class="cscales"></div><div class="ctitle"><div class="c1">{main.strip()}</div><div class="c2">{rest.strip()}</div>
+    cover = f'''<section class="cover"><div class="cscales"></div><div class="ctitle"><h1 class="c1">{main.strip()}: {rest.strip()}</h1>
 <div class="crule"></div><div class="c3">{subtitle}</div></div><div class="cfoot">An unofficial, non-commercial fan work</div></section>'''
     rule = '<div class="ftrule"><i></i></div>'
     # The colophon has the page behind the cover to itself, as a copyright page does, and the Foreword opens on the
@@ -1092,7 +1173,7 @@ def front_matter(md):
         pw, ph = img_size(art['file']); h = min(float(art['height']), ph * PT_PER_PX); w = h * pw / ph; tmp = BeautifulSoup('', 'html.parser')
         im = tmp.new_tag('img', src=art['file'], alt=alt_for(art['file'], art)); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'; pic = str(framed(tmp, im, w, h))
     fore = f'''<section class="front colophon-page">{pic}<div class="colophon">{rule}{nobreak("".join(parts.get("Colophon", [])))}</div></section>
-<section class="front" id="foreword"><div class="foreword"><h1 class="ft">Foreword</h1>{rule}{"".join(parts.get("Foreword", []))}</div></section>'''
+<section class="front" id="foreword"><div class="foreword"><h1 class="ft">Foreword</h1>{rule}{re.sub(r' (\w+\.)(?=</p>)', '&#160;\\1', "".join(parts.get("Foreword", [])))}</div></section>'''
     return cover, fore
 
 
@@ -1152,8 +1233,11 @@ def icon_reference(chapters):
         if key not in ICON_NAMES: continue
         if key in ICON_HOME: num = ICON_HOME[key]; tid = 'sec-' + num.replace('.', '-')
         rows.append((ICON_NAMES[key], slug, tid, num))
-    cells = []
+    cells = []; second = {'Spawn node': 'ast-0010-secondary-spawn-node', 'Terrain node': 'ast-0018-secondary-terrain-node'}      # two signs, one meaning
     for name, slug, tid, num in sorted(rows, key=lambda r: r[0].lower()):
+        if name in second:
+            pair = ''.join(f'<img class="two" src="build/icons/{q}.png" alt="{name} icon" style="left:{x}pt">' for q, x in ((slug, -7), (second[name], 10)))
+            cells.append(f'<div class="ik">{pair}<span>{name} <a class="xref" href="#{tid}">\u00a7{num}</a></span></div>'); continue
         ref = f' <a class="xref" href="#{tid}">\u00a7{num}</a>' if num else ''
         cells.append(f'<div class="ik"><img src="build/icons/{slug}.png" alt="{name} icon"><span>{name}{ref}</span></div>')
     rule = '<div class="ftrule"><i></i></div>'
@@ -1489,11 +1573,25 @@ def _plan_whole(job):
     return cid, best, log
 
 
+def _settle(job):
+    """The endings of a chapter's paragraphs (`line_ends`), settled from the chapter set alone, for the planner to reckon with."""
+    from weasyprint import HTML
+    num, idx = job; part = split_h1(chapter_file(num).read_text(encoding='utf-8'))[idx]
+    for _ in range(3):
+        ch = Chapter(num, part); ch.structure(_PLAN['heads']); ch.link(_PLAN['all_ids'], _PLAN['heads'], set())
+        html = ('<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><link rel="stylesheet" href="layout/book.css"></head>'
+                f'<body>{ch.soup}</body></html>')
+        if not line_ends(HTML(string=html, base_url=str(ROOT) + '/').render()): break
+    return LOOSE, TIGHT, SNUG
+
+
 def plan_whole(jobs, heads, all_ids, trace_file):
     import multiprocessing as mp, logging
     logging.getLogger('weasyprint').setLevel(logging.ERROR)
     _PLAN.update(heads=heads, all_ids=all_ids)
     trace = []
+    with mp.get_context('fork').Pool(min(len(jobs), mp.cpu_count() or 1), maxtasksperchild=1) as pool:
+        for a, b, c in pool.map(_settle, jobs, chunksize=1): LOOSE.update(a); TIGHT.update(b); SNUG.update(c)
     with mp.get_context('fork').Pool(min(len(jobs), mp.cpu_count() or 1)) as pool:
         for cid, best, log in pool.map(_plan_whole, jobs, chunksize=1):
             _, pick, br, ft, fx = best
@@ -1567,7 +1665,7 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
             # the plan of an earlier build of the same text
             st = json.loads(state.read_text(encoding='utf-8'))
             SEC_BREAK.update(st['breaks']); SEC_FIXED.update(st['fixed']); PLATES.update(st['plates']); NO_PLATE.update(st['no_plate'])
-            LOOSE.update(st.get('loose', [])); TIGHT.update(st.get('tight', []))
+            LOOSE.update(st.get('loose', [])); TIGHT.update(st.get('tight', [])); SNUG.update(st.get('snug', {}))
             FRONT.update(st.get('front', {})); FOOT.update(st.get('foot', {})); END_FREE.update(st['end_free']); NO_ENDMARK.update(st['no_endmark']); NO_PANEL.update(st['no_panel']); ATTOP.update(st.get('attop', [])); ATTOP_FORCE.update(st.get('attop_force', [])); ATTOP_NEVER.update(st.get('attop_never', []))
             return build(only, out, html_only, start_page=start_page, _phase='verify', _n=_n + 1)
         if _SS.get('mode') == 'whole':
@@ -1580,16 +1678,18 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
         c.link(all_ids, heads, missing)
     # the Foreword is not a chapter object: its section references are linked here
     def _fore_ref(m):
-        target = f'sec-{m.group(1)}-{m.group(2)}' if m.group(2) else f'ch-{m.group(1)}'
+        target = f'app-{m.group(3).lower()}' if m.group(3) else f'sec-{m.group(1)}-{m.group(2)}' if m.group(2) else f'ch-{m.group(1)}'
         if target in all_ids:
             return f'<a class="xref" href="#{target}">{m.group(0)}</a>'
         if not only:
             missing.add(('Foreword', m.group(0)))
         return m.group(0)
-    fore = re.sub(r'§(\d+)(?:\.(\d+))?', _fore_ref, fore)
+    fore = re.sub(r'§(\d+)(?:\.(\d+))?|Appendix ([A-Z])\b', _fore_ref, fore)
     intro = chapter_file('01')
     tail = (icon_reference(chapters) + (back_cover(intro.read_text(encoding='utf-8'), next((p for p in re.split(r'\n\s*\n', chapter_file('00').read_text(encoding='utf-8')) if p.strip().startswith('Based on')), '')) if intro else '')) if not only else ''
     body = cover + fore + (contents(chapters) if not only else '') + ''.join(str(c.soup) for c in chapters) + tail
+    # "chapters 15 to 17": each number leads to its chapter
+    body = re.sub(r'(?:(?<=[Cc]hapters )|(?<= chapter ))\d+(?:(?:, | to | and )(?:<span class="nb">)?\d+)*', lambda m: re.sub(r'\d+', lambda n: f'<a class="xref" href="#ch-{n.group(0)}">{n.group(0)}</a>' if f'ch-{n.group(0)}' in all_ids else n.group(0), m.group(0)), body)
     html = f'''<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>{TITLE}</title>
 <link rel="stylesheet" href="layout/book.css">{LEAVES}</head><body>{body}</body></html>'''
     if only and start_page != 1:        # a chapter proofed alone keeps its page number and its side of the spread
@@ -1746,11 +1846,11 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
         RUN.clear(); RUN.update(run)
         return again('verify')
     if not only:
-        state.write_text(json.dumps({'loose': sorted(LOOSE), 'tight': sorted(TIGHT), 'breaks': SEC_BREAK, 'fixed': sorted(SEC_FIXED), 'front': FRONT, 'foot': FOOT, 'plates': PLATES, 'no_plate': sorted(NO_PLATE),
+        state.write_text(json.dumps({'loose': sorted(LOOSE), 'tight': sorted(TIGHT), 'snug': dict(sorted(SNUG.items())), 'breaks': SEC_BREAK, 'fixed': sorted(SEC_FIXED), 'front': FRONT, 'foot': FOOT, 'plates': PLATES, 'no_plate': sorted(NO_PLATE),
                                      'end_free': END_FREE, 'no_endmark': sorted(NO_ENDMARK), 'no_panel': sorted(NO_PANEL), 'attop': sorted(ATTOP), 'attop_force': sorted(ATTOP_FORCE), 'attop_never': sorted(ATTOP_NEVER)}, indent=1), encoding='utf-8')
     doc.metadata.title = TITLE; doc.metadata.authors = ['PittedPanda']; doc.metadata.lang = 'en-GB'
     out = pathlib.Path(out).resolve() if out else work / f'{stem}.pdf'
-    doc.metadata.description = SUBJECT; doc.metadata.keywords = ['board game', 'rulebook', 'Dark Souls', 'second edition']; doc.metadata.generator = 'tools/build_pdf.py'
+    doc.metadata.description = SUBJECT; doc.metadata.keywords = ['board game', 'rulebook', 'Dark Souls', 'second edition']; doc.metadata.generator = 'WeasyPrint'
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'); doc.metadata.created = doc.metadata.modified = now
     wp_patch.LINK_NAMES.update(link_names(chapters))
     # tagged: structure, reading order, language and the alternative texts (no claim of PDF/UA is made)

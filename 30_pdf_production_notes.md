@@ -1,14 +1,23 @@
 # 30 — PDF Production Notes (Class A)
 
-How the book in `31_final_dark_souls_the_board_game_second_edition_v10.pdf` is made, what was substituted, what the automated QA covers, and what a printer or a designer still has to do. Everything here can be repeated from the repository with the commands in §2.
+How the book in `31_final_dark_souls_the_board_game_second_edition_v11.pdf` is made, what was substituted, what the automated QA covers, and what a printer or a designer still has to do. Everything here can be repeated from the repository with the commands in §2.
 
 ## 1. What was built
 
 | File | Ground | Images | Size | Use |
 |---|---|---|---|---|
-| `31_final_dark_souls_the_board_game_second_edition_v10.pdf` | the leaves of a tome (parchment pages cut from AST-0141 and AST-0140), full colour | 300 ppi at most at placed size; large opaque pictures as JPEG | 18 MB | reading on screen and printing |
+| `31_final_dark_souls_the_board_game_second_edition_v11.pdf` | the leaves of a tome (parchment pages cut from AST-0141 and AST-0140), full colour | 300 ppi at most at placed size; pictures as JPEG, drawn figures as vectors | 14.5 MB | reading on screen and printing |
 
 There is one edition, for screen and for print: 64 pages, US Letter (612 x 792 pt), two columns of 252 pt, in full colour on the parchment ground. Internal links (contents, cross-references, glossary keywords, icon reference) and PDF bookmarks are live. Versions 1 to 7 also came as a second file on a white ground for printing; the author retired it on 2026-12-14 (section 46 of `41_rules_workshop.md`), and the file of version 7 was rebuilt as the single edition, with the same text and pagination and its pictures at up to 300 ppi.
+
+Version 11 (2026-12-29) is the book of the frozen text (section 50 of `41_rules_workshop.md`) in the art direction of `work/phase13/ART_DIRECTION.md` (its section 13 wins); section 51 of the workshop record says what changed and what the reviewers thought. For the build it means:
+
+- **Figures are drawn.** `tools/make_diagrams.py` writes every plan, example and annotated card as SVG to `assets/diagrams/`, in one style: tiles, movement, range, arcs, push, block, dodge, a round played out, boss turns, two cards read out part by part. Change a figure there, not in the SVG.
+- **Type.** Section heads are Cinzel Bold; sub-heads are brown capitals; labels and step numbers are red. Lists and steps are set flush left without hyphens, running text is justified.
+- **The Quick Reference is one page** (`quick_reference` in `layout/tuning.json`), followed by the Icon Reference.
+- **New keys in `layout/tuning.json`:** `figures` places each figure and may give it a width, a caption and a side; `icon_fixes` cleans single icons; `alts` holds the text alternatives; `keep_parts` and `part_pages` keep boss entries whole; `toc_entries` puts sub-heads in the contents; `rule_heads` sets a sub-head as a rule and not as a boss's name; `set_apart` tints a block; `air` gives the spacing of a page some room; `column_at` starts a column; `no_rule` leaves out the line over a boss that heads a column in §17.1 (change it if another boss comes to stand there); `alone` on a chapter's painting gives it the first column; `end_art` places closing paintings, with `min`, `column` and `space`. Short last words are avoided by the `snug` entries of `build/layout_plan.json`; after a change to `.snug` in the CSS build in full.
+- **The PDF is tagged:** structure tree, language, a text alternative on every figure, table headers, artifacts, XMP metadata. It opens as two pages with the cover alone. No claim to PDF/UA is made, and no screen reader has been tried.
+- **Trial builds** of single chapters (`--only`) keep their own page map and report beside their PDF; `--start-page N` gives the first page its number and side in the book.
 
 Version 10 (2026-12-15) is the book after the final review (section 49 of `41_rules_workshop.md`): twenty-eight sentences changed to close open cases and mend consistency, no rule changed; 28,771 words. In the layout a list stays with the sentence that introduces it, the last two words of a paragraph and an icon with its neighbours are bound (`Chapter.bind` in `tools/build_pdf.py`), wrapped contents lines hang, a foot gallery keeps 26 pt clear of the folio, a closing painting needs 190 pt, a figure may float beside a list (`float` in `layout/tuning.json`), a chapter may end on a plate page of its own (`end_page`), the plain campaign tables share one grid, and the back cover carries the title, the opening of the Introduction and the legal line on a ground made by `tools/make_layout_assets.py` (`back()`). The planner sets each frontispiece size twice, once refusing any move that adds a page, and keeps the cheaper plan. After a change to the CSS that alters the layout, delete `build/layout_plan.json` and build in full: `--reuse` would keep the old plan.
 
@@ -40,7 +49,8 @@ No InDesign-class tool is present in the environment. The book is typeset with t
 
 ```
 python3 tools/make_fonts.py                      # static cuts of Cinzel and Libre Caslon Text, and the Caslon Figures font
-python3 tools/make_layout_assets.py              # trimmed icons and figure crops
+python3 tools/make_layout_assets.py              # trimmed icons, figure crops, page grounds
+python3 tools/make_diagrams.py                   # the drawn figures, as SVG in assets/diagrams/
 python3 tools/build_pdf.py                       # build/book.pdf, .html, pagemap.json, layout_plan.json, plan_trace.json (about 7 minutes)
 python3 tools/build_pdf.py --reuse               # the same book from the saved layout plan (about 3 minutes)
 python3 tools/mark_asset_placement.py            # work/asset_placement.json: where each asset file is used
@@ -67,6 +77,8 @@ The plan is saved in `build/layout_plan.json`; `--reuse` builds the other editio
 
 WeasyPrint balances the last column set of a multi-column container by growing the trial height by the height of the first leftover block. With sections wrapped in blocks, that step is a whole section, and the last page of a chapter ends with one column far longer than the other. `tools/wp_patch.py` makes the step the first line or first unbreakable block. It is applied at import and reports if the WeasyPrint source no longer matches; the build then runs unpatched and says so (`"patch": false` in the build report).
 
+Version 11 adds patches to the same file: the step of the balancing is walked again in smaller ones; a justified line is measured as it will be drawn, so that it ends on the margin; a JPEG passes through without being packed again, and large cut-out pictures are stored as JPEG with a mask; one link is written once and not for every run of text in it; and letter-spaced words, and words at the end of a line, are read out whole when the text is copied.
+
 A second patch in the same file (version 5) concerns a first line that overflows by a rounding error. WeasyPrint's measure of the first line of a text run can exceed the room it was given by a fraction of a pixel. It then treats the line as too long, and where the run follows an italic keyword it moves the keyword and all that follows to the next line, leaving three or four words stretched across the column. A line within 0.75 px of its room is taken as fitting.
 
 ## 3. Substitutions
@@ -78,7 +90,7 @@ A second patch in the same file (version 5) concerns a first line that overflows
 | Figures of the display face | Caslon Figures: the digits of Libre Caslon Text, SIL OFL, at the capital height of Cinzel | Cinzel's 1 reads as a capital I in letter-spaced capitals |
 | Adobe Caslon Pro (body) | Libre Caslon Text, SIL OFL | as above |
 | Helvetica (small print) | body face | no sans is needed |
-| Anatomy diagrams redrawn over the extracted plates (OQ-03) | the extracted plates themselves, whole, cropped to the plate, with captions keyed to their printed call-outs | redrawing was not needed to make them legible |
+| Anatomy diagrams redrawn over the extracted plates (OQ-03) | drawn figures with the printed card inside them and numbered call-outs keyed to the list beside it | the call-outs match the order of the rules, and the lettering is sharp |
 | CMYK print master | sRGB | WeasyPrint writes RGB; see §5 |
 
 The substitutions of version 1 that the rights question had forced are gone: the cover is the painted cover composition with the DARK SOULS logo, every chapter opens with a painting, and the anatomy plates show their printed illustrations (author's confirmation of 2026-11-11; `05_gate1_decisions.md`, section 4).
@@ -91,22 +103,22 @@ Fonts are cut from the variable OFL files by `tools/make_fonts.py`, which also r
 
 | Brief criterion | Check | Result |
 |---|---|---|
-| No unresolved placeholders | no `{{…}}`, `[ASSET…]`, `[MECHANICAL CHANGE]`, tag, or template text in the PDF text; no unresolved reference or missing icon in the build report; every section reference in the text is a live link; every icon token in the manuscript is an icon in the book (124 tokens) | pass |
+| No unresolved placeholders | no `{{…}}`, `[ASSET…]`, `[MECHANICAL CHANGE]`, tag, or template text in the PDF text; no unresolved reference or missing icon in the build report; every section reference in the text is a live link; every icon token in the manuscript is an icon in the book (233 tokens) | pass |
 | No overflow boxes | no text outside the side margins; all fonts embedded; no fallback typeface | pass |
 | No orphan headings | no heading within 34 pt of a column foot | pass |
-| No widow rows in tables | no body row alone at the head or foot of a column where a table breaks (35 tables, 2 broken) | pass |
-| All cross-references resolve | 2,724 internal links, none dangling; `tools/xref_check.py` reports 0 broken references in the manuscript | pass |
+| No widow rows in tables | no body row alone at the head or foot of a column where a table breaks (29 tables, none broken) | pass |
+| All cross-references resolve | 1,566 internal links, none dangling; `tools/xref_check.py` reports 0 broken references in the manuscript | pass |
 | Page count within 10% of target | 64 pages against a target of 64 (the target follows the text: it was 130 for the 77,500 words of version 2) | pass |
 | Style report at zero | `13_style_enforcement_report.md`: 0 violations | pass |
 | No external citation | no rulebook, edition, publisher, or page citation in the PDF text (the colophon's nominative statement is the one permitted mention; Appendix C names "the rulebook printed with the 2017 core set" once, to say whom it is for, and cites no page of it) | pass |
 | Every extracted asset present | see below | pass, with the deviation stated below |
-| (added) completeness | all 1,008 manuscript passages are found in the PDF text | pass |
+| (added) completeness | all 1,076 manuscript passages are found in the PDF text | pass |
 | (added) privacy | no purchaser watermark, name, or e-mail address in the PDF text | pass |
 | (added) no repeats | no painting, miniature, board, or card is shown twice | pass |
 
-**Deviation on "every extracted asset is present".** 496 asset files are extracted. 204 are placed in the book. 292 are not, and each carries a reason in the manifest's placement column: earlier-edition and unused icons, images of components these rules do not use, alternates and details of a picture that is placed, card faces and paintings for which the layout had no room, source diagrams that carry source text, reference frames, type specimens, spare ornaments and textures. QA checks both directions: everything marked `placed` is in the book, and everything extracted but not placed says why.
+**Deviation on "every extracted asset is present".** 550 asset files are extracted or drawn. 243 are placed in the book. 307 are not, and each carries a reason in the manifest's placement column: earlier-edition and unused icons, images of components these rules do not use, alternates and details of a picture that is placed, card faces and paintings for which the layout had no room, source diagrams that carry source text, reference frames, type specimens, spare ornaments and textures. QA checks both directions: everything marked `placed` is in the book, and everything extracted but not placed says why.
 
-Informational results (not failures): 19 columns end more than 60 pt short in mid-chapter (several of them only by the test's own tolerance, where a painting runs to the foot), where a table, an example box, a kept list, or a kept heading would not fit, or where a section starts the next column and the room was too small for a picture; measured line length is 56 characters (median).
+Informational results (not failures): 31 columns end more than 60 pt short in mid-chapter (several of them only by the test's own tolerance, where a painting runs to the foot), where a table, an example box, a kept list, or a kept heading would not fit, or where a section starts the next column and the room was too small for a picture; measured line length is 55 characters (median).
 
 An independent page-by-page review followed the automated QA of the first version 3 build. It found the body typesetting sound (no text clipped, overlapping or outside the margins; the contents accurate; running heads and folios consistent) and reported two errors and a number of layout faults: the numbered lists beside the enemy and boss data cards no longer matched the call-outs on the cards, one chapter opening was nearly empty, five pictures appeared twice in different crops or files, and several chapter ends were bare. Each was mended and the book rebuilt; the findings and what was done about each are in section 39.4 of `41_rules_workshop.md`. (The reviews of version 2 are `work/phase3/pdf_review_v2.md` and `work/phase3/pdf_review_v2_final.md`; that of version 1 is `work/phase2c/pdf_review.md`.)
 
@@ -114,9 +126,9 @@ An independent page-by-page review followed the automated QA of the first versio
 
 - **Colour.** The files are sRGB. A press needs conversion to its CMYK profile; the palette's CMYK values in `20_layout_spec.md` §4 are the targets for the ink and gold tones. Rich black text will convert to four-colour black unless the conversion maps `#231f20` to K only.
 - **Bleed.** The cover and back cover are drawn to the trim with no bleed, and there are no crop marks. For trimmed printing, add 0.125 in of bleed to the first and last pages.
-- **Image resolution.** The source PDFs are web exports. Measured at placed size: of the 147 pictures between the covers (figures, illustrations, galleries, and the paintings behind the chapter titles), 51 are 300 ppi or better, 44 are between 200 and 299, 41 are between 150 and 199, and 11 are between 118 and 149; those 11 are all paintings stretched across the full measure behind a chapter title, softened further by the dark gradient that carries the title. The cover painting is 292 ppi at full page. Six token composites were assembled at four times their native size and are soft at high magnification. Higher-resolution originals would drop in under the same file names.
+- **Image resolution.** The source PDFs are web exports. Measured at placed size, of the 100 larger pictures between the covers 55 are 300 ppi or better, 19 are between 200 and 299 and 26 are between 150 and 199. None is below 150. Some scans of cards and the dashboard are soft in the source itself. Higher-resolution originals would drop in under the same file names.
 - **Fonts.** Embedded as subsets. Both are OFL.
-- **PDF standard.** Plain PDF 1.7, not PDF/X. WeasyPrint can write PDF/A; a PDF/X file needs a prepress tool.
+- **PDF standard.** Tagged PDF 1.7, not PDF/X. WeasyPrint can write PDF/A; a PDF/X file needs a prepress tool.
 
 ## 6. Rights and what is not shown
 

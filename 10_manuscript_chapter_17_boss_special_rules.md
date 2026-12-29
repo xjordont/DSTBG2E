@@ -2,7 +2,7 @@
 
 ## 17.1 Rules Common to Several Bosses
 
-Every boss is played from its *data card* and its *behaviour cards* (see §15.4, §15.5). This chapter gives only what those cards do not say. A boss not named here has no rule of its own.
+Every boss is played from its *data card* and its *behaviour cards* (see §15.4, §15.5). This chapter gives only what those cards do not say. A boss without an entry in this chapter has no rule of its own.
 
 ### Setup
 
@@ -11,6 +11,8 @@ Each boss listed here is set up as its entry says, and again each time its encou
 - **Ornstein and Smough.** Deck: the 5 paired cards. Beside it: each model's 5 *heat-up* cards, as a pile of its own.
 - **Great Grey Wolf Sif.** Deck: as the data card. Beside it: Limping Strike.
 - **Asylum Demon, Stray Demon.** Deck: as the data card. On the board: 4 pillar tokens, one on each pillar *node*.
+- **Pursuer.** Deck: as the data card. Beside it: the 5 cards not dealt, as its heat-up cards.
+- **Gravelord Nito.** Deck: as the data card. On the board: 2 Skeleton Soldiers and 1 Giant Skeleton Soldier (see §17.7).
 - **Black Dragon Kalameet.** Deck: 4 of 10 standard cards, Mark of Calamity and Hellfire Blast. Beside it: Hellfire Barrage; the 8 Strafe cards as a Strafe deck.
 - **Executioner's Chariot.** Track deck: Death Race 1 to 4 in order, 1 on top, not shuffled. Beside it: 4 of 9 standard cards and 1 of 3 heat-up cards, shuffled together as the heat-up deck. On the board: 2 Black Hollow Mages and 4 Falchion Skeletons.
 - **The Four Kings.** Deck: 4 of 8 standard cards. Beside it: the second, third and fourth king cards, as three piles of 4.
@@ -147,7 +149,7 @@ The Chariot is a *mega-boss* fought in two parts, before and after its *heat-up*
 
 - Its two models, the skeletal horse and the chariot, share one *node*, move together and count as one boss model. They share one double-sided *data card* and one health dial.
 - The centre of the Chariot's board is a wall. Nodes on opposite sides of it are not adjacent, *range* is counted around it, and no model may move, *dodge* or be *pushed* into it.
-- At setup the data card lies front side up and both models stand on the mega-boss *spawn node*. The Black Hollow Mages and the Falchion Skeletons stand on the enemy spawn nodes {{icon:ast-0006-primary-spawn-node}} shown on the mega-boss setup card. They are enemies, act from their own data cards (see §8.2) and are not scaled (see §8.3). The health dial is not used until the heat-up.
+- At setup the data card lies front side up and both models stand on the mega-boss *spawn node*. The Black Hollow Mages and the Falchion Skeletons stand on the enemy spawn nodes shown on the mega-boss setup card. They are enemies, act from their own data cards (see §8.2) and are not scaled (see §8.3). The health dial is not used until the heat-up.
 
 **Before the heat-up.** The front of the data card shows no starting health {{icon:ast-0029-starting-health}}, no *block* and no *resist*. The Chariot cannot be attacked or damaged, and nothing a character does affects it.
 

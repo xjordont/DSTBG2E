@@ -4,7 +4,7 @@ For the layout engineer and the illustrator. It takes version 10 as the base and
 
 Chapters 1 to 20 and the appendices were built one at a time, with most of what follows, in a scratch copy of the project with the installed WeasyPrint 70.0. **Where a thing was tried, the text says so. The rest is judgement, to be proved in the trial.** The whole book was not built.
 
-Working models are in the phase's scratchpad, for as long as it exists; the producer has the path. `ad2/dg3.py` is a small drawing library (it builds on `artdir/wp/dg2.py`), `ad2/figs3.py` draws figures F1 to F13 as SVG, `ad2/qr/qr7.py` sets the quick reference on one page. Take the code into the project. Every measure needed is also given here.
+The working models named below (`ad2/…`, `artdir/…`) were trial files and are not kept. What was adopted from them is in `tools/make_diagrams.py`, `layout/book.css` and `layout/tuning.json`. Every measure needed is also given here.
 
 Node addresses are (column, row), both counted from 0 at the top left. A node stands where column and row are both even or both odd: 13 nodes, in rows of 3, 2, 3, 2, 3.
 

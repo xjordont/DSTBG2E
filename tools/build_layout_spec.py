@@ -67,17 +67,17 @@ for row in [
     ('Cover title', 'Cinzel Bold', '54 / 55 pt', 'letter-spacing 0.07 em; parchment on near-black'),
     ('Cover subtitle', 'Cinzel SemiBold', '20 pt and 12.5 pt', 'letter-spacing 0.32 to 0.36 em; gold rule between'),
     ('Chapter title (H1, in the opener)', 'Cinzel Bold', '20 / 22.4 pt', 'centred between two knotted rules; kicker 7.4 pt in dark gold above it'),
-    ('Section head (H2)', 'Cinzel Bold', '11.8 pt; 10.8 pt where the title is long', 'section number in dark gold; hairline rule beneath, ending in a knot'),
-    ('Sub-section head (H3)', 'Cinzel Bold', '8.7 pt; 8.2 pt where the title is long', 'brown capitals `#5a4416`, letter-spacing 0.06 em'),
+    ('Section head (H2)', 'Cinzel Bold', '11.8 pt; 11.3 pt where the title is long', 'section number in dark gold; hairline rule beneath, ending in a knot'),
+    ('Sub-section head (H3)', 'Cinzel Bold', '8.7 pt; 8.2 pt where the title is long', 'brown capitals `#5a4416`, letter-spacing 0.06 em; the names of the bosses in chapter 17 in ink, 10.4 pt, capitals and small capitals'),
     ('Minor head (H4)', 'Libre Caslon Text Bold Italic', '8.9 / 11 pt', 'run-in labels are bold roman in dark red `#7a2616`, followed by a full sentence; step numbers are set in the same red'),
     ('Body', 'Libre Caslon Text', '8.9 / 12.2 pt', 'all text flush left and not hyphenated; lining figures'),
     ('Chapter intro', 'Libre Caslon Text Italic', '10 / 13.8 pt', 'centred, 400 pt measure'),
     ('Example box', 'Libre Caslon Text', '8.5 / 11.6 pt', 'label in Cinzel SemiBold 6.9 pt capitals'),
     ('Table', 'Libre Caslon Text', '8.1 / 10.6 pt', 'header Cinzel SemiBold 6.5 pt capitals on a gold tint, between a heavy and a light rule'),
-    ('Caption', 'Libre Caslon Text Italic', '7.6 / 10 pt', 'flush left, bold lead-in; beside the figure where the figure is narrower than the column'),
+    ('Caption', 'Libre Caslon Text Italic', '8 / 10.3 pt', 'flush left, bold lead-in; beside the figure where the figure is narrower than the column'),
     ('Glossary', 'Libre Caslon Text', '8.5 / 11.6 pt', 'bold headword'),
     ('Quick reference (Appendix C)', 'Libre Caslon Text', '8.25 / 10.45 pt', 'one page of framed panels across the measure; panel heads Cinzel Bold 9.6 pt on a gold bar, with their sections at the right'),
-    ('Running head', 'Cinzel SemiBold', '7 pt', 'the sections of the page at the outer edge (in the glossary its first and last term), the chapter at the fold; omitted on chapter openers'),
+    ('Running head', 'Cinzel SemiBold', '7.5 pt', 'the sections of the page at the outer edge (in the glossary its first and last term), the chapter at the fold; omitted on chapter openers'),
     ('Folio', 'Cinzel SemiBold', '8 pt', 'centred on a rule across the measure, knotted (AST-0075) at the outer end of the leaf'),
     ('Notes to tables', 'Libre Caslon Text', '8.9 pt', 'the book has no footnotes: a note is a sentence after its table'),
 ]:
@@ -114,7 +114,7 @@ A('| Chapter opener | a painting for each chapter (table below) | the kicker and
 A('| Chapter end | AST-0082 (knot, rule, knot divider) | centred beneath the balanced columns or beneath the chapter-end gallery; omitted when it would stand alone on a page and where a closing painting takes its place |')
 A('| Chapter-end gallery | product images from the chapter\'s pool (table below) | before the closing ornament, in the empty foot of a chapter\'s last page |')
 A('| Foot gallery | product images from the chapter\'s pool | one captioned row across the foot of a page whose next section was moved to the following page |')
-A('| Closing painting | a painting (the list is below the table of frontispieces) | whole, in its own shape, 520 or 288 pt wide (less where the room is low), on the foot line of the text block, in the place of the closing ornament of a chapter that has no component pictures of its own, where at least ' + str(ss.get('end_min', 190)) + ' pt is free |')
+A('| Closing painting | a painting (the list is below the table of frontispieces) | whole, in its own shape, 520 or 288 pt wide (less where the room is low), on the foot line of the text block, or, where the entry says `column`, a broad one under the last section in its column; in the place of the closing ornament of a chapter that has no component pictures of its own, where at least ' + str(ss.get('end_min', 190)) + ' pt is free (or the entry\'s own `min`, for a shallow painting) |')
 A('| Back cover | AST-0143 (dark stone ground, its light panel warmed to the parchment by the build) | the title, a framed painting, the first two paragraphs and the last line of the Introduction, and the fan-work notice of the colophon, centred in the panel |')
 A('| Folio | AST-0075 (knot square) | at the outer end of the folio rule |')
 A('| Framed paintings | AST-0077 (compass corner) | every painting (frontispiece, closing painting, back cover) stands in a 0.6 pt keyline with the ornament centred on each corner; miniatures, tokens, cards and boards are not framed |')
@@ -149,7 +149,7 @@ if tun.get('heroes'):
             A(f"| {label} | {_aid(hd['file'])} | `{_name(hd['file'])}` | {('across the measure, ' + got[5:] + ' pt high') if got.startswith('wide') else ('in the column, ' + got + ' pt high') if got else ''} |")
     A('')
     ends = [(ch, h['end_art']) for ch, h in sorted(tun['heroes'].items()) if h.get('end_art')]
-    A('Closing paintings: ' + '; '.join(f"{('Appendix ' + ch[4:].upper()) if ch.startswith('app-') else 'chapter ' + str(int(ch))} {_aid(e['file'])} `{_name(e['file'])}`" for ch, e in ends) + '. One is placed only where its chapter ends with ' + str(ss.get('end_min', 190)) + ' pt or more free and has no component gallery there; `work/asset_placement.json` lists those placed in this build.')
+    A('Closing paintings: ' + '; '.join(f"{('Appendix ' + ch[4:].upper()) if ch.startswith('app-') else 'chapter ' + str(int(ch))} {_aid(e['file'])} `{_name(e['file'])}`" for ch, e in ends) + '. One is placed only where its chapter ends with ' + str(ss.get('end_min', 190)) + ' pt or more free (or the `min` of its entry) and has no component gallery there; `work/asset_placement.json` lists those placed in this build.')
     A('')
     A(f"Foot galleries in this build: {', '.join('§' + s_[4:].replace('-', '.') for s_ in sorted(report.get('foot_galleries', []), key=lambda x: [int(n) for n in x[4:].split('-')])) or 'none'} (the section named starts the page after the gallery). Their pictures come from the chapter's `foot` pool, or its gallery pool where it has none, and are not shown again at the chapter's end.")
     A('')

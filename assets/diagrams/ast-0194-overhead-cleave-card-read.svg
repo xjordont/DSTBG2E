@@ -4,8 +4,8 @@
 <line x1="12.4" y1="118.25" x2="20.64" y2="118.25" stroke="#7a2616" stroke-width="0.8" stroke-linecap="round"/>
 <circle cx="6.5" cy="118.25" r="5.9" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
 <text x="4.82" y="121.14" font-family="Libre Caslon Text" font-weight="700" font-size="7.48" fill="#fbf6e8">1</text>
-<line x1="120.43" y1="107.97" x2="77.84" y2="112.44" stroke="#fbf6e8" stroke-width="1.9" stroke-linecap="round"/>
-<line x1="120.43" y1="107.97" x2="77.84" y2="112.44" stroke="#7a2616" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="120.47" y1="108.3" x2="72.12" y2="116.07" stroke="#fbf6e8" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="120.47" y1="108.3" x2="72.12" y2="116.07" stroke="#7a2616" stroke-width="0.8" stroke-linecap="round"/>
 <circle cx="126.3" cy="107.36" r="5.9" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
 <text x="124.18" y="110.01" font-family="Libre Caslon Text" font-weight="700" font-size="7.17" fill="#fbf6e8">2</text>
 <line x1="120.41" y1="144.8" x2="73.68" y2="142.22" stroke="#fbf6e8" stroke-width="1.9" stroke-linecap="round"/>

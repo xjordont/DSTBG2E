@@ -35,7 +35,7 @@
    "at": "in",
    "section": "sec-4-1",
    "width": "142pt",
-   "caption": "<strong>An equipment card.</strong> The second attack option (7) costs three stamina and rolls two black dice.",
+   "caption": "<strong>An equipment card.</strong> The second attack option (7) costs three stamina and rolls two black dice. The sign beside its dice is the <em>shaft</em> icon (see §10.3).",
    "after_text": "Each equipment card shows the following",
    "alt": "An equipment card with eleven numbered parts: name, card type, equipment slot, set symbol, range, stat requirements, attack options, block dice, resist dice, dodge dice and upgrade slots.",
    "badges": [
@@ -277,7 +277,7 @@
    "after_text": "Deal one event card beside each",
    "width": "246pt",
    "caption": "<strong>The road to the main-boss.</strong> The bonfire tile, the four encounter tiles and the two boss tiles joined as one. The chain may bend in another way; the arrow is the order of play.",
-   "alt": "A chain of tiles in two rows. The road runs from the bonfire tile right through tiles 1 and 2, down to tile 3, right to tile 4 and right again into the main-boss tile, which is two tiles tall, through a doorway each time."
+   "alt": "A chain of tiles in two rows. The road runs from the bonfire tile up to tile 1, right through tiles 2 and 3, down to tile 4 and right into the main-boss tile, through a doorway each time. The main-boss tile is two tiles long; the road enters at its short end, and the boss stands in the middle of the far half."
   },
   {
    "file": "assets/diagrams/ast-0168-encounter-set-up.svg",
@@ -286,7 +286,7 @@
    "section": "sec-7-5",
    "after_text": "Place the aggro token on the character",
    "width": "252pt",
-   "caption": "<strong>An encounter set up.</strong> Rows 1 to 4 of the card are four nodes and what is placed there: two Hollow Soldiers, a Silver Knight Greatbowman, a barrel; a blank disc is empty. The two spears mean traps: a face-down token (?) on each <em>basic node</em> away from the walls with doorways.",
+   "caption": "<strong>An encounter set up.</strong> Rows 1 to 4 of the card name four nodes and what goes there: two Hollow Soldiers, a Silver Knight Greatbowman, a barrel; a blank disc is empty. The spears mean traps: a face-down token (?) on each <em>basic node</em> away from the walls with doorways.",
    "alt": "The encounter card The Forgotten beside its tile. Two Hollow Soldiers stand on the primary spawn node, a Silver Knight Greatbowman at the secondary, a barrel at the primary terrain node; the secondary terrain node is empty. Four trap tokens lie on basic nodes. The four characters stand in pairs on two nodes of the bottom wall."
   },
   {
@@ -327,7 +327,7 @@
    "at": "h3",
    "section": "sec-9-3",
    "heading": "Resurrect",
-   "width": "52pt",
+   "width": "60pt",
    "class": "float",
    "label": "Necromancer",
    "tone": true,
@@ -340,7 +340,7 @@
    "section": "sec-9-3",
    "after_text": "A character attacked by an enemy must",
    "class": "float",
-   "width": "42pt",
+   "width": "50pt",
    "label": "Silver Knight Spearman",
    "tone": true,
    "alt": "A knight with a shield and a long upright spear."
@@ -352,7 +352,7 @@
    "section": "sec-9-5",
    "after_text": "The dodge result is the number",
    "class": "float",
-   "width": "66pt",
+   "width": "80pt",
    "label": "Falchion Skeleton",
    "tone": true,
    "alt": "A skeleton with a curved sword in each hand."
@@ -364,7 +364,7 @@
    "section": "sec-9-6",
    "after_text": "If the result equals or exceeds",
    "class": "float",
-   "width": "56pt",
+   "width": "66pt",
    "label": "Firebomb Hollow",
    "tone": true,
    "alt": "A hollow with a sword and a firebomb."
@@ -387,7 +387,7 @@
    "section": "sec-16-3",
    "after_text": "Each character attacked defends",
    "width": "252pt",
-   "caption": "<strong>A boss turn.</strong> 1 The boss turns to face the adjacent node nearest its target, the Knight. 2 It moves; the Assassin stays on the node it leaves. 3 Its attack has a range of 1 and strikes the ringed nodes in its green arcs: the Knight is attacked, the Assassin is not.",
+   "caption": "<strong>A boss turn:</strong> that of the example, not of the card above. 1 The boss turns to face the adjacent node nearest its target, the Knight. 2 It moves; the Assassin stays on the node it leaves. 3 Its attack has a range of 1 and strikes the ringed nodes in its green arcs: the Knight is attacked, the Assassin is not.",
    "alt": "Two tiles. Left: a boss at the bottom, with the Assassin on the back of its base, turns towards the Knight at the top and moves to the middle node. Right: the boss in the middle, its front and left arcs hatched green; the five nodes next to it in those arcs are ringed, the Knight's among them; the Assassin stands behind it."
   },
   {
@@ -585,6 +585,94 @@
    "alt": "The dice: five black, four blue, two orange and four green."
   },
   {
+   "name": "standard-summons",
+   "asset": "AST-0138",
+   "at": "h3",
+   "section": "sec-2-4",
+   "heading": "Standard Summons",
+   "class": "float",
+   "row": [
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-summon-horace-the-hushed.png",
+     "width": "37pt",
+     "label": "Horace",
+     "alt": "A broad knight in a round closed helm, his arms folded."
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-summon-sword-master.png",
+     "width": "41pt",
+     "label": "Sword Master",
+     "alt": "A bareheaded man in a loose robe, one foot on a rock, a long thin sword raised."
+    }
+   ]
+  },
+  {
+   "name": "advanced-summons",
+   "asset": "AST-0138",
+   "at": "h3",
+   "section": "sec-2-4",
+   "heading": "Advanced Summons",
+   "class": "float",
+   "row": [
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-summon-lucatiel-of-mirrah.png",
+     "width": "32pt",
+     "label": "Lucatiel",
+     "alt": "A swordswoman in a broad hat with a tall feather, a mask over her face."
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-summon-rogue-witch-beatrice.png",
+     "width": "41pt",
+     "label": "Beatrice",
+     "alt": "A witch in a long robe and a pointed hat, with a round shield and a crooked staff."
+    }
+   ]
+  },
+  {
+   "name": "standard-invaders",
+   "asset": "AST-0138",
+   "at": "h3",
+   "section": "sec-2-4",
+   "heading": "Standard Invaders",
+   "class": "float",
+   "row": [
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-invader-maneater-mildred.png",
+     "width": "48pt",
+     "label": "Mildred",
+     "alt": "A masked woman who holds a huge cleaver over her head."
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-invader-xanthous-king-jeremiah.png",
+     "width": "29pt",
+     "label": "Jeremiah",
+     "alt": "A figure in rags under an enormous wound headwrap."
+    }
+   ]
+  },
+  {
+   "name": "advanced-invaders",
+   "asset": "AST-0138",
+   "at": "h3",
+   "section": "sec-2-4",
+   "heading": "Advanced Invaders",
+   "class": "float",
+   "row": [
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-invader-marvelous-chester.png",
+     "width": "44pt",
+     "label": "Chester",
+     "alt": "A man in a long coat and a top hat, leaning on a great crossbow."
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-invader-fencer-sharron.png",
+     "width": "50pt",
+     "label": "Sharron",
+     "alt": "A masked fencer with a sword in each hand."
+    }
+   ]
+  },
+  {
    "name": "card-backs",
    "asset": "AST-0089",
    "at": "in",
@@ -676,6 +764,30 @@
    "label": "Ironclad Soldier",
    "tone": true,
    "alt": "A soldier in heavy plate with a great club on his shoulder."
+  },
+  {
+   "name": "summons",
+   "asset": "AST-0138",
+   "at": "in",
+   "section": "sec-12-1",
+   "after_text": "Against each attack the players choose",
+   "row": [
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-summon-solaire-of-astora.png",
+     "width": "60pt",
+     "label": "Solaire of Astora"
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-summon-eygon-of-carim.png",
+     "width": "75pt",
+     "label": "Eygon of Carim"
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-summon-siegward-of-catarina.png",
+     "width": "59pt",
+     "label": "Siegward of Catarina"
+    }
+   ]
   },
   {
    "name": "mimic-pair",
@@ -1041,7 +1153,7 @@
    "section": "sec-6-2",
    "after_text": "Type Mark Where it goes",
    "width": "252pt",
-   "caption": "<strong>The marks,</strong> at the top right of a card. A common card shows the plain chest. The class emblem and the boss are examples.",
+   "caption": "<strong>The marks.</strong> The class emblem and the boss are examples.",
    "alt": "Six round marks. Starting: a black key. Class: a treasure chest with a small white key at its lower left. Transposed: the same with a blue light above. Common: a plain treasure chest. Legendary: a chest over an orange light. Boss: the head of a wolf over an orange light."
   },
   {
@@ -1099,7 +1211,7 @@
     "file": "assets/art/ast-0124-black-knight-in-flames.jpg"
    },
    "end_art": {
-    "file": "assets/art/ast-0129-env-dancer-flaming-blade.png",
+    "file": "assets/art/ast-0130-cover-explorers-art-only.jpg",
     "w": 288
    }
   },
@@ -1110,7 +1222,7 @@
   },
   "10": {
    "header": {
-    "file": "assets/art/ast-0127-knight-kneeling-in-dark-forest.jpg"
+    "file": "assets/art/ast-0130-chariot-warrior-against-skeletons.png"
    }
   },
   "11": {
@@ -1119,15 +1231,12 @@
     "assets/photography/ast-0132-token-terrain-bonfire-render.png"
    ],
    "header": {
-    "file": "assets/art/ast-0121-knight-resting-at-bonfire-wide-2017.jpg"
+    "file": "assets/art/ast-0130-chariot-knight-by-bonfire.jpg"
    },
-   "max_row": 200
+   "max_row": 218
   },
   "12": {
    "end": [
-    "assets/photography/ast-0138-expansion-miniature-summon-solaire-of-astora.png",
-    "assets/photography/ast-0138-expansion-miniature-summon-eygon-of-carim.png",
-    "assets/photography/ast-0138-expansion-miniature-summon-siegward-of-catarina.png",
     "assets/photography/ast-0138-expansion-miniature-invader-kirk-knight-of-thorns.png",
     "assets/photography/ast-0138-expansion-miniature-invader-paladin-leeroy.png",
     "assets/photography/ast-0138-expansion-miniature-invader-maldron-the-assassin.png"
@@ -1135,32 +1244,19 @@
    "header": {
     "file": "assets/art/ast-0130-phantoms-shanty-town-in-the-murk.jpg"
    },
-   "max_row": 112,
-   "groups": [
-    [
-     "Summons",
-     3
-    ],
-    [
-     "Invaders",
-     3
-    ]
-   ],
+   "max_row": 150,
    "rows": 1
   },
   "13": {
    "header": {
-    "file": "assets/art/ast-0129-env-sealed-door-of-light.jpg",
-    "smaller": true
+    "file": "assets/art/ast-0129-env-sealed-door-of-light.jpg"
    }
   },
   "14": {
    "header": {
-    "file": "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png"
-   },
-   "end_art": {
-    "file": "assets/art/ast-0130-explorers-rain-lashed-ruined-stair.png",
-    "w": 288
+    "file": "assets/art/ast-0129-concept-flooded-cavern-light-shaft.jpg",
+    "max_h": 486,
+    "alone": true
    }
   },
   "15": {
@@ -1170,7 +1266,12 @@
   },
   "16": {
    "header": {
-    "file": "assets/art/ast-0126-tomb-colossus-and-lone-knight.jpg"
+    "file": "assets/art/ast-0130-backcover-darkroot-artorias.jpg"
+   },
+   "end_art": {
+    "file": "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png",
+    "w": 252,
+    "column": true
    }
   },
   "17": {
@@ -1185,8 +1286,12 @@
   },
   "19": {
    "header": {
-    "file": "assets/art/ast-0129-env-kalameet-breath-and-knight.png",
-    "max_h": 170
+    "file": "assets/art/ast-0129-env-kalameet-breath-and-knight.png"
+   },
+   "end_art": {
+    "file": "assets/art/ast-0130-chariot-rope-bridge-at-dusk.png",
+    "w": 288,
+    "min": 190
    }
   },
   "20": {
@@ -1203,6 +1308,13 @@
    "end_art": {
     "file": "assets/art/ast-0122-ruined-keep-over-graveyard-portrait.jpg",
     "w": 288
+   }
+  },
+  "app-b": {
+   "end_art": {
+    "file": "assets/art/ast-0129-concept-ruined-gate-with-roots-wide.jpg",
+    "w": 262,
+    "min": 170
    }
   }
  },
@@ -1915,7 +2027,8 @@
    "sec-7-5": "page",
    "sec-17-6": "run",
    "sec-19-8": "column",
-   "sec-19-13": "column"
+   "sec-19-13": "column",
+   "sec-15-2": "column"
   }
  },
  "frontispiece": {
@@ -1944,7 +2057,8 @@
  },
  "gallery_rotate": {},
  "no_endmark": [
-  "ch-10"
+  "ch-10",
+  "ch-13"
  ],
  "title_breaks": {
   "app-a": "New Treasure Cards"
@@ -2073,7 +2187,12 @@
   "env-kalameet-breath-and-knight": "A knight with drawn sword faces a horned black dragon, light bursting from its eye, under a burning yellow sky.",
   "characters-pilgrim-before-golden-city": "A lone pilgrim with a staff looks out over a golden city of spires under a heavy sky.",
   "env-dancer-flaming-blade": "A figure under a dark veil bends low over a curved blade of flame.",
-  "ruined-keep-over-graveyard-portrait": "A ruined keep on a floating crag above a misty graveyard, a stone tomb in front, under a storm sky."
+  "ruined-keep-over-graveyard-portrait": "A ruined keep on a floating crag above a misty graveyard, a stone tomb in front, under a storm sky.",
+  "cover-explorers-art-only": "A knight in worn plate raises a greatsword upright in one hand, a round shield on the other arm, in a shaft of grey light.",
+  "chariot-knight-by-bonfire": "A knight in plate sits by a bonfire, a sword standing in the flames; behind, a fortress on a cliff at night.",
+  "concept-flooded-cavern-light-shaft": "A shaft of amber light falls into a dark cavern flooded with pale green water; a dead tree lies across it.",
+  "backcover-darkroot-artorias": "Artorias crouches on a black ground, his greatsword over his shoulder, his blue cloak trailing in ribbons.",
+  "env-gate-tower-2017": "A path between low walls leads to the small arched door of a tall stone tower, drawn in brown."
  },
  "keep_parts": [
   "sec-17-2",
@@ -2100,5 +2219,15 @@
  ],
  "set_apart": [
   "Some cards need a further rule."
- ]
+ ],
+ "no_rule": [
+  "Gravelord Nito"
+ ],
+ "air": {
+  "sec-7-5": "An encounter that a card ends"
+ },
+ "column_at": {
+  "sec-7-5": "Reveal the event card beside",
+  "sec-17-10": "The Four Kings"
+ }
 }

@@ -12,6 +12,9 @@
 <text x="192" y="98.71" font-family="Cinzel" font-weight="700" font-size="7.4" letter-spacing="0.2" fill="#231f20">Mini-boss</text>
 <text x="192" y="107.91" font-family="Libre Caslon Text" font-weight="400" font-size="7.2" fill="#231f20">spawn node</text>
 <path d="M68,1 h-3.6 V177 h3.6 M162,89 h3.6 V177 h-3.6" fill="none" stroke="#7a622b" stroke-width="0.8"/>
+<line x1="60" y1="172.6" x2="112.8" y2="172.6" stroke="#fbf6e8" stroke-width="2" stroke-linecap="round"/>
+<line x1="60" y1="172.6" x2="112.8" y2="172.6" stroke="#7a2616" stroke-width="0.8" stroke-linecap="round"/>
+<text x="18.76" y="175.2" font-family="Cinzel" font-weight="700" font-size="7.4" letter-spacing="0.2" fill="#231f20">Doorway</text>
 <text x="0.33" y="85" font-family="Cinzel" font-weight="700" font-size="7.4" letter-spacing="0.2" fill="#231f20">Main-boss tile</text>
 <text x="29.23" y="94.2" font-family="Libre Caslon Text" font-weight="400" font-size="7.2" fill="#231f20">both tiles</text>
 <text x="39.43" y="103.4" font-family="Libre Caslon Text" font-weight="400" font-size="7.2" fill="#231f20">joined</text>

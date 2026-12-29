@@ -313,3 +313,45 @@ if _old in _src:
     wdraw.draw_text = wtext.draw_text
 else:
     print('wp_patch: WeasyPrint source differs from the tested version; line-end patch NOT applied'); PATCH_APPLIED = False
+
+# The tag tree: what a screen reader is told beyond the names of the boxes. Nothing here changes how a page looks.
+import pydyf
+import weasyprint.pdf.tags as wtags
+from weasyprint.layout.absolute import AbsolutePlaceholder
+if not hasattr(wtags, '_plain_box_tree'):
+    wtags._plain_box_tree = wtags._build_box_tree
+    _seen, _open = {}, {'kicker': None, 'h1': None, 'h2': False}
+
+    def _words(box):
+        return box.text if hasattr(box, 'text') else ''.join(_words(c) for c in getattr(box, 'children', []))
+
+    def _richer_box_tree(box, parent, *args):
+        real = box._box if isinstance(box, AbsolutePlaceholder) else box
+        name = None if real.element is None else getattr(real, 'element_tag', None)
+        for el in wtags._plain_box_tree(box, parent, *args):
+            _seen[el.reference] = el; kind = el['S']
+            if name in ('ul', 'ol') and kind == '/L':          # a list says how it is numbered
+                el['A'] = pydyf.Dictionary({'O': '/List', 'ListNumbering': '/Decimal' if name == 'ol' else '/Disc'})
+            elif name == 'li::before' and el['K']:             # the number of a step is its label ...
+                el['S'] = '/Lbl'
+            elif name == 'a::after':                           # a line of dots in the Contents is read as its page number alone
+                el['ActualText'] = pydyf.String(' ' + _words(real).split('\u00a0')[-1].strip())
+            elif name == 'div' and real.element.get('class') == 'kicker':
+                _open['kicker'] = el
+            elif kind == '/H1':
+                _open.update(h1=el, h2=False)
+            elif kind == '/H2':
+                _open['h2'] = True
+            elif kind == '/H3' and not _open['h2']:            # a chapter without numbered sections goes from its title to its sub-heads
+                el['S'] = '/H2'
+            if kind == '/LI':                                  # ... and stands beside the text of the step, not in it
+                for ref in el['K'][:1]:
+                    body = _seen.get(ref)
+                    lab = _seen.get(next(iter(body['K']), None)) if body is not None and body['S'] == '/LBody' else None
+                    if lab is not None and lab['S'] == '/Lbl':
+                        body['K'].remove(lab.reference); el['K'].insert(0, lab.reference); lab['P'] = el.reference
+            kick, head = _open['kicker'], _open['h1']
+            if kick is not None and head is not None and kick.reference in el['K']:      # "Chapter 7" is part of the title
+                el['K'].remove(kick.reference); kick['S'] = '/Span'; kick['P'] = head.reference; head['K'].insert(0, kick.reference); _open['kicker'] = None
+            yield el
+    wtags._build_box_tree = _richer_box_tree

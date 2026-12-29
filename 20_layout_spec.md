@@ -34,17 +34,17 @@ Target extent: 64 pages (QA tolerance 10%).
 | Cover title | Cinzel Bold | 54 / 55 pt | letter-spacing 0.07 em; parchment on near-black |
 | Cover subtitle | Cinzel SemiBold | 20 pt and 12.5 pt | letter-spacing 0.32 to 0.36 em; gold rule between |
 | Chapter title (H1, in the opener) | Cinzel Bold | 20 / 22.4 pt | centred between two knotted rules; kicker 7.4 pt in dark gold above it |
-| Section head (H2) | Cinzel Bold | 11.8 pt; 10.8 pt where the title is long | section number in dark gold; hairline rule beneath, ending in a knot |
-| Sub-section head (H3) | Cinzel Bold | 8.7 pt; 8.2 pt where the title is long | brown capitals `#5a4416`, letter-spacing 0.06 em |
+| Section head (H2) | Cinzel Bold | 11.8 pt; 11.3 pt where the title is long | section number in dark gold; hairline rule beneath, ending in a knot |
+| Sub-section head (H3) | Cinzel Bold | 8.7 pt; 8.2 pt where the title is long | brown capitals `#5a4416`, letter-spacing 0.06 em; the names of the bosses in chapter 17 in ink, 10.4 pt, capitals and small capitals |
 | Minor head (H4) | Libre Caslon Text Bold Italic | 8.9 / 11 pt | run-in labels are bold roman in dark red `#7a2616`, followed by a full sentence; step numbers are set in the same red |
 | Body | Libre Caslon Text | 8.9 / 12.2 pt | all text flush left and not hyphenated; lining figures |
 | Chapter intro | Libre Caslon Text Italic | 10 / 13.8 pt | centred, 400 pt measure |
 | Example box | Libre Caslon Text | 8.5 / 11.6 pt | label in Cinzel SemiBold 6.9 pt capitals |
 | Table | Libre Caslon Text | 8.1 / 10.6 pt | header Cinzel SemiBold 6.5 pt capitals on a gold tint, between a heavy and a light rule |
-| Caption | Libre Caslon Text Italic | 7.6 / 10 pt | flush left, bold lead-in; beside the figure where the figure is narrower than the column |
+| Caption | Libre Caslon Text Italic | 8 / 10.3 pt | flush left, bold lead-in; beside the figure where the figure is narrower than the column |
 | Glossary | Libre Caslon Text | 8.5 / 11.6 pt | bold headword |
 | Quick reference (Appendix C) | Libre Caslon Text | 8.25 / 10.45 pt | one page of framed panels across the measure; panel heads Cinzel Bold 9.6 pt on a gold bar, with their sections at the right |
-| Running head | Cinzel SemiBold | 7 pt | the sections of the page at the outer edge (in the glossary its first and last term), the chapter at the fold; omitted on chapter openers |
+| Running head | Cinzel SemiBold | 7.5 pt | the sections of the page at the outer edge (in the glossary its first and last term), the chapter at the fold; omitted on chapter openers |
 | Folio | Cinzel SemiBold | 8 pt | centred on a rule across the measure, knotted (AST-0075) at the outer end of the leaf |
 | Notes to tables | Libre Caslon Text | 8.9 pt | the book has no footnotes: a note is a sentence after its table |
 
@@ -87,7 +87,7 @@ The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/ico
 
 | Asset ID | Icon | Meaning | Uses | Chapters |
 |---|---|---|---|---|
-| AST-0006 | `ast-0006-primary-spawn-node` | Primary spawn node | 3 | 05, 07, 17 |
+| AST-0006 | `ast-0006-primary-spawn-node` | Primary spawn node | 2 | 05, 07 |
 | AST-0007 | `ast-0007-encounter-level-1` | Encounter level 1 | 2 | 02, 06 |
 | AST-0008 | `ast-0008-skeleton-soldier` | Skeleton Soldier | 2 | 02, 08 |
 | AST-0009 | `ast-0009-treasure-chest` | Treasure Chest | 5 | 02, 05, 07, 13, 18 |
@@ -228,7 +228,7 @@ The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/ico
 | Chapter end | AST-0082 (knot, rule, knot divider) | centred beneath the balanced columns or beneath the chapter-end gallery; omitted when it would stand alone on a page and where a closing painting takes its place |
 | Chapter-end gallery | product images from the chapter's pool (table below) | before the closing ornament, in the empty foot of a chapter's last page |
 | Foot gallery | product images from the chapter's pool | one captioned row across the foot of a page whose next section was moved to the following page |
-| Closing painting | a painting (the list is below the table of frontispieces) | whole, in its own shape, 520 or 288 pt wide (less where the room is low), on the foot line of the text block, in the place of the closing ornament of a chapter that has no component pictures of its own, where at least 240 pt is free |
+| Closing painting | a painting (the list is below the table of frontispieces) | whole, in its own shape, 520 or 288 pt wide (less where the room is low), on the foot line of the text block, or, where the entry says `column`, a broad one under the last section in its column; in the place of the closing ornament of a chapter that has no component pictures of its own, where at least 240 pt is free (or the entry's own `min`, for a shallow painting) |
 | Back cover | AST-0143 (dark stone ground, its light panel warmed to the parchment by the build) | the title, a framed painting, the first two paragraphs and the last line of the Introduction, and the fan-work notice of the colophon, centred in the panel |
 | Folio | AST-0075 (knot square) | at the outer end of the folio rule |
 | Framed paintings | AST-0077 (compass corner) | every painting (frontispiece, closing painting, back cover) stands in a 0.6 pt keyline with the ornament centred on each corner; miniatures, tokens, cards and boards are not framed |
@@ -243,7 +243,7 @@ Figures placed (from `layout/tuning.json`):
 |---|---|---|---|
 | AST-0189 | top of chapter 03 | 415pt | A character dashboard, the Herald's. The numbers are those of the list in §3.1. |
 | AST-0188 | top of chapter 06 | 512pt | The table set up for four characters and a mini-boss. The numbers are the steps of the list below. Each encoun |
-| AST-0091 | in §4.1 | 142pt | An equipment card. The second attack option (7) costs three stamina and rolls two black dice. |
+| AST-0091 | in §4.1 | 142pt | An equipment card. The second attack option (7) costs three stamina and rolls two black dice. The sign beside  |
 | AST-0086 | in §4.1 | 70pt | One-handed |
 | AST-0086 | in §4.1 | 70pt | Two-handed |
 | AST-0086 | in §4.1 | 70pt | Armour |
@@ -258,16 +258,16 @@ Figures placed (from `layout/tuning.json`):
 | AST-0087 | in §6.5 | 56pt | Level 2, trapped |
 | AST-0087 | in §6.5 | 56pt | Level 3 |
 | AST-0187 | in §6.6 | 246pt | The road to the main-boss. The bonfire tile, the four encounter tiles and the two boss tiles joined as one. Th |
-| AST-0168 | in §7.5 | 252pt | An encounter set up. Rows 1 to 4 of the card are four nodes and what is placed there: two Hollow Soldiers, a S |
+| AST-0168 | in §7.5 | 252pt | An encounter set up. Rows 1 to 4 of the card name four nodes and what goes there: two Hollow Soldiers, a Silve |
 | AST-0169 | in §8.4 | 252pt | A push-attack. Left: the Knight is pushed to the node directly opposite the enemy. Right: no node lies directl |
 | AST-0170 | in §8.4 | 160pt | A push-move. The Knight holds the aggro token. 1 The enemy pushes the Assassin off its own node. 2 It moves to |
 | AST-0171 | in §9.3 | 130pt | An attack icon. 1 Target. 2 Attack value, on crossed swords for a physical attack. 3 Node attack. 4 Push. |
-| AST-0131 | in §9.3 | 52pt | Necromancer |
-| AST-0138 | in §9.3 | 42pt | Silver Knight Spearman |
-| AST-0138 | in §9.5 | 66pt | Falchion Skeleton |
-| AST-0138 | in §9.6 | 56pt | Firebomb Hollow |
+| AST-0131 | in §9.3 | 60pt | Necromancer |
+| AST-0138 | in §9.3 | 50pt | Silver Knight Spearman |
+| AST-0138 | in §9.5 | 80pt | Falchion Skeleton |
+| AST-0138 | in §9.6 | 66pt | Firebomb Hollow |
 | AST-0086 | in §10.3 | 69pt | The Dragonslayer Spear. The yellow disc marks magical damage. All three attack options have it, and the shaft  |
-| AST-0172 | in §16.3 | 252pt | A boss turn. 1 The boss turns to face the adjacent node nearest its target, the Knight. 2 It moves; the Assass |
+| AST-0172 | in §16.3 | 252pt | A boss turn: that of the example, not of the card above. 1 The boss turns to face the adjacent node nearest it |
 | AST-0192 | in §15.6 | 160pt | The arcs turn with the boss. Here it faces along a diagonal. |
 | AST-0173 | in §15.6 | 160pt | Boss arcs. The boss faces along a column of nodes. The left and back arcs are weak, as in the example. The Ass |
 | AST-0174 | in §15.6 | 160pt | Round the boss. Three nodes of movement. 1 The Knight steps onto the boss's node and keeps the back arc. 2 The |
@@ -287,6 +287,14 @@ Figures placed (from `layout/tuning.json`):
 | AST-0185 | in §15.4 | 128pt | A boss data card, the Dancer of the Boreal Valley, with eleven numbered parts: name, threat, starting health,  |
 | AST-0186 | in §15.5 | 128pt | The boss behaviour card Blade Dance with seven numbered parts: name, attack range, dodge difficulty, heat-up s |
 | AST-0136 | in §2.7 | 84pt | The dice: five black, four blue, two orange and four green. |
+| AST-0138 | in §2.4 | 37pt | Horace |
+| AST-0138 | in §2.4 | 41pt | Sword Master |
+| AST-0138 | in §2.4 | 32pt | Lucatiel |
+| AST-0138 | in §2.4 | 41pt | Beatrice |
+| AST-0138 | in §2.4 | 48pt | Mildred |
+| AST-0138 | in §2.4 | 29pt | Jeremiah |
+| AST-0138 | in §2.4 | 44pt | Chester |
+| AST-0138 | in §2.4 | 50pt | Sharron |
 | AST-0089 | in §2.6 | 37pt | Encounter |
 | AST-0089 | in §2.6 | 37pt | Event |
 | AST-0132 | in §5.5 | 26pt | A gravestone model. |
@@ -295,6 +303,9 @@ Figures placed (from `layout/tuning.json`):
 | AST-0132 | in §7.4 | 64pt | Spark dial |
 | AST-0132 | in §7.6 | 150pt | Soul tokens of value 1, 3, 5 and 8 |
 | AST-0138 | in §9.1 | 44pt | Ironclad Soldier |
+| AST-0138 | in §12.1 | 60pt | Solaire of Astora |
+| AST-0138 | in §12.1 | 75pt | Eygon of Carim |
+| AST-0138 | in §12.1 | 59pt | Siegward of Catarina |
 | AST-0138 | in chapter 13 | 59.6pt | A mimic at rest |
 | AST-0138 | in chapter 13 | 48.7pt | A mimic revealed |
 | AST-0138 | in chapter 14 | 71pt | A crystal lizard |
@@ -325,7 +336,7 @@ Figures placed (from `layout/tuning.json`):
 | AST-0088 | in §17.7 |  | Gravelord Nito and its data card. |
 | AST-0193 | in §9.3 | 132.8pt | A card read out. The Hollow Soldier of the example. 1 It moves one node towards the nearest character. 2 It th |
 | AST-0194 | in §16.3 | 132.8pt | A behaviour card read out. 1 A push-move, one node towards the nearest character. 2 An area attack: physical,  |
-| AST-0195 | in §6.2 | 252pt | The marks, at the top right of a card. A common card shows the plain chest. The class emblem and the boss are  |
+| AST-0195 | in §6.2 | 252pt | The marks. The class emblem and the boss are examples. |
 | AST-0161 | in §6.7 | 128pt | A mega-boss’s game board with its Level 4 encounter side up: that of the Old Iron King. It has spawn nodes and |
 
 Frontispiece of the book: AST-0123 `anor-londo-spires-at-sunset`, whole, above the credits on page 2 (tuning key `frontispiece`). It is not one of the closing paintings.
@@ -341,20 +352,20 @@ Frontispieces: every chapter opens with a painting shown whole (from `layout/tun
 | Chapter 7 | AST-0128 | `ashen-one-key-art` | in the column, 315.0 pt high |
 | Chapter 8 | AST-0124 | `black-knight-in-flames` | in the column, 372.6 pt high |
 | Chapter 9 | AST-0129 | `env-burning-town-below-castle` | in the column, 177.9 pt high |
-| Chapter 10 | AST-0127 | `knight-kneeling-in-dark-forest` | in the column, 372.9 pt high |
-| Chapter 11 | AST-0121 | `knight-resting-at-bonfire-wide-2017` | in the column, 293.1 pt high |
+| Chapter 10 | AST-0130 | `chariot-warrior-against-skeletons` | in the column, 202.1 pt high |
+| Chapter 11 | AST-0130 | `chariot-knight-by-bonfire` | in the column, 427.9 pt high |
 | Chapter 12 | AST-0130 | `phantoms-shanty-town-in-the-murk` | in the column, 324.4 pt high |
-| Chapter 13 | AST-0129 | `env-sealed-door-of-light` | in the column, 217.2 pt high |
-| Chapter 14 | AST-0130 | `iron-keep-throne-in-fire-clouds` | in the column, 127.2 pt high |
+| Chapter 13 | AST-0129 | `env-sealed-door-of-light` | in the column, 252.6 pt high |
+| Chapter 14 | AST-0129 | `concept-flooded-cavern-light-shaft` | in the column, 485.9 pt high |
 | Chapter 15 | AST-0130 | `kalameet-over-lone-knight` | in the column, 425.7 pt high |
-| Chapter 16 | AST-0126 | `tomb-colossus-and-lone-knight` | in the column, 274.3 pt high |
+| Chapter 16 | AST-0130 | `backcover-darkroot-artorias` | in the column, 366.5 pt high |
 | Chapter 17 | AST-0162 | `vordt-art-vordt-on-black` | in the column, 276.4 pt high |
 | Chapter 18 | AST-0129 | `concept-stone-bridge-and-city` | in the column, 236.1 pt high |
-| Chapter 19 | AST-0129 | `env-kalameet-breath-and-knight` | in the column, 170.0 pt high |
+| Chapter 19 | AST-0129 | `env-kalameet-breath-and-knight` | in the column, 187.2 pt high |
 | Chapter 20 | AST-0130 | `phantoms-knight-among-blue-spirits` | in the column, 142.4 pt high |
 | Chapter 21 | AST-0125 | `ruined-cathedral-interior` | in the column, 373.1 pt high |
 
-Closing paintings: chapter 4 AST-0130 `kalameet-overgrown-forest-gate`; chapter 7 AST-0121 `tomb-cavern-with-skull-pillar`; chapter 8 AST-0129 `env-dancer-flaming-blade`; chapter 14 AST-0130 `explorers-rain-lashed-ruined-stair`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`. One is placed only where its chapter ends with 240 pt or more free and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
+Closing paintings: chapter 4 AST-0130 `kalameet-overgrown-forest-gate`; chapter 7 AST-0121 `tomb-cavern-with-skull-pillar`; chapter 8 AST-0130 `cover-explorers-art-only`; chapter 16 AST-0130 `iron-keep-throne-in-fire-clouds`; chapter 19 AST-0130 `chariot-rope-bridge-at-dusk`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`; Appendix B AST-0129 `concept-ruined-gate-with-roots-wide`. One is placed only where its chapter ends with 240 pt or more free (or the `min` of its entry) and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
 
 Foot galleries in this build: none (the section named starts the page after the gallery). Their pictures come from the chapter's `foot` pool, or its gallery pool where it has none, and are not shown again at the chapter's end.
 
@@ -363,7 +374,7 @@ Chapter-end galleries: where the last page of a chapter has 114 pt or more of em
 | Chapter | Gallery pool (in order; the build places as many as fit) |
 |---|---|
 | Chapter 11 | AST-0133 `game-tile-bonfire-2017`, AST-0132 `token-terrain-bonfire-render` |
-| Chapter 12 | AST-0138 `expansion-miniature-summon-solaire-of-astora`, AST-0138 `expansion-miniature-summon-eygon-of-carim`, AST-0138 `expansion-miniature-summon-siegward-of-catarina`, AST-0138 `expansion-miniature-invader-kirk-knight-of-thorns`, AST-0138 `expansion-miniature-invader-paladin-leeroy`, AST-0138 `expansion-miniature-invader-maldron-the-assassin` |
+| Chapter 12 | AST-0138 `expansion-miniature-invader-kirk-knight-of-thorns`, AST-0138 `expansion-miniature-invader-paladin-leeroy`, AST-0138 `expansion-miniature-invader-maldron-the-assassin` |
 
 ## 7. Tables
 

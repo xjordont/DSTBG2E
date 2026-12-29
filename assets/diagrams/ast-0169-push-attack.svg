@@ -78,8 +78,8 @@
 <text x="74.02" y="53" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Push</text>
 <circle cx="21.33" cy="62" r="7.2" fill="#231f20" stroke="#fbf6e8" stroke-width="0.7"/>
 <g transform="translate(21.33,62.43) scale(0.720)"><path d="M-5,-1 C-5,-7.4 5,-7.4 5,-1 L5,4 L2,7 L1,2 L-1,2 L-2,7 L-5,4 Z" fill="#fbf6e8"/><path d="M-3.6,-1 L-0.8,0.2 L-0.8,1.2 L-3.6,0.6 Z M3.6,-1 L0.8,0.2 L0.8,1.2 L3.6,0.6 Z" fill="#231f20"/></g>
-<rect x="7.39" y="70.5" width="27.88" height="7.3" fill="#dccda6" rx="1.2"/>
-<text x="8.89" y="76.6" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Enemy</text>
+<rect x="4.39" y="70.5" width="27.88" height="7.3" fill="#dccda6" rx="1.2"/>
+<text x="5.89" y="76.6" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Enemy</text>
 <circle cx="62" cy="62" r="7.2" fill="#fbf6e8" stroke="#231f20" stroke-width="1"/>
 <circle cx="62" cy="62" r="5.6" fill="none" stroke="#7a622b" stroke-width="0.4"/>
 <text x="59.04" y="64.66" font-family="Cinzel" font-weight="700" font-size="7.61" fill="#231f20">K</text>

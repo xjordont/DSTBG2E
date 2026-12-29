@@ -2,9 +2,6 @@
  "assets/art/ast-0118-core-2017-front-cover-composition.png": [
   "front cover"
  ],
- "assets/art/ast-0121-knight-resting-at-bonfire-wide-2017.jpg": [
-  "frontispiece, chapter 11"
- ],
  "assets/art/ast-0121-tomb-cavern-with-skull-pillar.jpg": [
   "closing painting, chapter 7"
  ],
@@ -20,26 +17,23 @@
  "assets/art/ast-0125-ruined-cathedral-interior.jpg": [
   "frontispiece, chapter 21"
  ],
- "assets/art/ast-0126-tomb-colossus-and-lone-knight.jpg": [
-  "frontispiece, chapter 16"
- ],
- "assets/art/ast-0127-knight-kneeling-in-dark-forest.jpg": [
-  "frontispiece, chapter 10"
- ],
  "assets/art/ast-0128-ashen-one-key-art.jpg": [
   "frontispiece, chapter 7"
  ],
+ "assets/art/ast-0129-concept-flooded-cavern-light-shaft.jpg": [
+  "frontispiece, chapter 14"
+ ],
  "assets/art/ast-0129-concept-misty-ruins-panorama.png": [
   "frontispiece, chapter 1"
+ ],
+ "assets/art/ast-0129-concept-ruined-gate-with-roots-wide.jpg": [
+  "closing painting, Appendix B"
  ],
  "assets/art/ast-0129-concept-stone-bridge-and-city.jpg": [
   "frontispiece, chapter 18"
  ],
  "assets/art/ast-0129-env-burning-town-below-castle.png": [
   "frontispiece, chapter 9"
- ],
- "assets/art/ast-0129-env-dancer-flaming-blade.png": [
-  "closing painting, chapter 8"
  ],
  "assets/art/ast-0129-env-frost-knight.png": [
   "frontispiece, chapter 4"
@@ -53,14 +47,26 @@
  "assets/art/ast-0129-env-white-city-spires-2017.png": [
   "frontispiece, chapter 5"
  ],
+ "assets/art/ast-0130-backcover-darkroot-artorias.jpg": [
+  "frontispiece, chapter 16"
+ ],
  "assets/art/ast-0130-characters-pilgrim-before-golden-city.jpg": [
   "back cover"
  ],
- "assets/art/ast-0130-explorers-rain-lashed-ruined-stair.png": [
-  "closing painting, chapter 14"
+ "assets/art/ast-0130-chariot-knight-by-bonfire.jpg": [
+  "frontispiece, chapter 11"
+ ],
+ "assets/art/ast-0130-chariot-rope-bridge-at-dusk.png": [
+  "closing painting, chapter 19"
+ ],
+ "assets/art/ast-0130-chariot-warrior-against-skeletons.png": [
+  "frontispiece, chapter 10"
+ ],
+ "assets/art/ast-0130-cover-explorers-art-only.jpg": [
+  "closing painting, chapter 8"
  ],
  "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png": [
-  "frontispiece, chapter 14"
+  "closing painting, chapter 16"
  ],
  "assets/art/ast-0130-kalameet-over-lone-knight.jpg": [
   "frontispiece, chapter 15"
@@ -231,8 +237,7 @@
   "icon reference page",
   "inline icon, §5.1",
   "inline icon, §7.5",
-  "inline icon, §17.9",
-  "and 1 more sections"
+  "inline icon, chapter 21"
  ],
  "assets/icons/ast-0007-encounter-level-1.png": [
   "icon reference page",
@@ -251,6 +256,7 @@
   "and 3 more sections"
  ],
  "assets/icons/ast-0010-secondary-spawn-node.png": [
+  "icon reference page",
   "inline icon, §5.1",
   "inline icon, chapter 21"
  ],
@@ -290,6 +296,7 @@
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0018-secondary-terrain-node.png": [
+  "icon reference page",
   "inline icon, §5.1",
   "inline icon, chapter 21"
  ],
@@ -769,14 +776,26 @@
  "assets/photography/ast-0138-expansion-miniature-great-grey-wolf-sif.png": [
   "figure, §17.4"
  ],
+ "assets/photography/ast-0138-expansion-miniature-invader-fencer-sharron.png": [
+  "figure, §2.4"
+ ],
  "assets/photography/ast-0138-expansion-miniature-invader-kirk-knight-of-thorns.png": [
   "gallery, end of chapter 12"
  ],
  "assets/photography/ast-0138-expansion-miniature-invader-maldron-the-assassin.png": [
   "gallery, end of chapter 12"
  ],
+ "assets/photography/ast-0138-expansion-miniature-invader-maneater-mildred.png": [
+  "figure, §2.4"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-invader-marvelous-chester.png": [
+  "figure, §2.4"
+ ],
  "assets/photography/ast-0138-expansion-miniature-invader-paladin-leeroy.png": [
   "gallery, end of chapter 12"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-invader-xanthous-king-jeremiah.png": [
+  "figure, §2.4"
  ],
  "assets/photography/ast-0138-expansion-miniature-ironclad-soldier.png": [
   "figure, §9.1"
@@ -794,13 +813,25 @@
   "figure, §17.5"
  ],
  "assets/photography/ast-0138-expansion-miniature-summon-eygon-of-carim.png": [
-  "gallery, end of chapter 12"
+  "figure, §12.1"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-summon-horace-the-hushed.png": [
+  "figure, §2.4"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-summon-lucatiel-of-mirrah.png": [
+  "figure, §2.4"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-summon-rogue-witch-beatrice.png": [
+  "figure, §2.4"
  ],
  "assets/photography/ast-0138-expansion-miniature-summon-siegward-of-catarina.png": [
-  "gallery, end of chapter 12"
+  "figure, §12.1"
  ],
  "assets/photography/ast-0138-expansion-miniature-summon-solaire-of-astora.png": [
-  "gallery, end of chapter 12"
+  "figure, §12.1"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-summon-sword-master.png": [
+  "figure, §2.4"
  ],
  "assets/photography/ast-0138-expansion-miniature-the-pursuer.png": [
   "figure, §17.6"

@@ -468,29 +468,31 @@ def road():
 
 
 def road_on():
-    """6.6: a chain of the four encounter tiles, doorway to doorway, to the main-boss tile, which is the two boss tiles joined."""
-    S, gap, top = 42, 8, 11; f = Fig(5 * S + 4 * gap + 4, 2 * S + gap + 2 * top + 1)
-    cell = {'bonfire': (0, 0), 1: (1, 0), 2: (2, 0), 3: (2, 1), 4: (3, 1), 'main-boss': (4, 1)}; way = ['bonfire', 1, 2, 3, 4, 'main-boss']
+    """6.6: a chain of the four encounter tiles, doorway to doorway, to the main-boss tile, which is the two boss tiles joined.
+    It is entered as the printed tile is (AST-0098): at the short end of the lower tile, away from the spawn node."""
+    S, gap, top = 42, 8, 4; f = Fig(5 * S + 4 * gap + 4, 2 * S + gap + top + 12)
+    cell = {'bonfire': (0, 1), 1: (0, 0), 2: (1, 0), 3: (2, 0), 4: (2, 1), 'main-boss': (3, 1)}; way = ['bonfire', 1, 2, 3, 4, 'main-boss']
     pos = {k: (2 + c * (S + gap), top + r * (S + gap)) for k, (c, r) in cell.items()}; mid = {k: (x + S / 2, y + S / 2) for k, (x, y) in pos.items()}
     doors = {k: '' for k in way}
     for a, b in zip(way, way[1:]):
         step = (cell[b][0] - cell[a][0], cell[b][1] - cell[a][1]); need(abs(step[0]) + abs(step[1]) == 1, 'the road goes from tile to tile')
-        out, into = {(1, 0): 'RL', (0, 1): 'BT'}[step]; doors[a] += out; doors[b] += into
+        out, into = {(1, 0): 'RL', (0, 1): 'BT', (0, -1): 'TB'}[step]; doors[a] += out; doors[b] += into
+    need(doors['main-boss'] == 'L', 'AST-0098: the main-boss tile, laid along the road, is entered at its short end')
     hidden = {k: {(2, 2)} | {{'L': (0, 2), 'R': (4, 2), 'T': (2, 0), 'B': (2, 4)}[d] for d in doors[k]} for k in way}
     for k in way[:-1]: Tile(f, *pos[k], S, doors[k], nodes=[n for n in NODES if k != 'bonfire' and n not in hidden[k]], rays=False, r=.17)
-    bx, by = pos['main-boss']; by0 = by - S                  # two tiles, one floor: no wall between them, the seam a fine line
-    Tile(f, bx, by0, S, '', nodes=[n for n in NODES if n not in ((1, 1), (3, 1), (2, 2), (1, 3), (3, 3))], rays=False, r=.17); Tile(f, bx, by, S, 'L', nodes=[n for n in NODES if n not in ((0, 2), (2, 2))], rays=False, r=.17)
-    f.rect(bx + .7, by - 3.4, S - 1.4, 6.8, TILE); f.line(bx + 3, by - 3.6, bx + 3, by + 3.6, INNER, .5); f.line(bx + S - 3, by - 3.6, bx + S - 3, by + 3.6, INNER, .5); f.line(bx + 5, by, bx + S - 5, by, INNER, .5)
+    bx, by = pos['main-boss']; bx1 = bx + S                  # two tiles, one floor: no wall between them, the seam a fine line
+    Tile(f, bx1, by, S, '', nodes=[n for n in NODES if n not in ((1, 1), (3, 1), (2, 2), (1, 3), (3, 3))], rays=False, r=.17); Tile(f, bx, by, S, 'L', nodes=[n for n in NODES if n not in ((0, 2), (2, 2))], rays=False, r=.17)
+    f.rect(bx1 - 3.4, by + .7, 6.8, S - 1.4, TILE); f.line(bx1 - 3.6, by + 3, bx1 + 3.6, by + 3, INNER, .5); f.line(bx1 - 3.6, by + S - 3, bx1 + 3.6, by + S - 3, INNER, .5); f.line(bx1, by + 5, bx1, by + S - 5, INNER, .5)
     for a, b in zip(way, way[1:]):
         (x0, y0), (x1, y1) = mid[a], mid[b]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; v = x0 == x1; w = 7; f.rect(cx - (w / 2 if v else gap / 2 + 1), cy - (gap / 2 + 1 if v else w / 2), w if v else gap + 2, gap + 2 if v else w, TILE)
-    im = cut(Image.open(PHOTO / 'ast-0132-token-terrain-bonfire-render.png')); h = 27; w = h * im.width / im.height; fx = pos['bonfire'][0] + 14
-    P = [(fx + w / 2 + 2, mid['bonfire'][1])] + [mid[k] for k in way[1:-1]]; e = (bx + 17, mid['main-boss'][1])
+    im = cut(Image.open(PHOTO / 'ast-0132-token-terrain-bonfire-render.png')); h = 27; w = h * im.width / im.height; fx, fy = mid['bonfire'][0], pos['bonfire'][1] + S - 3 - h / 2
+    P = [(fx, fy - h / 2 - 1.5)] + [mid[k] for k in way[1:-1]]; e = (bx + 19, mid['main-boss'][1])
     d = 'M' + ' L'.join(f'{n2(x)},{n2(y)}' for x, y in P)
     f.add(f'<path d="{d}" fill="none" stroke="{TILE}" stroke-width="4.2"/>'); f.arrow(P[-1], e, 0, 0, w=1.6)
     f.add(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round"/>')
-    f.image(im, fx - w / 2, mid['bonfire'][1] - h / 2, w, h)
+    f.image(im, fx - w / 2, fy - h / 2, w, h)
     for k in way[1:-1]: f.badge(*mid[k], k, 7)
-    f.image(icon('ast-0069-boss-icon-main-boss-advanced-crowned-skull'), bx + S / 2 - 10.5, by0 + S / 2 - 10.5, 21, 21); f.text(mid['bonfire'][0], 7, 'Bonfire'); f.text(bx + S / 2 - 1, 7, 'Main-boss'); return f
+    f.image(icon('ast-0069-boss-icon-main-boss-advanced-crowned-skull'), bx1 + S / 2 - 10.5, by + S / 2 - 10.5, 21, 21); f.text(mid['bonfire'][0], by + S + 9.6, 'Bonfire'); f.text(bx1, by + S + 9.6, 'Main-boss'); return f
 
 
 def glow(im):
@@ -533,7 +535,7 @@ def push_attack():
         f.attack(E, K, 9, 9)
         for o in out: f.push(K, t.at(o), 9.2, 5.6)
         if ox == 1:
-            need(out == [(4, 2)], 'F6, left'); O = t.at(out[0]); f.text((E[0] + K[0]) / 2, K[1] - 9, 'Attack', patch=TILE); f.text((K[0] + O[0]) / 2 + 1, K[1] - 9, 'Push', patch=TILE); f.enemy(*E, 7.2, 'Enemy', patch=TILE); f.character(*K, 7.2, 'K', 'Knight', patch=TILE)
+            need(out == [(4, 2)], 'F6, left'); O = t.at(out[0]); f.text((E[0] + K[0]) / 2, K[1] - 9, 'Attack', patch=TILE); f.text((K[0] + O[0]) / 2 + 1, K[1] - 9, 'Push', patch=TILE); f.enemy(*E, 7.2); f.text(E[0] - 3, E[1] + 14.6, 'Enemy', patch=TILE); f.character(*K, 7.2, 'K', 'Knight', patch=TILE)
         else:
             need(sorted(out) == [(4, 0), (4, 2)], 'F6, right'); f.enemy(*E, 7.2); f.character(*K, 7.2, 'K'); f.text(t.at((4, 2))[0] - 1, t.at((4, 2))[1] + 14, 'Either', patch=TILE)
     return f
@@ -637,8 +639,8 @@ def block():
     f = Fig(252, 59); value, dice = 5, (2, 1, 0); top = sorted(dice)[-2:]; loss = value - sum(top); need(loss == 2, 'F13, 9.4'); m, y = 23, 55
     attack_value(f, 30, m, 45, value); f.text(30, y, 'Attack value'); f.rect(66, m - .7, 9, 1.4, INK)
     for yy in (-2.1, 2.1): f.rect(176, m + yy - .7, 9, 1.4, INK)
-    for x, n in zip((95, 122, 152), dice):
-        on = n in top; f.rect(x - 11.5, m - 11.5, 23, 23, INK if on else '#9b9180', GOLD if on else None, .6, 3.8); f.glyph(x, m, str(n), 10.8, IVORY, 400, 'Libre Caslon Text')
+    for x, n in zip((94, 122, 152), dice):
+        on = n in top; hex_die(f, x, m, 27, INK if on else '#9b9180'); f.glyph(x, m - 1, str(n), 10.4, IVORY, 400, 'Libre Caslon Text')
         if not on: f.line(x - 14, m + 14, x + 14, m - 14, PAPER, 3); f.line(x - 14, m + 14, x + 14, m - 14, RED, 1.4)
     f.text(108.5, y, 'Two highest dice')
     for i in range(loss): cube(f, 209 + i * 19.6, m, 15.6, 'D')
@@ -649,13 +651,19 @@ def dodge():
     """The example of 9.5: one stamina, two dodge dice, a result of 1 against a dodge difficulty of 1, and the step that follows."""
     f = Fig(252, 47); m, hard, dice = 16.5, 1, (1, 0); need(sum(dice) >= hard, 'F27, 9.5'); sign = redrawn('ast-0062-dodge')
     cube(f, 27, m, 14, 'S'); f.text(27, 42.5, 'One stamina')
-    for x, n in zip((82, 107), dice):
-        f.rect(x - 10, m - 10, 20, 20, GREEN, GOLD, .6, 3.4)
-        if n: k = 13.5 / sign.width; f.image(tint(sign, IVORY), x - 6.75, m - sign.height * k / 2, 13.5, sign.height * k, 600)
+    for x, n in zip((81, 108), dice):
+        hex_die(f, x, m, 25, GREEN)
+        if n: k = 13.5 / sign.width; f.image(tint(sign, IVORY), x - 6.75, m - 1 - sign.height * k / 2, 13.5, sign.height * k, 600)
     f.text(94.5, 42.5, 'Two dodge dice')
     f.add(f'<path d="M127.5,{m - 5.4} L136.5,{m - 1.6} L127.5,{m + 2.2} M127.5,{m + 5.4} H136.5" fill="none" stroke="{INK}" stroke-width="1.4"/>')
     f.circle(159, m, 11, IVORY, INK, 1); f.glyph(159, m, str(hard), 11, INK, 400, 'Libre Caslon Text'); f.text(159, 42.5, 'Difficulty')
     f.circle(238, m, 5.6, PAPER, GOLD, 1.5); f.character(204, m, 7.6, 'A'); f.arrow((204, m), (238, m), 10, 8.5); f.text(220, 42.5, 'No hit: move'); return f
+
+
+def hex_die(f, x, y, h, fill):
+    """A die as the die signs of the text show it: a cube seen on its corner, three edges marked. h: its height."""
+    f.poly([(x + a * h, y + b * h) for a, b in ((0, -.5), (.48, -.335), (.48, .235), (0, .5), (-.48, .235), (-.48, -.335))], fill)
+    for (a, b), (c, d) in (((-.44, -.315), (-.33, -.255)), ((.44, -.315), (.33, -.255)), ((0, .47), (0, .34))): f.line(x + a * h, y + b * h, x + c * h, y + d * h, IVORY, .45)
 
 
 def lines(t, width, size, weight=400, fam='Libre Caslon Text', ls=0):
@@ -694,9 +702,9 @@ def round_played_out():
         if i < 3: f.arrow((x + W - 4, top + S / 2), (x + W + gap + 4, top + S / 2), case=None, head=4.6, w=1.4)
     m = top + S + 14
 
-    def die(x, fill, n=None, s=15):
-        f.rect(x - s / 2, m - s / 2, s, s, fill, GOLD, .6, 2.6)
-        if n is not None: f.glyph(x, m, str(n), 7.2, IVORY, 400, num)
+    def die(x, fill, n=None, s=18.4):
+        hex_die(f, x, m, s, fill)
+        if n is not None: f.glyph(x, m - .7, str(n), 7.2, IVORY, 400, num)
     # 1: who stands where
     t = T[0]; f.enemy(*t.at(soldier), r)
     for x, n, c, name in ((8, assassin, 'A', 'Assassin'), (74, warrior, 'W', 'Warrior')): f.character(*t.at(n), r, c); f.character(x + 1, m, 6.4, c); f.text(x + 10, m + 2.5, name, anchor='start')
@@ -704,9 +712,9 @@ def round_played_out():
     t = T[1]; X, Y = t.at(assassin); t.node(soldier); f.character(*t.at(warrior), r, 'W'); g, e = (X - 6.6, Y + 4), (X + 6.4, Y - 4.4)
     f.arrow(t.at(soldier), e, 5, 9); f.circle(*g, r, 'none', INK, .7, ' stroke-dasharray="1.8 1.5"'); f.enemy(*e, r); f.arrow(g, t.at(aside), r + 1.2, r + 1.6, w=1.4, head=5); f.character(*t.at(aside), r, 'A')
     x = W + gap; attack_value(f, x + 13, m, 23, value); cube(f, x + 39, m, 12, 'S'); sign = redrawn('ast-0062-dodge')
-    for dx, n in zip((62, 79), dodges):
+    for dx, n in zip((60, 78.6), dodges):
         die(x + dx, GREEN)
-        if n: k = 10.4 / sign.width; f.image(tint(sign, IVORY), x + dx - 5.2, m - sign.height * k / 2, 10.4, sign.height * k, 600)
+        if n: k = 10.4 / sign.width; f.image(tint(sign, IVORY), x + dx - 5.2, m - .7 - sign.height * k / 2, 10.4, sign.height * k, 600)
     f.add(f'<path d="M{n2(x + 90)},{n2(m - 4.6)} l6.4,2.8 l-6.4,2.8 M{n2(x + 90)},{n2(m + 4)} h6.4" fill="none" stroke="{INK}" stroke-width="1.2"/>'); f.circle(x + 107, m, 7.6, IVORY, INK, .9); f.glyph(x + 107, m, str(hard), 7.2, INK, 400, num)
     # 3: a walk and a run
     t = T[2]; X, Y = t.at(assassin); w, v = t.at(warrior), t.at(way); f.character(*t.at(aside), r, 'A'); f.enemy(X - 7.6, Y, r); f.character(X + 8, Y, r, 'W')
@@ -716,7 +724,10 @@ def round_played_out():
     t = T[3]; X, Y = t.at(assassin); f.character(*t.at(aside), r, 'A'); f.character(X + 8, Y, r, 'W'); f.enemy(X - 7.6, Y, r)
     for c, sw in ((TILE, 3.4), (RED, 1.7)):
         for k in (-1, 1): f.line(X - 7.6 - 8 * k, Y - 8, X - 7.6 + 8 * k, Y + 8, c, sw)
-    x = 3 * (W + gap); die(x + 9.5, INK, roll[0]); die(x + 27, INK, roll[1]); f.text(x + 39, m + 2.6, f'\u2212 {block_} block', 7.4, INK, 400, 'start', num, 0); f.text(x + 78, m + 2.6, f'= {wounds} wounds', 7.4, RED, 700, 'start', num, 0)
+    x = 3 * (W + gap) - 1; die(x + 8.6, INK, roll[0], 17); die(x + 25.6, INK, roll[1], 17)
+    f.rect(x + 37, m - .6, 4.6, 1.2, INK); f.glyph(x + 46.4, m, str(block_), 7.2, INK, 400, num); f.text(x + 50.4, m + 2.5, 'Block', anchor='start')
+    for yy in (-1.7, 1.7): f.rect(x + 77, m + yy - .6, 4.6, 1.2, INK)
+    f.glyph(x + 87, m, str(wounds), 7.2, RED, 700, num); f.text(x + 91.6, m + 2.5, 'Wounds', fill=RED, anchor='start')
     return f
 
 
@@ -804,7 +815,7 @@ def enemy_card_read():
 
 def boss_card_read():
     """16.3: a behaviour card with a push-move, an area attack and a condition, in the order in which they are resolved."""
-    return numbered_card('ast-0088-behaviour-card-overhead-cleave.png', 104, [(1, 'L', .715, (.06, .715)), (2, 'R', .64, (.61, .675)), (3, 'R', .90, (.57, .88)), (4, 'R', .74, (.915, .74)), (5, 'L', .505, (.045, .505)), (6, 'R', .505, (.955, .505))])
+    return numbered_card('ast-0088-behaviour-card-overhead-cleave.png', 104, [(1, 'L', .715, (.06, .715)), (2, 'R', .64, (.555, .70)), (3, 'R', .90, (.57, .88)), (4, 'R', .74, (.915, .74)), (5, 'L', .505, (.045, .505)), (6, 'R', .505, (.955, .505))])
 
 
 @functools.lru_cache(None)
@@ -813,7 +824,9 @@ def card_mark(name, cx, cy, r):
     im = Image.open(ROOT / 'assets/frames' / name).convert('L'); W = im.width; q = lambda v: v * W
     im = im.crop((round(q(cx - r)), round(q(cy - r)), round(q(cx + r)), round(q(cy + r)))); im = im.resize((240, 240), Image.LANCZOS); a = np.asarray(im).astype(float)
     yy, xx = np.mgrid[:240, :240]; al = np.clip((150 - a) / 80, 0, 1) * (np.hypot(xx - 119.5, yy - 119.5) < 105)
-    return outline(Image.fromarray(np.dstack([np.zeros((240, 240, 3)), al * 255]).round().astype('uint8'), 'RGBA'), .9)
+    loops = outline(Image.fromarray(np.dstack([np.zeros((240, 240, 3)), al * 255]).round().astype('uint8'), 'RGBA'), .9)
+    size = lambda L: abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(L, L[1:] + L[:1]))) / 2
+    return [L for L in loops if size(L) > 30]              # without the specks of the print
 
 
 def treasure_marks():
@@ -942,13 +955,14 @@ def dashboard_parts():
     """3.1: the printed dashboard with its eleven parts named round it, and the four slots of 3.2 named where they are."""
     im = Image.open(PHOTO / 'ast-0135-character-board-2017-herald.png').convert('RGB'); w = 223; h = w * im.height / im.width; L, T = 96, 22; f = Fig(w + 2 * L, h + 2 * T); f.image(im, L, T, w, h); f.rect(L, T, w, h, 'none', WALL, .8); r = 5.7
     X = lambda a: L + w * a; Y = lambda b: T + h * b
-    parts = [(3, 'L', .13, (.035, .13), 'Heroic action'), (4, 'L', .40, (.035, .40), 'Equipment slots'), (11, 'L', .855, (.055, .855), 'Ember token'), (8, 'T', .423, (.423, .075), 'Heroic action token'), (7, 'T', .70, (.553, .475), 'Threat'),
+    parts = [(3, 'L', .13, (.0115, .13), 'Heroic action'), (4, 'L', .40, (.035, .40), 'Equipment slots'), (11, 'L', .855, (.055, .855), 'Ember token'), (8, 'T', .423, (.423, .075), 'Heroic action token'), (7, 'T', .538, (.538, .485), 'Threat'),
              (2, 'R', .16, (.80, .24), 'Illustration'), (1, 'R', .36, (.80, .49), 'Name'), (9, 'R', .53, (.975, .525), 'Luck token'), (6, 'R', .73, (.985, .73), 'Stat track'), (5, 'R', .945, (.985, .945), 'Endurance bar'), (10, 'B', .423, (.423, .905), 'Estus flask token')]
     for n, side, at, (px, py), name in parts:
         x, y = {'L': (L - 13, Y(at)), 'R': (L + w + 13, Y(at)), 'T': (X(at), T - 10), 'B': (X(at), T + h + 10)}[side]; q = math.hypot(X(px) - x, Y(py) - y); x0, y0 = x + (X(px) - x) * r / q, y + (Y(py) - y) * r / q
         f.line(x0, y0, X(px), Y(py), IVORY, 2.2, cap='round'); f.line(x0, y0, X(px), Y(py), RUBRIC, .9, cap='round'); f.circle(X(px), Y(py), 1.5, RUBRIC, IVORY, .4); f.badge(x, y, n, r, case=None)
         left = side == 'L' or n == 8; f.text(x - r - 3.5 if left else x + r + 3.5, y + 2.5, name, 7.2, anchor='end' if left else 'start')
     for a, b, t in ((.0965, .335, 'Weapon'), (.2615, .095, 'Back-up'), (.4245, .335, 'Weapon'), (.2615, .575, 'Armour')): f.text(X(a), Y(b), t, 7, weight=700, fam='Libre Caslon Text', ls=0)
+    for a, b in ((.0965, .27), (.2615, .03), (.4245, .27), (.2615, .51)): f.badge(X(a + .0665) + 1.2, Y(b + .33), 4, 5.2, case=None)       # the four slots are one entry of the list: each bears its number
     return f
 
 
@@ -994,6 +1008,7 @@ def boss_tiles():
         said(x + 21, Y - 1.2, name, ('spawn node',), 'start')
     # what each encounter is fought on: the whole, or the lower tile alone
     f.add(f'<path d="M{n2(L - 3)},1 h-3.6 V{n2(h + 1)} h3.6 M{n2(L + w + 3)},{n2(1 + h / 2)} h3.6 V{n2(h + 1)} h-3.6" fill="none" stroke="{GOLD}" stroke-width="0.8"/>')
+    f.line(L - 11, h - 3.4, L + w * .475, h - 3.4, IVORY, 2, cap='round'); f.line(L - 11, h - 3.4, L + w * .475, h - 3.4, RUBRIC, .8, cap='round'); said(L - 14, h - .8, 'Doorway', (), 'end')
     said(L - 10, h / 2 - 3, 'Main-boss tile', ('both tiles', 'joined'), 'end'); said(x, h * .82, 'Mini-boss tile', ('the lower tile', 'alone'), 'start'); return f
 
 
@@ -1064,7 +1079,7 @@ FIGURES = [
     ('F23', 186, 'behaviour-card', '15.5', 'Every boss *behaviour card* is laid out', 'side', behaviour_card, '',
      'The boss behaviour card Blade Dance with seven numbered parts: name, attack range, dodge difficulty, heat-up symbol, repeat icon, behaviour icons and arc diagram.'),
     ('F24', 187, 'road-to-the-main-boss', '6.6', 'Deal one event card beside each', '', road_on, '**The road to the main-boss.** The bonfire tile, the four encounter tiles and the two boss tiles joined as one. The chain may bend in another way; the arrow is the order of play.',
-     'A chain of tiles in two rows. The road runs from the bonfire tile right through tiles 1 and 2, down to tile 3, right to tile 4 and right again into the main-boss tile, which is two tiles tall, through a doorway each time.'),
+     'A chain of tiles in two rows. The road runs from the bonfire tile up to tile 1, right through tiles 2 and 3, down to tile 4 and right into the main-boss tile, through a doorway each time. The main-boss tile is two tiles long; the road enters at its short end, and the boss stands in the middle of the far half.'),
     ('F25', 188, 'the-table-set-up', '6', '', 'top', table_set_up, '**The table set up** for four characters and a mini-boss. The numbers are the steps of the list below. Each encounter card lies face down by its tile, with two treasure cards on it; the levels rise along the road.',
      'A plan of the whole table. In the middle the road of six tiles, from the bonfire tile at the upper left, where four characters stand, to the mini-boss tile at the lower right, on which lie the model, on the node farthest from the fog gate, and the data card; by each of the four encounter tiles an encounter card with two treasure cards on it. At the left the shop, face up: three weapons, three armour cards, two shields, two upgrades, two spells and four ember cards; below it the tier one and tier two treasure decks and the spark dial. At the right the mini-boss\'s behaviour deck, heat-up cards and health dial; above, set aside, the main-boss, the boss treasure and the legendary treasure. Along the foot four dashboards, for the Assassin, the Herald, the Knight and the Warrior. The Herald has a card in the back-up slot; the others have none. A key names the four tokens: heroic action, luck, estus flask and ember.'),
     ('F26', 189, 'character-dashboard', '3', '', 'top', dashboard_parts, '**A character dashboard,** the Herald\'s. The numbers are those of the list in §3.1.',
@@ -1079,7 +1094,7 @@ FIGURES = [
      'The data card of the Hollow Soldier: threat 5, health 1, block 1, resist 1. Four of its parts are numbered: the movement icon with a 1 in its upper arrow and a ring, the attack icon with a 4 on crossed swords and a ring, the range of 0 and the dodge difficulty of 1.'),
     ('F31', 194, 'overhead-cleave-card-read', '16.3', 'An attack without the area icon', 'beside', boss_card_read, '**A behaviour card read out.** 1 A push-move, one node towards the nearest character. 2 An area attack: physical, value 6. 3 It strikes the front arc, in green; the left arc, in red, is weak. 4 A character hit is staggered. 5 Range 1. 6 Dodge difficulty 1.',
      'The boss behaviour card Overhead Cleave of Artorias. Six of its parts are numbered: the movement icon with a push icon, a 1 and a ring; the attack icon with a 6 on crossed swords and the area icon; the arc diagram, its front arc green, its left arc red and the other two black; the stagger icon; the range of 1 and the dodge difficulty of 1.'),
-    ('F32', 195, 'treasure-marks', '6.2', '', '', treasure_marks, '**The marks,** at the top right of a card. A common card shows the plain chest. The class emblem and the boss are examples.',
+    ('F32', 195, 'treasure-marks', '6.2', '', '', treasure_marks, '**The marks.** The class emblem and the boss are examples.',
      'Six round marks. Starting: a black key. Class: a treasure chest with a small white key at its lower left. Transposed: the same with a blue light above. Common: a plain treasure chest. Legendary: a chest over an orange light. Boss: the head of a wolf over an orange light.'),
 ]
 

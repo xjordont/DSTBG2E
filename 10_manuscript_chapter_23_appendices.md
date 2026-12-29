@@ -90,7 +90,7 @@ A dodge or parry succeeds if its result is at least the *dodge difficulty*. A pa
 |---|---|---|
 | *Bleed* | the second token does three damage | then, or at the end of the encounter |
 | *Poison* | one damage for each token at the end of the turn | one token a turn |
-| *Frostbite* | character: recovers no stamina and cannot *rest*; enemy: each movement one *node* shorter | end of the turn |
+| *Frostbite* | character: recovers no stamina and cannot take the *rest* action; enemy: each movement one *node* shorter | end of the turn |
 | *Stagger* | -1 to attack, block, resist and dodge (an enemy: dodge difficulty) | end of the turn |
 
 A frostbite or stagger token placed during the model's own turn stays until the end of its next turn.
@@ -113,7 +113,7 @@ Once the *mini-boss* has fallen, both additions are doubled; in a campaign they 
 
 ## Death (see §7.1, §7.2, §7.5)
 
-- The first death: the character returns *hollow* if the encounter is *cleared*.
+- The first death: the character returns *hollow* if the encounter is *cleared* or a card ends it.
 - A hollow character who dies is *lost* until the next rest at the bonfire.
 - Two deaths, or the death of the last character: the encounter is *failed*. Drop all *souls*, spend a *spark* and rest at the bonfire. With no spark to spend, the players lose the game.
 

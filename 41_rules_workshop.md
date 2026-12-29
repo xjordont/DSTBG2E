@@ -4301,3 +4301,66 @@ The Twin Gargoyles are the wall of the campaign: they win 41 to 56 fights in a h
 - How many characters each boss area attack hits. The simulator assumes that one in five of those near the boss is caught besides the target.
 - What gravestones, barrels, traps and chests did.
 - Treasure cards that nobody could equip when the mini-boss was reached.
+
+## 51. The pages, and the release (2026-12-29)
+
+Version 11 is the text of section 50 in a new page design. This section records the design, the corrections made to the text after it was frozen, the release reviews and what is not perfect.
+
+### 51.1 The design
+
+The leaves, the typefaces, the two columns and the whole paintings of version 10 stay. An art director studied its pages and found what they lacked: signs. The direction is in `work/phase13/ART_DIRECTION.md`; it was proved on three contrasting chapters and then applied to the book.
+
+| Fault in version 10 | What was done |
+|---|---|
+| Heads, sub-heads and labels hard to tell apart | Four signs in a fixed order: number and head, sub-head in brown capitals, label or step number in red |
+| Few figures, in several styles, some of them soft scans | Every plan and example drawn anew in one style, node by node by the rules. New ones: the table set up, the dashboard, a dodge, a round played out, the boss's arcs as it turns, an enemy card and a boss card read out part by part, the treasure marks |
+| Pictures in rows at the foot of a page, far from their rule | Each stands beside the rule or list it belongs to, or is out |
+| The quick reference ran over a page | One page, then the Icon Reference |
+| Lists justified, with wide gaps | Lists and steps flush left; running text still justified |
+| No accessibility tags | The PDF is tagged, with a text alternative on every figure |
+
+### 51.2 Corrections after the freeze
+
+The text was frozen at section 50. After that it was changed only where it was wrong or left out something a table needs. None of these changes a rule, except the last.
+
+- Magical damage on equipment (§10.3) showed the wrong icon. The cards print the yellow disc.
+- The trap icon (§2.6, §5.5, glossary) is now the one on the 2017 cards.
+- §4.1 says what the square brackets and the number on a die mean on an equipment card; §9.3 names the white circle with four flames.
+- §6.5 says where a mini-boss's data card gives the number of encounters; §15.4 lists it.
+- §7.5 names the five event cards whose text is changed, and the Foreword points to them.
+- §6.2 describes the mark of common treasure. §2.2 no longer promises an icon for every enemy.
+- §7.5 names Homeward Bone, the card that ends an encounter.
+- Chapter 1 says that player versus player follows each boss. §20.2 says that a player with several characters plays each for itself.
+- **Nito (§17.7).** One of his cards shows the Resurrect icon, which the book did not explain. The publisher's Tomb of Giants rulebook gives the rule: a Skeleton Soldier is placed on the closest enemy spawn node, unless all are on the tile. Here he places it on the mini-boss spawn node, as for his other Skeleton Soldiers, and it is not scaled. Fights lost against him at one to four characters go from 76.2, 16.5, 6.5 and 3.4 in a hundred to 77.6, 17.5, 6.8 and 3.7.
+- **Found by the third review.** The setup list of §17.1 left out Gravelord Nito, who does not fight alone, and the Pursuer, whose undealt cards are not returned to the box; both rules stood only in the boss's own entry. §17.1 no longer seems to say that a boss missing from the list has no rule. One spawn sign stood in §17.9 for four different ones and is gone. In Appendix C a hollow character also returns when a card ends the encounter, and frostbite forbids the rest action, not the rest at the bonfire.
+
+### 51.3 The release reviews
+
+Three rounds, each with fresh readers who had seen none of the working notes. What stood up was mended after each round. No reader saw the mendings of their own round.
+
+| Round | New player | Designer | Rules checker | Technical checker |
+|---|---|---|---|---|
+| One | 7 | 8.2 | one major fault (the magical damage icon) | no major fault |
+| Two | 8 | 8 | no major fault; may be released | not run |
+| Three | 8.5 | 8 | five trifles; may be released | no major fault |
+
+After the third mending a further checker compared every paragraph, figure, link and page with the manuscript and the card pictures and found no damage. The book was then built once more with the corrections of 51.2 and two small mends to figures and links.
+
+**The author asked for 9 from both page readers. It was not reached,** and the brief allows three rounds, so the work stopped here. What holds the marks down:
+
+- **New player, 8.5.** One finding was called major: the book recommends no first game (which bosses, which characters, what to leave out, how long it takes). It is a wish and not an error, and the text was frozen, so it was not added. After it: the Quick Reference gives no boss turn, no steps after an encounter and no steps of a rest; the rulings on event cards stand in the middle of §7.5; §4.5 comes before the rules it speaks of; some icons are named and not shown, for want of artwork; the print-and-play files are not named or located; nothing says why the players fight one another, or whether they must.
+- **Designer, 8.** Unevenness: the first two thirds are composed, and the later chapters look flowed in. Named were the campaign tables, the plates with a single model, hollow feet, paragraphs set too tight and small captions. Each was worked on after the mark was given and nobody has marked the result. What cannot be mended with this material: soft card scans, three models cut off in the source, and the white space that comes from keeping sections whole.
+
+### 51.4 What is not perfect
+
+- **Feet.** Pages 37, 48, 53 and 54 have a column or a foot with 150 pt or more to spare.
+- **Pictures.** Sif, Artorias and the Guardian Dragon are cut off in the source. The dashboard and some cards are soft. The Four Kings' board is shown lighter than it is printed, and its nodes are still faint.
+- **No artwork** for the icons of the Iron Keep, Explorers and Executioner's Chariot enemies, for the signs distract, discard, Wind Up, Raise Skeleton, Crawl, Inferno, Bonus Behaviour and Resurrect, for the calamity and corrosion tokens, or for the boss side of the boards of Kalameet, the Last Giant, Manus and Vordt.
+- **Not tried:** a print on paper, a screen reader, a PDF/UA validator. Press preparation (bleed, CMYK) is out of scope.
+- **Facts the material cannot confirm:** the split of the 18 terrain models; the mega-bosses' decks as counted in §17.1; 60 common treasure cards in the core set, where the simulator's data holds 56 and no ember card; 145 common treasure cards in the expansions, where it holds 137; the names of the Level 4 encounters.
+
+### 51.5 State
+
+- Manuscript: 28,620 words of 28,905. Style check clean; 132 cross-reference targets, none broken. The simulator passes its 313 checks.
+- **Version 11 of the book.** `31_final_dark_souls_the_board_game_second_edition_v11.pdf`, 64 pages, 14.5 MB. `tools/qa_pdf.py` passes: 1,566 links, none broken; 1,076 passages, none missing.
+- Version 10 is in the repository history.
