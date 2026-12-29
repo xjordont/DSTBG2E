@@ -213,7 +213,7 @@ Use these headings exactly. A chapter owns the rules named after its sections. T
 
 **§15 Boss Encounters** (1,145 words): 15.1 The Fog Gate · 15.2 Overview · 15.3 Boss Tiles · 15.4 Boss Data Cards · 15.5 Boss Behaviour Cards · 15.6 Arcs and Defence. Owns: the fog gate, how a boss encounter is set up (four sentences, in 15.2), boss cards, heat-up, arcs. Example: one for arcs.
 
-**§16 Boss Turns** (900 words): 16.1 Overview · 16.2 Boss Movement and Symbols · 16.3 Boss Attacks · 16.4 Boss Aggro · 16.5 Boss Death. Owns: the boss's turn before each character's turn, boss movement symbols, boss aggro (two sentences), section 3.10 of this brief. Example: one boss turn. Characters defend against a boss as against an enemy (§9); do not restate §9.
+**§16 Boss Turns** (910 words): 16.1 Overview · 16.2 Boss Movement and Symbols · 16.3 Boss Attacks · 16.4 Boss Aggro · 16.5 Boss Death. Owns: the boss's turn before each character's turn, boss movement symbols, boss aggro (two sentences), section 3.10 of this brief. Example: one boss turn. Characters defend against a boss as against an enemy (§9); do not restate §9.
 
 **§17 Boss Special Rules** (3,615 words): 17.1 Rules Common to Several Bosses · 17.2 Core Set · 17.3 Asylum Demon and Stray Demon · 17.4 Darkroot · 17.5 Iron Keep · 17.6 Explorers · 17.7 Tomb of Giants · 17.8 Black Dragon Kalameet · 17.9 Executioner's Chariot · 17.10 Bosses of Other Expansions. See the special instructions in your assignment.
 
