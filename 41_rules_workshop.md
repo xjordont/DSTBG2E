@@ -4222,3 +4222,71 @@ The book is ready to read, to share as a PDF and to print at home or at a copy s
 - Manuscript: 28,771 words of 28,905. Style check clean; 133 cross-reference targets, none broken. Simulator tests pass.
 - **Version 10 of the book.** `31_final_dark_souls_the_board_game_second_edition_v10.pdf`, 64 pages, 18 MB: no missing icon, no unresolved reference, no picture shown twice, every manuscript passage in the PDF. `tools/qa_pdf.py` passes. Every page was looked at after the final build.
 - Version 9 is in the repository history.
+
+## 50. Cards as printed, and the text frozen (2026-12-29)
+
+The author asked for a finished digital release, made without stopping to ask. Version 10 is improved, not restarted. This section records what was decided on the rules and why; section 51 will record the pages. The full rulings are in `work/phase13/RULINGS_1.md` and `RULINGS_2.md`, the simulator's output in the `sim_*.txt` files beside them.
+
+### 50.1 How it was reviewed
+
+Two rounds, each by six reviewers who did not edit (rules designer, rules lawyer, component auditor, new player, rules editor, playtester) and two sceptics who tried to refute every finding. The first round made 116 findings, of which 103 stood; the second, with fresh reviewers, 97, of which 87 stood, none a blocker and four major. The accepted findings were applied, and a fresh gatekeeper then read the whole text and found no blocker or major fault open. The manuscript is frozen: from here it changes only to correct an error.
+
+### 50.2 The overrides are gone
+
+- **No printed card is overridden.** The new requirements for 60 weapons (the old Appendix A) and the Revised Treasure table (in the old Appendix B) are deleted. No override was kept: every printed card works under these rules. The appendices are now A New Treasure Cards and Boss Encounter Levels, B Changes from the Printed Rules, C Quick Reference.
+- **§4.5 Reading Printed Cards** is new. It says once how the words of the two printings are read in this book, and that a card is followed where it differs from the book. The one exception is the ember card (§4.4): its printed text would make embers instant and free, against the author's rule for them.
+- **Five event cards of the print-and-play file** have texts changed for these rules. They are the project's own print-and-play cards, not printed components.
+
+### 50.3 Decisions, and why
+
+| Rule | Decision | Reason |
+|---|---|---|
+| Equipping (§10.1) | Slots are rearranged only at the start of the turn | Swapped at any moment, weapons and shields serve in the same turn and the win rate climbs to between 78 and 91 in a hundred |
+| "3 stamina instead of 2" (§4.5) | The card gives 3, in place of the turn's 1 | Constraint: cards as printed. It replaces the author's earlier answer of 2 |
+| Bonfire ascetic (§8.3, §18.7) | 16 souls; +1 attack damage; no doubling in a campaign | The author's first rule; the doubling belonged to the standard game |
+| Parry (§9.5) | Paid for and rolled as a dodge; always needs a result of at least 1; allowed to a character who cannot dodge | A difficulty of 0 made a parry certain |
+| Kinds of spell (§4.3) | A list of every spell by name | The author's ruling of 29 December. The printed art is not consistent in its colours, so a rule by colour fails. The kinds were looked up in the wikis of the video games |
+| Scaling (§3) | A weapon with no requirement is never scaled | Four requirements tied at 0 gave a free +1 from the first turn |
+| Pursuer (§17.6) | One behaviour card left out of his deck joins it when he heats up; +1 to his attacks | The author's correction. His data card reads "After heat up, add 1 card to the behavior deck, and increase all damage by +1"; none of his thirteen cards bears the heat-up symbol. That the card comes from the five not dealt is this book's reading |
+| Combat Versatility (§4.5) | The Deprived exchanges any cards between dashboard and own inventory, and may fit upgrades | Both printed texts came from the author; they are read alike, each at the moment its own text gives |
+| Twin Gargoyles (§17.2) | A lone character fights one of them in a campaign | With two, a lone character won 24 campaigns in a hundred; with one, 48 (50.5). The author's rule had been two for everyone |
+| An encounter ended by a card (§7.5) | Neither cleared nor failed; the party goes back to the bonfire tile without a rest and the encounter is reset | The cards end an encounter and the book said nothing |
+| A later clear (§7.5) | Souls only, no treasure | One treasure a tile, said once |
+| Tiles of the 2022 sets (§2, §6.5) | Not used | Chapter 2 takes only the characters, enemies, bosses and treasure cards of those sets into this game; the setup steps said otherwise |
+| The road (§6.5, §6.6) | Tiles are laid doorway to doorway; a tile that cannot be laid so is turned over or changed | The road could be laid through a wall |
+| Characters on a boss's base (§16.2) | They stay still when the boss turns; the arc is read before it turns or moves | Tables could not know whether they turned with it |
+| A cornered boss (§16.2) | It stops when no adjacent node is further from its target, as an enemy does | Two readings |
+| Terrain models (§2.8) | 17 for the tokens and one bonfire, 18 in all | The Explorers rulebook shows a bonfire model among them. This settles the open count of 49.4 |
+
+Refused, with the reason: taking the black cube off a cleared encounter card (it shows at a glance what may be skipped); a shortcut by the fog gate in campaigns, trades of unlike number, a second treasure for the Level 4 encounter and the end of the red cube on scaled weapons (all the author's rulings); weaker healing cards in the opening shop, though they carry a lone character far (cards as printed).
+
+### 50.4 Win rates
+
+SIMTABLE
+
+### 50.5 The First Journey
+
+Six hundred campaigns, Sections One to Three, core box, skill 1.0, ±4. One campaign only, played without its Section Four by a loop that has never been set beside a table's results.
+
+| Characters | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Two Gargoyles for every party | 24 | 46 | 53 | 57 |
+| One Gargoyle for a lone character (the rule) | 48 | 46 | 54 | 62 |
+
+The Twin Gargoyles are the wall of the campaign: they win 41 to 56 fights in a hundred against two to four characters. The simulated players did best never to burn the bonfire ascetic; they spend greedily and make little of tier two, so this says little about the ascetic. The target of 50 to 70 is held for the standard game, which is what the author's constraint was measured on; a campaign is called longer and harder in §18.1 and is so for one and two characters.
+
+### 50.6 What the figures cannot tell
+
+- **The absolute rates are uncertain by ten to twenty points.** The simulator lets three in five ordinary attacks miss by position, a share chosen so that the printed game of 2017 is won about half the time. It does so for attacks of unlimited range as well, though by §5.4 position cannot avoid those. With such attacks never avoided and the share for the others raised to 0.9, the settled rules on the core box are won about 42, 42, 45 and 50 in a hundred, and the printed game 41, 50, 71 and 47. (In the same short test the simulator as it stands gives 66, 53, 50 and 50, and 50, 53, 56 and 37.) Comparisons between rules and between party sizes are firmer than any single figure.
+- **Skill.** The target holds at the skill the simulator was calibrated at. A table one tenth weaker wins about 40 in a hundred.
+- **Order against a boss.** Characters act in seat order, though §7.5 lets the party choose.
+- **Not played:** traps, chests, summons, invaders, event cards, player versus player.
+- **A lone Knight or Warrior** on the core box wins about 74 in a hundred, above the target; the mean over the four classes is within it.
+
+### 50.7 What the first tables should record
+
+- Party size, classes, sets, bosses, the result, and the tile and level of every failed encounter.
+- Ordinary attacks avoided by position, against attacks that had to be defended. The simulator assumes that six in ten are avoided.
+- How many characters each boss area attack hits. The simulator assumes that one in five of those near the boss is caught besides the target.
+- What gravestones, barrels, traps and chests did.
+- Treasure cards that nobody could equip when the mini-boss was reached.
