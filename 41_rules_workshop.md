@@ -4262,7 +4262,18 @@ Refused, with the reason: taking the black cube off a cleared encounter card (it
 
 ### 50.4 Win rates
 
-SIMTABLE
+Games won in a hundred, any class, standard game. Skill 1.0: 1,200 games a cell, ±3. Skill 0.9: 600 games, ±4. Commands and full output in `work/phase13/sim_final.txt`.
+
+| Characters | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Core box, skill 1.0 | 66 | 56 | 60 | 57 |
+| Every set, skill 1.0 | 57 | 57 | 61 | 63 |
+| Core box, skill 0.9 | 57 | 37 | 40 | 39 |
+| Every set, skill 0.9 | 43 | 40 | 39 | 43 |
+
+The target of 50 to 70 is met at skill 1.0 for every party size, on the core box alone and with every set. The 57 for two characters with every set needs a word. The usual probe of 400 games a policy found two policies level (222 wins against 220), took the poorer and gave 52; a probe of 1,200 took the better and gave 57. The other cells had the usual probe.
+
+The simulator now plays the settled rules on cards as printed, the spells by the list of §4.3, the Pursuer's added card and the Deprived's exchange. It has 312 checks, all passing; every ruleset measured before gives the same games as it did. The added card makes the Pursuer a little harder: a lone character wins 62 fights in a hundred against him where it won 67, parties 86 to 88 where they won 87 to 90. Combat Versatility moves no win rate, because the simulated players sell nearly all their spare cards.
 
 ### 50.5 The First Journey
 

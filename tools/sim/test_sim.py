@@ -1276,7 +1276,7 @@ check('section 50: a turn recovers one stamina; the Mask of the Child and the Ch
       _rc == [(1, 0), (3, 0), (3, 0), (1, 1)], _rc)
 
 # ---------------------------------------------------------------- section 50, the review's faults: each check has the settled rules beside a superseded ruleset
-from characters import joins, school_of, COLOUR, SPELL_UPS, _base as CH_base, swap_of, fits_slots, HEROIC
+from characters import joins, school_of, SPELL_KIND, spell_name, SPELL_UPS, _base as CH_base, swap_of, fits_slots, HEROIC
 _r42 = RU.make(dict(_SP['settled42'][1])); _r42c = RU.make(dict(SETTLED_CORE, **{k: v for k, v in dict(decks=None, parry_as=None, push_once=False, push_own=False, boss_rest='last', spell_kind=None).items()}))
 check('section 50: the settled rules carry the corrections; the calibrated official rulesets and the superseded ones carry none of them',
       all(getattr(_r50, k) == v == getattr(_r50c, k) for k, v in RU.SECTION_50.items())
@@ -1380,17 +1380,31 @@ def after_first_boss(spec):
 check('P11(b): when the mini-boss falls the party rests first and the shops are restocked after it, so that Andre is the next to be visited; the superseded order was the reverse',
       after_first_boss(SETTLED_CORE) == ('rest', 'andre') and after_first_boss(_SP['settled42'][1])[1] == 'rest', (after_first_boss(SETTLED_CORE), after_first_boss(_SP['settled42'][1])))
 
-check('spells by colour: the eleven whose requirements and colour disagree are of the kind the author\'s text gives, reprints included; every other keeps its kind, and so does every spell under a superseded ruleset',
-      all(school_of(v, _r50) == COLOUR.get(CH_base(k), v.get('school')) and school_of(v, _r42) == v.get('school') for k, v in CARDS.items() if v.get('spell'))
-      and len(COLOUR) == 11 and all(CARDS[k]['school'] != s_ for k, s_ in COLOUR.items() if k in CARDS and k not in ('Atonement', 'Crystal Hail'))
-      and school_of(CARDS['Soul Spear [PWA]'], _r50) == 'sorcery', {k: school_of(v, _r50) for k, v in CARDS.items() if CH_base(k) in COLOUR and '[' not in k})
+def listed_kinds():
+    """The table of 4.3 as it stands in the manuscript: ({spell: kind}, {word in a catalyst's name: kind}, names listed twice)."""
+    book = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '10_manuscript_chapter_04_equipment.md'), encoding='utf-8').read()
+    part = book.split('\n## 4.3 ')[1].split('\n## ')[0]; rows = [[x.strip() for x in ln.strip().strip('|').split('|')] for ln in part.splitlines() if ln.startswith('|')]
+    assert rows[0] == ['Kind', 'Catalyst', 'Spells'] and len(rows) == 5, rows
+    names = [(x.strip(), k.lower()) for k, _, sp in rows[2:] for x in sp.split(',')]; cats = {w.strip(): k.lower() for k, c_, _ in rows[2:] for w in c_.split(' or ')}
+    return dict(names), cats, [n for n, k in Counter(n for n, _ in names).items() if k > 1]
+_bk, _ct, _tw = listed_kinds(); _sc = {k: v for k, v in CARDS.items() if v.get('spell') or CH_base(k) in SPELL_UPS}
+check('spells by the list: the kinds the simulator holds are those of the table of 4.3 in the manuscript, spell for spell; every spell card of every set is in it, upgrade spells included, and it names no card that does not exist',
+      _bk == SPELL_KIND and not _tw and {spell_name(v) for v in _sc.values()} == set(_bk) and len(_bk) == 32,
+      [(n, _bk.get(n), SPELL_KIND.get(n)) for n in sorted(set(_bk) | set(SPELL_KIND) | {spell_name(v) for v in _sc.values()}) if not _bk.get(n) == SPELL_KIND.get(n) or n not in {spell_name(v) for v in _sc.values()}])
+check('spells by the list: every catalyst card holds the kind the table gives to a catalyst of its name',
+      all([k_ for w, k_ in _ct.items() if w in k.split(' [')[0]] == [v['catalyst']] for k, v in CARDS.items() if v.get('catalyst')) and {v['catalyst'] for v in CARDS.values() if v.get('catalyst')} == set(_ct.values()), _ct)
+_odd = {spell_name(v) for v in CARDS.values() if v.get('spell') and v['school'] != SPELL_KIND[spell_name(v)]}
+check('spells by the list: every spell card is of the listed kind under the settled rules, reprints and upgrade spells included, Force a miracle and Great Magic Weapon a sorcery; under a superseded or an official ruleset it keeps the kind its requirements suggest, which is another for eleven spells',
+      all(school_of(v, _r50) == school_of(v, _r50c) == _bk[spell_name(v)] and school_of(v, _r42) == school_of(v, R17) == v.get('school') for v in _sc.values())
+      and [school_of(CARDS[k], _r50) for k in ('Force', 'Great Magic Weapon', 'Soul Spear [PWA]', 'Cathus Flame Arc', 'Faron Flashsword')] == ['miracle', 'sorcery', 'sorcery', 'pyromancy', 'sorcery']
+      and _odd == {'Bountiful Sunlight', 'Fire Surge', 'Fireball', 'Force', 'Great Magic Weapon', 'Magic Barrier', 'Poison Mist', 'Rapport', 'Sacred Oath', 'Soul Greatsword', 'Soul Spear'}, sorted(_odd))
 def stores(rules, cls, spell):
     """Whether this class can cast the spell from the catalyst it starts with, its stats as high as need be."""
     c = Char(cls, rules); c.tier = [3, 3, 3, 3]; c.spells = [CARDS[spell]]; cat = next(CARDS[n] for n in CLASSES[cls]['start'] if CARDS[n].get('catalyst')); c.R = cat; c.L = None
     p = c.profile(); return any(o['name'] == spell for h in 'RL' for o in p['options'][h] + p['support'][h])
-_st = [('Cleric', 'Magic Barrier'), ('Cleric', 'Sacred Oath'), ('Sorcerer', 'Soul Greatsword'), ('Pyromancer', 'Fireball'), ('Pyromancer', 'Fire Surge')]
-check('spells by colour: the Sacred Chime holds Magic Barrier and Sacred Oath, the Sorcerer\'s Catalyst Soul Greatsword, the Pyromancy Flame Fireball and Fire Surge; none did before',
-      all(stores(_r50, *x) for x in _st) and not any(stores(_r42, *x) for x in _st), [(x, stores(_r50, *x), stores(_r42, *x)) for x in _st])
+_st = [('Cleric', 'Magic Barrier'), ('Cleric', 'Sacred Oath'), ('Sorcerer', 'Soul Greatsword'), ('Pyromancer', 'Fireball'), ('Pyromancer', 'Fire Surge'), ('Sorcerer', 'Great Magic Weapon')]
+check('spells by the list: the Sacred Chime holds Magic Barrier and Sacred Oath, the Sorcerer\'s Catalyst Soul Greatsword and Great Magic Weapon, the Pyromancy Flame Fireball and Fire Surge; none did before, and the Flame no longer holds Great Magic Weapon',
+      not stores(_r50, 'Pyromancer', 'Great Magic Weapon') and stores(_r42, 'Pyromancer', 'Great Magic Weapon') and all(stores(_r50, *x) for x in _st) and not any(stores(_r42, *x) for x in _st), [(x, stores(_r50, *x), stores(_r42, *x)) for x in _st])
 
 # ---------------------------------------------------------------- section 50, the second review: four more places where the simulator had strayed from the book
 def weak_dice(rules, reach, weak=True, veil=False, ring=False):
@@ -1455,6 +1469,69 @@ def ring_count(spec, seeds):
     finally: Economy.equip = e0
     return ok
 check('through whole games an upgrade is either fitted to one card or in the inventory, and the traits of a card are those of the upgrades on it', ring_count(_SP['settled'][1], range(25)) and ring_count(SETTLED_CORE, range(25)))
+
+# ---------------------------------------------------------------- the author's answers of 29 December 2026: the Pursuer and Combat Versatility
+def pursuer(rules, seed):
+    """The Pursuer brought to his heat-up point: (deck before, cards not dealt, deck and discard after, (printed, struck) values of a turn before, the same of six turns after, whether nothing happened out of turn)."""
+    c, f = boss_fight('The Pursuer', seed, rules); b = f.foes[0]; c.dodge = 0; c.can_parry = False; hits = []; f.defend = lambda src, x, dmg, *a, **kw: hits.append(dmg); nm = lambda ks: [k['name'] for k in ks]
+    drawn = []; r0 = f.resolve; f.resolve = lambda b_, card, known: (drawn.append(card['name']), r0(b_, card, known))
+    dealt = nm(b.deck); value = {k['name']: [a['dmg'] for a in k['attacks']] for k in E.BOSSES['The Pursuer']['cards']}; rest = sorted(set(value) - set(dealt)); on = []
+    def turn():
+        k, d = len(hits), len(drawn); f.boss_turn(b); return sum((value[x] for x in drawn[d:]), []), hits[k:]
+    b.hp = b.card['heatup'] + 1; f.check_heat(b); cold = turn(); same = not b.heated and sorted(nm(b.deck + b.discard)) == sorted(dealt)
+    b.hp = b.card['heatup']; f.check_heat(b); hot = nm(b.deck); gone = nm(b.discard); b.hp -= 1; f.check_heat(b); again = nm(b.deck) == hot
+    for _ in range(6): on.append(turn())
+    return dealt, rest, hot, gone, cold, on, same and again
+_pu = [pursuer(_r50, sd) for sd in range(300)]; _p42 = [pursuer(_r42, sd) for sd in range(20)]
+_add = [[x for x in hot if x not in dealt] for dealt, _, hot, *_x in _pu]
+check('the Pursuer: at his heat-up point, and not before, one of the five behaviour cards not dealt to his deck joins it, at random, and the nine are shuffled; he heats up once (17.6)',
+      all(len(d_) == 8 and len(r_) == 5 and sorted(h_) == sorted(d_ + a_) and len(a_) == 1 and a_[0] in r_ and not g_ and ok_ for (d_, r_, h_, g_, _c, _o, ok_), a_ in zip(_pu, _add))
+      and len({a_[0] for a_ in _add}) == 13 and {h_.index(a_[0]) for (_, _r, h_, *_x), a_ in zip(_pu, _add)} == set(range(9)) and max(Counter(r_.index(a_[0]) for (_, r_, *_x), a_ in zip(_pu, _add)).values()) < 90,
+      Counter(r_.index(a_[0]) for (_, r_, *_x), a_ in zip(_pu, _add)))
+check('the Pursuer: every attack has the value on its card until he heats up and one more from then to the end of the encounter, the deck turned over included',
+      all(c_[0] == c_[1] for *_x, c_, _o, _k in _pu) and all([v + 1 for v in want] == got for *_x, o_, _k in _pu for want, got in o_) and sum(len(g) for *_x, o_, _k in _pu for _w, g in o_) > 1000)
+check('the Pursuer: a superseded ruleset shuffles his eight cards and adds none, as it was measured', all(sorted(h_) == sorted(d_) for d_, _r, h_, *_x in _p42))
+
+def deprived(rules, bag, enemies=('Hollow Soldier',), wear=None, cls='Deprived', act=True):
+    """A character of this class with these cards in its inventory, its stats as high as need be, facing these enemies: (character, fight)."""
+    c = Char(cls, rules); c.tier = [3, 3, 3, 3]; c.bag = [CARDS[x] for x in bag]
+    for k, x in (wear or {}).items(): setattr(c, k, x and CARDS[x])
+    c.refresh(); f = E.Fight([c], rules, random.Random(1), enemies=list(enemies), policy=E.Policy(evade=0.0, kite=False)); c.node = E.IDX[(2, 4)]
+    for x in f.foes: x.node = E.IDX[(2, 2)]
+    if act: f.exchange(c) if c.heroic and c.versatile() else None
+    return c, f
+_ux = lambda f: f.dec.get('exchange', 0) + f.dec.get('finish', 0)
+c, f = deprived(_r50, ['Halberd', 'Black Iron Armour'], ('Large Hollow Soldier', 'Sentinel')); _names = {o['name'] for h in 'RL' for o in c.options[h]}; _wb = c.blk; _worn = (c.R['name'], c.L['name'], c.A['name'])
+check('Combat Versatility: at the start of a turn the Deprived takes better cards from its inventory into the weapon slots and the armour slot, and the token is spent',
+      _ux(f) == 1 and not c.heroic and 'Halberd' in _names and _wb != Char('Deprived', _r50).blk, (_names, _wb, f.dec))
+f.exchange(c) if c.heroic and c.versatile() else None; f.end_turn(c)
+check('Combat Versatility: it is used once, and what was taken up is worn while the enemies act', _ux(f) == 1 and c.blk == _wb and {o['name'] for h in 'RL' for o in c.options[h]} == _names)
+for x in f.foes: x.hp = 0
+f.run(); _back = Char('Deprived', _r50); c.full_rest()
+check('Combat Versatility: when the encounter is over it travels in its own equipment again, no card is lost, and a rest at the bonfire readies the token',
+      (c.R['name'], c.L['name'], c.A['name']) == _worn and c.blk == _back.blk and [x['name'] for x in c.bag] == ['Halberd', 'Black Iron Armour'] and c.heroic, (c.blk, _back.blk))
+_no = {'no better card': deprived(_r50, ['Club', 'Plank Shield', 'Loincloth'], ('Large Hollow Soldier', 'Sentinel'), wear=dict(R='Halberd', L=None, A='Black Iron Armour')), 'empty inventory': deprived(_r50, []), 'superseded rules': deprived(_r42, ['Halberd', 'Black Iron Armour'], ('Large Hollow Soldier', 'Sentinel')),
+       'official rules': deprived(R17, ['Halberd', 'Black Iron Armour'], ('Large Hollow Soldier', 'Sentinel')), 'another class': deprived(_r50, ['Halberd', 'Black Iron Armour'], ('Large Hollow Soldier', 'Sentinel'), cls='Knight')}
+check('Combat Versatility: the token is kept where the inventory holds nothing better, and no other class and no ruleset measured before has the exchange', all(_ux(f_) == 0 and c_.heroic for c_, f_ in _no.values()), {k: f_.dec for k, (c_, f_) in _no.items()})
+def last_blow(hp, last):
+    c, f = deprived(_r50.but(versatile=(99, last)), ['Halberd'], ('Large Hollow Soldier',), act=False); f.foes[0].hp = hp; p0 = f.finish(c, f.foes[0]); f.exchange(c); return p0, f.finish(c, f.foes[0]), f.dec.get('finish', 0)
+_lb = last_blow(3, 0.3), last_blow(3, 1.0)
+check('Combat Versatility: a last enemy that a weapon in the inventory is likelier to fell at once, by three in ten or more, is reason enough', _lb[0][2] == 1 and _lb[0][1] - _lb[0][0] >= 0.3 and _lb[1][2] == 0 and _lb[1][0] == _lb[1][1], _lb)
+_lo = Char('Deprived', _r50); _lo.bag = [CARDS['Halberd'], CARDS['Black Iron Armour']]
+check('Combat Versatility: a card whose requirements the character does not meet is not taken up, and every loadout weighed keeps the two-handed limits',
+      len(_lo.exchange_kits()) == 1 and all(L is None or (L['hands'] != 2 and (R['hands'] != 2 or 'offhand' in text_traits(L, _r50))) for R, L, A in deprived(_r50, ['Halberd', 'Black Iron Armour', 'Claymore'], act=False)[0].exchange_kits(((2, 1), (3, 2)))))
+_xg = []; _xe = E.Fight.exchange
+def _xs(self, c):
+    k = _ux(self); _xe(self, c)
+    if _ux(self) > k: _xg.append((id(c), 'use'))
+_xr = Char.full_rest
+def _xq(self): _xg.append((id(self), 'rest')); _xr(self)
+try:
+    E.Fight.exchange, Char.full_rest = _xs, _xq
+    for sd in range(60): play(1, _r50, sd, table=Table(skill=1.0, bank=10), classes=['Deprived'])
+finally: E.Fight.exchange, Char.full_rest = _xe, _xr
+check('Combat Versatility: in whole games it is used, and never twice between two rests', sum(k_ == 'use' for _, k_ in _xg) > 3 and not any(a_ == b_ and b_[1] == 'use' for a_, b_ in zip(_xg, _xg[1:])), Counter(k_ for _, k_ in _xg))
+check('every class has a heroic action the engine plays, and its evidence is on record', set(HEROIC) == set(ALL10) and not any('none' in v[0] or 'not found for either' in v[1] for v in HEROIC.values()))
 
 # ---------------------------------------------------------------- campaign.py: The First Journey
 import campaign as CA

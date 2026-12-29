@@ -4,14 +4,19 @@ and the superseded rulesets do not carry: the extra die of a weak arc at any ran
 fitted by Andre, and the players do not cast it (spell_ups); the free walk after estus or an ember (major_walk); any upgrade but
 Titanite comes off a card laid aside (andre_off). A line gives games won with a 95% interval; "turns" are character turns and enemy turns
 together. "core" is the core box, "every" every 2017 set and the new cards of the 2022 sets. Classes at random (--roster any).
+Parts (a) to (e) were measured before the author's answers of 29 December 2026 (RULINGS_2.md, section 1, item 13). Part (f) measures the rules
+as those answers leave them. Its lines replace the "every" lines of (a) and (b); the "core" lines and the campaigns stand unchanged.
 
 THE TEST SUITE
 PYTHONHASHSEED=0 python3 tools/sim/test_sim.py
-299 checks, all passed (288 before; 11 new, none changed or removed).
+312 checks, all passed. (a) to (e) were measured at 299; of those, two on the kinds of spells were brought to the list of 4.3 and are now four, and
+eleven are new: three on the Pursuer, seven on Combat Versatility, one that every class has a heroic action the simulator plays.
 Seven rulesets measured before (official2017, official2022, manuscript, settled38, settled42, proposed198, ladder) were also played for 100
-games each, 25 at each party size, on the simulator before and after the change: the same results game by game.
+games each, 25 at each party size, on the simulator before and after the change: the same results game by game. The same was done again for
+the changes of (f), on 40 rulesets: every named ruleset of compare.py but the settled one, the settled one with the three changes off, and its two
+tests of free swaps: 3,896 games, the same game by game.
 
-(a) THE FINAL TABLE, skill 1.0, probe 400, 1,200 games
+(a) THE TABLE BEFORE THE AUTHOR'S ANSWERS, skill 1.0, probe 400, 1,200 games (the "core" lines stand; for "every" see f)
 PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --probe 400 --games 1200 --skill 1.0 --procs 3 --label final
 final                  any   core  n=1 won  66% +/-3  turns 220  fights 10.3  dodge 23%  lost before/after mini 10/24  [81s]
 final                  any   core  n=2 won  56% +/-3  turns 269  fights  9.7  dodge 32%  lost before/after mini 21/23  [111s]
@@ -24,7 +29,7 @@ final                  any   every n=4 won  62% +/-3  turns 292  fights 12.6  do
 Before the four corrections, same seeds and probe (sim_round1.txt a3, sim_round2.txt a): core 64 / 53 / 57 / 56, every 55 / 56 / 60 / 63.
 After:                                                                                  core 66 / 56 / 60 / 57, every 57 / 56 / 62 / 62.
 
-(b) THE SAME AT SKILL 0.9, probe 400, 600 games
+(b) THE SAME AT SKILL 0.9, probe 400, 600 games (the "core" lines stand; for "every" see f)
 PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --probe 400 --games 600 --skill 0.9 --procs 3 --label final-0.9
 final-0.9              any   core  n=1 won  57% +/-4  turns 215  fights 10.4  dodge 24%  lost before/after mini 12/31  [71s]
 final-0.9              any   core  n=2 won  37% +/-4  turns 251  fights  9.3  dodge 33%  lost before/after mini 29/34  [91s]
@@ -100,21 +105,89 @@ standard  n=3 won 56.5% +/-4.0  turns 300  fights 9.4 (repeats 0.0)  rests 2.4  
 standard  n=4 won 56.8% +/-4.0  turns 280  fights 12.6 (repeats 3.7)  rests 1.8  tiles rushed 0.2
 campaign.py was also compared with the script printed in sim_round2.txt over 432 campaigns and games, with the same options: no difference.
 
+(f) AFTER THE AUTHOR'S ANSWERS: THE FINAL TABLE
+Three changes, each a field of SECTION_50 that no other ruleset carries.
+- Spell kinds (spell_kind='list'): the list of 4.3 decides. Two spells change kind against (a) to (e): Force is now a miracle (it was a
+  sorcery) and Great Magic Weapon a sorcery (it was a pyromancy). A check reads the table in the manuscript and compares it with the
+  simulator's list, spell for spell, over every spell card, upgrade spells included.
+- The Pursuer (undealt): when he heats up, one of the five behaviour cards not dealt to his deck is added at random and the nine are
+  shuffled. Before, his eight cards were shuffled and none was added. The +1 to his attack values was already played, and is now checked.
+- Combat Versatility (versatile=(0.3, 0.3)): the Deprived exchanges the cards it wears with its inventory at the start of a turn, once between two
+  rests, where that helps; it wears what it took up until the encounter ends. Before, it had no heroic action here.
+
+The two tables come from cell.cell(), called as these commands call it, with every game kept for the comparison.
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --probe 400 --games 1200 --skill 1.0 --procs 3 --label final
+final                  any   core  n=1 won  66% +/-3  turns 220  fights 10.3  dodge 23%  lost before/after mini 10/24
+final                  any   core  n=2 won  56% +/-3  turns 269  fights  9.7  dodge 32%  lost before/after mini 21/23
+final                  any   core  n=3 won  60% +/-3  turns 298  fights  9.4  dodge 31%  lost before/after mini 23/17
+final                  any   core  n=4 won  57% +/-3  turns 273  fights 12.5  dodge 33%  lost before/after mini 19/24
+final                  any   every n=1 won  57% +/-3  turns 232  fights 10.4  dodge 32%  lost before/after mini 15/28
+final                  any   every n=2 won  52% +/-3  turns 277  fights  9.6  dodge 46%  lost before/after mini 16/32  (a poorer policy: 57 with the better one, below)
+final                  any   every n=3 won  61% +/-3  turns 317  fights  9.7  dodge 44%  lost before/after mini 17/22
+final                  any   every n=4 won  63% +/-3  turns 293  fights 12.6  dodge 45%  lost before/after mini 16/21
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --probe 400 --games 600 --skill 0.9 --procs 3 --label final-0.9
+final-0.9              any   core  n=1 won  57% +/-4  turns 215  fights 10.4  dodge 24%  lost before/after mini 12/31
+final-0.9              any   core  n=2 won  37% +/-4  turns 251  fights  9.3  dodge 33%  lost before/after mini 29/34
+final-0.9              any   core  n=3 won  40% +/-4  turns 272  fights  8.8  dodge 32%  lost before/after mini 35/25
+final-0.9              any   core  n=4 won  39% +/-4  turns 255  fights 11.8  dodge 33%  lost before/after mini 27/34
+final-0.9              any   every n=1 won  43% +/-4  turns 220  fights 10.2  dodge 34%  lost before/after mini 15/42
+final-0.9              any   every n=2 won  40% +/-4  turns 265  fights  9.6  dodge 46%  lost before/after mini 22/38
+final-0.9              any   every n=3 won  39% +/-4  turns 291  fights  9.2  dodge 46%  lost before/after mini 28/33
+final-0.9              any   every n=4 won  43% +/-4  turns 271  fights 11.8  dodge 46%  lost before/after mini 26/30
+Every set, before and after:   skill 1.0:  57 / 56 / 62 / 62  ->  57 / 52 (57) / 61 / 63      skill 0.9:  40 / 40 / 40 / 42  ->  43 / 40 / 39 / 43
+
+The 52 of two characters is the policy, not the rules. In the probe two policies were level: 222 and 220 games won of 400. Before the changes
+the probe chose the one, after them the other. On the 1,200 measuring games, policy for policy:
+  never rest for strength, one spark kept back:           before 56.1, after 56.6
+  rest when weak, one spark kept back (chosen at 52):     before 51.8, after 52.1
+With a probe of 1,200 the players find the better one again, and that is the figure to quote (no other cell was given the longer probe):
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --worlds every --chars 2 --probe 1200 --games 1200 --skill 1.0 --procs 3 --label settled-probe1200
+settled-probe1200      any   every n=2 won  57% +/-3  turns 275  fights  9.9  dodge 45%  lost before/after mini 15/28
+
+The core box. All eight core cells were played again on the simulator before and after the changes. The 7,200 games are the same games (classes,
+result, turns, fights, dodges and place of defeat), so the changes do not touch the core box at either skill. The First Journey was compared
+too: 600 campaigns at each party size under the policy of (d), 2,400 in all, identical to the last recorded detail. So (c) and (d) stand, and (e), which
+plays the standard game of the core box, was not run again.
+Force is dealt in the core box but does nothing in either version: its push is not played.
+
+The Pursuer, before and after the added card, skill 1.0.
+Whole games with every set in which he is the main boss, 1,200 at each party size, one policy (never rest for strength, one spark kept back):
+  characters                    1              2              3              4
+  fights against him won, %     66.5 -> 62.3   86.8 -> 85.6   89.7 -> 86.1   90.3 -> 88.3    (+/-3; 717 to 1,171 fights a figure)
+  games won, %                  63.2 -> 60.8   55.3 -> 55.5   53.6 -> 52.2   59.7 -> 59.3    (+/-3)
+The fight alone, 4,000 fights a figure, core classes, each party equipped as for a main boss (fights.BUDGET; richer than real parties are):
+  fights won, %                 52.3 -> 48.1   96.9 -> 96.1   98.0 -> 97.3   98.7 -> 98.1    (+/-1.5, 0.6, 0.5, 0.4)
+The added card makes him a little harder: about four fights in a hundred for a lone character, one to four for a party,
+which in whole games is within the intervals. No change in games won is larger than its interval.
+
+Combat Versatility is worth nothing that can be measured. 2,000 games a figure with every set, one character always the Deprived, one policy: won
+31.3% without it and 31.4% with it by a lone Deprived, 52.8% and 53.7% by a party of three (+/-2). It was used once in five to seven games.
+
+THE BAND OF 50 TO 70 WITH EVERY SET, skill 1.0. The win rate stays in it for every party size: 57, 57, 61 and 63 in a hundred for one, two, three
+and four characters, each +/-3, so that the intervals lie inside it too. For two characters the probe of 400 gave 52 with a poorer policy: inside
+the band, but its interval (49 to 55) reaches just below. At skill 0.9 the band is not met: 43, 40, 39 and 43.
+
 WHAT A READER OF THESE FIGURES MUST KNOW
 1. At skill 1.0 three in five attacks of ordinary enemies miss by position, attacks of unlimited range included, though by 5.4 position
    cannot avoid those (ruling P1: the code stays). The share was set so that the printed 2017 game is won about half the time. The
    absolute win rates are uncertain by some ten to twenty points; comparisons between rules and party sizes are firmer.
-2. The interval covers the games played, not the choice of policy by the probe. (c) and (d) show what that choice can cost: 7 points.
-3. At skill 0.9 seven cells of eight fall to 37 to 42 in a hundred; a lone character on the core box keeps 57. The band of 50 to 70 is met
+2. The interval covers the games played, not the choice of policy by the probe. (c) and (d) show what that choice can cost: 7 points; (f): 4 points.
+3. At skill 0.9 seven cells of eight fall to 37 to 43 in a hundred; a lone character on the core box keeps 57. The band of 50 to 70 is met
    for the skill the simulator was calibrated at, and not for weaker play.
-4. The four corrections together move no cell by more than 3 points, which is within its interval; six of the eight rose, so the win rate has
+4. The four corrections of (a) together move no cell by more than 3 points, which is within its interval; six of the eight rose, so the win rate has
    gone up slightly if at all. Their effects were not measured one by one.
 5. Upgrades that are spells are carried in the decks as dead cards: nobody casts them, which if anything understates the win rate
    with every set. The core box has none.
-6. Against a boss the characters act in seat order (ruling P7), equipment is not swapped during an encounter, and traps, chests, summons,
+6. Against a boss the characters act in seat order (ruling P7), equipment is not swapped during an encounter but by the Deprived's heroic action, and traps, chests, summons,
    invaders and event cards are not played.
 7. The campaign is harder than the standard game for one and two characters, a little harder for three and no harder for four;
    its first boss is the wall for a party: the Twin Gargoyles win 41 to 56 in a hundred of their fights against two to four characters. One Gargoyle wins 22 in a hundred against a
    lone character. In every party size the players did best never to burn the bonfire ascetic; the greedy spending of the
    simulator makes little of tier two, so that is weak evidence about the ascetic itself.
 8. The figures of campaign.py come from one campaign, without its Section Four, and have never been set beside a table's.
+9. The Deprived gains little from Combat Versatility here because these players sell almost every card they do not wear and already travel in
+   their best all-round equipment. They exchange only for a loadout judged better against the enemies at hand, or for a likelier last
+   blow, and they fit no upgrades on the way, though 4.5 allows it. Real players who keep a second set of equipment may gain more. When the token is
+   used is a judgement of play: other thresholds left the win rate where it was, but a rule that let a lone Deprived take up two
+   shields and hide lost it more than half of its wins, and was thrown out.
+10. The players do not reckon with the Pursuer's +1 when they judge how much room to keep on the bar, which may overstate him a little.

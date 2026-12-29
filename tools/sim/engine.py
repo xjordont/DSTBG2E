@@ -191,6 +191,7 @@ class Fight:
         self.hist = []; self.slow = False
         self.last_before_foes = True                   # whether the character now acting is the last before the enemies act
         self.escort = []
+        self.kits = {}; self.changed = []              # Combat Versatility: the loadouts weighed, and who has exchanged equipment
         self.special = None; self.bdef = None; self.pair_done = False      # the two-model boss has had its shared turn this enemy phase
         if boss:
             b = BOSSES[boss]; mul = getattr(r, 'boss_mul', None)
@@ -213,6 +214,7 @@ class Fight:
                 f = Foe(boss, b, b['hp'], IDX[(2, 0)], boss=True)
                 std = [c for c in b['cards'] if not c['heatup']]; rng.shuffle(std)
                 f.deck = std[:b['deck']]; f.discard = []; f.heat_cards = [c for c in b['cards'] if c['heatup']]
+                if self.special == 'pursuer' and getattr(r, 'undealt', False): f.heat_cards = std[b['deck']:]      # the book, 17.6: he has no heat-up card of his own
                 self.foes = [f]; f.veil = boss in VEILED and getattr(r, 'veil', True)
                 # the escort is of ordinary enemies, scaled for the party. Test levers: escort=False or a list of names,
                 # escort_scaled=False, escort_round='once' (the escort acts before the round's first character only),
@@ -959,6 +961,43 @@ class Fight:
             if best is None or v > best[0] + 1e-9: best = (v, i)
         c.don(best[1]); self.dec['swap%d' % best[1]] = self.dec.get('swap%d' % best[1], 0) + 1
 
+    def finish(self, c, f):
+        """The chance that one attack of character c, in what it now wears, fells foe f this turn: in reach and paid for from the free spaces."""
+        room = c.cap - c.dmg - c.sta; top = 0.0
+        for hand in 'RL':
+            for o in c.options[hand]:
+                steps = max(0, DIST[c.node][f.node] - o['range'])
+                if o['shaft'] and DIST[c.node][f.node] == 0: steps = 1
+                w = self.walk(c, steps)
+                if o.get('direct') or w is None or o['cost'] + w[0] + o.get('self_dmg', 0) > room: continue
+                top = max(top, self.p_kill(c, f, o))
+        return top
+
+    def exchange(self, c):
+        """Combat Versatility (4.5), the heroic action of the Deprived: at the start of its turn it exchanges any of its cards with its
+        inventory, and wears what it takes up until the encounter ends. The token comes back only at a rest, so it is spent in two cases:
+        on a last enemy that the weapons taken up are more likely to fell at once, by `last`, than those in hand; and where another
+        loadout is worth more against the enemies left, by `gain` on the scale of characters.power, which is how the players
+        choose their weapons before a boss. (gain, last) is the ruleset's `versatile`: a judgement of play, not a rule."""
+        foes = self.foes_alive()
+        if not foes: return
+        gain, last = c.r.versatile; key = (id(c), tuple(sorted((f.armor, f.resist) for f in foes)))
+        if id(c) not in self.kits: self.kits[id(c)] = [c.profile_of(ld) for ld in c.exchange_kits(sorted({(f.armor, f.resist) for f in self.foes}))]
+        if len(self.kits[id(c)]) < 2: return                   # nothing in the inventory that it could use
+        if key not in self.kits: self.kits[key] = [(p, sum(c.worth(p, vs) for vs in key[1]) / len(foes)) for p in self.kits[id(c)]]
+        kits = self.kits[key]; best = (0.0, 0); end = 0.0
+        for i, (p, worth) in enumerate(kits):
+            c.wear(p)
+            if i and c.cap - c.dmg - c.sta < 1: continue       # a card that adds a space for a cube is not given up while the space is needed
+            now = self.finish(c, foes[0]) if len(foes) == 1 else 0.0
+            if not i: end = now
+            elif now - end >= last: best = max(best, (100.0 + now, i))
+            elif worth - kits[0][1] >= gain: best = max(best, (worth - kits[0][1], i))
+        c.wear(kits[best[1]][0])
+        if best[1]:
+            self.changed.append(c); self.hero(c); how = 'finish' if best[0] >= 100 else 'exchange'
+            self.dec[how] = self.dec.get(how, 0) + 1; self.say('  ', c.name, 'exchanges its equipment')
+
     def char_turn(self, c):
         r, pol, rng = self.r, self.pol, self.rng
         self.char_turns += 1; tr = c.traits
@@ -992,6 +1031,7 @@ class Fight:
         if r.aggro == 'active': self.aggro = c
         c.ran = False
         if getattr(r, 'swap', 'none') == 'start': self.dress(c); tr = c.traits
+        if c.heroic and c.versatile(): self.exchange(c); tr = c.traits
         foes = self.foes_alive()
         need = pol.caution * self.incoming(c)
         if self.log is not None:
@@ -1294,4 +1334,5 @@ class Fight:
         for c in self.party:
             c._first = self.turn_i
             if getattr(r, 'swap', 'none') == 'start': c.refresh()
+        for c in self.changed: c.refresh(); c.dmg = min(c.dmg, c.cap)      # between encounters it travels in its own equipment again
         return (not self.failed()) and self.won()

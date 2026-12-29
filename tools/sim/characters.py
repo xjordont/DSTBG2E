@@ -46,14 +46,21 @@ def beside(char, R, L, r):
     if mode == 'sta2': return True
     if mode == 'str15': return char.value(0, char.tier[0]) >= req_of(R, r)[0] + 15
     return False
-# The kind of the spells whose requirements point to one kind and the colour of whose magic effect points to another
-# (the book, 4.3, goes by the colour alone). Colours as the author's text gives them; no card art is in the repository.
-COLOUR = {'Magic Barrier': 'miracle', 'Sacred Oath': 'miracle', 'Bountiful Sunlight': 'miracle', 'Atonement': 'miracle',
-          'Soul Greatsword': 'sorcery', 'Soul Spear': 'sorcery', 'Crystal Hail': 'sorcery',
-          'Fireball': 'pyromancy', 'Fire Surge': 'pyromancy', 'Rapport': 'pyromancy', 'Poison Mist': 'pyromancy'}
+# The kind of every spell card, upgrade spells included: the list of the book, 4.3, which test_sim.py reads from the manuscript and
+# compares with this one. The 'school' of a spell in the gear files is only what its stat requirements suggest (Intelligence, Faith
+# or both) and is wrong for eleven spells; the rulesets measured before section 50 keep to it.
+SPELL_KIND = {name: kind for kind, names in {
+    'sorcery': ('Aural Decoy', 'Crystal Hail', 'Crystal Magic Weapon', 'Faron Flashsword', 'Great Magic Weapon', 'Homing Crystal Soulmass', 'Pursuers',
+                'Soul Arrow', 'Soul Greatsword', 'Soul Spear', 'Soulstream'),
+    'pyromancy': ('Carthus Flame Arc', 'Fire Surge', 'Fire Whip', 'Fireball', 'Great Chaos Fireball', 'Great Combustion', 'Poison Mist', 'Rapport'),
+    'miracle': ('Atonement', 'Blinding Bolt', 'Bountiful Light', 'Bountiful Sunlight', 'Force', 'Great Heal', 'Heal', 'Heal Aid', 'Magic Barrier',
+                'Med Heal', 'Replenishment', 'Sacred Oath', 'Soothing Sunlight')}.items() for name in names}
+def spell_name(it):
+    """The name of a spell card as the book spells it (the gear file of the 2017 sets has one letter of one name missing)."""
+    return _base(it['name']).replace('Cathus', 'Carthus')
 def school_of(it, r):
-    """Whether a spell is a sorcery, a miracle or a pyromancy: by its colour where the ruleset says so, else by its requirements."""
-    return COLOUR.get(_base(it['name']), it.get('school')) if getattr(r, 'spell_kind', None) == 'colour' else it.get('school')
+    """Whether a spell is a sorcery, a miracle or a pyromancy: by the list of 4.3 where the ruleset says so, else by its requirements."""
+    return SPELL_KIND[spell_name(it)] if getattr(r, 'spell_kind', None) == 'list' else it.get('school')
 def book_decks(r): return getattr(r, 'decks', None) == 'book' and r.treasure == 'author'
 def joins(it, r):
     """Whether a card of the 2022 sets is dealt: the book (6.2) adds only those that are new in the sets, whether or not the
@@ -65,7 +72,7 @@ ALL10 = CORE4 + sorted(_MORE['classes'])
 STURDY = ('Knight', 'Warrior')                       # the classes a lone player or a pair is assumed to include
 # The heroic action of each class as the engine plays it, and how well its wording is established. The four core
 # classes are as printed. Of the six others no printed board could be read: three rest on community transcriptions of
-# the 2017 boards, two on the 2022 rulebook's wording for the same class, and the Deprived's could not be found at all.
+# the 2017 boards, two on the 2022 rulebook's wording for the same class, and the Deprived's comes from the author, in both printings.
 HEROIC = {
     'Knight': ('after a block roll, one more blue die', 'printed'),
     'Warrior': ('a free step; the next range 0 attack costs no stamina and strikes the node', 'printed'),
@@ -76,7 +83,8 @@ HEROIC = {
     'Pyromancer': ('Explosive Firepower: the next magic attack gains one more die', 'the 2022 board (official rulebooks); the 2017 board was not found'),
     'Cleric': ('Keep the Faith: this character and each character on the same or an adjacent node heals 2', 'the 2022 board; the 2017 board was not found'),
     'Thief': ('Lucky Break: heals 2 damage, recovers 2 stamina and readies its luck token', 'the 2022 board; the 2017 board was not found'),
-    'Deprived': ('none played', 'not found for either edition (two web searches, work/phase7/heroic_web.md)'),
+    'Deprived': ('Combat Versatility: at the start of a turn, exchanges any of its cards in the weapon slots and the armour slot with its inventory (settled rules only)',
+                 "the 2017 and the 2022 board, both quoted by the author on 29 December 2026 (work/phase13/RULINGS_2.md, section 1, item 13)"),
 }
 
 # ---------------------------------------------------------------- what a card's text does
@@ -446,6 +454,27 @@ class Char:
         pair = max(((a[1] + d[2], a[0], d[0]) for a in att for d in dfn if room((me, a[0], d[0]))), key=lambda t: t[0], default=(0, me, me))
         out = [me]
         for ld in pair[1:]:
+            if not any(same(ld, x) for x in out): out.append(ld)
+        return out
+
+    def versatile(self):
+        """Whether the character has Combat Versatility and the ruleset plays it (4.5); a ruleset that tests free swaps has no use for it."""
+        return self.name == 'Deprived' and getattr(self.r, 'versatile', None) is not None and swap_of(self.r) == 'none'
+
+    def worth(self, p, vs=None): return power(p, self.r, vs)
+
+    def exchange_kits(self, targets=()):
+        """Combat Versatility (4.5): the loadouts worth weighing when the Deprived may exchange any cards with its inventory: first the
+        one it wears; then its best defence, and for enemies in general and for each (block, resist) in `targets` its best attack
+        and its best all round. The back-up slot sets no limit. The upgrades on a card stay on it; the players fit none on the way."""
+        me = (self.R, self.L, self.A); out = [me]; own = self.owned()
+        if all(any(x is y for y in me) for x in own): return out                     # nothing in the inventory that it could use
+        rows = [(ld, self.profile_of(ld)) for ld in self.loadouts([x for x in own if x['type'] == 'hand'], [x for x in own if x['type'] == 'armour'])]
+        dfn = [power(p, self.r, None, 'dfn') for _, p in rows]; picks = [dfn]
+        for vs in (None,) + tuple(targets):
+            atk = [power(p, self.r, vs, 'atk') for _, p in rows]; picks += [atk, [a + d for a, d in zip(atk, dfn)]]
+        for worth in picks:
+            ld = rows[max(range(len(rows)), key=lambda i: worth[i])][0]
             if not any(same(ld, x) for x in out): out.append(ld)
         return out
 
@@ -950,7 +979,8 @@ class Economy:
                 _, f, it, price, src = max(cands, key=lambda x: x[0])
                 src.remove(it); c.souls -= f[1] + price; self.equip(c, it, f[2], f[3]); self.n_bought += 1 if price else 0
                 if r.treasure == 'row' and src is self.row and self.deck: self.row.append(self.draw())
-            kept = [x for ld in c.ready_kits() for x in ld] if swap_of(r) == 'start' else ()      # what the back-up slot is for
+            # what the back-up slot is for; and what the Deprived would exchange for
+            kept = [x for ld in c.ready_kits() for x in ld] if swap_of(r) == 'start' else [x for ld in c.exchange_kits((c.heavy,) if hasattr(c, 'heavy') else ()) for x in ld] if c.versatile() else ()
             for it in list(c.bag):                                   # sell what will never be used (never starting equipment)
                 if it['name'] in c.start or any(it is x for x in kept): continue
                 f = self.fit(c, it)
