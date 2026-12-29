@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="252pt" height="85pt" viewBox="0 0 252 85"><title>The endurance bar</title>
+<rect x="3" y="1" width="246" height="24" fill="#4a2a2a" rx="0.8" stroke="#231f20" stroke-width="0.8"/>
+<rect x="6.8" y="4" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="12" y="7" width="12" height="12" fill="#2a2627" rx="1" stroke="#000000" stroke-width="0.8"/>
+<text x="15.95" y="15.48" font-family="Cinzel" font-weight="700" font-size="7.09" fill="#fbf6e8">S</text>
+<rect x="30.8" y="4" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="36" y="7" width="12" height="12" fill="#2a2627" rx="1" stroke="#000000" stroke-width="0.8"/>
+<text x="39.95" y="15.48" font-family="Cinzel" font-weight="700" font-size="7.09" fill="#fbf6e8">S</text>
+<rect x="54.8" y="4" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="60" y="7" width="12" height="12" fill="#2a2627" rx="1" stroke="#000000" stroke-width="0.8"/>
+<text x="63.95" y="15.48" font-family="Cinzel" font-weight="700" font-size="7.09" fill="#fbf6e8">S</text>
+<rect x="78.8" y="4" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="84" y="7" width="12" height="12" fill="#2a2627" rx="1" stroke="#000000" stroke-width="0.8"/>
+<text x="87.95" y="15.48" font-family="Cinzel" font-weight="700" font-size="7.09" fill="#fbf6e8">S</text>
+<rect x="102.8" y="4" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="126.8" y="4" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="132" y="7" width="12" height="12" fill="#b5371f" rx="1" stroke="#6d1c0e" stroke-width="0.8"/>
+<text x="134.95" y="15.58" font-family="Cinzel" font-weight="700" font-size="7.37" fill="#fbf6e8">D</text>
+<rect x="150.8" y="4" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="156" y="7" width="12" height="12" fill="#b5371f" rx="1" stroke="#6d1c0e" stroke-width="0.8"/>
+<text x="158.95" y="15.58" font-family="Cinzel" font-weight="700" font-size="7.37" fill="#fbf6e8">D</text>
+<rect x="174.8" y="4" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="180" y="7" width="12" height="12" fill="#b5371f" rx="1" stroke="#6d1c0e" stroke-width="0.8"/>
+<text x="182.95" y="15.58" font-family="Cinzel" font-weight="700" font-size="7.37" fill="#fbf6e8">D</text>
+<rect x="198.8" y="4" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="204" y="7" width="12" height="12" fill="#b5371f" rx="1" stroke="#6d1c0e" stroke-width="0.8"/>
+<text x="206.95" y="15.58" font-family="Cinzel" font-weight="700" font-size="7.37" fill="#fbf6e8">D</text>
+<rect x="222.8" y="4" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="228" y="7" width="12" height="12" fill="#b5371f" rx="1" stroke="#6d1c0e" stroke-width="0.8"/>
+<text x="230.95" y="15.58" font-family="Cinzel" font-weight="700" font-size="7.37" fill="#fbf6e8">D</text>
+<path d="M7.4,27 V29.6 H100.6 V27" fill="none" stroke="#7a622b" stroke-width="0.6"/>
+<text x="38.56" y="37.2" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Stamina</text>
+<path d="M103.4,27 V29.6 H124.6 V27" fill="none" stroke="#7a622b" stroke-width="0.6"/>
+<text x="105.84" y="37.2" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Free</text>
+<path d="M127.4,27 V29.6 H244.6 V27" fill="none" stroke="#7a622b" stroke-width="0.6"/>
+<text x="171.19" y="37.2" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Damage</text>
+<rect x="3" y="45.5" width="246" height="24" fill="#4a2a2a" rx="0.8" stroke="#231f20" stroke-width="0.8"/>
+<rect x="6.8" y="48.5" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="30.8" y="48.5" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="54.8" y="48.5" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="78.8" y="48.5" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="102.8" y="48.5" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="126.8" y="48.5" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="150.8" y="48.5" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="174.8" y="48.5" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="198.8" y="48.5" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="204" y="51.5" width="12" height="12" fill="#fbf6e8" rx="1" stroke="#231f20" stroke-width="0.8"/>
+<text x="206.82" y="60.08" font-family="Cinzel" font-weight="700" font-size="7.37" fill="#231f20">H</text>
+<rect x="222.8" y="48.5" width="22.4" height="18" fill="#f3ead2"/>
+<rect x="228" y="51.5" width="12" height="12" fill="#fbf6e8" rx="1" stroke="#231f20" stroke-width="0.8"/>
+<text x="230.82" y="60.08" font-family="Cinzel" font-weight="700" font-size="7.37" fill="#231f20">H</text>
+<path d="M7.4,71.5 V74.1 H196.6 V71.5" fill="none" stroke="#7a622b" stroke-width="0.6"/>
+<text x="78.31" y="81.7" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Eight spaces</text>
+<path d="M199.4,71.5 V74.1 H244.6 V71.5" fill="none" stroke="#7a622b" stroke-width="0.6"/>
+<text x="206.85" y="81.7" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Hollow</text>
+</svg>

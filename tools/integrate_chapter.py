@@ -12,13 +12,13 @@ TITLES = {'00': 'Front Matter', '01': 'Introduction', '02': 'Game Components', '
           '05': 'Tiles and Nodes', '06': 'Setup', '07': 'Gameplay', '08': 'Combat Basics', '09': 'Enemy Turn',
           '10': 'Character Turn', '11': 'Returning to the Bonfire', '12': 'Phantoms', '13': 'Mimics', '14': 'Crystal Lizards',
           '15': 'Boss Encounters', '16': 'Boss Turns', '17': 'Boss Special Rules', '18': 'Campaign Play', '19': 'Campaigns',
-          '20': 'Player versus Player', '21': 'Glossary', '22': 'F.A.Q.', '23': 'Appendices'}
+          '20': 'Player versus Player', '21': 'Glossary', '23': 'Appendices'}
 # tracker chapter heading per output number
 TRACKER_CHAPTER = {'00': 'SECOND EDITION NOTES', '01': 'INTRODUCTION', '02': 'GAME COMPONENTS', '03': 'CHARACTERS', '04': 'EQUIPMENT',
                    '05': 'TILES & NODES', '06': 'SETUP', '07': 'GAMEPLAY', '08': 'COMBAT BASICS', '09': 'ENEMY TURN', '10': 'CHARACTER TURN',
                    '11': 'RETURNING TO THE BONFIRE', '12': 'SUMMONS', '13': 'MIMICS', '14': 'CRYSTAL LIZARDS', '15': 'BOSS ENCOUNTERS',
                    '16': 'BOSS TURNS', '17': 'BOSS SPECIAL RULES', '18': 'CAMPAIGN PLAY', '19': 'CAMPAIGNS', '20': 'PLAYER VS PLAYER',
-                   '21': 'GLOSSARY', '22': 'F.A.Q.', '23': 'COMMUNITY UPDATE PACK'}
+                   '21': 'GLOSSARY', '23': 'COMMUNITY UPDATE PACK'}
 
 def one(pattern):
     m = sorted(glob.glob(str(ROOT / pattern)))
@@ -90,7 +90,7 @@ def merge_changelog(num):
 def mark_tracker(num):
     tp = ROOT / '03_coverage_tracker.md'; lines = tp.read_text(encoding='utf-8').splitlines(); n = 0
     chap = TRACKER_CHAPTER[num]; sect = int(num) if num not in ('00', '23') else None
-    tag = f'yes (§{sect})' if sect and sect <= 22 else ('yes (Foreword)' if num == '00' else 'yes (Appendix A/B)')
+    tag = f'yes (§{sect})' if sect and sect <= 21 else ('yes (Foreword)' if num == '00' else 'yes (Appendices A to C)')
     for i, ln in enumerate(lines):
         if ln.startswith(f'| {chap} |'):
             cells = ln.split('|')

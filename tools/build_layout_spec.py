@@ -24,6 +24,9 @@ def desc(slug):
     r = man.get(aid(slug))
     return (r['Description'] if r else slug.split('-', 2)[2].replace('-', ' ')).split(' — ')[0][:70]
 
+def _aid(path):
+    m = re.search(r'ast-(\d{4})', path); return f'AST-{m.group(1)}' if m else ''
+
 L = []
 A = L.append
 A('# 20 — Layout Specification (Class A)')
@@ -64,15 +67,16 @@ for row in [
     ('Cover title', 'Cinzel Bold', '54 / 55 pt', 'letter-spacing 0.07 em; parchment on near-black'),
     ('Cover subtitle', 'Cinzel SemiBold', '20 pt and 12.5 pt', 'letter-spacing 0.32 to 0.36 em; gold rule between'),
     ('Chapter title (H1, in the opener)', 'Cinzel Bold', '20 / 22.4 pt', 'centred between two knotted rules; kicker 7.4 pt in dark gold above it'),
-    ('Section head (H2)', 'Cinzel SemiBold', '10.4 / 12.5 pt', 'section number in dark gold; hairline rule beneath, ending in a knot'),
-    ('Sub-section head (H3)', 'Cinzel SemiBold', '8.1 / 9.7 pt', 'capitals, letter-spacing 0.07 em'),
-    ('Minor head (H4)', 'Libre Caslon Text Bold Italic', '8.9 / 11 pt', 'run-in labels are bold roman followed by a full sentence'),
-    ('Body', 'Libre Caslon Text', '8.9 / 12.2 pt', 'justified, automatic hyphenation (en-GB), lining figures'),
+    ('Section head (H2)', 'Cinzel Bold', '11.8 pt; 10.8 pt where the title is long', 'section number in dark gold; hairline rule beneath, ending in a knot'),
+    ('Sub-section head (H3)', 'Cinzel Bold', '8.7 pt; 8.2 pt where the title is long', 'brown capitals `#5a4416`, letter-spacing 0.06 em'),
+    ('Minor head (H4)', 'Libre Caslon Text Bold Italic', '8.9 / 11 pt', 'run-in labels are bold roman in dark red `#7a2616`, followed by a full sentence; step numbers are set in the same red'),
+    ('Body', 'Libre Caslon Text', '8.9 / 12.2 pt', 'all text flush left and not hyphenated; lining figures'),
     ('Chapter intro', 'Libre Caslon Text Italic', '10 / 13.8 pt', 'centred, 400 pt measure'),
     ('Example box', 'Libre Caslon Text', '8.5 / 11.6 pt', 'label in Cinzel SemiBold 6.9 pt capitals'),
     ('Table', 'Libre Caslon Text', '8.1 / 10.6 pt', 'header Cinzel SemiBold 6.5 pt capitals on a gold tint, between a heavy and a light rule'),
-    ('Caption', 'Libre Caslon Text Italic', '7.6 / 10 pt', 'bold roman lead-in; legend captions in two columns'),
+    ('Caption', 'Libre Caslon Text Italic', '7.6 / 10 pt', 'flush left, bold lead-in; beside the figure where the figure is narrower than the column'),
     ('Glossary', 'Libre Caslon Text', '8.5 / 11.6 pt', 'bold headword'),
+    ('Quick reference (Appendix C)', 'Libre Caslon Text', '8.25 / 10.45 pt', 'one page of framed panels across the measure; panel heads Cinzel Bold 9.6 pt on a gold bar, with their sections at the right'),
     ('Running head', 'Cinzel SemiBold', '6.6 pt', 'chapter left, section right; omitted on chapter openers'),
     ('Folio', 'Cinzel SemiBold', '8 pt', 'centred on a rule across the measure, knotted (AST-0075) at the outer end of the leaf'),
     ('Notes to tables', 'Libre Caslon Text', '8.9 pt', 'the book has no footnotes: a note is a sentence after its table'),
@@ -110,7 +114,7 @@ A('| Chapter opener | a painting for each chapter (table below) | the kicker and
 A('| Chapter end | AST-0082 (knot, rule, knot divider) | centred beneath the balanced columns; omitted when it would stand alone on a page |')
 A('| Chapter-end gallery | product images from the chapter\'s pool (table below) | fills the empty foot of a chapter\'s last page |')
 A('| Foot gallery | product images from the chapter\'s pool | one captioned row across the foot of a page whose next section was moved to the following page |')
-A('| Closing painting | a painting (chapters 6, 9, 18, 19 and 21) | whole, in its own shape, under the closing ornament of a chapter that has no component pictures of its own, where 190 pt or more is free |')
+A('| Closing painting | a painting (the list is below the table of frontispieces) | whole, in its own shape, under the closing ornament of a chapter that has no component pictures of its own, where at least ' + str(ss.get('end_min', 190)) + ' pt is free |')
 A('| Back cover | AST-0143 (dark stone ground, its light panel warmed to the parchment by the build) | the title, a framed painting, the first two paragraphs and the last line of the Introduction, and the fan-work notice of the colophon, centred in the panel |')
 A('| Folio | AST-0075 (knot square) | at the outer end of the folio rule |')
 A('| Framed paintings | AST-0077 (compass corner) | every painting (frontispiece, closing painting, back cover) stands in a 0.6 pt keyline with the ornament centred on each corner; miniatures, tokens, cards and boards are not framed |')
@@ -123,12 +127,10 @@ A('Figures placed (from `layout/tuning.json`):')
 A('')
 A('| Asset | Position | Width | Caption |')
 A('|---|---|---|---|')
-for f in tun.get('figures', []):
-    pos = f"top of chapter {f['chapter']}" if f['at'] == 'top' else (f"end of chapter {f['chapter']}" if f['at'] == 'end' else f"in {f['section'].replace('sec-', '§').replace('-', '.')}")
-    A(f"| {f.get('asset', '')} | {pos} | {f.get('width', '')} | {re.sub(r'<[^>]+>', '', f.get('caption', ''))[:110]} |")
+for f in [dict(e, **c, caption=(c.get('label') or e.get('caption') or e.get('label') or c.get('alt') or e.get('alt') or '')) for e in tun.get('figures', []) for c in (e.get('row') or [{}])]:
+    pos = f"top of chapter {f['chapter']}" if f['at'] == 'top' else (f"end of chapter {f['chapter']}" if f['at'] == 'end' else 'in ' + re.sub(r'^(sec|ch)-', lambda m: '§' if m[1] == 'sec' else 'chapter ', f['section']).replace('-', '.'))
+    A(f"| {_aid(f['file']) or f.get('asset', '')} | {pos} | {f.get('width', '')} | {re.sub(r'<[^>]+>', '', f.get('caption', ''))[:110]} |")
 A('')
-def _aid(path):
-    m = re.search(r'ast-(\d{4})', path); return f'AST-{m.group(1)}' if m else ''
 def _name(path):
     return re.sub(r'^ast-\d{4}-', '', pathlib.Path(path).stem)
 if tun.get('heroes'):
@@ -145,7 +147,7 @@ if tun.get('heroes'):
             A(f"| {label} | {_aid(hd['file'])} | `{_name(hd['file'])}` | {('across the measure, ' + got[5:] + ' pt high') if got.startswith('wide') else ('in the column, ' + got + ' pt high') if got else ''} |")
     A('')
     ends = [(ch, h['end_art']) for ch, h in sorted(tun['heroes'].items()) if h.get('end_art')]
-    A('Closing paintings: ' + '; '.join(f"chapter {int(ch)} {_aid(e['file'])} `{_name(e['file'])}`" for ch, e in ends) + '. One is placed only where its chapter ends with 130 pt or more free and has no component gallery there; `work/asset_placement.json` lists those placed in this build.')
+    A('Closing paintings: ' + '; '.join(f"{('Appendix ' + ch[4:].upper()) if ch.startswith('app-') else 'chapter ' + str(int(ch))} {_aid(e['file'])} `{_name(e['file'])}`" for ch, e in ends) + '. One is placed only where its chapter ends with ' + str(ss.get('end_min', 190)) + ' pt or more free and has no component gallery there; `work/asset_placement.json` lists those placed in this build.')
     A('')
     A(f"Foot galleries in this build: {', '.join('§' + s_[4:].replace('-', '.') for s_ in sorted(report.get('foot_galleries', []), key=lambda x: [int(n) for n in x[4:].split('-')])) or 'none'} (the section named starts the page after the gallery). Their pictures come from the chapter's `foot` pool, or its gallery pool where it has none, and are not shown again at the chapter's end.")
     A('')
@@ -192,7 +194,7 @@ A('2. Foreword, with the colophon at the foot of the page.')
 A('3. Contents: three columns, chapter rows in the display face with hanging numbers, section rows beneath, page numbers on dotted leaders in a reserved right gutter.')
 A('4. Chapters 1 to 20.')
 A('5. Glossary (chapter 21), in the two-column flow at 8.5 pt.')
-A('6. Appendix A and Appendix B.')
+A('6. Appendix A (New Treasure Cards and Boss Encounter Levels), Appendix B (Changes from the Printed Rules) and Appendix C (Quick Reference, one page).')
 A('7. Icon reference page.')
 A('')
 A('There is no separate index: the Glossary entries cite their owning sections, and every keyword in the text links to its entry.')
@@ -221,9 +223,10 @@ A('| Adobe Caslon Pro (body face) | Libre Caslon Text, SIL OFL | manifest FONT-0
 A('| Helvetica (small print) | none: small print is set in the body face | manifest FONT-03 |')
 A('| Display and body faces of the source books | Cinzel and Libre Caslon Text (rows above) | the logo itself is used as printed, on the cover |')
 A('| Art at 300 ppi | the art as the web-resolution source files hold it, never enlarged beyond 150 ppi | `30_pdf_production_notes.md` §5 |')
-A('| Redrawn anatomy diagrams (Gate 1 OQ-03) | the extracted plates, whole, with captions keyed to their printed call-outs | `layout/tuning.json` |')
+A('| Redrawn anatomy diagrams (Gate 1 OQ-03) | the extracted plates, whole, with their call-out badges set by the build | `layout/tuning.json` |')
+A('| Worked examples of the source books | twenty-three figures drawn for this book, AST-0164 to AST-0186, by `tools/make_diagrams.py`, in one style | `work/phase13/ART_DIRECTION.md` §5 |')
 A('| Card-style example boxes and framed tables (AST-0083 to AST-0088) | boxes and tables drawn in CSS | manifest placement column |')
-A('| Source diagrams that carry source text or show unused components | not placed; the seven plates listed in §6 are placed | manifest placement column |')
+A('| Source diagrams that carry source text or show unused components | not placed; the plates listed in §6 are placed | manifest placement column |')
 A('')
 A('## 13. Build')
 A('')

@@ -14,7 +14,8 @@ from bs4 import BeautifulSoup
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIGURE_SOURCES = {pathlib.Path(f['file']).name: f['file']
-                  for f in json.loads((ROOT / 'layout/tuning.json').read_text(encoding='utf-8')).get('figures', [])}
+                  for e in json.loads((ROOT / 'layout/tuning.json').read_text(encoding='utf-8')).get('figures', [])
+                  for f in (e.get('row') or [e])}
 
 
 def source_of(path):
@@ -106,7 +107,7 @@ def main():
         for u in re.findall(r"url\(['\"]?([^'\")]+)['\"]?\)", el['style']):
             sec = el if el.name == 'section' else el.find_parent('section')
             where = 'chapter header' if {'banner', 'bart'} & set(el.get('class') or []) else 'background'
-            add(u, f'{where}, {chapter_label(sec)}')
+            add(u, f'{where}, {chapter_label(sec)}' if 'qic' not in (el.get('class') or []) else f'icon beside a condition, {chapter_label(sec)}')
     css = (ROOT / 'layout/book.css').read_text(encoding='utf-8')
     role = {'ast-0075': 'knot of the folio rule, the title rules, the section rules and the example frames', 'ast-0077': 'corner ornament of every framed painting', 'ast-0143': 'back cover ground', 'ast-0118': 'front cover',
             'build/tex/back': 'back cover ground (its panel warmed to the parchment)', 'lava': 'cover field and chapter banner ground (logo-free crop)'}

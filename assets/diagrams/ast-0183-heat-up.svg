@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="252pt" height="40pt" viewBox="0 0 252 40"><title>Heating up</title>
+<rect x="21.9" y="1.7" width="17" height="23.8" fill="#231f20" rx="1.6" stroke="#fbf6e8" stroke-width="0.6"/>
+<rect x="20.2" y="3.4" width="17" height="23.8" fill="#231f20" rx="1.6" stroke="#fbf6e8" stroke-width="0.6"/>
+<rect x="18.5" y="5.1" width="17" height="23.8" fill="#231f20" rx="1.6" stroke="#fbf6e8" stroke-width="0.6"/>
+<rect x="20.5" y="7.1" width="13" height="19.8" fill="none" rx="0.8" stroke="#9c8141" stroke-width="0.5"/>
+<polygon points="27,12.58 30.4,17 27,21.42 23.6,17" fill="none" stroke="#9c8141" stroke-width="0.7" stroke-linejoin="round"/>
+<rect x="77.2" y="3.4" width="17" height="23.8" fill="#231f20" rx="1.6" stroke="#fbf6e8" stroke-width="0.6"/>
+<rect x="75.5" y="5.1" width="17" height="23.8" fill="#231f20" rx="1.6" stroke="#fbf6e8" stroke-width="0.6"/>
+<rect x="77.5" y="7.1" width="13" height="19.8" fill="none" rx="0.8" stroke="#9c8141" stroke-width="0.5"/>
+<polygon points="84,12.58 87.4,17 84,21.42 80.6,17" fill="none" stroke="#9c8141" stroke-width="0.7" stroke-linejoin="round"/>
+<rect x="132.5" y="5.1" width="17" height="23.8" fill="#231f20" rx="1.6" stroke="#fbf6e8" stroke-width="0.6"/>
+<rect x="134.5" y="7.1" width="13" height="19.8" fill="none" rx="0.8" stroke="#9c8141" stroke-width="0.5"/>
+<path transform="translate(141,17) scale(0.625)" d="M.6,-8 C1.6,-4.6 5.6,-2.4 5.6,2.4 C5.6,5.8 3.2,8 0,8 C-3.2,8 -5.6,5.8 -5.6,2.6 C-5.6,.6 -4.6,-1 -3.6,-2.2 C-3.4,-.8 -3,0 -2.2,.6 C-2.6,-3 -1.4,-6 .6,-8 Z" fill="#e08a3c"/>
+<rect x="218.6" y="0" width="17" height="23.8" fill="#231f20" rx="1.6" stroke="#fbf6e8" stroke-width="0.6"/>
+<rect x="216.9" y="1.7" width="17" height="23.8" fill="#231f20" rx="1.6" stroke="#fbf6e8" stroke-width="0.6"/>
+<rect x="215.2" y="3.4" width="17" height="23.8" fill="#231f20" rx="1.6" stroke="#fbf6e8" stroke-width="0.6"/>
+<rect x="213.5" y="5.1" width="17" height="23.8" fill="#231f20" rx="1.6" stroke="#fbf6e8" stroke-width="0.6"/>
+<rect x="215.5" y="7.1" width="13" height="19.8" fill="none" rx="0.8" stroke="#9c8141" stroke-width="0.5"/>
+<polygon points="222,12.58 225.4,17 222,21.42 218.6,17" fill="none" stroke="#9c8141" stroke-width="0.7" stroke-linejoin="round"/>
+<line x1="52.3" y1="17" x2="58.7" y2="17" stroke="#231f20" stroke-width="1.4"/>
+<line x1="55.5" y1="13.8" x2="55.5" y2="20.2" stroke="#231f20" stroke-width="1.4"/>
+<line x1="109.3" y1="17" x2="115.7" y2="17" stroke="#231f20" stroke-width="1.4"/>
+<line x1="112.5" y1="13.8" x2="112.5" y2="20.2" stroke="#231f20" stroke-width="1.4"/>
+<line x1="158" y1="17" x2="200.8" y2="17" stroke="#231f20" stroke-width="1.6"/>
+<polygon points="205,17 199,19.76 200.32,17 199,14.24" fill="#231f20"/>
+<text x="166.48" y="12" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">shuffle</text>
+<text x="17.47" y="37.4" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Deck</text>
+<text x="60.28" y="37.4" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Discard pile</text>
+<text x="115.58" y="37.4" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Heat-up card</text>
+<text x="203.66" y="37.4" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">New deck</text>
+</svg>

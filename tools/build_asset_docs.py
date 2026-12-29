@@ -14,6 +14,7 @@ the painted art, card faces, dashboards and card fans released when the author c
 and the files of the eight mega-boss expansion booklets (catalogue entries appended below the specimens, so that no
 existing Asset ID moves). An entry that was held for provenance and now has files is shown as cleared."""
 import os, json, csv, re, shutil
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo root, checkout-independent
 B1=json.load(open('work/extraction_records_batch1.json')); IC=json.load(open('work/extraction_records_icons_final.json'))
 P2B_FILE='work/extraction_records_phase2b.json'
@@ -168,6 +169,17 @@ for boss,src in [('The Four Kings','DS-Four-Kings-Rules-web.pdf'),('Gaping Drago
     todo(f'{boss} mega-boss expansion booklet: logo-free cover art, boss painting or concept, miniature render, game board (both sides)','mega-boss expansion set',src,1,
          'whole booklet (16 pp): cover p.1, paintings pp.3/6/10/14–16, miniature p.4, board and card fans p.5, level 4 encounter card p.8, encounter side of the board p.9, data and behaviour cards p.11, behaviour decks p.12, custom game elements p.13',
          'Boss Encounters, Boss Turns, Boss Special Rules and Campaigns chapters','Booklet supplied by the author on 2026-11-11, after the reconnaissance pass; catalogued in Phase 3, which took the essentials only. Not extracted: the cover with its baked-in logo, the back cover, the other interior paintings, and the card faces and special-rule plates (these exist only as a texture, an art layer and live text, so they need page-region crops).')
+# ---- G11 figures drawn for this book (tools/make_diagrams.py; appended last so that no existing Asset ID moves)
+import make_diagrams
+NAMELESS={'AST-0184':'The parts of an enemy data card','AST-0185':'The parts of a boss data card','AST-0186':'The parts of a behaviour card'}
+_first=len(entries)+1
+for i,f in enumerate(make_diagrams.table()):
+    assert f['ast']==f'AST-{_first+i:04d}', (f['ast'],_first+i)
+    entries.append(dict(id=f['ast'],name=f"Drawn figure {f['figure']}: {f['caption'].split('**')[1].rstrip('.,') if f['caption'] else NAMELESS[f['ast']]}",type='drawn figure',
+         src='drawn for this book by tools/make_diagrams.py',page='—',region='—',dims=f"{f['width'][:-2]}×{f['height'][:-2]} pt (vector)",format='svg',
+         method='drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)',file=f['file'],
+         placement=f"beside the rule it shows, §{f['section']}",notes=f"Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: {f['alt']}",
+         lic='drawn for this book; the icons and photographs in it are '+AUTH,status='drawn',designated=True))
 # ---- renumber & rename
 n=0
 for e in entries:
@@ -184,6 +196,13 @@ for e in entries:
     e['old_id']=e.get('id'); e['id']=new
 missing=[e['file'] for e in entries if e.get('file') and not os.path.exists(e['file'])]
 assert not missing, missing
+# ---- an icon changed after its extraction is listed with the size it has now
+from PIL import Image
+for e in entries:
+    if e.get('type')=='icon' and e.get('file') and e['file'].endswith('.png'):
+        w_,h_=Image.open(e['file']).size; m=re.match(r'(\d+)×(\d+)',str(e.get('dims') or ''))
+        if m and (int(m[1]),int(m[2]))!=(w_,h_):
+            e['notes']=((e['notes'] or '')+f" Changed after extraction (was {m[0]} px).").strip(); e['dims']=f'{w_}×{h_} px'
 # ---- rewrite embedded cross-references (notes, placement, method…) from the pre-renumber IDs
 idmap={e['old_id']:e['id'] for e in entries if e.get('old_id')}
 def remap(s): return re.sub(r'AST-\d{4}', lambda m: idmap.get(m.group(0), m.group(0)), s) if isinstance(s,str) else s
@@ -197,6 +216,15 @@ def _long(d):
 def _subkey(r):
     k=r['id'].partition('.')[2]; return (1,int(k[1:])) if k.startswith('R') else (0,int(k or 0))
 byid={e['id']:e for e in entries}
+# the extraction records took the board on p.5 of every booklet for the boss side; these four are the other side, as the
+# printed booklets show (the file names are kept, because the book and the records call for them)
+SIDE='The Level 4 encounter side of the board, not the mega-boss side: checked against the printed booklet. The mega-boss side was not extracted.'
+SIDE_FIX={'AST-0159.4':'The Last Giant mega-boss game board, Level 4 encounter side (p.5)','AST-0160.4':'Manus, Father of the Abyss mega-boss game board, Level 4 encounter side (p.5)',
+ 'AST-0162.4':'Vordt of the Boreal Valley mega-boss game board, Level 4 encounter side (p.5)','AST-0117.1':'Black Dragon Kalameet mega-boss game board, Level 4 encounter side (forest clearing, node markers printed on the board)'}
+for r in P2B+P3:
+    if r['id'] in SIDE_FIX: r['name']=SIDE_FIX[r['id']]; r['notes']=SIDE+' '+(r.get('notes') or '').replace(' Use this side to show where the special rule plays out.','')
+for e in entries:                          # the record named the card of the same page; the picture is the tile plate
+    if e['id']=='AST-0098': e['name']='The boss tiles: main-boss tile and mini-boss tile (2022 core p.28)'; e['notes']='Tile plate 1682×840 px within the crop; not a behaviour card.'
 for e in entries: e['sub']=[]; e['review']=[]; e['p2b']=None
 for r in sorted(P2B+P3,key=lambda r:(r['parent'],_subkey(r))):
     e=byid[r['parent']]
@@ -262,20 +290,25 @@ WHY_NOT={'logo':'the wordmark is used nominatively only and the title is set in 
  'ornament':'reserve ornament; the book uses the knot square and the knot rule',
  'texture':'reserve texture','photography':'reserve image, or a component these rules do not use',
  'frame':'reference for the stylesheet; boxes and tables are drawn in CSS','typographic specimen':'reference for the type scale',
- 'art':P3_WHY}
+ 'art':P3_WHY,'drawn figure':'drawn for the book and not set in it'}
+# files that a drawn figure (tools/make_diagrams.py) holds: they are in the book as a part of that figure only
+EMBEDDED={'assets/photography/ast-0132-token-terrain-bonfire-render.png':'AST-0167','assets/frames/ast-0087-encounter-card-the-forgotten-2017.png':'AST-0168',
+ 'assets/photography/ast-0132-token-array-souls-wounds-conditions-terrain.png':'AST-0177','assets/diagrams/ast-0098-boss-behaviour-card-anatomy-2022.png':'AST-0181',
+ 'assets/frames/ast-0088-enemy-card-skeleton-soldier.png':'AST-0184','assets/frames/ast-0088-boss-card-gravelord-nito.png':'AST-0185','assets/frames/ast-0088-behaviour-card-blade-dance-2017.png':'AST-0186'}
+def within(f): return f'set on its own nowhere; it is part of the drawn figure {EMBEDDED[f]}' if f in EMBEDDED else None
 def why_not(e): return 'held under Provenance Review (Gate 1 OQ-33)' if e['lic']==PROV else WHY_NOT.get(e['type'],'held in reserve')
 def usage(e):
     """(status, placement text) for a catalogue entry, from the files it owns."""
     if e.get('file') and not e.get('sub'):
         w=PLACED.get(e['file'])
-        return ('placed','; '.join(w)) if w else (e['status'],'not placed: '+why_not(e))
+        return ('placed','; '.join(w)) if w else (e['status'],'not placed: '+(within(e['file']) or why_not(e)))
     if e.get('sub'):
         n=sum(1 for r in e['sub'] if r['file'] in PLACED)
         return ('placed',f"{n} of {len(e['sub'])} files placed (see the sub-entries)") if n else (e['status'],'not placed: '+(P3_WHY if all(r['id'] in P3IDS for r in e['sub']) else why_not(e)))
     return (e['status'],e['placement'])
 def sub_usage(e,r):
     w=PLACED.get(r['file'])
-    return ('placed','; '.join(w)) if w else ('extracted','not placed: '+(P3_WHY if r['id'] in P3IDS else why_not(e)))
+    return ('placed','; '.join(w)) if w else ('extracted','not placed: '+(within(r['file']) or (P3_WHY if r['id'] in P3IDS else why_not(e))))
 # ---- write log
 head=open('22_asset_extraction_log.md').read().split('## Colour Palette (sampled)')[0]
 out=[head.rstrip()+'\n\n## Colour Palette (sampled)\n\nSampled with PIL/numpy from 400–600 dpi `pdftoppm` renders (sRGB) and from the extracted icon crops (median of saturated pixels in the named hue band). CMYK is a naive RGB→CMYK conversion for orientation only — the source PDFs are U.S. Web Coated (SWOP) CMYK; re-pick in the layout application against that profile.\n\n| Swatch | Hex (sRGB) | Approx. CMYK | Used for | Sampled from |\n|---|---|---|---|---|\n']
@@ -389,11 +422,11 @@ with open('21_asset_manifest.csv','w',newline='') as f:
     w.writerow(['FONT-02','Body face substitution: Adobe Caslon Pro → Libre Caslon Text (Google Fonts, SIL OFL)','all body text, tables, captions','—','ttf','pdffonts inventory','—','OFL substitute for commercial original','substitution','files: assets/fonts/static/LibreCaslonText-Regular.ttf, -Italic.ttf, -Bold.ttf, -BoldItalic.ttf (cut by tools/make_fonts.py); embedded in the PDF. No semibold is used'])
     w.writerow(['FONT-03','Utility sans: Helvetica → Liberation Sans (installed)','small print','—','ttf','pdffonts inventory','—','open (OFL/Liberation licence)','substitution','not used: the book sets its small print in the body face'])
 # ---- summary
-ext=[e for e in entries if e.get('file') and not e.get('single')]; todo_n=[e for e in entries if e['status']=='TO EXTRACT']; prov=[e for e in entries if e['lic']==PROV]
+ext=[e for e in entries if e.get('file') and not e.get('single') and e['type']!='drawn figure']; todo_n=[e for e in entries if e['status']=='TO EXTRACT']; prov=[e for e in entries if e['lic']==PROV]
 p2f=[r for r in P2B if r.get('file')]; p2n=lambda pre: sum(1 for r in p2f if r['file'].startswith('assets/'+pre))
 P2B_SUMM=(f" **Phase 2B added:** {len(p2f)} files for {len({r['parent'] for r in p2f})} catalogue assets ({p2n('photography')} component images incl. composites, {p2n('diagrams')} diagrams, {p2n('icons')} icons, {p2n('frames')} frames and card backs, {p2n('textures')} textures); {sum(1 for e in entries if e.get('p2b') and e['p2b']['status']=='not required')} marked not required, {sum(1 for e in entries if e.get('p2b') and e['p2b']['status']=='BLOCKED')} BLOCKED, {sum(len(e['review']) for e in entries)} candidates listed for provenance review (log, Provenance Review F). Hero list for the layout: `layout/hero_assets.json`." if P2B else '')
 p3f=[r for r in P3 if r.get('file')]; p3n=lambda pre: sum(1 for r in p3f if r['file'].startswith('assets/'+pre))
-P3_SUMM=(f" **Phase 3 added (provenance confirmed by the author, 2026-11-11):** {len(p3f)} files for {len({r['parent'] for r in p3f})} catalogue assets ({p3n('art')} paintings and illustrations, {p3n('frames')} card faces, {p3n('photography')} dashboards, card fans, miniature renders and game boards, {p3n('diagrams')} special-rule plates, {p3n('icons')} tokens), including the eight mega-boss expansion booklets (AST-{len(entries)-7:04d} to AST-{len(entries):04d}). Designer's list: `layout/art_candidates.json`; contact sheets `build/art_contact*.jpg`." if P3 else '')
+P3_SUMM=(f" **Phase 3 added (provenance confirmed by the author, 2026-11-11):** {len(p3f)} files for {len({r['parent'] for r in p3f})} catalogue assets ({p3n('art')} paintings and illustrations, {p3n('frames')} card faces, {p3n('photography')} dashboards, card fans, miniature renders and game boards, {p3n('diagrams')} special-rule plates, {p3n('icons')} tokens), including the eight mega-boss expansion booklets (AST-0156 to AST-0163). Designer's list: `layout/art_candidates.json`; contact sheets `build/art_contact*.jpg`." if P3 else '')
 icons=[e for e in ext if e['type']=='icon']
 summ=f"""# Asset reconnaissance — summary
 

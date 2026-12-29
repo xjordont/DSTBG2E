@@ -2,14 +2,16 @@
 """Build the rulebook PDF from the Class B chapter files (Phase 2C).
 
 Usage:
-  python3 tools/build_pdf.py [--only NN[,NN...]] [--out PATH] [--html-only]
+  python3 tools/build_pdf.py [--only NN[,NN...]] [--out PATH] [--start-page N] [--html-only]
 
 Pipeline: chapter Markdown -> pandoc (commonmark_x) -> structured HTML (one continuous two-column flow per
 chapter; banner; sections; examples; tables; icons; cross-reference links; glossary keyword links) ->
 WeasyPrint. Layout decisions made by eye live in layout/tuning.json so that the build is repeatable.
 Outputs: build/book.html, build/book.pdf and build/pagemap.json (element positions per page). There is one
 edition, in full colour on the parchment ground, for the screen and for printing.
-A chapter file that does not exist yet is skipped with a warning, so partial builds are possible."""
+A chapter file that does not exist yet is skipped with a warning, so partial builds are possible. A partial build
+(--only) writes its HTML, page map, planner trace and report beside its own PDF and leaves those of the book alone;
+--start-page gives its first page the number, and so the side of the spread, that it has in the book."""
 import argparse, glob, json, os, pathlib, re, subprocess, sys
 from bs4 import BeautifulSoup, NavigableString, Tag
 
@@ -70,7 +72,8 @@ def preprocess(md):
             out += ['', f'    @@SUB:{m.group(2)}@@ {m.group(3)}', '']
         else:
             out.append(line)
-    return '\n'.join(out) + '\n'
+    md = '\n'.join(out) + '\n'
+    return re.sub(r'\b(\d+x) of value (\d+)', '\\1\u00a0of\u00a0value\u00a0\\2', md)      # "1x of value 5" stays on one line
 
 
 def pandoc(md):
@@ -104,6 +107,11 @@ _SS = TUNING.get('section_starts') if isinstance(TUNING.get('section_starts'), d
 T_PAGE = float(_SS.get('page', 600))     # a section in the right column with this much column left, or less, starts a new page
 T_COL = float(_SS.get('column', 345))    # a section in the left column with this much column left, or less, starts the next column
 T_LAST = float(_SS.get('last', 400))     # a chapter's closing section shorter than this (both columns together) never starts a new page
+T_END = float(_SS.get('end_min', 240))   # a painting closes a chapter only where more than this is empty under the closing ornament
+FORCE = _SS.get('force', {})             # section id -> 'page' | 'column': a start set by hand, kept by every planner
+RUN = {}              # section id -> the span of sections its page holds ("15.4 to 15.5"), for the running head
+UNPLACED = set()      # figures whose `after_text` or heading was not found, or was found more than once
+MISSING_ALT = set()   # pictures without an alternative text
 COL_W = 252.0
 PT_PER_PX = 72 / 150  # no image is set larger than 150 ppi allows
 _SIZES = {}
@@ -115,6 +123,10 @@ def img_size(file):
         with Image.open(ROOT / file) as im:
             _SIZES[file] = im.size
     return _SIZES[file]
+
+
+def svg_size(file):
+    m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', (ROOT / file).read_text(encoding='utf-8')[:600]); return float(m.group(1)), float(m.group(2))
 
 
 _CUTOUT = {}
@@ -146,6 +158,18 @@ def hero_caption(file):
     return ' '.join(w.capitalize() for w in stem.split('-'))
 
 
+def alt_for(file, spec=None):
+    """The alternative text of a picture: that of its entry in the tuning file, else that of `alts` (by file name
+    without the asset number). A picture without one is reported."""
+    if spec and spec.get('alt'):
+        return spec['alt']
+    stem = re.sub(r'^ast-\d+-', '', pathlib.Path(file).stem)
+    alt = TUNING.get('alts', {}).get(stem)
+    if not alt:
+        MISSING_ALT.add(file)
+    return alt or hero_caption(file) or ''
+
+
 def cap_width(file):
     """Width a gallery caption needs on one line (6.1 pt capitals with tracking), up to 150 pt; longer captions wrap."""
     return min(150.0, len(hero_caption(file) or '') * 4.75 + 4)
@@ -153,17 +177,18 @@ def cap_width(file):
 
 def front_choices(art, wide):
     """The shapes and heights a chapter's painting may take, the preferred one first. In a column it is as wide as
-    the column or, for an upright painting, up to 400 pt tall; it may be made smaller, down to three fifths. A broad
-    painting may also stand across the measure. Whichever is chosen, the painting is whole."""
+    the column, so that every chapter opens alike (an upright painting up to 430 pt tall); only where the tuning file
+    says `smaller` may it be made a little smaller, to 0.86 and no further. A broad painting may also stand across the measure.
+    Whichever is chosen, the painting is whole."""
     pw, ph = img_size(art['file'])
     if wide:
         h0 = min(float(art.get('max_h', 300)), ph * PT_PER_PX, 520.0 * ph / pw)
-        return [{'wide': True, 'h': round(h0 * k, 1)} for k in (1.0, 0.86, 0.72)]
-    h0 = min(float(art.get('max_h', 400)), ph * PT_PER_PX, COL_W * ph / pw)
-    out = [{'wide': False, 'h': round(h0 * k, 1)} for k in (1.0, 0.86, 0.72, 0.6)]
+        return [{'wide': True, 'h': round(h0 * k, 1)} for k in (1.0, 0.86)]
+    h0 = min(float(art.get('max_h', 430)), ph * PT_PER_PX, COL_W * ph / pw)
+    out = [{'wide': False, 'h': round(h0 * k, 1)} for k in ((1.0, 0.86) if art.get('smaller') else (1.0,))]
     if pw / ph >= 1.3 and pw * PT_PER_PX >= 440:
         hw = min(300.0, ph * PT_PER_PX, 520.0 * ph / pw)
-        out += [{'wide': True, 'h': round(hw * k, 1)} for k in (1.0, 0.8)]
+        out += [{'wide': True, 'h': round(hw * k, 1)} for k in (1.0, 0.86)]
     return out
 
 
@@ -175,7 +200,7 @@ def frontispiece(soup, cid, art, wide):
     pick = FRONT.get(cid) or front_choices(art, wide)[0]
     wide = pick['wide']; h = pick['h']; w = h * pw / ph
     div = soup.new_tag('div', id=f'front-{cid}'); div['class'] = ['frontis'] + (['wide'] if wide else [])
-    im = soup.new_tag('img', src=art['file'], alt=''); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'
+    im = soup.new_tag('img', src=art['file'], alt=alt_for(art['file'], art)); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'
     div.append(framed(soup, im, w, h)); return div, wide
 
 
@@ -188,21 +213,56 @@ def end_panel(soup, cid, key, taken=()):
     free = END_FREE.get(cid, 0)
     avail = free - 22
     art = spec.get('end_art')
-    if not pool and art and cid not in NO_PANEL and avail >= 190:
-        # a chapter with no product pictures of its own closes on a painting: whole, in its own shape, as large
-        # as the room under the closing ornament allows
+    if not pool and art and cid not in NO_PANEL and free > T_END:
+        # a chapter whose last page is more than `end_min` empty closes on a painting: whole, in its own shape, as
+        # large as the room under the closing ornament allows, and 26 pt or more clear of the folio's rule
         pw, ph = img_size(art['file'])
         h = min(avail - 8, float(art.get('max_h', 330)), ph * PT_PER_PX, 520.0 * ph / pw); w = h * pw / ph
         panel = soup.new_tag('div', id=f'panel-{cid}'); panel['class'] = ['endpanel', 'endart']
-        spare = free - h - 6
-        panel['style'] = f'margin-top:{max(12.0, spare if spare < 70 else 20.0):.1f}pt'
-        im = soup.new_tag('img', src=art['file'], alt=''); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'
+        # the painting is the close: the ornament before it is not drawn (its room stays), and the painting stands
+        # between the text and the foot of the text block, a little nearer the text
+        panel['style'] = f'margin-top:{min(30.0, max(2.0, 0.46 * (free - h) - 10)):.1f}pt'
+        im = soup.new_tag('img', src=art['file'], alt=alt_for(art['file'], art)); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'
         panel.append(framed(soup, im, w, h))
         return panel
     if not pool or cid in NO_PANEL or avail < 92:
         return None
+    if spec.get('groups'):
+        return grouped_row(soup, f'panel-{cid}', free, spec)
     got = gallery(soup, f'panel-{cid}', pool, free, spec)
     return got[0] if got else None
+
+
+def grouped_row(soup, pid, free, spec):
+    """One row of pictures in named groups (`groups`: [[name, number of pictures], ...], in the order of `end`): each
+    group stands over its own rule and name."""
+    files, pad, below = spec['end'], 10.0, 38.0
+    room = 520.0 - 28.0 * len(spec['groups']) - pad * len(files); share = 66.0
+    # one scale for all, so that a stooping figure is not drawn as tall as a standing one; the name may be the wider part
+    size = {f: img_size(f) for f in files}; tall = max(s[1] for s in size.values())
+    h = min(float(spec.get('max_row', 100)), free - 26 - below, tall * PT_PER_PX)
+    cell_w = lambda f: max(h * size[f][0] / tall, min(cap_width(f), share))
+    while h >= 56 and sum(map(cell_w, files)) > room:
+        h -= 1.0
+    if h < 56:
+        return None
+    panel = soup.new_tag('div', id=pid); panel['class'] = ['endpanel', 'grouped']
+    spare = free - h - below - 6
+    panel['style'] = f'margin-top:{max(12.0, spare if spare < 70 else 20.0):.1f}pt'
+    row = soup.new_tag('div'); row['class'] = 'prow'; at = 0
+    for name, n in spec['groups']:
+        grp = soup.new_tag('div'); grp['class'] = 'pgrp'; cells = soup.new_tag('div'); cells['class'] = 'prow'
+        for f in files[at:at + n]:
+            w, k = h * size[f][0] / tall, h * size[f][1] / tall
+            cell = soup.new_tag('div'); cell['class'] = 'pf'
+            im = soup.new_tag('img', src=f, alt=alt_for(f)); im['style'] = f'width:{w:.1f}pt;height:{k:.1f}pt'; cell.append(im)
+            c = soup.new_tag('div'); c['class'] = 'pc'; c['style'] = f'width:{cell_w(f):.0f}pt'; c.string = hero_caption(f); cell.append(c)      # a long name takes two lines
+            cells.append(cell)
+        at += n
+        lab = soup.new_tag('div'); lab['class'] = 'pgname'; lab.string = name
+        grp.append(cells); grp.append(lab); row.append(grp)
+    panel.append(row)
+    return panel
 
 
 def gallery(soup, pid, pool, free, spec, foot=False):
@@ -265,7 +325,7 @@ def gallery(soup, pid, pool, free, spec, foot=False):
         caps = any(hero_caption(d[0]) for d in r)
         for f, dw, dh, cw in r:
             cell = soup.new_tag('div'); cell['class'] = 'pf'
-            im = soup.new_tag('img', src=f, alt=hero_caption(f) or ''); im['style'] = f'width:{dw:.1f}pt;height:{dh:.1f}pt'
+            im = soup.new_tag('img', src=f, alt=alt_for(f)); im['style'] = f'width:{dw:.1f}pt;height:{dh:.1f}pt'
             turn = TUNING.get('gallery_rotate', {}).get(re.sub(r'^ast-\d+-', '', pathlib.Path(f).stem))
             if turn: im['style'] += f';transform:rotate({turn}deg)'      # a component photographed upside down
             cell.append(framed(soup, im, dw, dh) if '/art/' in f and not is_cutout(f) and not turn else im)
@@ -279,12 +339,29 @@ def gallery(soup, pid, pool, free, spec, foot=False):
     return panel, [d[0] for r in rows for d in r], total
 
 
+def icon_alt(slug):
+    """What an icon shows, in words: its name in the Icon Reference, or the enemy, boss or phantom it stands for."""
+    name = slug.split('-', 2)[2] if slug.count('-') >= 2 else slug
+    if name in ICON_NAMES:
+        name = re.sub(r'\s*\([^)]*\)', '', ICON_NAMES[name])
+        name = name[0].lower() + name[1:]
+    else:
+        name = re.sub(r'^(enemy|boss|mega-boss|phantom)-icon-((core|pwa|darkroot|summon|invader)-)?', '', name).replace('-', ' ')
+    return name if name.endswith('icon') else name + ' icon'
+
+
 def icon_tag(slug):
     p = ROOT / 'assets/icons' / f'{slug}.png'
     if not p.exists():
         MISSING_ICONS.add(slug); return ''
-    alt = slug.split('-', 2)[2].replace('-', ' ') if slug.count('-') >= 2 else slug
-    return f'<img class="icon" src="build/icons/{slug}.png" alt="{alt} icon">'
+    # a broad icon (the chest) is set lower than a square one, so that all weigh the same; each is centred on the
+    # small letters of its line
+    from PIL import Image
+    q = ROOT / 'build/icons' / p.name
+    with Image.open(q if q.exists() else p) as im: broad = im.width / im.height
+    h = 1.28 / broad ** .5 if broad > 1.12 else 1.28
+    style = f' style="height:{h:.2f}em;vertical-align:{0.35 - h / 2:.2f}em"' if h < 1.27 else ''
+    return f'<img class="icon" src="build/icons/{slug}.png" alt="{icon_alt(slug)}"{style}>'
 
 
 def split_h1(md):
@@ -312,8 +389,20 @@ class Chapter:
             self.kind, self.label, self.title = 'appendix', a.group(1), a.group(2); self.id = f'app-{self.label.lower()}'; self.kicker = f'Appendix {self.label}'
         else:
             self.kind, self.label, self.title = 'front', '', self.h1_text; self.id = 'front'; self.kicker = ''
+        self.key = num if self.kind != 'appendix' else f'app-{self.label.lower()}'
         self.sections = []   # (id, number, title)
         self.ids = {self.id}
+
+    def title_row(self, h1):
+        """A title between its two knotted rules."""
+        soup = self.soup; row = soup.new_tag('div'); row['class'] = 'trow'
+        for side in ('l', 'r'):
+            arm = soup.new_tag('div'); arm['class'] = ['tarm', side]
+            knot = soup.new_tag('i'); knot['class'] = 'kn'; line = soup.new_tag('span')
+            for part in ((knot, line) if side == 'l' else (line, knot)): arm.append(part)
+            if side == 'l': row.append(arm); row.append(h1)
+            else: row.append(arm)
+        return row
 
     def structure(self, heads):
         soup = self.soup
@@ -330,7 +419,9 @@ class Chapter:
                 lead.append(n)
             else:
                 cur.append(n)
-        key = self.num if self.kind != 'appendix' else f'app-{self.label.lower()}'
+        key = self.key
+        if key == TUNING.get('quick_reference', {}).get('chapter'):
+            return self.quick_reference(lead, secs, heads)
         flow_cls = ['flow']
         if key in TUNING.get('single_column', []): flow_cls.append('single')
         if key in TUNING.get('ref_chapters', []): flow_cls.append('ref')
@@ -342,16 +433,12 @@ class Chapter:
         kt = soup.new_tag('div'); kt['class'] = 'ktitle'
         kick = soup.new_tag('div'); kick['class'] = 'kicker'; kick.string = self.kicker
         nh1 = soup.new_tag('h1'); nh1.string = self.title
+        cut = TUNING.get('title_breaks', {}).get(key)
+        if cut and self.title.startswith(cut + ' '):           # a title of two lines is broken by hand
+            nh1.clear(); nh1.append(cut + ' '); nh1.append(soup.new_tag('br')); nh1.append(self.title[len(cut) + 1:])
         nh1['data-running'] = f'{self.label}  ·  {self.title}' if self.kind == 'chapter' else f'{self.kicker}  ·  {self.title}'
         nh1['data-bookmark'] = f'{self.label}. {self.title}' if self.kind == 'chapter' else f'{self.kicker}. {self.title}'
-        row = soup.new_tag('div'); row['class'] = 'trow'
-        for side in ('l', 'r'):
-            arm = soup.new_tag('div'); arm['class'] = ['tarm', side]
-            knot = soup.new_tag('i'); knot['class'] = 'kn'; line = soup.new_tag('span')
-            for part in ((knot, line) if side == 'l' else (line, knot)): arm.append(part)
-            if side == 'l': row.append(arm); row.append(nh1)
-            else: row.append(arm)
-        kt.append(kick); kt.append(row); banner.append(kt); sec.append(banner)
+        kt.append(kick); kt.append(self.title_row(nh1)); banner.append(kt); sec.append(banner)
         hdr = TUNING.get('heroes', {}).get(key, {}).get('header')
         # a short lead of plain paragraphs sits under the banner, before the flow; anything else joins the flow
         lead_text = ''.join(n.get_text() for n in lead if isinstance(n, Tag))
@@ -359,7 +446,8 @@ class Chapter:
         # definitions and rules that precede the first section join the two-column flow
         tags = [n for n in lead if isinstance(n, Tag)]
         first = tags[0] if tags else None
-        is_intro = (self.kind == 'chapter' and (secs or key not in TUNING.get('single_column', [])) and first is not None and first.name == 'p' and len(first.get_text()) <= 560
+        # (an opening paragraph that introduces a list is body text at the head of its list, not an intro)
+        is_intro = (not (len(tags) > 1 and tags[1].name in ('ol', 'ul')) and self.kind == 'chapter' and (secs or key not in TUNING.get('single_column', [])) and first is not None and first.name == 'p' and len(first.get_text()) <= 560
                     and not (first.contents and isinstance(first.contents[0], Tag) and first.contents[0].name == 'strong'))
         if is_intro:
             intro = soup.new_tag('div'); intro['class'] = 'intro'
@@ -376,6 +464,8 @@ class Chapter:
             d = soup.new_tag('div'); d['class'] = ['sec', 'lead']
             for n in lead: d.append(n)
             flow.append(d)
+            for fig in figures_for(soup, self.id, 'in'):       # in the text before the first section ("section": "ch-13")
+                place_in_section(d, fig)
         for group in secs:
             h2 = group[0]
             text = h2.get_text(' ', strip=True)
@@ -383,17 +473,21 @@ class Chapter:
             if m:
                 sid = 'sec-' + m.group(1).replace('.', '-'); num, title = m.group(1), m.group(2)
                 h2.clear(); sp = soup.new_tag('span'); sp['class'] = 'secnum'; sp.string = num; h2.append(sp); h2.append(' ' + title)
+                if len(text) >= 34: h2['class'] = 'long'
+                # the running head: the first section of a page names the span of sections the page holds; the
+                # number resets it, so that a later page the section runs on to names that section alone
+                h2['data-own'] = f'{num} {title}'; h2['data-run'] = RUN.get(sid, f'{num} {title}'); sp['data-own'] = f'{num} {title}'
             else:
                 sid = f'{self.id}-{slugify(text)}'; num, title = '', text
             h2['id'] = sid; self.ids.add(sid); self.sections.append((sid, num, title))
-            d = soup.new_tag('div', id='box-' + sid); d['class'] = ['sec'] + ({'page': ['newpage'], 'column': ['newcol']}.get(SEC_BREAK.get(sid), []))
+            d = soup.new_tag('div', id='box-' + sid); d['class'] = ['sec'] + ({'page': ['newpage'], 'column': ['newcol']}.get(FORCE.get(sid) or SEC_BREAK.get(sid), []))
             for n in group: d.append(n)
-            if SEC_BREAK.get(sid) == 'page' and _SS.get('mode') == 'whole' and flow.contents:
+            if (FORCE.get(sid) or SEC_BREAK.get(sid)) == 'page' and _SS.get('mode') == 'whole' and flow.contents:
                 # A section moved to the next page ends the flow before it, so that the two columns above end
                 # level and the room given up lies across the foot of the page. Where that room is deep (FOOT)
                 # it holds a row of the chapter's components.
                 spec_ = TUNING.get('heroes', {}).get(key, {})
-                got = gallery(soup, 'foot-' + sid, [f for f in spec_.get('foot') or spec_.get('end') or [] if f not in shown], FOOT[sid], spec_, foot=True) if sid in FOOT else None
+                got = gallery(soup, 'foot-' + sid, [f for f in spec_.get('foot') or [] if f not in shown], FOOT[sid], spec_, foot=True) if sid in FOOT else None
                 sec.append(flow)
                 if got:
                     sec.append(got[0]); shown += got[1]
@@ -410,19 +504,30 @@ class Chapter:
                 place_in_section(d, fig)
             for fig in figures_for(soup, sid, 'h3'):       # a figure set directly under a sub-heading of the section
                 want = fig.attrs.pop('data-heading')
-                h3 = next((h for h in d.find_all('h3') if h.get_text(' ', strip=True) == want), None)
+                h3 = next((h for h in d.find_all('h3') if plain(h.get_text()) == plain(want)), None)
                 if h3 is not None:
                     h3.insert_after(fig)
+                else:
+                    UNPLACED.add(fig['id'])
+            for want in TUNING.get('part_pages', {}).get(sid, []):
+                # a sub-section that opens a page: what stands before it ends in two level columns
+                h3 = next((h for h in d.find_all('h3') if plain(h.get_text()) == plain(want)), None)
+                if h3 is None: UNPLACED.add(f'{sid}: {want}'); continue
+                rest = [h3] + list(h3.next_siblings); sec.append(flow); nflow += 1
+                flow = soup.new_tag('div', id=f'flow-{self.id}-{nflow}'); flow['class'] = flow_cls + ['cont']
+                d = soup.new_tag('div', id=f'box-{sid}-{nflow}'); d['class'] = ['sec']; flow.append(d)
+                for n in rest: d.append(n.extract())
         sec.append(flow)
         spec_h = TUNING.get('heroes', {}).get(key, {})
         for fig in figures_for(soup, key, 'end'):
             sec.append(fig)
         if self.id not in NO_ENDMARK:
             end = soup.new_tag('div', id=f'end-{self.id}'); end['class'] = 'endmark'
-            end.append(soup.new_tag('img', src='assets/ornaments/ast-0082-section-divider-knot-rule-knot.png', alt=''))
+            end.append(soup.new_tag('i'))              # the ornament is a background of the stylesheet, not a picture to be read
             sec.append(end)
             panel = end_panel(soup, self.id, key, shown) if not spec_h.get('end_page') else None
             if panel is not None:
+                if 'endart' in panel['class']: end['class'] = ['endmark', 'gone']
                 sec.append(panel)
         if spec_h.get('end_page'):
             # the chapter's component pictures as a plate of their own: the page after the text, the rows set
@@ -435,6 +540,76 @@ class Chapter:
         soup.append(sec)
         self.decorate(heads)
         self.keep_headings()
+        self.keep_parts()
+
+    def quick_reference(self, lead, secs, heads):
+        """The quick reference: one page of panels. The text is the manuscript's, word for word; the sections named in
+        a heading ("see ...") stand at the right of its bar. `quick_reference` in the tuning file gives the rows, the
+        share of each panel, and the widths of table columns."""
+        soup = self.soup; spec = TUNING['quick_reference']
+        sec = soup.new_tag('section', id=self.id); sec['class'] = ['chapter', 'quickref']
+        kick = soup.new_tag('div'); kick['class'] = 'kicker'; kick.string = self.kicker
+        h1 = soup.new_tag('h1'); h1.string = self.title
+        h1['data-running'] = f'{self.kicker}  ·  {self.title}'; h1['data-bookmark'] = f'{self.kicker}. {self.title}'
+        sec.append(kick); sec.append(self.title_row(h1))
+        note = soup.new_tag('div'); note['class'] = 'qnote'
+        for n in lead: note.append(n)
+        sec.append(note)
+        panels = {}
+        for group in secs:
+            text = group[0].get_text(' ', strip=True)
+            m = re.match(r'^(.*?)\s*\(see (.*)\)$', text)
+            title, ref = (m.group(1), m.group(2)) if m else (text, '')
+            sid = f'{self.id}-{slugify(title)}'; self.ids.add(sid); self.sections.append((sid, '', title))
+            p = soup.new_tag('div', id='box-' + sid); p['class'] = 'qpanel'
+            bar = soup.new_tag('div'); bar['class'] = 'qbar'
+            h2 = soup.new_tag('h2', id=sid); h2.string = title; bar.append(h2)
+            if ref:
+                r = soup.new_tag('span'); r['class'] = 'qref'; r.string = ref; bar.append(r)
+            p.append(bar)
+            body = soup.new_tag('div'); body['class'] = 'qbody'
+            for n in group[1:]: body.append(n)
+            p.append(body); panels[plain(title)] = p
+        for row in spec['rows']:
+            d = soup.new_tag('div'); d['class'] = 'qrow'
+            for name, share in row:
+                p = panels.pop(name); p['style'] = f'flex: {share} 1 0'; d.append(p)
+                cols = spec.get('columns', {}).get(name)
+                t = p.find('table')
+                if t is not None:
+                    if cols:
+                        cg = soup.new_tag('colgroup')
+                        for c in cols:
+                            k = soup.new_tag('col')
+                            if c: k['style'] = f'width:{c}pt'
+                            cg.append(k)
+                        t.insert(0, cg); t['class'] = 'fixed'
+                    for tr in t.find_all('tr'):
+                        cells = tr.find_all(['td', 'th'])
+                        for c in cells:            # typed hyphens become the dash of an empty cell and the minus of a number
+                            for x in list(c.find_all(string=re.compile(r'^\s*-\s*$|(?<!\w)-(?=\d)'))):
+                                x.replace_with('\u2013' if x.strip() == '-' else re.sub(r'(?<!\w)-(?=\d)', '\u2212', str(x)))
+                        for i, c in enumerate(cells):
+                            c.attrs.pop('style', None)
+                            if not cols: c['class'] = 'num' if i or name in spec.get('centred', []) else 'lab'
+                        icon = spec.get('icons', {}).get(cells[0].get_text(strip=True)) if cells[0].name == 'td' else None
+                        if icon:
+                            b = soup.new_tag('i'); b['class'] = 'qic'; b['style'] = f'background-image: url(\'build/icons/{icon}.png\')'      # an ornament: the name stands beside it
+                            cells[0].insert(0, b)
+            sec.append(d)
+        if panels:
+            raise SystemExit(f'quick reference: panels without a row in the tuning file: {sorted(panels)}')
+        soup.append(sec)
+        self.bind()
+
+    def keep_parts(self):
+        """In the sections named by `keep_parts` (the bosses) every sub-section, head to end, stays in one column."""
+        for sid in TUNING.get('keep_parts', []):
+            for h in [h for d in self.soup.find_all(id=re.compile(f'^box-{sid}(-\\d)?$')) for h in d.find_all('h3')]:
+                top = h
+                while 'sec' not in (top.parent.get('class') or []): top = top.parent
+                w = self.soup.new_tag('div'); w['class'] = ['keep', 'part']; top.wrap(w)
+                while (n := w.find_next_sibling()) is not None and n.name != 'h3' and not n.find('h3'): w.append(n.extract())
 
     def keep_headings(self):
         """A heading and a short block that follows it travel together (WeasyPrint does not always honour
@@ -443,6 +618,15 @@ class Chapter:
         for h in soup.find_all(['h3', 'h4']):
             nxt = h.find_next_sibling()
             if nxt is None or nxt.name in ('h2', 'h3', 'h4') or (h.parent and 'keep' in (h.parent.get('class') or [])):
+                continue
+            if nxt.name == 'figure':
+                # a head, its picture and the first lines of its text: the picture never parts from either
+                w = soup.new_tag('div'); w['class'] = ['keep', 'headfig']; h.wrap(w); w.append(nxt.extract())
+                aft = w.find_next_sibling()
+                if aft is not None and aft.name == 'p' and len(aft.get_text()) < 260:
+                    # its text now stands inside it: only a sentence that leads into a list still holds on to what follows
+                    w['class'] = ['keep', 'headfig', 'leadin'] if 'leadin' in (aft.get('class') or []) else ['keep']
+                    w.append(aft.extract())
                 continue
             short = len(nxt.get_text()) < 260 and nxt.name in ('p', 'ol', 'ul', 'div')
             if short:
@@ -516,28 +700,54 @@ class Chapter:
                     cells = r.find_all(['td', 'th'])
                     if cells: cells[0]['style'] = 'width:46%'
             heads = [th.get_text(strip=True) for th in t.find_all('th')]
-            if heads == ['Section', 'Encounters', 'Boss'] and not any('(' in r[1].get_text() for r in body if len(r) > 1):
-                # the campaign tables that list levels only share one grid; one that names its encounters is
-                # fitted to its contents, which keeps it short
+            if heads == ['Section', 'Encounters', 'Boss']:       # the campaign tables share one grid
                 t['class'] = ([t['class']] if isinstance(t.get('class'), str) else (t.get('class') or [])) + ['camp']
                 for c in t.find_all('td'):
                     if 'nw' in (c.get('class') or []): c['class'] = [k for k in c['class'] if k != 'nw']
+                before = t.find_previous_sibling()               # a campaign of two or three lines goes with its table
+                if before is not None and before.name == 'p' and getattr(before.find_previous_sibling(), 'name', 'h2') == 'h2' and len(before.get_text()) < 260:
+                    before['class'] = (before.get('class') or []) + ['keepnext']
             w = soup.new_tag('div'); w['class'] = 'tablewrap'; t.wrap(w)
+        self.setup_entries()
         self.bind()
+
+    def setup_entries(self):
+        """The boss entries of the set-up list (chapter 17): the name, then each deck and pile on a line of its own
+        under its label. Words, colons, order and points stay as they are."""
+        label = r'(Track deck|Movement deck|Attack deck|Deck|Beside it|Beside them|On the board):'
+        for li in self.soup.find_all('li'):
+            if not re.match(r'^[A-Z][\w ,\u2019]+\.\s+' + label, li.get_text()) or li.find(['p', 'ul', 'ol']):
+                continue
+            parts = re.split(r'(?:(?<=[.;>])|^)\s+(?=' + label + ')', li.decode_contents())
+            parts = [parts[0]] + parts[2::2]                       # (the split also returns the label it looked ahead to)
+            parts = [re.sub(r'(\S+) (\S+)$', '\\1\u00a0\\2', q) if i and len(q) > 40 and not re.search(r'<[^>]*$', q[:q.rfind(' ')]) else q for i, q in enumerate(parts)]      # no last word alone on a line
+            html = parts[0] + ''.join(' <span class="su">' + re.sub('^' + label, r'<span class="sl">\1:</span>', p) + '</span>' for p in parts[1:])
+            li.clear(); li.append(BeautifulSoup(html, 'html.parser')); li['class'] = 'setup'
 
     def bind(self):
         """Small bindings a compositor makes by hand: a sentence that introduces a list stays with it; an icon is
-        not parted from the word before it or the stop after it; and the last word of a paragraph does not stand
-        on a line alone."""
+        not parted from the word before it or the stop after it; and the last word of a paragraph, step or point does
+        not stand on a line alone."""
         soup = self.soup
         for lst in soup.find_all(['ul', 'ol']):
             prev = lst.find_previous_sibling()
             if prev is not None and prev.name == 'p' and len(prev.get_text()) <= 220 and lst.parent.name != 'li':
                 prev['class'] = (prev.get('class') or []) + ['leadin']
+        for li in soup.find_all('li'):
+            # a step or point of four lines or fewer is not parted over a column, nor a short one from the points under it
+            sub = li.find(['ul', 'ol'], recursive=False); cls = li.get('class') or []
+            if len(li.get_text()) <= (420 if sub else 190):
+                li['class'] = (cls if isinstance(cls, list) else [cls]) + ['whole']
+            if len(li.get_text()) > 110:             # three lines or more may stand first or last in a column on their own
+                c = li.get('class') or []; li['class'] = (c if isinstance(c, list) else [c]) + ['deep']
         for img in soup.find_all('img', class_='icon'):
             nxt, prev = img.next_sibling, img.previous_sibling
             m = re.match(r'[.,;:)\u2019]+', str(nxt)) if isinstance(nxt, NavigableString) else None
-            if not m or img.find_parent(['table', 'h1', 'h2', 'h3', 'h4']):
+            if img.find_parent(['table', 'h1', 'h2', 'h3', 'h4']):
+                continue
+            if not m:                        # the word before a broad icon keeps it from the head of a line
+                if isinstance(prev, NavigableString) and str(prev).endswith(' '):
+                    prev.replace_with(str(prev)[:-1] + '\u00a0')
                 continue
             span = soup.new_tag('span'); span['class'] = 'nb'; img.wrap(span)
             span.append(m.group(0)); nxt.replace_with(str(nxt)[m.end():])
@@ -545,17 +755,31 @@ class Chapter:
             if w:
                 prev.replace_with(str(prev)[:w.start()]); span.insert(0, w.group(1))
         for blk in soup.find_all(['p', 'li']):
-            if blk.find_parent(['table', 'figure']) or len(blk.get_text()) < 70:
+            if blk.find_parent(['table', 'figure']) or len(blk.get_text()) < 46:
                 continue
             if blk.name == 'li' and blk.find(['p', 'ul', 'ol']):
                 continue
-            last = blk.contents[-1] if blk.contents else None
-            if not isinstance(last, NavigableString):
+            # the last word does not stand on a line alone: it is bound to the word before it
+            full = blk.get_text(); m = re.search(r'\S+\s\S+\s*$', full)
+            if not m or '\u00a7' in m.group(0) or len(m.group(0).strip()) > 24:            # (references are bound in `link`)
                 continue
-            m = re.match(r'^(.*?)(\S+ \S{1,10})\s*$', str(last), re.S)
-            if m:
-                span = soup.new_tag('span'); span['class'] = 'nb'; span.string = m.group(2)
-                last.replace_with(*[x for x in (m.group(1), span) if x != ''])
+            need, take = len(m.group(0)), []
+            for c in reversed(list(blk.contents)):
+                n = len(c.get_text()) if isinstance(c, Tag) else len(str(c))
+                if isinstance(c, NavigableString) and n >= need:
+                    take.append((c, str(c)[:n - need], str(c)[n - need:])); need = 0; break
+                if n > need or isinstance(c, Tag) and c.name not in ('em', 'strong', 'span', 'img'):
+                    break
+                take.append((c, None, None)); need -= n
+                if need <= 0 and n: break
+            if need or not take:
+                continue
+            span = soup.new_tag('span'); span['class'] = 'nb'; c, head, rest = take[-1]
+            if rest is None:
+                c.insert_before(span); span.append(c.extract())
+            else:
+                c.replace_with(*[x for x in (head, span) if x != '']); span.append(rest)
+            for c, _, _ in reversed(take[:-1]): span.append(c.extract())
 
     def link(self, all_ids, heads, missing):
         soup = self.soup
@@ -581,7 +805,7 @@ class Chapter:
                 parts.append(a); last = m.end()
             if parts:
                 parts.append(s[last:])
-                # two short references side by side ("§16.5, §18.3") stay on one line
+                # "see §7.5" is not parted, nor two short references side by side ("§16.5, §18.3")
                 merged, i = [], 0
                 while i < len(parts):
                     if (i + 2 < len(parts) and isinstance(parts[i], Tag) and parts[i + 1] in (', ', '; ') and isinstance(parts[i + 2], Tag)
@@ -590,7 +814,7 @@ class Chapter:
                         sp.append(parts[i]); sp.append(parts[i + 1]); sp.append(parts[i + 2]); merged.append(sp); i += 3
                     else:
                         merged.append(parts[i]); i += 1
-                for i in range(1, len(merged)):          # "see §7.5" is not parted
+                for i in range(1, len(merged)):
                     w = re.search(r'(\b[Ss]ee |\band |\bor )$', merged[i - 1]) if isinstance(merged[i - 1], str) else None
                     if w and isinstance(merged[i], Tag):
                         sp = soup.new_tag('span'); sp['class'] = 'xl'
@@ -605,8 +829,11 @@ class Chapter:
                 if par is not None and par.get('id') == gid:
                     continue
                 a = soup.new_tag('a', href='#' + gid); a['class'] = 'kw'; em.wrap(a)
-        # words the hyphenation dictionary breaks badly ("beha-viour") and names that should not be broken stay whole
-        whole = re.compile(r'\b([Bb]ehaviours?|Darkroot|Frostbreath)\b')
+        # the italic f and p lean back over the space before them, which a compositor opens by a hair
+        for em in soup.find_all('em'):
+            if em.get_text()[:1] in ('f', 'p') and not em.find_parent(['table', 'h1', 'h2', 'h3', 'h4', 'figcaption']): em['class'] = 'lean'
+        # the game's hyphened words are not broken at their hyphen
+        whole = re.compile(r'\b([Hh]eat-ups?|[Mm]ini-boss(?:es)?|[Mm]ain-boss(?:es)?|[Mm]ega-boss(?:es)?|[Pp]ush-(?:attacks?|moves?)|[Bb]ack-up|[Mm]arked-node|[Pp]rint-and-play|one-handed|two-handed|face-(?:up|down))\b')
         for node in list(soup.find_all(string=True)):
             if not isinstance(node, NavigableString) or node.find_parent(['h1', 'h2', 'h3', 'h4', 'header', 'th', 'td', 'figcaption']):
                 continue
@@ -616,30 +843,85 @@ class Chapter:
             parts, last = [], 0
             for m in whole.finditer(s):
                 parts.append(s[last:m.start()])
-                sp = soup.new_tag('span'); sp['class'] = 'nh'; sp.string = m.group(0); parts.append(sp); last = m.end()
+                sp = soup.new_tag('span'); sp['class'] = 'xl'; sp.string = m.group(0); parts.append(sp); last = m.end()
             parts.append(s[last:])
             node.replace_with(*[x for x in parts if x != ''])
 
 
+def plain(t):
+    """Text as compared with the tuning file: no Markdown asterisks, straight apostrophes, single spaces."""
+    return re.sub(r'\s+', ' ', t.replace('*', '').replace('\u2019', "'").replace('\u2018', "'").replace('\u00a0', ' ')).strip()
+
+
+def figure_files(f):
+    """The picture files of one figure entry: one file, or the files of a row."""
+    return [r['file'] for r in f['row']] if f.get('row') else [f['file']]
+
+
 def figures_for(soup, key, where):
-    """Figures placed by layout/tuning.json: {"figures": [{"file":…, "at":"top|end|in", "chapter"/"section":…, "caption":…, "width":…}]}"""
+    """Figures placed by layout/tuning.json, each {"file" or "row", "at": "top|end|in|h3", "chapter"/"section", ...}:
+    after_text  the first words of the paragraph, step or point the figure follows (it is set after the whole list);
+                without it the figure stands under the head of its section
+    heading     for "h3": the sub-heading the figure stands under
+    class       beside (caption to its right) | side (a plate at the right of the list that explains it, kept with the
+                list and the sentence before it) | float (a small picture at the right of the text)
+    row         several small pictures on one ground line: [{"file", "width", "label", "alt"}, ...]
+    label       a name in small capitals under a small picture
+    unit        the height of a boss unit, whose `row` is [model, board or card]; `cut` marks a model cut at the right
+    caption, width, alt; the keys crop, upscale, badges, fade and rotate are for tools/make_layout_assets.py"""
     out = []
     for f in TUNING.get('figures', []):
         if f.get('at') != where:
             continue
         if (where in ('in', 'h3') and f.get('section') != key) or (where not in ('in', 'h3') and f.get('chapter') != key):
             continue
-        fig = soup.new_tag('figure'); fig['id'] = 'fig-' + slugify(pathlib.Path(f['file']).stem)
-        if f.get('legend'): fig['class'] = 'legend'
-        if f.get('float'): fig['class'] = 'side'        # a small picture beside the lines it shows, costing no depth
-        img = soup.new_tag('img', src='build/fig/' + pathlib.Path(f['file']).name, alt=re.sub(r'<[^>]+>', '', f.get('caption', ''))[:120])
-        if f.get('width'): img['style'] = f'width: {f["width"]}'
-        fig.append(img)
+        files = figure_files(f)
+        fig = soup.new_tag('figure'); fig['id'] = 'fig-' + slugify(f.get('name') or pathlib.Path(files[0]).stem)
+        cls = f.get('class', '').split()
+        if f.get('legend'): cls.append('legend')
+        if f.get('boss'): cls.append('boss')
+        if f.get('ground'): cls.append('ground')
+        if cls: fig['class'] = cls
+        if f.get('unit'):
+            # a boss: its model on a tinted panel at the left, its game board or data card at the right, one height. A
+            # model whose picture is cut at the right (`cut`) meets the frame there, as a figure leaves a painting
+            m, b = (f['row'] + [None])[:2]; H = float(f['unit']); cut = m.get('cut')
+            B = H * (lambda s: s[0] / s[1])(svg_size(b['file']) if b['file'].endswith('.svg') else img_size(b['file'])) if b else 0; P = COL_W - (8 + B if b else 0)
+            mw, mh = img_size(m['file']); w = min(P - (6 if cut else 12), (H - 12) * mw / mh, mw * PT_PER_PX) * m.get('scale', 1)
+            row = soup.new_tag('div'); row['class'] = 'urow'
+            pan = soup.new_tag('div'); pan['class'] = ['upan'] + (['cut'] if cut else []); pan['style'] = f'width:{P:.1f}pt;height:{H:.1f}pt'
+            im = soup.new_tag('img', src='build/fig/' + pathlib.Path(m['file']).name, alt=alt_for(m['file'], m)); h = w * mh / mw
+            im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt;margin-top:{H - h - 6 if h > 0.6 * H else (H - h) * .62:.1f}pt'; pan.append(im); row.append(pan)
+            if b:
+                im = soup.new_tag('img', src='build/fig/' + pathlib.Path(b['file']).name, alt=alt_for(b['file'], b)); im['style'] = f'width:{B:.1f}pt;height:{H:.1f}pt'; row.append(im)
+                im['class'] = 'ubd' if not b['file'].endswith('.svg') else 'udr'
+            fig['class'] = cls + ['unit']; fig.append(row)
+        elif f.get('row'):
+            row = soup.new_tag('div'); row['class'] = 'frow'; share = 252 / len(f['row']) - 4
+            tight = 'float' not in cls and any(len(r.get('label') or '') * 4.6 > share for r in f['row'])      # some names take two lines: all keep the room of two
+            for r in f['row']:
+                cell = soup.new_tag('div'); cell['class'] = 'fc'
+                im = soup.new_tag('img', src='build/fig/' + pathlib.Path(r['file']).name, alt=alt_for(r['file'], r))
+                im['style'] = f'width: {r["width"]}'; cell.append(im)
+                if r.get('label'):
+                    c = soup.new_tag('div'); c['class'] = 'pc'; c.string = r['label']; cell.append(c)
+                    if tight: c['style'] = f'width: {share:.0f}pt; height: 16pt'
+                row.append(cell)
+            fig.append(row)
+        else:
+            img = soup.new_tag('img', src='build/fig/' + pathlib.Path(f['file']).name, alt=alt_for(f['file'], f))
+            if f.get('width'): img['style'] = f'width: {f["width"]}'
+            fig.append(img)
+            if f.get('label'):          # a small picture named in the capitals of the galleries
+                c = soup.new_tag('div'); c['class'] = 'pc'; c.string = f['label']; fig.append(c)
         if f.get('caption'):
-            ctext = re.sub(r'(?<![\w.])(\d{1,2}) (?=[A-Z])', '\\1\u00a0', f['caption'])
+            # numbered parts: each on a line of its own, its number in the disc it has in the figure
+            ctext = f['caption'].replace("'", '\u2019'); parts = re.split(r'(?<![\w.])(\d{1,2}) (?=[A-Z])', ctext)
+            ctext = parts[0].rstrip() + ''.join(f' <span class="cstep"><b class="cdisc">{n}</b> {t.strip()}</span>' for n, t in zip(parts[1::2], parts[2::2]))
             cap = soup.new_tag('figcaption'); cap.append(BeautifulSoup(ctext, 'html.parser')); fig.append(cap)
+            if len(cap.get_text()) < 48 and 'beside' not in (fig.get('class') or []): cap['class'] = 'title'      # a name alone stands under the middle of its picture
         if where == 'in':
-            fig['data-after'] = str(f.get('after', 1))
+            if f.get('after_text'): fig['data-after-text'] = f['after_text']
             out.append(fig)
         elif where == 'h3':
             fig['data-heading'] = f.get('heading', ''); out.append(fig)
@@ -649,17 +931,32 @@ def figures_for(soup, key, where):
 
 
 def place_in_section(div, fig):
-    """Put a column-width figure after the n-th block of its section (never past the section's end)."""
-    n = int(fig.attrs.pop('data-after', 1))
-    blocks = [c for c in div.children if isinstance(c, Tag) and c.name != 'h2']
-    if not blocks or n <= 0:
-        div.find('h2').insert_after(fig)
+    """Put a figure after the block of its section that begins with, or holds the step or point that begins with,
+    its `after_text`; without that key, under the head of the section."""
+    want = plain(fig.attrs.pop('data-after-text', ''))
+    if not want:
+        at = div.find('h2')
     else:
-        at = blocks[min(n, len(blocks)) - 1]; nxt = at.find_next_sibling()
-        if at.name == 'p' and nxt is not None and nxt.name in ('ul', 'ol') and len(at.get_text()) <= 220:
-            at.insert_before(fig)         # not between a sentence and the list it introduces
-        else:
-            at.insert_after(fig)
+        blocks = [c for c in div.children if isinstance(c, Tag) and c.name not in ('h2', 'h3', 'h4', 'figure')]
+        hits = [b for b in blocks if any(plain(e.get_text()).startswith(want) for e in ([b] if b.name not in ('ul', 'ol') else b.find_all('li')))]
+        if len(hits) != 1:
+            UNPLACED.add(fig['id']); return
+        at = hits[0]
+    cls = fig.get('class') or []
+    nxt = at.find_next_sibling() if want else None
+    if 'side' in cls and nxt is not None and nxt.name in ('ul', 'ol'):
+        # the sentence, the plate and the list it numbers are one thing and stay on one page
+        box = fig_soup(div).new_tag('div'); box['class'] = ['keep', 'withplate']
+        at.insert_before(box); box.append(at.extract()); box.append(fig); box.append(nxt.extract())
+    elif 'float' not in cls and at.name == 'p' and nxt is not None and nxt.name in ('ul', 'ol') and len(at.get_text()) <= 220:
+        at.insert_before(fig)             # not between a sentence and the list it introduces
+    else:
+        at.insert_after(fig)
+
+
+def fig_soup(node):
+    while node.parent is not None: node = node.parent
+    return node if isinstance(node, BeautifulSoup) else BeautifulSoup('', 'html.parser')
 
 
 def front_matter(md):
@@ -673,23 +970,24 @@ def front_matter(md):
             parts[cur].append(str(n))
     subtitle = next((k for k in parts if not parts[k]), 'Second Edition Rulebook')
     main, _, rest = title.partition(':')
+    nobreak = lambda h: re.sub(r'\b(non-commercial)\b', r'<span class="xl">\1</span>', h)
     cover = f'''<section class="cover"><div class="cscales"></div><div class="ctitle"><div class="c1">{main.strip()}</div><div class="c2">{rest.strip()}</div>
 <div class="crule"></div><div class="c3">{subtitle}</div></div><div class="cfoot">An unofficial, non-commercial fan work</div></section>'''
-    rule = '<div class="ftrule"><img src="assets/ornaments/ast-0082-section-divider-knot-rule-knot.png" alt=""></div>'
+    rule = '<div class="ftrule"><i></i></div>'
     # The colophon has the page behind the cover to itself, as a copyright page does, and the Foreword opens on the
     # right-hand page after it. With an even number of pages in all, the back cover is then the outside of the last leaf.
-    fore = f'''<section class="front colophon-page"><div class="colophon">{rule}{"".join(parts.get("Colophon", []))}</div></section>
+    fore = f'''<section class="front colophon-page"><div class="colophon">{rule}{nobreak("".join(parts.get("Colophon", [])))}</div></section>
 <section class="front" id="foreword"><div class="foreword"><h1 class="ft">Foreword</h1>{rule}{"".join(parts.get("Foreword", []))}</div></section>'''
     return cover, fore
 
 
 def contents(chapters):
-    rule = '<div class="ftrule"><img src="assets/ornaments/ast-0082-section-divider-knot-rule-knot.png" alt=""></div>'
+    rule = '<div class="ftrule"><i></i></div>'
     rows = []
     for c in chapters:
         label = c.label if c.kind == 'chapter' else c.label
         head = f'<a class="tch" href="#{c.id}"><span class="tn">{label}</span>{c.title}</a>'
-        subs = ''.join(f'<a class="ts" href="#{sid}">{(num + " ") if num else ""}{title}</a>' for sid, num, title in c.sections) \
+        subs = ''.join(f'<a class="ts{"" if num else " nn"}" href="#{sid}">{f"""<span class="tn">{num}</span>""" if num else ""}{title}</a>' for sid, num, title in c.sections) \
             if c.num not in TUNING.get('toc_no_sections', []) else ''
         rows.append(f'<div class="tc">{head}{subs}</div>')
     rows.append('<div class="tc"><a class="tch" href="#icon-reference"><span class="tn"></span>Icon Reference</a></div>')
@@ -733,7 +1031,7 @@ def icon_reference(chapters):
         tid, num = first[slug]
         ref = f' <a class="xref" href="#{tid}">\u00a7{num}</a>' if num else ''
         cells.append(f'<div class="ik"><img src="build/icons/{slug}.png" alt="{name} icon"><span>{name}{ref}</span></div>')
-    rule = '<div class="ftrule"><img src="assets/ornaments/ast-0082-section-divider-knot-rule-knot.png" alt=""></div>'
+    rule = '<div class="ftrule"><i></i></div>'
     return f'<section class="front" id="icon-reference"><h1 class="ft">Icon Reference</h1>{rule}<div class="ikgrid">{"".join(cells)}</div></section>'
 
 
@@ -744,11 +1042,12 @@ def back_cover(intro_md, legal=''):
     strip = lambda t: re.sub(r'\(see [^)]*\)', '', re.sub(r'[*_]', '', t)).replace('  ', ' ').replace(' .', '.').replace("'", '\u2019').strip()
     lead = ''.join(f'<p class="bc1">{strip(p)}</p>' for p in paras[:2])
     last = strip(paras[-1]) if len(paras) > 2 else ''
+    last = re.sub(r'(\S+ \S+ \S+)$', r'<span class="xl">\1</span>', last)       # its last three words stay together
     art = TUNING.get('back_cover_art')
     ornaments = ''.join(f'<i class="cn c{k}"></i>' for k in '1234')
-    pic = f'<div class="fr bcart"><img src="{art}" alt="">{ornaments}</div>' if art and (ROOT / art).exists() else ''
+    pic = f'<div class="fr bcart"><img src="{art}" alt="{alt_for(art)}">{ornaments}</div>' if art and (ROOT / art).exists() else ''
     head = ('<div class="bchead"><div class="b1">Dark Souls</div><div class="b2">The Board Game</div>'
-            '<div class="b3"><img src="assets/ornaments/ast-0082-section-divider-knot-rule-knot.png" alt=""></div></div>')
+            '<div class="b3"><i></i></div></div>')
     foot = f'<div class="bcfoot">{strip(legal)}</div>' if legal else ''
     return (f'<section class="backcover{" withart" if pic else ""}">{head}{pic}<div class="bc">{lead}<p class="bc2">{last}</p></div>{foot}</section>')
 
@@ -779,7 +1078,7 @@ def plate_tag(soup, sid, plate):
     """Illustrations set in the room a section break leaves at the foot of a column."""
     div = soup.new_tag('div', id='plate-' + sid); div['class'] = 'plate'; div['style'] = f"margin-top:{plate['mt']:.1f}pt"
     for k, it in enumerate(plate['items']):
-        im = soup.new_tag('img', src=it['file'], alt=it.get('caption') or '')
+        im = soup.new_tag('img', src=it['file'], alt=alt_for(it['file']))
         im['style'] = f"width:{it['w']:.1f}pt;height:{it['h']:.1f}pt" + (';object-fit:cover' if it.get('cover') else '')
         if is_cutout(it['file']):
             if k: im['style'] += ';margin-top:12pt'
@@ -984,9 +1283,16 @@ def _plan_whole(job):
     import wp_patch  # noqa: F401
     from weasyprint import HTML
     part = split_h1(chapter_file(num).read_text(encoding='utf-8'))[idx]
-    box = {}
+    box, seen = {}, {}
+    wp_patch.MEASURING = True           # only heights count here (this is a worker process)
 
     def render():
+        state = json.dumps([FRONT.get(cid), SEC_BREAK, FOOT], sort_keys=True)
+        if state not in seen:            # an arrangement met before is not set again
+            seen[state] = compose()
+        return seen[state]
+
+    def compose():
         ch = Chapter(num, part); ch.structure(_PLAN['heads']); ch.link(_PLAN['all_ids'], _PLAN['heads'], set())
         html = ('<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><link rel="stylesheet" href="layout/book.css"></head>'
                 f'<body>{ch.soup}</body></html>')
@@ -997,9 +1303,13 @@ def _plan_whole(job):
     key = num if probe.kind != 'appendix' else f'app-{probe.label.lower()}'
     spec = TUNING.get('heroes', {}).get(key, {})
     hdr = spec.get('header')
-    flow_cls = probe.soup.find('div', class_='flow')['class']
+    flow = probe.soup.find('div', class_='flow')
+    if flow is None:
+        return cid, (0, None, {}, {}, set()), []      # the quick reference: one page of panels, nothing to settle
+    flow_cls = flow['class']
     choices = front_choices(hdr, hdr.get('span') == 'full' or 'single' in flow_cls or 'ref' in flow_cls) if hdr else [None]
     max_blank, max_band = float(_SS.get('max_blank', 140)), float(_SS.get('max_band', 300))
+    blank_for = lambda sid: float(_SS.get('max_blank_for', {}).get(sid, max_blank))      # some sections are worth a little more room
     c_page, c_split = float(_SS.get('cost_page', 110)), float(_SS.get('cost_split', 100))
     best, log = None, []
     mine = lambda d: {k: v for k, v in d.items() if k in order}
@@ -1008,7 +1318,7 @@ def _plan_whole(job):
     for n, (pick, strict) in enumerate([(c, k) for c in choices for k in (False, True)]):
         if pick: FRONT[cid] = pick
         # a frontispiece smaller than preferred costs a little, a much smaller one more
-        small = 0 if not pick else {1.0: 0, 0.86: 8, 0.8: 8, 0.72: 22, 0.6: 45}.get(round(pick['h'] / next(c['h'] for c in choices if c['wide'] == pick['wide']), 2), 30) + (10 if pick['wide'] != choices[0]['wide'] else 0)
+        small = 0 if not pick else {1.0: 0, 0.86: 8}.get(round(pick['h'] / next(c['h'] for c in choices if c['wide'] == pick['wide']), 2), 30) + (10 if pick['wide'] != choices[0]['wide'] else 0)
         for d in (SEC_BREAK, FOOT):
             for k in [k for k in d if k in box.get('order', ())]: d.pop(k)
         fixed, white, shown, refused = set(), 0.0, [], []
@@ -1018,7 +1328,7 @@ def _plan_whole(job):
             cand = None
             for sid in order[1:]:
                 fr = frag[sid]
-                if sid in SEC_BREAK or sid in fixed or len({f['page'] for f in fr}) < 2:
+                if sid in SEC_BREAK or sid in FORCE or sid in fixed or len({f['page'] for f in fr}) < 2:
                     continue
                 if sum(f['h'] for f in fr) > ONE_PAGE or (fr[0]['x'] < 300 and fr[0]['y'] < 140):
                     fixed.add(sid); continue            # longer than a page, or at the head of one already
@@ -1031,8 +1341,8 @@ def _plan_whole(job):
             band = PAGE_FOOT - foot2.get(fr[0]['page'] - 1, 0.0) if fr else 1e9
             keep = bool(fr) and len({f['page'] for f in fr}) == 1
             if strict and pages2 > pages: keep = False
-            if keep and band > max_blank:
-                got = gallery(box['ch'].soup, 'x', [f for f in spec.get('foot') or spec.get('end') or [] if f not in shown], band, spec, foot=True) if band <= max_band else None
+            if keep and band > blank_for(cand):
+                got = gallery(box['ch'].soup, 'x', [f for f in spec.get('foot') or [] if f not in shown], band, spec, foot=True) if band <= max_band else None
                 if got: FOOT[cand] = round(band, 1); shown += got[1]
                 else: keep = False; refused.append((cand, round(band)))
             elif keep:
@@ -1054,7 +1364,7 @@ def _plan_whole(job):
     return cid, best, log
 
 
-def plan_whole(jobs, heads, all_ids):
+def plan_whole(jobs, heads, all_ids, trace_file):
     import multiprocessing as mp, logging
     logging.getLogger('weasyprint').setLevel(logging.ERROR)
     _PLAN.update(heads=heads, all_ids=all_ids)
@@ -1065,8 +1375,8 @@ def plan_whole(jobs, heads, all_ids):
             if pick: FRONT[cid] = pick
             SEC_BREAK.update(br); FOOT.update(ft); SEC_FIXED.update(fx)
             trace.append({'chapter': cid, 'chosen': pick, 'tried': log})
-    (ROOT / 'build').mkdir(exist_ok=True)
-    (ROOT / 'build/plan_trace.json').write_text(json.dumps(trace, indent=1, default=list), encoding='utf-8')
+    trace_file.parent.mkdir(parents=True, exist_ok=True)
+    trace_file.write_text(json.dumps(trace, indent=1, default=list), encoding='utf-8')
 
 
 def plan_breaks(jobs, heads, all_ids):
@@ -1078,10 +1388,26 @@ def plan_breaks(jobs, heads, all_ids):
             SEC_BREAK.update(br); SEC_FIXED.update(fx)
 
 
-def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False):
+def spans(pm):
+    """For the running heads: the first section head of a page -> the sections that stand on the page, from the one
+    that runs on from the page before to the last."""
+    num = lambda i: i[4:].replace('-', '.')
+    on = {}
+    for e in pm:
+        if e['tag'] == 'div' and re.match(r'box-sec-\d+-\d+$', e['id']) and e['h'] > 1:
+            on.setdefault(e['page'], []).append(e['id'][4:])
+    first = {}
+    for e in pm:
+        if e['tag'] == 'h2' and re.match(r'sec-\d+-\d+$', e['id']): first.setdefault(e['page'], e['id'])
+    return {sid: f'{num(on[p][0])} to {num(on[p][-1])}' for p, sid in first.items() if len(set(on.get(p, []))) > 1}
+
+
+def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False, start_page=1):
     import make_layout_assets
-    if not (ROOT / 'build/tex/lava_scales_clean.jpg').exists() or not (ROOT / 'build/icons').exists():
-        make_layout_assets.lava(); make_layout_assets.icons()
+    if not (ROOT / 'build/tex/lava_scales_clean.jpg').exists():
+        make_layout_assets.lava()
+    if make_layout_assets.icons_stale():
+        make_layout_assets.icons()
     if not (ROOT / 'build/tex/leaf_left.jpg').exists():
         make_layout_assets.leaves()
     if not (ROOT / 'build/tex/back.jpg').exists():
@@ -1101,6 +1427,11 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
         for idx, part in enumerate(split_h1(md)):
             ch = Chapter(num, part); ch.structure(heads); chapters.append(ch); jobs.append((num, idx))
     all_ids = set().union(*[c.ids for c in chapters]) if chapters else set()
+    if only:        # the references to chapters that are not built are known from the headings of the manuscript
+        for num in ORDER:
+            text = chapter_file(num).read_text(encoding='utf-8') if chapter_file(num) else ''
+            all_ids |= {f'ch-{n}' for n in re.findall(r'^# (\d+)\. ', text, re.M)} | {f'sec-{a}-{b}' for a, b in re.findall(r'^## (\d+)\.(\d+) ', text, re.M)}
+            all_ids |= {f'app-{x.lower()}' for x in re.findall(r'^# Appendix ([A-Z])\. ', text, re.M)}
     state = ROOT / 'build/layout_plan.json'
     if _phase == 'plan' and not html_only:
         if reuse and state.exists():
@@ -1108,12 +1439,12 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
             st = json.loads(state.read_text(encoding='utf-8'))
             SEC_BREAK.update(st['breaks']); SEC_FIXED.update(st['fixed']); PLATES.update(st['plates']); NO_PLATE.update(st['no_plate'])
             FRONT.update(st.get('front', {})); FOOT.update(st.get('foot', {})); END_FREE.update(st['end_free']); NO_ENDMARK.update(st['no_endmark']); NO_PANEL.update(st['no_panel']); ATTOP.update(st.get('attop', [])); ATTOP_FORCE.update(st.get('attop_force', [])); ATTOP_NEVER.update(st.get('attop_never', []))
-            return build(only, out, html_only, _phase='verify', _n=_n + 1)
+            return build(only, out, html_only, start_page=start_page, _phase='verify', _n=_n + 1)
         if _SS.get('mode') == 'whole':
-            plan_whole(jobs, heads, all_ids)
+            plan_whole(jobs, heads, all_ids, ROOT / 'build/plan_trace.json' if not only else pathlib.Path(out or ROOT / 'build/part/part.pdf').with_suffix('.trace.json'))
         elif TUNING.get('section_starts', True):
             plan_breaks(jobs, heads, all_ids)
-        return build(only, out, html_only, _phase='breaks', _n=_n + 1)
+        return build(only, out, html_only, start_page=start_page, _phase='breaks', _n=_n + 1)
     missing = set()
     for c in chapters:
         c.link(all_ids, heads, missing)
@@ -1131,14 +1462,23 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
     body = cover + fore + (contents(chapters) if not only else '') + ''.join(str(c.soup) for c in chapters) + tail
     html = f'''<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>{TITLE}</title>
 <link rel="stylesheet" href="layout/book.css">{LEAVES}</head><body>{body}</body></html>'''
+    if only and start_page != 1:        # a chapter proofed alone keeps its page number and its side of the spread
+        side = 'left' if start_page % 2 == 0 else 'right'
+        html = html.replace('</head>', f'<style>html{{break-before:{side}}}@page:first{{counter-reset:page {start_page}}}</style></head>', 1)
     (ROOT / 'build').mkdir(exist_ok=True)
     # The saved copy sits in build/, one level below the repository root that every asset URL is relative to.
     # Asset URLs are rewritten for it (fragment-only links are left alone, so the contents, cross-references
     # and glossary links still work in a browser). WeasyPrint is given the root as base_url instead.
     saved = re.sub(r'\b(src|href)="(?!#|[a-z]+:|/|\.\./)([^"]+)"', r'\1="../\2"', html)
-    saved = re.sub(r"url\('(assets/[^']+)'\)", r"url('../\1')", saved)
-    hp = ROOT / 'build/book.html'; hp.write_text(saved, encoding='utf-8')
-    report = {'chapters': len(chapters), 'unresolved_refs': sorted(missing), 'missing_icons': sorted(MISSING_ICONS)}
+    saved = re.sub(r"url\('((?:assets|build)/[^']+)'\)", r"url('../\1')", saved)
+    work = ROOT / 'build'; stem = 'book'
+    if only:                            # a partial build leaves the files of the book alone
+        work = pathlib.Path(out).resolve().parent if out else ROOT / 'build/part'; stem = pathlib.Path(out).stem if out else 'part'
+        work.mkdir(parents=True, exist_ok=True)
+        saved = saved.replace('="../', f'="{os.path.relpath(ROOT, work)}/').replace("url('../", f"url('{os.path.relpath(ROOT, work)}/")
+    hp = work / f'{stem}.html'; hp.write_text(saved, encoding='utf-8')
+    report = {'chapters': len(chapters), 'unresolved_refs': sorted(missing), 'missing_icons': sorted(MISSING_ICONS),
+              'unplaced_figures': sorted(UNPLACED), 'missing_alt': sorted(MISSING_ALT)}
     if html_only:
         print(json.dumps(report, ensure_ascii=False)); return report
     import wp_patch  # noqa: F401  (column-balancing patch; must precede rendering)
@@ -1148,7 +1488,7 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
     doc = HTML(string=lighter_images(html), base_url=str(ROOT) + '/').render(**img_opts)
     pm = pagemap(doc)
     ends = {e['id'][4:]: e for e in pm if e['id'].startswith('end-') and e['tag'] == 'div'}
-    again = lambda phase: build(only, out, html_only, _phase=phase, _n=_n + 1)
+    again = lambda phase: build(only, out, html_only, start_page=start_page, _phase=phase, _n=_n + 1)
     if _n < 40 and _phase == 'breaks':
         # Passes 1..k: settle where numbered sections start (one new break per chapter per pass).
         if TUNING.get('section_starts', True) and decide_breaks(pm):
@@ -1175,8 +1515,7 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
                     if later.split('-')[1] == sid.split('-')[1]:
                         PLATES.pop(later, None); NO_PLATE.discard(later); GAPS.pop(later, None)
             return again('breaks')
-        if stranded or plates or FOOT or (any(v >= 114 for v in END_FREE.values()) and TUNING.get('heroes')):
-            return again('verify')
+        return again('verify')          # galleries, end paintings, and the headings that open a column
     elif _n < 40:
         # Verifying passes: a gallery or a plate that slipped to another page or column is withdrawn.
         moved = {e['id'][6:] for e in pm if e['id'].startswith('panel-') and e['id'][6:] in ends and e['page'] != ends[e['id'][6:]]['page']}
@@ -1270,17 +1609,23 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
                         if later.split('-')[1] == sid.split('-')[1]:
                             PLATES.pop(later, None); NO_PLATE.discard(later); GAPS.pop(later, None)
             return again('breaks' if back else 'verify')
+    # the running heads name the sections each page holds: known once the pages are settled (they move nothing)
+    run = spans(pm)
+    if run != RUN and _n < 42:
+        RUN.clear(); RUN.update(run)
+        return again('verify')
     if not only:
         state.write_text(json.dumps({'breaks': SEC_BREAK, 'fixed': sorted(SEC_FIXED), 'front': FRONT, 'foot': FOOT, 'plates': PLATES, 'no_plate': sorted(NO_PLATE),
                                      'end_free': END_FREE, 'no_endmark': sorted(NO_ENDMARK), 'no_panel': sorted(NO_PANEL), 'attop': sorted(ATTOP), 'attop_force': sorted(ATTOP_FORCE), 'attop_never': sorted(ATTOP_NEVER)}, indent=1), encoding='utf-8')
     doc.metadata.title = TITLE; doc.metadata.authors = ['PittedPanda']; doc.metadata.lang = 'en-GB'
-    out = pathlib.Path(out) if out else ROOT / 'build/book.pdf'
-    doc.write_pdf(str(out), **img_opts)
+    out = pathlib.Path(out).resolve() if out else work / f'{stem}.pdf'
+    # tagged: structure, reading order, language and the alternative texts (no claim of PDF/UA is made)
+    doc.write_pdf(str(out), pdf_tags=True, **img_opts)
+    report['overruns'] = overruns(doc)
     report.update(foot_galleries=sorted(FOOT), frontispieces={k: ('wide ' if v['wide'] else '') + str(v['h']) for k, v in FRONT.items()})
     report.update(passes=_n + 1, section_breaks={k: sum(1 for v in SEC_BREAK.values() if v == k) for k in ('page', 'column')}, plates=len([s for s in PLATES if s not in NO_PLATE]), no_endmark=sorted(NO_ENDMARK), galleries=sorted(e['id'][6:] for e in pm if e['id'].startswith('panel-')), no_gallery=sorted(NO_PANEL), pages=len(doc.pages), out=str(out.relative_to(ROOT)) if out.is_relative_to(ROOT) else str(out), patch=wp_patch.PATCH_APPLIED)
-    (ROOT / 'build/pagemap.json').write_text(json.dumps(pagemap(doc), indent=0), encoding='utf-8')
-    if not only:
-        (ROOT / 'build/report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+    (work / ('pagemap.json' if not only else f'{stem}.pagemap.json')).write_text(json.dumps(pagemap(doc), indent=0), encoding='utf-8')
+    (work / ('report.json' if not only else f'{stem}.report.json')).write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False))
     return report
 
@@ -1336,14 +1681,43 @@ def pagemap(doc):
     return out
 
 
+def overruns(doc, slack=1.5):
+    """Tables, pictures and lines of text that run out of their column, or, outside the columns, off the
+    measure of the page. A layout engine reports none of these, and the next column hides them from a quick look."""
+    out, col = [], 252.0
+    def walk(box, pno, left, right):
+        kind = type(box).__name__
+        if getattr(box, 'style', None) is not None and box.style['position'] in ('absolute', 'fixed'):
+            return
+        w = getattr(box, 'width', None)
+        if isinstance(w, (int, float)) and kind == 'BlockBox' and abs(w * .75 - col) < 0.6 and right - left > col + 2:
+            left = box.content_box_x() * .75; right = left + w * .75
+        if kind in ('TableBox', 'TextBox') or 'Replaced' in kind:
+            x = box.position_x * .75; e = x + w * .75
+            if x < left - slack or e > right + slack:
+                el = box.element
+                what = getattr(box, 'text', '') or (el.get('src') if el is not None else '') or (el.tag if el is not None else kind)
+                out.append(f'p{pno} {kind} {what[-50:]}: {x:.0f} to {e:.0f}, room {left:.0f} to {right:.0f}')
+        for c in getattr(box, 'children', []) or []:
+            walk(c, pno, left, right)
+    for i, page in enumerate(doc.pages, 1):
+        pb = page._page_box
+        for c in pb.children:
+            if not type(c).__name__.startswith('Margin'):
+                walk(c, i, pb.content_box_x() * .75, (pb.content_box_x() + pb.width) * .75)
+    return out
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--only'); ap.add_argument('--out'); ap.add_argument('--html-only', action='store_true')
+    ap.add_argument('--start-page', type=int, default=1, help='with --only: the number of the first page (even: a left-hand page)')
     ap.add_argument('--reuse', action='store_true', help='reuse the layout plan of the last full build (build/layout_plan.json)')
     a = ap.parse_args()
-    r = build(set(a.only.split(',')) if a.only else None, a.out, a.html_only, reuse=a.reuse)
+    if a.start_page != 1 and not a.only: ap.error('--start-page is for a partial build (--only)')
+    r = build(set(a.only.split(',')) if a.only else None, a.out, a.html_only, reuse=a.reuse, start_page=a.start_page)
     # A full build with an unresolved cross-reference or a missing icon is a failed build: the reference would
     # print as plain text and the icon would be left out. (A partial build cannot resolve other chapters.)
-    if not a.only and (r.get('unresolved_refs') or r.get('missing_icons')):
-        print('BUILD FAILED: unresolved references or missing icons (see the report above)', file=sys.stderr)
+    if not a.only and (r.get('unresolved_refs') or r.get('missing_icons') or r.get('unplaced_figures') or r.get('missing_alt') or r.get('overruns')):
+        print('BUILD FAILED: unresolved references, missing icons, figures without a place, pictures without alternative text or tables, pictures and lines wider than their column (see the report above)', file=sys.stderr)
         sys.exit(1)

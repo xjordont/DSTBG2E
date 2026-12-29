@@ -79,6 +79,8 @@ def icons():
         # stray marks cut in with the icon (fragments of neighbouring text in the source plate) are erased
         for l, t, r, b in fixes.get(p.stem, {}).get('erase', []):
             ImageDraw.Draw(im).rectangle((int(im.width * l), int(im.height * t), int(im.width * r), int(im.height * b)), fill=(0, 0, 0, 0))
+        if fixes.get(p.stem):
+            im = redraw(im, fixes[p.stem])
         # an icon cut out with a half-transparent square of parchment around it loses the square: everything
         # joined to a corner and less than fully opaque is cleared
         al = im.getchannel('A'); w, h = im.size
@@ -107,13 +109,85 @@ def icons():
     return n
 
 
+def redraw(im, fix):
+    """An icon cut from a printed card carries that card's sample number, and often a pale disc with a thin ring. In a
+    line of text the number would read as part of the rule and the disc as a blot, so both go (`icon_fixes` in the
+    tuning file; boxes are fractions of the icon: left, top, right, bottom):
+    ink      keep the dark drawing alone, as ink on a clear ground; the number is the darkness below which it counts
+    fill     light holes wholly inside the drawing are closed (a number cut out of a black shape)
+    keep     joined parts of the ink smaller than this share of the largest go (what is left of a ring or a ground)
+    clear    boxes made clear
+    rim      what lies farther from the middle than this share of the width is made clear
+    paint    boxes set in the drawing's own ink
+    inpaint  boxes smoothed over from their rims (a number on a shaded ground)"""
+    import numpy as np
+    from PIL import ImageDraw, ImageFilter
+    a = np.asarray(im.convert('RGBA')).astype(np.float32).copy(); h, w = a.shape[:2]
+    at = lambda b: (slice(int(h * b[1]), int(h * b[3])), slice(int(w * b[0]), int(w * b[2])))
+    for b in fix.get('inpaint', []):
+        r = at(b); part = a[r]; dark = part[:, :, :3].mean(axis=2); ref = np.median(dark)
+        if fix.get('whole_box'): hole = np.ones_like(dark, bool); hole[0] = hole[-1] = False; hole[:, 0] = hole[:, -1] = False
+        else:
+            hole = np.abs(dark - ref) > fix.get('off', 34)
+            hole = np.asarray(Image.fromarray((hole * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5))) > 0
+        fillv = part[~hole].mean(axis=0) if (~hole).any() else part.mean(axis=(0, 1)); part[hole] = fillv
+        for _ in range(900):
+            q = np.pad(part, ((1, 1), (1, 1), (0, 0)), mode='edge'); avg = (q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:]) / 4
+            part[hole] = avg[hole]
+        a[r] = part
+    if fix.get('ink'):
+        lum = a[:, :, :3].mean(axis=2) * a[:, :, 3] / 255 + 238 * (1 - a[:, :, 3] / 255); lim = float(fix['ink'])
+        cov = np.clip((lim + 26 - lum) / 52, 0, 1)
+        for b in fix.get('clear', []): cov[at(b)] = 0
+        if fix.get('rim'):                                             # the printed ring, a circle about the middle
+            yy, xx = np.mgrid[0:h, 0:w]; cov[np.hypot((xx + .5) / w - .5, (yy + .5) / h - .5) > fix['rim']] = 0
+        cov[cov < .12] = 0
+        for b in fix.get('paint', []): cov[at(b)] = 1
+        solid = Image.fromarray((np.pad(cov > .5, 1) * 255).astype('uint8')).copy()
+        if fix.get('keep'):
+            m = np.asarray(solid).copy(); parts = []
+            while (m == 255).any():
+                y, x = np.argwhere(m == 255)[0]; t = Image.fromarray(m).copy(); ImageDraw.floodfill(t, (int(x), int(y)), 100); got = np.asarray(t) == 100
+                parts.append((got.sum(), got)); m[got] = 0
+            top = max((n for n, _ in parts), default=0); best = np.any([g for n, g in parts if n >= max(1, top * fix['keep'])], axis=0)
+            grown = np.asarray(Image.fromarray((best * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5)))[1:-1, 1:-1] > 0; cov = cov * grown
+        if fix.get('fill'):
+            m = solid.copy(); ImageDraw.floodfill(m, (0, 0), 128); hole = np.asarray(m)[1:-1, 1:-1] == 0
+            grown = np.asarray(Image.fromarray((hole * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5))) > 0; cov = np.where(grown, np.maximum(cov, 1.0), cov)
+        if fix.get('colour'): a[:, :, 3] = cov * 255                 # the drawing keeps its colours, the ground goes
+        else: a[:, :, :3] = (30, 26, 25); a[:, :, 3] = cov * 255
+    return Image.fromarray(a.clip(0, 255).astype('uint8'), 'RGBA')
+
+
+def icons_stale():
+    """True if an icon has no trimmed copy, or one older than its source or the fixes of layout/tuning.json's making."""
+    made = max((ROOT / 'layout/tuning.json').stat().st_mtime, pathlib.Path(__file__).stat().st_mtime)
+    for p in (ROOT / 'assets/icons').glob('*.png'):
+        q = OUT / 'icons' / p.name
+        if not q.exists() or q.stat().st_mtime < max(made, p.stat().st_mtime):
+            return True
+    return False
+
+
 def figures():
     """Figures placed by layout/tuning.json: composite onto the parchment ground and apply the crop given there
-    (fractions of width and height: left, top, right, bottom). Written to build/fig/<source name>.png."""
-    import json
+    (fractions of width and height: left, top, right, bottom). Written to build/fig/<source name>.png. A vector
+    figure (.svg) is copied as it is and stays vector in the PDF. The pictures of a row are prepared one by one.
+    A picture is made again only if its source, its settings or this file has changed (build/fig/recipes.json)."""
+    import hashlib, json
     tun = json.loads((ROOT / 'layout/tuning.json').read_text(encoding='utf-8'))
     (OUT / 'fig').mkdir(parents=True, exist_ok=True); n = 0
-    for f in tun.get('figures', []):
+    book = OUT / 'fig/recipes.json'; made = json.loads(book.read_text(encoding='utf-8')) if book.exists() else {}
+    tool = hashlib.sha1(pathlib.Path(__file__).read_bytes()).hexdigest()
+    for f in [x for e in tun.get('figures', []) for x in (e.get('row') or [e])]:
+        if f['file'].endswith('.svg'):
+            import shutil
+            shutil.copyfile(ROOT / f['file'], OUT / 'fig' / pathlib.Path(f['file']).name); n += 1
+            continue
+        name = pathlib.Path(f['file']).name; st = (ROOT / f['file']).stat()
+        recipe = json.dumps([tool, st.st_mtime_ns, st.st_size, {k: f.get(k) for k in ('file', 'crop', 'upscale', 'masks', 'badges', 'fade', 'rotate', 'tone', 'lift')}], sort_keys=True)
+        if made.get(name) == recipe and (OUT / 'fig' / name).exists():
+            continue
         im = Image.open(ROOT / f['file']).convert('RGBA')
         if f.get('crop'):
             l, t, r, b = f['crop']; w, h = im.size
@@ -126,7 +200,14 @@ def figures():
         im = clear_ground(im)
         for side in f.get('fade', []):
             im = fade_edge(im, side)
-        im.save(OUT / 'fig' / pathlib.Path(f['file']).name); n += 1
+        if f.get('tone'):       # the photographed and the rendered models in one neutral grey, of one depth
+            im = grey_model(im)
+        if f.get('lift'):       # a board printed almost black is lightened, so that its nodes can be seen
+            im = Image.merge('RGBA', [c.point(lambda v: round(255 * (v / 255) ** f['lift'])) for c in im.split()[:3]] + [im.getchannel('A')])
+        if f.get('rotate'):     # a component photographed upside down
+            im = im.rotate(-f['rotate'], expand=True)
+        im.save(OUT / 'fig' / name); made[name] = recipe; n += 1
+    book.write_text(json.dumps(made, indent=0), encoding='utf-8')
     return n
 
 
@@ -153,6 +234,18 @@ def clear_ground(im, tol=20, light=222):
     alpha[soft] = np.clip((dist[soft] - tol * 0.4) / 42.0, 0, 1) * 255
     out = a.copy(); out[:, :, 3] = alpha.astype(np.int16)
     return Image.fromarray(out.astype('uint8'), 'RGBA')
+
+
+def grey_model(im, mean=112.0, spread=50.0):
+    """A miniature without its colour cast, its tones set to one mean and one spread: the makers' pictures range from
+    blue-grey photographs to grey renders, and side by side they read as different things."""
+    import numpy as np
+    a = np.asarray(im.convert('RGBA')).astype(np.float32).copy(); on = a[:, :, 3] > 200
+    if not on.any(): return im
+    g = a[:, :, :3] @ np.array([.3, .59, .11], np.float32); m, d = g[on].mean(), max(g[on].std(), 1.0)
+    g = np.clip(mean + (g - m) * min(1.6, max(.7, spread / d)), 6, 246)
+    a[:, :, :3] = g[:, :, None] * np.array([1.0, .985, .955], np.float32)
+    return Image.fromarray(a.clip(0, 255).astype('uint8'), 'RGBA')
 
 
 def fade_edge(im, side, share=0.14):
@@ -217,15 +310,15 @@ def withhold(im, masks, badges):
             d = ImageDraw.Draw(im)
             (d.ellipse if m.get('shape') == 'ellipse' else d.rectangle)(box, outline=m['outline'], width=m.get('outline_width', max(2, w // 300)))
     if badges:
-        font_file = ROOT / 'assets/fonts/static/LibreCaslonText-Regular.ttf'
+        font_file = ROOT / 'assets/fonts/static/LibreCaslonText-Bold.ttf'
         for x, y, label, *rest in badges:
             rad = int(w * (rest[0] if rest else 0.03)); cx, cy = int(w * x), int(h * y)
             glow = Image.new('RGBA', im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
-            gd.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), fill=(226, 234, 170, 255))
-            im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(max(1, rad // 9))))
-            font = ImageFont.truetype(str(font_file), int(rad * 1.45))
+            gd.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), fill=(122, 38, 22, 255), outline=(251, 246, 232, 255), width=max(2, rad // 9))
+            im.alpha_composite(glow)
+            font = ImageFont.truetype(str(font_file), int(rad * 1.4))
             d = ImageDraw.Draw(im); bb = d.textbbox((0, 0), str(label), font=font)
-            d.text((cx - (bb[0] + bb[2]) / 2, cy - (bb[1] + bb[3]) / 2), str(label), font=font, fill=(52, 54, 40, 255))
+            d.text((cx - (bb[0] + bb[2]) / 2, cy - (bb[1] + bb[3]) / 2), str(label), font=font, fill=(251, 246, 232, 255))
     return im
 
 

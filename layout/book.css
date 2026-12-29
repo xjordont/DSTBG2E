@@ -4,7 +4,10 @@
    reference chapter set as one wide column. One edition, for the screen and for printing: the leaves of
    a tome, set as page grounds by the build.
    The look follows the published rulebooks: titles centred between knotted rules, paintings in a keyline with
-   compass corners, the folio on a knotted rule, examples in a framed panel. Ornament marks structure only. */
+   compass corners, the folio on a knotted rule, examples in a framed panel. Ornament marks structure only.
+   Four signs lead to a rule, in this order: the section number in gold, the sub-heading in brown capitals, the
+   label or step number in dark red (#7a2616). Colour never works alone: each is also bold, or in capitals, or at the
+   start of its line. Ornaments are backgrounds and never pictures, so that the tagged file does not read them out. */
 
 @font-face { font-family: "Cinzel"; font-weight: 400; src: url("../assets/fonts/static/Cinzel-Regular.ttf"); }
 @font-face { font-family: "Cinzel"; font-weight: 600; src: url("../assets/fonts/static/Cinzel-SemiBold.ttf"); }
@@ -40,20 +43,20 @@ body { --tint: rgba(156, 129, 65, 0.13); --tint2: rgba(35, 31, 32, 0.045); --hea
 html { font-family: "Libre Caslon Text", "Liberation Serif", serif; font-size: 8.9pt; line-height: 12.2pt; color: #231f20;
        hyphenate-character: "-"; hyphenate-limit-chars: 7 4 4; font-variant-numeric: lining-nums; font-variant-ligatures: common-ligatures no-discretionary-ligatures no-historical-ligatures; font-feature-settings: "dlig" 0, "hlig" 0; }
 body { margin: 0; }
-p, li { margin: 0; orphans: 2; widows: 2; text-align: justify; hyphens: auto; }
+p, li { margin: 0; orphans: 2; widows: 2; text-align: left; hyphens: manual; }
+/* all text is set flush left and not hyphenated: in so narrow a column justified lines open rivers, and rules are looked up
+   rather than read through. Lists, steps and paragraphs share the one setting. */
 .nh { hyphens: manual; }
 p + p, .keep + p { margin-top: 4.4pt; }
 strong { font-weight: 700; }
-/* Italics carry no margin of their own. A right margin parts the run from the punctuation after it, and a left
-   margin makes WeasyPrint misjudge the room on a line that the italic run exactly fills: it then moves the run to
-   the next line and leaves three or four words stretched across the column. */
 em { font-style: italic; }
+em.lean { padding-left: 0.07em; }
 th em, h1 em, h2 em, h3 em, .toc em, .exlabel em { font-style: normal; }
 .sym { font-family: "Cinzel"; font-weight: 600; font-size: 0.92em; }
 a { color: inherit; text-decoration: none; }
 a.xref { color: #5a4416; }
 .xl { white-space: nowrap; }
-img.icon { height: 1.12em; width: auto; vertical-align: -0.22em; margin: 0 0.1em; }
+img.icon { height: 1.28em; width: auto; vertical-align: -0.29em; margin: 0 0.05em 0 0.08em; }
 
 /* ---------- chapter frame ---------- */
 .chapter { break-before: page; }
@@ -62,10 +65,10 @@ img.icon { height: 1.12em; width: auto; vertical-align: -0.22em; margin: 0 0.1em
 .banner { display: flex; flex-direction: column; margin: 0 0 11pt 0; }
 .banner .ktitle { flex: none; text-align: center; padding: 0 0 9pt 0; }
 .banner .kicker { font: 600 7.4pt/9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.26em; padding-left: 0.26em; text-transform: uppercase; color: #7a622b; margin-bottom: 2pt; }
-.banner .trow { display: flex; align-items: center; }
-.banner h1 { flex: none; max-width: 388pt; font: 700 20pt/1.12 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; margin: 0 12pt; text-align: center; hyphens: manual; color: #231f20;
+.trow { display: flex; align-items: center; }
+.banner h1 { flex: 0 1 auto; max-width: 400pt; font: 700 20pt/1.12 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; margin: 0 12pt; text-align: center; hyphens: manual; color: #231f20;
              string-set: chapter attr(data-running), section ""; bookmark-level: 1; bookmark-label: attr(data-bookmark); }
-.tarm { flex: 1; display: flex; align-items: center; }
+.tarm { flex: 1 1 40pt; min-width: 40pt; display: flex; align-items: center; }
 .tarm .kn { flex: none; width: 8.4pt; height: 8.4pt; background: url("../assets/ornaments/ast-0075-knot-square.png") center / contain no-repeat; }
 .tarm span { flex: 1; height: 0; border-top: 0.5pt solid #3a322b; margin: 0 0 0 2pt; }
 .tarm.r span { margin: 0 2pt 0 0; }
@@ -86,7 +89,8 @@ img.icon { height: 1.12em; width: auto; vertical-align: -0.22em; margin: 0 0.1em
 .flow.ref p { max-width: 430pt; }
 .flow.small { font-size: 8.5pt; line-height: 11.6pt; }
 .endmark { text-align: center; margin: 14pt 0 0 0; break-before: avoid; }
-.endmark img { width: 150pt; height: auto; opacity: 0.75; }
+.endmark.gone { visibility: hidden; }
+.endmark i { display: inline-block; width: 150pt; height: 5.9pt; opacity: 0.75; background: url("../assets/ornaments/ast-0082-section-divider-knot-rule-knot.png") center / 100% auto no-repeat; }
 /* gallery at the foot of a chapter's last page (sizes and the top margin are computed by the build) */
 .endpanel { break-inside: avoid; break-before: avoid; text-align: center; }
 .endart img { display: block; margin: 0 auto; }
@@ -94,24 +98,31 @@ img.icon { height: 1.12em; width: auto; vertical-align: -0.22em; margin: 0 0.1em
 .pf { display: table-cell; vertical-align: bottom; padding: 0 9pt; text-align: center; }
 .pf img { display: block; margin: 0 auto; }
 .pc.pcall { height: auto; margin-top: 7pt; font-size: 6.2pt; }
+/* two groups in one row, each named under a rule: the summons and the invaders */
+.pgrp { display: table-cell; vertical-align: bottom; padding: 0 7pt; }
+.pgrp .pf { padding: 0 5pt; } .pgrp .pc { height: 17pt; letter-spacing: 0.09em; }
+.pgrp .pgname { font: 600 6.8pt/9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.13em; text-transform: uppercase; color: #5a4416; border-top: 0.5pt solid var(--rule); margin: 3pt 9pt 0 9pt; padding-top: 3pt; text-align: center; }
 .pc { font: 600 6.1pt/8pt "Caslon Figures", "Cinzel"; letter-spacing: 0.13em; text-transform: uppercase; color: #6b5f4a; margin: 4pt auto 0 auto; height: 15pt; text-align: center; hyphens: none; }
 
 /* ---------- headings ---------- */
-h2 { font: 600 10.4pt/1.2 "Caslon Figures", "Cinzel"; letter-spacing: 0.02em; margin: 10pt 0 4.4pt 0; padding-bottom: 2.4pt; border-bottom: 0.5pt solid var(--rule);
-     break-after: avoid; string-set: section content(text); bookmark-level: 2; hyphens: manual; text-align: left; position: relative; }
+h2 { font: 700 11.8pt/1.18 "Caslon Figures", "Cinzel"; letter-spacing: 0.015em; margin: 13pt 0 5pt 0; padding-bottom: 2.4pt; border-bottom: 0.5pt solid var(--rule);
+     break-after: avoid; string-set: section attr(data-run); bookmark-level: 2; hyphens: manual; text-align: left; position: relative; }
 /* the section rule ends in a knot, centred on the rule */
 h2::after { content: ""; position: absolute; right: 0; bottom: -2.95pt; width: 5.4pt; height: 5.4pt; background: url("../assets/ornaments/ast-0075-knot-square.png") center / contain no-repeat; }
-h2 .secnum { color: #7a622b; margin-right: 0.2em; }
+h2 .secnum { color: #7a622b; margin-right: 0.2em; string-set: section attr(data-own); }
+h2.long { font-size: 10.8pt; letter-spacing: 0; }
 .sec:first-child > h2:first-child { margin-top: 0; }
-h3 { font: 600 8.1pt/1.2 "Caslon Figures", "Cinzel"; letter-spacing: 0.07em; text-transform: uppercase; margin: 7.5pt 0 2.8pt 0; break-after: avoid; bookmark-level: 3; hyphens: manual; text-align: left; color: #3a322b; }
+h3 { font: 700 8.7pt/1.2 "Caslon Figures", "Cinzel"; letter-spacing: 0.06em; text-transform: uppercase; margin: 9pt 0 3pt 0; break-after: avoid; bookmark-level: 3; hyphens: manual; text-align: left; color: #5a4416; }
 h4 { font: italic 700 8.9pt/1.25 "Libre Caslon Text"; margin: 6pt 0 2pt 0; break-after: avoid; bookmark-level: none; }
-h3.long { font-size: 7.7pt; letter-spacing: 0.025em; }
+h3.long { font-size: 8.2pt; letter-spacing: 0.025em; }
 h2 + p, h3 + p { orphans: 3; }
 h2.attop, h3.attop { margin-top: 0; }
 h2.forcecol, h3.forcecol { break-before: column; }
 /* a section that starts a column or a page stands flush with the head of the column beside it */
 .sec.newcol > h2:first-child, .sec.newpage > h2:first-child { margin-top: 0; }
 .keep { break-inside: avoid; }
+/* a head and its picture stay with the first lines of the rule under them */
+.keep.headfig { break-after: avoid; }
 /* numbered sections that start a new page or column (decided by the build from measured positions) */
 .sec.newpage { break-before: page; }
 /* a flow that begins again on a new page after a foot gallery */
@@ -134,24 +145,38 @@ h2.forcecol, h3.forcecol { break-before: column; }
            background-position: left top, right top, left bottom, right bottom; }
 .example.short { break-inside: avoid; }
 .example p { text-align: left; hyphens: manual; orphans: 4; widows: 4; }
-.exlabel { font: 600 6.9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.12em; text-transform: uppercase; color: #7a622b; margin-right: 0.5em; }
-p.defn > strong:first-child { font-weight: 700; }
+.exlabel { font: 600 6.9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.12em; text-transform: uppercase; color: #5a4416; margin-right: 0.5em; }
+/* a label that opens a paragraph or a point is the word to look for: dark red, and bold in any print */
+p.defn > strong:first-child, li > strong:first-child, li > p:first-child > strong:first-child { font-weight: 700; color: #7a2616; }
 ul, ol { margin: 3.4pt 0 3.4pt 0; padding-left: 13pt; }
 ul { list-style: none; }
 ul > li { position: relative; margin-top: 1.7pt; }
 ul > li::before { content: ""; position: absolute; left: -9.6pt; top: 0.47em; width: 3.1pt; height: 3.1pt; background: #7a622b; transform: rotate(45deg); }
 ol { list-style: none; counter-reset: step; padding-left: 15pt; }
 ol > li { counter-increment: step; position: relative; margin-top: 2.2pt; }
-ol > li::before { content: counter(step) "."; position: absolute; left: -15pt; width: 12pt; text-align: right; font: 700 8.3pt "Libre Caslon Text"; color: #3a322b; }
+ol > li::before { content: counter(step) "."; position: absolute; left: -15pt; top: 0; width: 12pt; text-align: right; font-weight: 700; color: #7a2616; }
 li > p { margin: 0; }
 li > p + p { margin-top: 2pt; }
 p.substep { padding-left: 21pt; position: relative; text-align: left; }
-p.substep .sn { position: absolute; left: 0; font-weight: 700; color: #3a322b; }
+p.substep .sn { position: absolute; left: 0; font-weight: 700; color: #7a2616; }
 li ul, li ol { margin: 1.5pt 0 1.5pt 0; }
 /* a list is not left with one item on either side of a break, nor parted from the sentence that introduces it */
 ul > li:first-child, ol > li:first-child { break-after: avoid; }
 ul > li:last-child, ol > li:last-child { break-before: avoid; }
+/* (a step that holds a list of its own is long enough to break beside: without this a list of three such steps could
+   break only inside its first) */
+.flow ol > li:nth-child(n):has(> ul) { break-before: auto; break-after: auto; }
+.flow ol > li:nth-child(n):has(+ li > ul) { break-after: auto; }
+/* (nor need a point of three lines or more, or one with points of its own, hold on to its neighbour) */
+.flow li.deep:nth-child(n) { break-before: auto; break-after: auto; }
+.flow li:nth-child(n):has(+ li.deep) { break-after: auto; }
+.flow li.deep:nth-child(n) + li { break-before: auto; }
 li > ul, li > ol { break-before: avoid; }
+li.whole { break-inside: avoid; }
+/* the set-up list of the bosses: the name, then each deck or pile on its own line under its label */
+li.setup { break-inside: avoid; }
+.su { display: block; padding-left: 9pt; text-indent: -9pt; }
+.sl { font: 600 6.9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.08em; text-transform: uppercase; color: #5a4416; margin-right: 0.25em; }
 p.leadin { break-after: avoid; }
 .nb { white-space: nowrap; }
 
@@ -171,7 +196,7 @@ td.num, th.num { text-align: center; }
 td.nw { white-space: nowrap; }
 td:first-child, th:first-child { hyphens: manual; }
 table.camp { table-layout: fixed; }
-table.camp th:nth-child(1) { width: 76pt; } table.camp th:nth-child(2) { width: 59pt; } table.camp th:nth-child(3) { width: 90pt; }
+table.camp th:nth-child(1), table.camp th:nth-child(3) { width: 66.6pt; } table.camp th:nth-child(2) { width: 91.8pt; }      /* 30, 40 and 30 % of the column, less the padding of 9 pt a cell */
 p.tablenote { font-style: italic; font-size: 8.2pt; margin-top: 2pt; }
 
 /* ---------- figures ---------- */
@@ -180,8 +205,35 @@ figure img { max-width: 100%; height: auto; }
 figcaption { font-style: italic; font-size: 7.6pt; line-height: 10pt; text-align: left; margin-top: 3pt; hyphens: manual; }
 .topfig, .endfig { margin: 0 0 10pt 0; text-align: center; }
 .topfig figure, .endfig figure { margin: 0 auto; }
+figcaption.title { text-align: center; }
 .topfig figcaption, .endfig figcaption { text-align: center; max-width: 430pt; margin-left: auto; margin-right: auto; }
-figure.side { float: right; margin: 1pt 0 2pt 12pt; }
+figure.boss { break-after: avoid; }
+/* a numbered part of a figure: a line of its own, its number in the red disc it has in the figure */
+.cstep { display: block; padding-left: 12.5pt; text-indent: -12.5pt; margin-top: 1.2pt; }
+.cdisc { display: inline-block; box-sizing: border-box; width: 9pt; height: 9pt; margin-right: 1.4pt; border-radius: 50%; background: #7a2616; color: #fbf6e8; font: 700 6.2pt/9pt "Libre Caslon Text"; text-align: center; text-indent: 0; vertical-align: 0.4pt; }
+/* the boss unit: the model on a tinted panel, its game board or its data card beside it */
+.urow { display: flex; column-gap: 8pt; }
+.upan { flex: none; box-sizing: border-box; background: var(--tint); outline: 0.5pt solid var(--rule); overflow: hidden; }
+.upan > img { display: block; margin-left: auto; margin-right: auto; }
+.upan.cut > img { margin-right: 0; }
+.udr { flex: none; }
+.ubd { flex: none; outline: 0.5pt solid #1c1815; }
+/* beside: a tile plan with its caption at its right, standing on one foot line */
+figure.beside { display: flex; align-items: flex-end; }
+figure.beside > img { flex: none; }
+figure.beside > figcaption { flex: 1; margin: 0 0 3pt 10pt; }
+/* side: a plate at the right of the list that explains its numbers; the box holds sentence, plate and list together */
+figure.side { float: right; margin: 1pt 0 4pt 12pt; }
+.withplate { display: flow-root; margin-bottom: 4pt; }
+/* float: a small picture at the right of the text it shows */
+figure.float { float: right; margin: 1pt 0 3pt 12pt; }
+/* a model or token whose foot is cut stands on a line */
+.ground .frow { border-bottom: 0.6pt solid var(--rule); }
+/* several small pictures side by side on one ground line, each with its name under it */
+.frow { display: flex; justify-content: space-evenly; align-items: flex-end; }
+.frow .fc { flex: none; text-align: center; }
+.float .fc + .fc { margin-left: 7pt; }
+.frow .pc, figure > .pc { height: auto; margin-top: 3pt; letter-spacing: 0.08em; }
 figure.legend figcaption { columns: 2; column-gap: 12pt; text-align: left; }
 
 /* ---------- glossary and F.A.Q. ---------- */
@@ -216,14 +268,14 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 #foreword h1.ft::after { margin-left: 12pt; background: url("../assets/ornaments/ast-0075-knot-square.png") right center / 8.4pt 8.4pt no-repeat, url("../build/tex/ink.png") left center / 92.5% 0.5pt no-repeat; }
 #icon-reference h1.ft::before { margin-right: 12pt; background: url("../assets/ornaments/ast-0075-knot-square.png") left center / 8.4pt 8.4pt no-repeat, url("../build/tex/ink.png") right center / 94.4% 0.5pt no-repeat; }
 #icon-reference h1.ft::after { margin-left: 12pt; background: url("../assets/ornaments/ast-0075-knot-square.png") right center / 8.4pt 8.4pt no-repeat, url("../build/tex/ink.png") left center / 94.4% 0.5pt no-repeat; }
-.front h1.ft + .ftrule img { visibility: hidden; }
+.front h1.ft + .ftrule i { visibility: hidden; }
 .front .ftrule { width: 160pt; margin: 9pt auto 16pt auto; text-align: center; }
 #contents .ftrule { margin-bottom: 11pt; }
-.front .ftrule img { width: 160pt; opacity: 0.8; }
+.front .ftrule i { display: inline-block; width: 160pt; height: 6.3pt; opacity: 0.8; background: url("../assets/ornaments/ast-0082-section-divider-knot-rule-knot.png") center / 100% auto no-repeat; }
 .foreword { max-width: 372pt; margin: 76pt auto 0 auto; font-size: 10.2pt; line-height: 14.6pt; }
 .foreword p + p { margin-top: 7pt; }
-/* the credits stand near the foot of the foreword page (the foreword is a fixed text; three lines of slack remain) */
-.colophon { max-width: 372pt; margin: 452pt auto 0 auto; font-size: 8.3pt; line-height: 11.6pt; text-align: center; color: #3a322b; }
+/* the credits stand in the lower half of a page of their own, behind the cover */
+.colophon { max-width: 372pt; margin: 362pt auto 0 auto; font-size: 8.3pt; line-height: 11.6pt; text-align: center; color: #3a322b; }
 .colophon p { text-align: center; hyphens: manual; }
 .colophon p + p { margin-top: 5pt; }
 .colophon .ftrule { margin: 0 auto 14pt auto; }
@@ -232,7 +284,10 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .toc .tc { break-inside: avoid; margin: 0 0 5.4pt 0; }
 .toc .tch { font: 600 7.5pt/1.25 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; display: block; position: relative; padding-right: 15pt; padding-left: 15pt; text-indent: 0; margin-bottom: 1.2pt; }
 .toc .tch .tn { position: absolute; left: 0; top: 0; width: 15pt; color: #7a622b; }
-.toc .ts { display: block; padding: 0 15pt 0 29pt; text-indent: -14pt; text-align: left; }
+/* (the number stands in a box of its own: a hanging indent made with text-indent would shorten the leader by that much) */
+.toc .ts { display: block; position: relative; padding: 0 15pt 0 24pt; text-align: left; }
+.toc .ts.nn { padding-left: 15pt; }
+.toc .ts .tn { position: absolute; left: 0; top: 0; }
 .toc a::after { content: leader(". ") "\00a0" target-counter(attr(href), page); margin-right: -15pt; font-family: "Libre Caslon Text"; font-weight: 400; letter-spacing: 0; }
 
 /* ---------- icon reference and back cover ---------- */
@@ -245,7 +300,7 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .backcover .bchead { position: absolute; left: 1.4in; right: 1.4in; top: 1.42in; text-align: center; color: #231f20; }
 .backcover .b1 { font: 700 25pt/1.1 "Cinzel"; letter-spacing: 0.12em; padding-left: 0.12em; }
 .backcover .b2 { font: 600 10.5pt/1.2 "Cinzel"; letter-spacing: 0.4em; padding-left: 0.4em; margin-top: 5pt; color: #3a322b; }
-.backcover .b3 img { width: 150pt; margin-top: 9pt; opacity: 0.85; }
+.backcover .b3 i { display: inline-block; width: 150pt; height: 5.9pt; margin-top: 9pt; opacity: 0.85; background: url("../assets/ornaments/ast-0082-section-divider-knot-rule-knot.png") center / 100% auto no-repeat; }
 .backcover .bc { position: absolute; left: 1.95in; right: 1.95in; top: 4.05in; text-align: center; color: #231f20; }
 .backcover .fr.bcart { position: absolute; left: 2.62in; width: 3.26in; top: 2.5in; }
 .backcover .bcart img { width: 100%; height: auto; }
@@ -254,3 +309,35 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .backcover .bc1 + .bc1 { margin-top: 7pt; }
 .backcover .bc2 { font: 600 9.2pt/13.6pt "Caslon Figures", "Cinzel"; letter-spacing: 0.08em; text-align: center; margin: 15pt auto 0 auto; max-width: 3.1in; hyphens: manual; }
 .backcover .bcfoot { position: absolute; left: 1.9in; right: 1.9in; bottom: 1.32in; font: 400 6.4pt/9.2pt "Libre Caslon Text"; text-align: center; color: #4a4037; hyphens: manual; }
+
+/* ---------- quick reference: one page of panels, made for the table ---------- */
+.quickref { font-size: 8.25pt; line-height: 10.45pt; }
+.quickref .kicker { font: 600 7.4pt/9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.26em; padding-left: 0.26em; text-transform: uppercase; color: #7a622b; text-align: center; margin-top: -8pt; }
+.quickref h1 { font: 700 18pt/1.1 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; text-align: center; margin: 0 12pt; color: #231f20;
+               string-set: chapter attr(data-running), section ""; bookmark-level: 1; bookmark-label: attr(data-bookmark); }
+.quickref .trow { margin-bottom: 3pt; }
+.qnote p { font: italic 7.6pt/10pt "Libre Caslon Text"; text-align: center; hyphens: manual; margin: 0 0 5pt 0; }
+.qrow { display: flex; margin-bottom: 6pt; column-gap: 6pt; }
+.qrow:last-child { margin-bottom: 0; }
+.qpanel { box-sizing: border-box; border: 0.6pt solid #7a622b; background: rgba(251, 246, 232, 0.55); }
+.qbar { display: flex; justify-content: space-between; align-items: center; background: #e6d8ae; border-bottom: 0.6pt solid #7a622b; padding: 2.8pt 8pt 2.2pt 8pt; }
+.qbar h2 { font: 700 9.6pt/1.2 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; margin: 0; padding: 0; border: none; string-set: none; }
+.qbar h2::after { content: none; }
+.qref { font: 400 7.6pt/1.4 "Libre Caslon Text"; color: #6b531d; }
+.qref a.xref { color: #6b531d; }
+.qbody { padding: 4pt 8pt 3.5pt 8pt; }
+.qbody p { text-align: left; hyphens: manual; margin: 4pt 0; }
+.qbody > p:first-child { margin-top: 0; }
+.qbody ul, .qbody ol { margin: 0 0 1.5pt 0; }
+.qbody ul { padding-left: 11pt; margin-top: 3pt; }
+.qbody > ul:first-child { margin-top: 0; }
+.qbody li { margin: 0 0 1.9pt 0; }
+.quickref table { font-size: 8.25pt; line-height: 10.2pt; }
+.quickref table.fixed { table-layout: fixed; }
+.quickref th { background: none; color: #5a4416; border-top: none; border-bottom: 0.8pt solid #231f20; font-size: 6.6pt; padding: 1.8pt 4pt 1.5pt 0; }
+.quickref td { padding: 1.8pt 4pt 1.5pt 0; }
+.quickref tbody tr:nth-child(even) td { background: none; }
+.quickref tbody tr:last-child td { border-bottom: none; }
+.quickref td:first-child { font-weight: 700; color: #7a2616; white-space: nowrap; }
+.quickref td:first-child em { font-style: normal; }
+.qic { display: inline-block; width: 13pt; height: 9.5pt; margin-right: 3pt; vertical-align: -2.4pt; background: center / contain no-repeat; }
