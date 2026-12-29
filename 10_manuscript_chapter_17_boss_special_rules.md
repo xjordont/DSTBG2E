@@ -123,6 +123,7 @@ The Old Dragonslayer is played with the Dragon Slayer Ornstein model of the core
 - Nito does not fight alone. Set up its encounter with two Skeleton Soldiers and one Giant Skeleton Soldier on the *mini-boss* *spawn node* of the *main-boss* tile. They are not scaled (see §8.3).
 - Before each character's turn, every enemy model takes a turn in descending *threat* order: Nito, then its skeletons (see §7.5).
 - The Gravelord's Call: when Nito heats up, return each of those three enemies that has been killed to the mini-boss spawn node, at full health.
+- Where a card of Nito's shows the Resurrect icon (see §9.3), the Skeleton Soldier is placed on the mini-boss spawn node, and is not scaled.
 - The encounter ends when Nito is defeated, whatever enemies remain.
 
 ## 17.8 Black Dragon Kalameet

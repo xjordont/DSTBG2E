@@ -294,7 +294,7 @@ WHY_NOT={'logo':'the wordmark is used nominatively only and the title is set in 
 # files that a drawn figure (tools/make_diagrams.py) holds: they are in the book as a part of that figure only
 EMBEDDED={'assets/photography/ast-0132-token-terrain-bonfire-render.png':'AST-0167','assets/frames/ast-0087-encounter-card-the-forgotten-2017.png':'AST-0168',
  'assets/photography/ast-0132-token-array-souls-wounds-conditions-terrain.png':'AST-0177','assets/diagrams/ast-0098-boss-behaviour-card-anatomy-2022.png':'AST-0181',
- 'assets/frames/ast-0088-enemy-card-skeleton-soldier.png':'AST-0184','assets/frames/ast-0088-boss-card-gravelord-nito.png':'AST-0185','assets/frames/ast-0088-behaviour-card-blade-dance-2017.png':'AST-0186'}
+ 'assets/frames/ast-0088-enemy-card-skeleton-soldier.png':'AST-0184','assets/frames/ast-0088-boss-card-dancer-of-the-boreal-valley-2017.png':'AST-0185','assets/photography/ast-0135-character-board-2017-herald.png':'AST-0189','assets/frames/ast-0088-behaviour-card-blade-dance-2017.png':'AST-0186'}
 def within(f): return f'set on its own nowhere; it is part of the drawn figure {EMBEDDED[f]}' if f in EMBEDDED else None
 def why_not(e): return 'held under Provenance Review (Gate 1 OQ-33)' if e['lic']==PROV else WHY_NOT.get(e['type'],'held in reserve')
 def usage(e):

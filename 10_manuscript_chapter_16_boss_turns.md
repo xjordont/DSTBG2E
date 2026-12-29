@@ -29,7 +29,7 @@ A boss moves by the rules for enemy movement (see §9.2), with these exceptions.
 
 ## 16.3 Boss Attacks
 
-A boss attacks by the rules for enemy attacks (see §9.3), but its attacks may bear further icons with more powerful effects. Each attack on a *behaviour card* shows the boss's four *arcs* as normal (black) {{icon:ast-0039-neutral-boss-arc}}, attack (green) {{icon:ast-0040-attack-boss-arc}} or weak (red).
+A boss attacks by the rules for enemy attacks (see §9.3), but its attacks may bear further icons with more powerful effects. Each attack on a *behaviour card* shows the boss's four *arcs* as normal (black) {{icon:ast-0039-neutral-boss-arc}}, attack (green) {{icon:ast-0040-attack-boss-arc}} or weak (red) {{icon:ast-0041-weak-boss-arc}}.
 
 - **Area.** The area icon {{icon:ast-0038-area-attack-icon}} shows that the boss attacks whole arcs and not one character. The boss does not change its facing when it attacks: it attacks every character within *range* who stands in one of its attack arcs, on a *node* or on the boss's base. A node that is split, with only half of it in an attack arc, is still attacked.
 - **Repeat.** With the *repeat* icon {{icon:ast-0061-repeat-behaviour-or-attack}} the boss resolves its whole behaviour card the number of times shown.

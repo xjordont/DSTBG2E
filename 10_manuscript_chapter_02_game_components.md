@@ -160,7 +160,7 @@ In all, 519 treasure cards. The table does not count the 12x *Invader* treasure 
 
 ## 2.6 Encounter, Event and Ambush Cards
 
-An *encounter card* shows the level, enemies, terrain and *traps* of one encounter. Its level icon reads Level 1 {{icon:ast-0007-encounter-level-1}}, Level 2 {{icon:ast-0011-encounter-level-2}} or Level 3 {{icon:ast-0015-encounter-level-3}}. A trapped encounter carries the trap icon {{icon:ast-0021-trapped-encounter}}.
+An *encounter card* shows the level, enemies, terrain and *traps* of one encounter. Its level icon reads Level 1 {{icon:ast-0007-encounter-level-1}}, Level 2 {{icon:ast-0011-encounter-level-2}} or Level 3 {{icon:ast-0015-encounter-level-3}}. A trapped encounter carries the trap icon {{icon:ast-0068-trapped-encounter-icon-2017}}.
 
 | Encounter cards | Core | Expansions |
 |---|---|---|

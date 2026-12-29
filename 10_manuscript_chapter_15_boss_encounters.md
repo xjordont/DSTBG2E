@@ -39,6 +39,7 @@ A boss *data card* holds much the same information as an enemy data card, but it
 8. *Heat-up* point {{icon:ast-0030-heat-up-point}}.
 9. Special ability.
 10. Set symbol.
+11. Encounter levels, on most cards: how many encounters of Levels 1, 2 and 3 lead to this boss (see §6.5).
 
 - Threat, block and resist work as they do on an enemy data card (see §8.2).
 - A boss's health is tracked on its health dial in place of wound tokens.

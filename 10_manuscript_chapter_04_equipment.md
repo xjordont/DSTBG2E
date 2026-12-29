@@ -12,7 +12,7 @@ Each equipment card shows the following.
 4. The icon of the core set or expansion the card comes from.
 5. Attack *range* {{icon:ast-0060-attack-range}}.
 6. Minimum stats needed to equip the card (STR, DEX, INT, FTH).
-7. Attack options.
+7. Attack options. Each gives its *stamina* cost in square brackets, then the dice it rolls. The number on a die icon is how many dice of that colour.
 8. *Block* dice {{icon:ast-0048-block}}.
 9. *Resist* dice {{icon:ast-0050-resist}}.
 10. *Dodge* dice {{icon:ast-0062-dodge}}.

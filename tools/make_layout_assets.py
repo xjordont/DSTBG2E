@@ -46,10 +46,23 @@ def leaves(dpi=250):
         out = Image.merge('RGB', (r.point(lambda v: round(v * LEAF['warm'][0])), g.point(lambda v: round(v * LEAF['warm'][1])),
                                   b.point(lambda v: round(v * LEAF['warm'][2]))))
         if not outer_left: out = out.transpose(Image.FLIP_LEFT_RIGHT)
-        out.save(OUT / 'tex' / f'{name}.jpg', quality=86, optimize=True)
+        still(out).save(OUT / 'tex' / f'{name}.jpg', quality=93, subsampling=0, optimize=True)
     # one pixel of ink, drawn out into the hairline rules of the folio and the front-matter titles
     Image.new('RGB', (4, 4), (88, 78, 62)).save(OUT / 'tex/ink.png')
     return W, H
+
+
+def still(im, field=7, grain=1.5):
+    """The scan of the parchment was itself a JPEG, and its squares of 8 show on a pale, even ground. Where the ground is even
+    it is smoothed over more than one square and given a fine grain of its own (the same at every run); where it has an edge
+    or a dark tone (leather, page stack, stains) it stays as it is."""
+    import numpy as np
+    from PIL import ImageFilter
+    a = np.asarray(im).astype(np.float32); soft = np.asarray(im.filter(ImageFilter.GaussianBlur(field))).astype(np.float32)
+    rough = np.abs(a - soft).mean(axis=2); rough = np.asarray(Image.fromarray(np.clip(rough * 12, 0, 255).astype('uint8')).filter(ImageFilter.GaussianBlur(field * 1.5))).astype(np.float32) / 12
+    k = np.clip((6.5 - rough) / 3, 0, 1) * np.clip((soft.mean(axis=2) - 150) / 40, 0, 1)
+    g = np.random.default_rng(7).normal(0, 1, a.shape[:2]).astype(np.float32); g = (g + np.roll(g, 1, 0) + np.roll(g, 1, 1) + np.roll(g, (1, 1), (0, 1))) / 2 * grain
+    return Image.fromarray((a * (1 - k[..., None]) + (soft + g[..., None]) * k[..., None]).clip(0, 255).round().astype('uint8'))
 
 
 # the leaf in points: outer edge (leather and page stack), head and foot bands; and where those parts lie in the source (px)
@@ -79,8 +92,15 @@ def icons():
         # stray marks cut in with the icon (fragments of neighbouring text in the source plate) are erased
         for l, t, r, b in fixes.get(p.stem, {}).get('erase', []):
             ImageDraw.Draw(im).rectangle((int(im.width * l), int(im.height * t), int(im.width * r), int(im.height * b)), fill=(0, 0, 0, 0))
-        if fixes.get(p.stem):
-            im = redraw(im, fixes[p.stem])
+        fix = fixes.get(p.stem, {})
+        if fix.get('crop'):
+            l, t, r, b = fix['crop']; im = im.crop((int(im.width * l), int(im.height * t), int(im.width * r), int(im.height * b)))
+        if fix.get('cell'):                            # a number is smoothed over while its edges are still sharp
+            if fix.get('inpaint'): im = redraw(im, {k: fix[k] for k in ('inpaint', 'whole_box', 'off') if k in fix}); fix = {k: v for k, v in fix.items() if k != 'inpaint'}
+            im = smooth(im, fix['cell'])
+        if fix: im = redraw(im, fix)
+        if fix.get('sign'): im = with_sign(im, p.with_name(fix['sign'] + '.png'), fixes[fix['sign']])
+        if fix.get('pair'): im = facing_pair(im)
         # an icon cut out with a half-transparent square of parchment around it loses the square: everything
         # joined to a corner and less than fully opaque is cleared
         al = im.getchannel('A'); w, h = im.size
@@ -109,6 +129,45 @@ def icons():
     return n
 
 
+def smooth(im, c=4, up=8):
+    """Most icons lie in the sources as bitmaps of about 45 dots across, blown up to squares of `c` pixels a dot; printed so,
+    their edges are stairs. The dots are read back (one value for each square, the grid found by its own steps) and drawn out
+    again in smooth slopes, `up` pixels to the dot, so that the edge redraw() finds is a curve."""
+    import numpy as np
+    from PIL import ImageFilter
+    a = np.asarray(im.convert('RGBA')).astype(np.float32); al = a[:, :, 3:] / 255; a = np.concatenate([a[:, :, :3] * al, al * 255], axis=2)
+    def phase(ax):
+        d = np.abs(np.diff(a.sum(axis=2), axis=ax)).mean(axis=1 - ax); return max(range(c), key=lambda k: d[(k - 1) % c::c].mean())
+    y0, x0 = phase(0), phase(1); py, px = (c - y0) % c, (c - x0) % c; h, w = a.shape[:2]
+    a = np.pad(a, ((py, (-h - py) % c), (px, (-w - px) % c), (0, 0)), mode='edge'); H, W = a.shape[0] // c, a.shape[1] // c
+    a = a.reshape(H, c, W, c, 4).mean(axis=(1, 3))
+    ch = [np.asarray(Image.fromarray(a[:, :, i]).resize((W * up, H * up), Image.BICUBIC)) for i in range(4)]
+    b = np.stack(ch, axis=2); A = np.clip(b[:, :, 3:], 0, 255); rgb = np.where(A > 1, b[:, :, :3] / np.maximum(A / 255, 1e-3), 0)
+    k = up / c; box = (round(px * k), round(py * k), round((px + w) * k), round((py + h) * k))
+    return Image.fromarray(np.concatenate([rgb, A], axis=2).clip(0, 255).astype('uint8'), 'RGBA').filter(ImageFilter.GaussianBlur(up * .3)).crop(box)
+
+
+def disc(ink, size, ring=.024):
+    """The pale disc and thin gold ring of a card icon, drawn, with the icon's ink on it."""
+    from PIL import ImageDraw
+    k = 4; w, h = size; r = min(w, h) / 2 - 1; cx, cy = w / 2, h / 2; big = Image.new('RGBA', (w * k, h * k), (0, 0, 0, 0)); d = ImageDraw.Draw(big)
+    for q, col in ((r, (150, 124, 66, 255)), (r * (1 - 2.6 * ring), (238, 230, 208, 255))): d.ellipse([(cx - q) * k, (cy - q) * k, (cx + q) * k, (cy + q) * k], fill=col)
+    out = big.resize((w, h), Image.LANCZOS); out.alpha_composite(ink); return out
+
+
+def with_sign(im, sign, fix):
+    """A die with the dodge sign on it: the sign, redrawn like the inline icon, in ivory on the plain die."""
+    s = redraw(smooth(Image.open(sign).convert('RGBA'), fix['cell']), fix); s = s.crop(s.getchannel('A').getbbox()); k = 3; im = im.resize((im.width * k, im.height * k), Image.LANCZOS)
+    w = round(im.width * .56); s = s.resize((w, round(s.height * w / s.width)), Image.LANCZOS); t = Image.new('RGBA', s.size, (251, 246, 232, 255)); t.putalpha(s.getchannel('A'))
+    im.alpha_composite(t, ((im.width - s.width) // 2, (im.height - s.height) // 2 + im.height // 40)); return im
+
+
+def facing_pair(im):
+    """The mark of a trapped encounter as the core set prints it: two spears, point to point."""
+    im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 60 else 0).getbbox()); g = im.width // 7; out = Image.new('RGBA', (im.width * 2 + g, im.height), (0, 0, 0, 0))
+    out.paste(im, (0, 0)); out.paste(im.transpose(Image.FLIP_LEFT_RIGHT), (im.width + g, 0)); return out
+
+
 def redraw(im, fix):
     """An icon cut from a printed card carries that card's sample number, and often a pale disc with a thin ring. In a
     line of text the number would read as part of the rule and the disc as a blot, so both go (`icon_fixes` in the
@@ -119,11 +178,20 @@ def redraw(im, fix):
     clear    boxes made clear
     rim      what lies farther from the middle than this share of the width is made clear
     paint    boxes set in the drawing's own ink
-    inpaint  boxes smoothed over from their rims (a number on a shaded ground)"""
+    inpaint  boxes smoothed over from their rims (a number on a shaded ground)
+    blank    boxes given the ivory of the disc (scraps of the printed ring)
+    flat     boxes given the drawing's own flat colour (the number on a die)
+    span     how soft the edge of the ink is, in shades (52 if not given; wider keeps the greys inside a drawing)
+    disc     the ink stands on a drawn disc with a thin ring
+    orb      a round light: what lies outside this circle (x, y, radius, fractions of the width) fades out"""
     import numpy as np
     from PIL import ImageDraw, ImageFilter
     a = np.asarray(im.convert('RGBA')).astype(np.float32).copy(); h, w = a.shape[:2]
     at = lambda b: (slice(int(h * b[1]), int(h * b[3])), slice(int(w * b[0]), int(w * b[2])))
+    for b in fix.get('flat', []): a[at(b)] = np.median(a[a[:, :, 3] > 250], axis=0)
+    for b in fix.get('blank', []): a[at(b)] = (232, 226, 206, 255)
+    if fix.get('orb'):
+        x, y, q = (v * w for v in fix['orb']); yy, xx = np.mgrid[0:h, 0:w]; a[:, :, 3] *= np.clip((q - np.hypot(xx - x, yy - y)) / (w * .02), 0, 1)
     for b in fix.get('inpaint', []):
         r = at(b); part = a[r]; dark = part[:, :, :3].mean(axis=2); ref = np.median(dark)
         if fix.get('whole_box'): hole = np.ones_like(dark, bool); hole[0] = hole[-1] = False; hole[:, 0] = hole[:, -1] = False
@@ -136,8 +204,8 @@ def redraw(im, fix):
             part[hole] = avg[hole]
         a[r] = part
     if fix.get('ink'):
-        lum = a[:, :, :3].mean(axis=2) * a[:, :, 3] / 255 + 238 * (1 - a[:, :, 3] / 255); lim = float(fix['ink'])
-        cov = np.clip((lim + 26 - lum) / 52, 0, 1)
+        lum = a[:, :, :3].mean(axis=2) * a[:, :, 3] / 255 + 238 * (1 - a[:, :, 3] / 255); lim = float(fix['ink']); sp = fix.get('span', 52)
+        cov = np.clip((lim + sp / 2 - lum) / sp, 0, 1)
         for b in fix.get('clear', []): cov[at(b)] = 0
         if fix.get('rim'):                                             # the printed ring, a circle about the middle
             yy, xx = np.mgrid[0:h, 0:w]; cov[np.hypot((xx + .5) / w - .5, (yy + .5) / h - .5) > fix['rim']] = 0
@@ -156,7 +224,8 @@ def redraw(im, fix):
             grown = np.asarray(Image.fromarray((hole * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5))) > 0; cov = np.where(grown, np.maximum(cov, 1.0), cov)
         if fix.get('colour'): a[:, :, 3] = cov * 255                 # the drawing keeps its colours, the ground goes
         else: a[:, :, :3] = (30, 26, 25); a[:, :, 3] = cov * 255
-    return Image.fromarray(a.clip(0, 255).astype('uint8'), 'RGBA')
+    out = Image.fromarray(a.clip(0, 255).astype('uint8'), 'RGBA')
+    return disc(out, (w, h)) if fix.get('disc') else out
 
 
 def icons_stale():

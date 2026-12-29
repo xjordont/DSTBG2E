@@ -29,11 +29,11 @@
 <rect x="228" y="7" width="12" height="12" fill="#b5371f" rx="1" stroke="#6d1c0e" stroke-width="0.8"/>
 <text x="230.95" y="15.58" font-family="Cinzel" font-weight="700" font-size="7.37" fill="#fbf6e8">D</text>
 <path d="M7.4,27 V29.6 H100.6 V27" fill="none" stroke="#7a622b" stroke-width="0.6"/>
-<text x="38.56" y="37.2" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Stamina</text>
+<text x="38.12" y="37.2" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Stamina</text>
 <path d="M103.4,27 V29.6 H124.6 V27" fill="none" stroke="#7a622b" stroke-width="0.6"/>
-<text x="105.84" y="37.2" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Free</text>
+<text x="105.61" y="37.2" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Free</text>
 <path d="M127.4,27 V29.6 H244.6 V27" fill="none" stroke="#7a622b" stroke-width="0.6"/>
-<text x="171.19" y="37.2" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Damage</text>
+<text x="170.76" y="37.2" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Damage</text>
 <rect x="3" y="45.5" width="246" height="24" fill="#4a2a2a" rx="0.8" stroke="#231f20" stroke-width="0.8"/>
 <rect x="6.8" y="48.5" width="22.4" height="18" fill="#f3ead2"/>
 <rect x="30.8" y="48.5" width="22.4" height="18" fill="#f3ead2"/>
@@ -50,7 +50,7 @@
 <rect x="228" y="51.5" width="12" height="12" fill="#fbf6e8" rx="1" stroke="#231f20" stroke-width="0.8"/>
 <text x="230.82" y="60.08" font-family="Cinzel" font-weight="700" font-size="7.37" fill="#231f20">H</text>
 <path d="M7.4,71.5 V74.1 H196.6 V71.5" fill="none" stroke="#7a622b" stroke-width="0.6"/>
-<text x="78.31" y="81.7" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Eight spaces</text>
+<text x="77.64" y="81.7" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Eight spaces</text>
 <path d="M199.4,71.5 V74.1 H244.6 V71.5" fill="none" stroke="#7a622b" stroke-width="0.6"/>
-<text x="206.85" y="81.7" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Hollow</text>
+<text x="206.41" y="81.7" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Hollow</text>
 </svg>

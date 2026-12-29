@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="252pt" height="47pt" viewBox="0 0 252 47"><title>A block</title>
 <path transform="translate(28,16.5)" d="M0,-14.5 C4.6,-10.4 9.6,-9.4 13.6,-9.6 C14.6,2.6 9.8,10.4 0,14.5 C-9.8,10.4 -14.6,2.6 -13.6,-9.6 C-9.6,-9.4 -4.6,-10.4 0,-14.5 Z" fill="#231f20"/>
 <text x="24.28" y="21.85" font-family="Libre Caslon Text" font-weight="400" font-size="13.72" fill="#fbf6e8">5</text>
-<text x="3.03" y="42.5" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Attack value</text>
+<text x="2.33" y="42.5" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Attack value</text>
 <rect x="63" y="15.8" width="9" height="1.4" fill="#231f20"/>
 <rect x="173" y="13.7" width="9" height="1.4" fill="#231f20"/>
 <rect x="173" y="17.9" width="9" height="1.4" fill="#231f20"/>
@@ -13,10 +13,10 @@
 <text x="141.19" y="21.07" font-family="Libre Caslon Text" font-weight="400" font-size="12.01" fill="#fbf6e8">0</text>
 <line x1="132.6" y1="28.9" x2="157.4" y2="4.1" stroke="#f3ead2" stroke-width="3"/>
 <line x1="132.6" y1="28.9" x2="157.4" y2="4.1" stroke="#b5371f" stroke-width="1.4"/>
-<text x="71.39" y="42.5" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Two highest dice</text>
+<text x="70.46" y="42.5" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Two highest dice</text>
 <rect x="200" y="9.5" width="14" height="14" fill="#b5371f" rx="1" stroke="#6d1c0e" stroke-width="0.8"/>
 <text x="203.44" y="19.51" font-family="Cinzel" font-weight="700" font-size="8.6" fill="#fbf6e8">D</text>
 <rect x="218" y="9.5" width="14" height="14" fill="#b5371f" rx="1" stroke="#6d1c0e" stroke-width="0.8"/>
 <text x="221.44" y="19.51" font-family="Cinzel" font-weight="700" font-size="8.6" fill="#fbf6e8">D</text>
-<text x="192.3" y="42.5" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Two damage</text>
+<text x="191.63" y="42.5" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Two damage</text>
 </svg>

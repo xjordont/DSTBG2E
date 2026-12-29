@@ -179,6 +179,7 @@ SECTION_50 = dict(
     major_walk=True,        # 10.1: a character who drinks estus or uses an ember still has the free walk
     andre_off=True,         # 11.4: Andre takes any upgrade but Titanite off a card that is laid aside
     undealt=True,           # 17.6: when the Pursuer heats up, one of the behaviour cards not dealt to his deck joins it
+    nito_hand=True,         # 17.7: the Resurrect icon on a card of Nito's places a Skeleton Soldier, not scaled, on the mini-boss spawn node
     versatile=(0.3, 0.3),   # 4.5: the Deprived's Combat Versatility is played; the figures say when it is used (engine.Fight.exchange), a judgement of play
 )
 # How equipment may be swapped among the back-up slot (two cards), the weapon slots and the armour slot during an encounter

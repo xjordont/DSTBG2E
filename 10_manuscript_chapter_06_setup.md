@@ -102,7 +102,7 @@ The deck chosen supplies every level of the road. A print-and-play card and a pr
 Then set out the cards.
 
 1. Shuffle the Level 1 {{icon:ast-0007-encounter-level-1}}, Level 2 {{icon:ast-0011-encounter-level-2}} and Level 3 {{icon:ast-0015-encounter-level-3}} encounter cards into three decks.
-2. Deal one encounter card of the right level face down to each encounter tile. The mini-boss's data card gives the levels; for a boss of Tomb of Giants or Painted World of Ariamis, Appendix A gives them. The levels rise from the tile beside the bonfire tile towards the mini-boss tile.
+2. Deal one encounter card of the right level face down to each encounter tile. The three numbers at the foot of the mini-boss's data card are how many encounters of Levels 1, 2 and 3 the road holds; for a boss of Tomb of Giants or Painted World of Ariamis, Appendix A gives them. The levels rise from the tile beside the bonfire tile towards the mini-boss tile.
 3. Deal two *tier one* treasure cards face down onto each encounter card.
 4. With the Events Expansion II, shuffle the *event cards* of each level into a deck of their own and the *trap* cards into another, and set its treasure cards aside (see §7.5). Deal one event card of the encounter's level face down beside each encounter card.
 5. With the Explorers expansion, deal one *ambush card* at random face down beside each encounter tile (see §13).

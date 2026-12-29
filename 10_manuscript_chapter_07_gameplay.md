@@ -121,7 +121,7 @@ A reset encounter that has been cleared before carries a black cube on its encou
 
 ### Event Cards
 
-The Events Expansion II (see §2.6) is in play if the party owns it. Its cards are used as printed (see §4.5), but for five whose text is changed in the print-and-play file kept with this book.
+The Events Expansion II (see §2.6) is in play if the party owns it. Its cards are used as printed (see §4.5), but for five whose text is changed in the print-and-play file kept with this book: Fatal Gaffe, Propitious Cartographer, Reinforcements, Undead Settlement and Vitiated Boon.
 
 - Reveal the event card beside an encounter card each time the party enters that tile, and resolve it as its text says. Its effect lasts for that encounter unless the card gives another end.
 - Read a node diagram with the foot of the card towards the entry nodes. Enemies that a card adds without naming a node go on spawn nodes the players choose.

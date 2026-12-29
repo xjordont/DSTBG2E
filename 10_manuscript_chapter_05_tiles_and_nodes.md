@@ -66,7 +66,7 @@ A model enters a node containing a *barrel* {{icon:ast-0013-barrel}} only by a d
 
 ### Traps
 
-An encounter card with the *trap* icon {{icon:ast-0021-trapped-encounter}} marks a trapped encounter. Place its trap tokens when the encounter is set up.
+An encounter card with the *trap* icon, two spears along its foot {{icon:ast-0068-trapped-encounter-icon-2017}}, marks a trapped encounter. Place its trap tokens when the encounter is set up.
 
 - Shuffle all the trap tokens face down and deal one to each *basic node* of the tile, except the nodes along a wall that has a doorway.
 - If several encounters have traps and the tokens do not go round, fill the basic nodes furthest from the tile's entry first and stop when the tokens run out.

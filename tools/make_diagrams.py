@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The drawn figures of the book: assets/diagrams/ast-0164 to ast-0186, SVG.
+"""The drawn figures of the book: assets/diagrams/ast-0164 to ast-0190, SVG.
 
 One style for all: an engraved plan, flat tint and thin line, on the parchment. The rules for the parts, the colours
 and the arrows are in work/phase13/ART_DIRECTION.md, section 5. Node addresses are (column, row), counted from 0 at
@@ -28,7 +28,8 @@ FONTS = ROOT / 'assets/fonts/static'
 INK, GOLD, RING, WALL = '#231f20', '#7a622b', '#8a6a1c', '#3a322b'
 TILE, INNER, PAPER, IVORY = '#dccda6', '#c6b485', '#f3ead2', '#fbf6e8'
 BLUE, GREEN, RED, RED_EDGE, RUBRIC = '#1d5f78', '#1f7a55', '#b5371f', '#6d1c0e', '#7a2616'
-NAME = 6.8                                             # size of every name and arc label, pt
+NAME = 7                                             # size of every name and arc label, pt
+FIXES = json.loads((ROOT / 'layout/tuning.json').read_text(encoding='utf-8')).get('icon_fixes', {})
 S1, S2 = 158, 122                                      # side of a tile standing alone, and of one of a pair
 
 # ---------------------------------------------------------------------------------------------------------- RULES
@@ -104,7 +105,9 @@ def cut(im):
 
 @functools.lru_cache(None)
 def icon(slug):
-    return cut(Image.open(ICONS / f'{slug}.png'))
+    """An icon; one that lies in its source as a coarse bitmap is drawn out smoothly, as in the text (make_layout_assets)."""
+    import make_layout_assets
+    im = Image.open(ICONS / f'{slug}.png').convert('RGBA'); c = FIXES.get(slug, {}).get('cell'); return cut(make_layout_assets.smooth(im, c) if c else im)
 
 
 def mark_of(slug, reach=.43):
@@ -458,6 +461,32 @@ def road():
     f.boss(*e, 10.6); f.text(mid['bonfire'][0], 7, 'Bonfire'); f.text(e[0], pos['mini-boss'][1] + S + 9, 'Mini-boss'); return f
 
 
+def road_on():
+    """6.6: a chain of the four encounter tiles, doorway to doorway, to the main-boss tile, which is the two boss tiles joined."""
+    S, gap, top = 42, 8, 11; f = Fig(5 * S + 4 * gap + 4, 2 * S + gap + 2 * top + 1)
+    cell = {'bonfire': (0, 0), 1: (1, 0), 2: (2, 0), 3: (2, 1), 4: (3, 1), 'main-boss': (4, 1)}; way = ['bonfire', 1, 2, 3, 4, 'main-boss']
+    pos = {k: (2 + c * (S + gap), top + r * (S + gap)) for k, (c, r) in cell.items()}; mid = {k: (x + S / 2, y + S / 2) for k, (x, y) in pos.items()}
+    doors = {k: '' for k in way}
+    for a, b in zip(way, way[1:]):
+        step = (cell[b][0] - cell[a][0], cell[b][1] - cell[a][1]); need(abs(step[0]) + abs(step[1]) == 1, 'the road goes from tile to tile')
+        out, into = {(1, 0): 'RL', (0, 1): 'BT'}[step]; doors[a] += out; doors[b] += into
+    hidden = {k: {(2, 2)} | {{'L': (0, 2), 'R': (4, 2), 'T': (2, 0), 'B': (2, 4)}[d] for d in doors[k]} for k in way}
+    for k in way[:-1]: Tile(f, *pos[k], S, doors[k], nodes=[n for n in NODES if k != 'bonfire' and n not in hidden[k]], rays=False, r=.17)
+    bx, by = pos['main-boss']; by0 = by - S                  # two tiles, one floor: no wall between them, the seam a fine line
+    Tile(f, bx, by0, S, '', nodes=[n for n in NODES if n not in ((1, 1), (3, 1), (2, 2), (1, 3), (3, 3))], rays=False, r=.17); Tile(f, bx, by, S, 'L', nodes=[n for n in NODES if n not in ((0, 2), (2, 2))], rays=False, r=.17)
+    f.rect(bx + .7, by - 3.4, S - 1.4, 6.8, TILE); f.line(bx + 3, by - 3.6, bx + 3, by + 3.6, INNER, .5); f.line(bx + S - 3, by - 3.6, bx + S - 3, by + 3.6, INNER, .5); f.line(bx + 5, by, bx + S - 5, by, INNER, .5)
+    for a, b in zip(way, way[1:]):
+        (x0, y0), (x1, y1) = mid[a], mid[b]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; v = x0 == x1; w = 7; f.rect(cx - (w / 2 if v else gap / 2 + 1), cy - (gap / 2 + 1 if v else w / 2), w if v else gap + 2, gap + 2 if v else w, TILE)
+    im = cut(Image.open(PHOTO / 'ast-0132-token-terrain-bonfire-render.png')); h = 27; w = h * im.width / im.height; fx = pos['bonfire'][0] + 14
+    P = [(fx + w / 2 + 2, mid['bonfire'][1])] + [mid[k] for k in way[1:-1]]; e = (bx + 17, mid['main-boss'][1])
+    d = 'M' + ' L'.join(f'{n2(x)},{n2(y)}' for x, y in P)
+    f.add(f'<path d="{d}" fill="none" stroke="{TILE}" stroke-width="4.2"/>'); f.arrow(P[-1], e, 0, 0, w=1.6)
+    f.add(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round"/>')
+    f.image(im, fx - w / 2, mid['bonfire'][1] - h / 2, w, h)
+    for k in way[1:-1]: f.badge(*mid[k], k, 7)
+    f.image(icon('ast-0069-boss-icon-main-boss-advanced-crowned-skull'), bx + S / 2 - 10.5, by0 + S / 2 - 10.5, 21, 21); f.text(mid['bonfire'][0], 7, 'Bonfire'); f.text(bx + S / 2 - 1, 7, 'Main-boss'); return f
+
+
 def glow(im):
     """A node sign without the scrap of printed floor behind it: colour stays, and what lies within the ring."""
     a = np.asarray(im).astype(float); h, w = a.shape[:2]; yy, xx = np.mgrid[:h, :w]
@@ -480,7 +509,7 @@ def encounter_set_up():
 
     def token(n, dx, dy, slug, h, r=8.2, rim=1.6, reach=.43):
         x, y = t.at(n); f.circle(x + dx, y + dy, r + rim, INK); f.circle(x + dx, y + dy, r, IVORY); m = mark_of(slug, reach); w = h * m.width / m.height; f.image(m, x + dx - w / 2, y + dy - h / 2, w, h, 600)
-    token((0, 0), 19, -10.3, 'ast-0067-enemy-icon-core-hollow-soldier', 10.6); token((0, 0), 19, 10.3, 'ast-0067-enemy-icon-core-hollow-soldier', 10.6)
+    token((0, 0), 18.6, -9.6, 'ast-0067-enemy-icon-core-hollow-soldier', 10.6); token((0, 0), 37.6, -9.6, 'ast-0067-enemy-icon-core-hollow-soldier', 10.6)
     token((3, 3), 20.4, 0, 'ast-0067-enemy-icon-core-silver-knight-greatbowman', 12.4); token((1, 3), -20, 0, 'ast-0013-barrel', 10.4, 8.6, .9, .37)
     for n, (a, b) in parties.items():
         x, y = t.at(n)
@@ -549,7 +578,7 @@ def boss_arcs():
     t = Tile(f, 1, 1, S2, held={b: 12.5, **{n: 7.2 for n in who.values()}}, under=lambda t: [dots(f, wedge(t, side)) for side in ('left', 'back')]); x, y = t.at(b); t.dividers(0)
     f.boss(x, y, 12.5, 0); f.character(*t.at(who['H']), 7.2, 'H'); f.character(*t.at(who['K']), 7.2, 'K'); A = t.at(who['A']); f.character(*A, 7.2, 'A')
     arc = lambda x, y, t: f.text(x, y, t, weight=700)
-    H, K = t.at(who['H']), t.at(who['K']); f.text(H[0], H[1] + 14.6, 'Herald'); f.text(K[0], K[1] - 10.4, 'Knight'); f.text(A[0] - 27.4, A[1] - 9.4, 'Assassin', anchor='start')
+    H, K = t.at(who['H']), t.at(who['K']); f.text(H[0] + .6, H[1] + 14, 'Herald'); f.text(K[0], K[1] - 10.4, 'Knight'); f.text(A[0] - 21, A[1] + 12.2, 'Assassin')      # under the disc and to the left, clear of the line between the arcs
     arc(x, t.y + 9.6, 'Front'); arc(x, t.y + S2 - 6, 'Back: weak'); l, r = t.at((0, 2)), t.at((4, 2)); arc(l[0], l[1] + 12.4, 'Left:'); arc(l[0], l[1] + 20.4, 'weak'); arc(r[0], r[1] + 13.4, 'Right')
     face_ = (3, 1); where = {'Front': (1, -1), 'Right': (1, 1), 'Back': (-1, 1), 'Left': (-1, -1)}
     t = Tile(f, 129, 1, S2, held={b: 12.5}); x, y = t.at(b); t.dividers(45); f.boss(x, y, 12.5, bearing(b, face_)); q = S2 / 4
@@ -568,17 +597,17 @@ def round_the_boss():
 
 
 def round_():
-    f = Fig(252, 99); who = 'KAWH'
-    f.text(1, 6.4, 'Encounter', fill=GOLD, weight=700, anchor='start'); y, h = 10.5, 34
+    f = Fig(252, 87); who = 'KAWH'
+    f.text(1, 6.2, 'Encounter', fill=GOLD, weight=700, anchor='start'); y, h = 9, 30
     for x, w in ((.5, 109), (129.5, 122)): f.rect(x, y, w, h, TILE, GOLD, .5)
-    for i in range(3): f.enemy(55 + (i - 1) * 23, y + 13.5, 8)
-    for i, c in enumerate(who): f.character(190.5 + (i - 1.5) * 23, y + 13.5, 8, c)
-    f.text(55, y + 29.6, 'Every enemy, by threat'); f.text(190.5, y + 29.6, 'Every character, any order'); f.arrow((112.4, y + h / 2), (126.6, y + h / 2), case=None, head=5.4)
-    f.text(1, 58, 'Boss encounter', fill=GOLD, weight=700, anchor='start'); y, h, w, gap = 62, 25.5, 52.5, 13.6
+    for i in range(3): f.enemy(55 + (i - 1) * 23, y + 11, 8)
+    for i, c in enumerate(who): f.character(190.5 + (i - 1.5) * 23, y + 11, 8, c)
+    f.text(55, y + 26.4, 'Every enemy, by threat'); f.text(190.5, y + 26.4, 'Every character, any order'); f.arrow((112.4, y + h / 2), (126.6, y + h / 2), case=None, head=5.4)
+    f.text(1, 49, 'Boss encounter', fill=GOLD, weight=700, anchor='start'); y, h, w, gap = 52, 23, 52.5, 13.6
     for i, c in enumerate(who):
         x = .6 + i * (w + gap); f.rect(x, y, w, h, TILE, GOLD, .5); m = y + h / 2; f.boss(x + 12.6, m, 9); f.character(x + w - 11.6, m, 7.8, c); f.arrow((x + 23.6, m), (x + 31, m), head=4.2, w=1.2)
         if i < 3: f.arrow((x + w + 2, m), (x + w + gap - 2, m), case=None, head=4.6, w=1.4)
-    f.text(126, 96.6, 'The boss, then a character, in any order of the characters'); return f
+    f.text(126, 84.6, 'The boss, then a character, in any order of the characters'); return f
 
 
 def block():
@@ -593,6 +622,30 @@ def block():
     f.text(104.5, 42.5, 'Two highest dice')
     for i in range(loss): cube(f, 207 + i * 18, m, 14, 'D')
     f.text(216, 42.5, 'Two damage'); return f
+
+
+def dodge():
+    """The example of 9.5: one stamina, two dodge dice, a result of 1 against a dodge difficulty of 1, and the step that follows."""
+    f = Fig(252, 47); m, hard, dice = 16.5, 1, (1, 0); need(sum(dice) >= hard, 'F27, 9.5'); sign = redrawn('ast-0062-dodge')
+    cube(f, 27, m, 14, 'S'); f.text(27, 42.5, 'One stamina')
+    for x, n in zip((82, 107), dice):
+        f.rect(x - 10, m - 10, 20, 20, GREEN, GOLD, .6, 3.4)
+        if n: k = 13.5 / sign.width; f.image(tint(sign, IVORY), x - 6.75, m - sign.height * k / 2, 13.5, sign.height * k, 600)
+    f.text(94.5, 42.5, 'Two dodge dice')
+    f.add(f'<path d="M127.5,{m - 5.4} L136.5,{m - 1.6} L127.5,{m + 2.2} M127.5,{m + 5.4} H136.5" fill="none" stroke="{INK}" stroke-width="1.4"/>')
+    f.circle(159, m, 11, IVORY, INK, 1); f.glyph(159, m, str(hard), 11, INK, 400, 'Libre Caslon Text'); f.text(159, 42.5, 'Difficulty')
+    f.circle(238, m, 5.6, PAPER, GOLD, 1.5); f.character(204, m, 7.6, 'A'); f.arrow((204, m), (238, m), 10, 8.5); f.text(220, 42.5, 'No hit: move'); return f
+
+
+def redrawn(slug):
+    """An icon redrawn as the inline icon is: without the sample number, the disc and the ring of the card it was cut from."""
+    import make_layout_assets as M
+    return cut(M.redraw(M.smooth(Image.open(ICONS / f'{slug}.png').convert('RGBA'), FIXES[slug]['cell']), FIXES[slug]))
+
+
+def tint(im, colour):
+    """A one-colour icon in another colour."""
+    out = Image.new('RGBA', im.size, colour); out.putalpha(im.getchannel('A')); return out
 
 
 def coin(A, cx, cy, r):
@@ -651,8 +704,9 @@ def enemy_card():
 
 
 def boss_card():
-    return numbered_card('ast-0088-boss-card-gravelord-nito.png', 100, [(1, 'T', 0, (.5, .065)), (2, 'L', .085, (.045, .085)), (3, 'R', .085, (.955, .085)), (4, 'L', .295, (.045, .295)), (5, 'L', .505, (.045, .505)),
-        (6, 'L', .4, (.4, .465)), (7, 'R', .4, (.6, .465)), (8, 'R', .505, (.955, .505)), (9, 'L', .66, (.075, .66)), (10, 'R', .295, (.955, .295))])
+    """15.4, with one part more than its list: the levels of the encounters before the boss (6.5), which most cards show."""
+    return numbered_card('ast-0088-boss-card-dancer-of-the-boreal-valley-2017.png', 114, [(1, 'T', 0, (.5, .04)), (2, 'L', .085, (.045, .085)), (3, 'R', .085, (.955, .085)), (4, 'L', .295, (.045, .295)), (5, 'L', .505, (.045, .505)),
+        (6, 'L', .4, (.4, .465)), (7, 'R', .4, (.6, .465)), (8, 'R', .505, (.955, .505)), (9, 'L', .66, (.075, .66)), (10, 'R', .908, (.955, .908)), (11, 'L', .908, (.045, .908))])
 
 
 def behaviour_card():
@@ -668,6 +722,107 @@ def tile_nodes():
         x, y = t.at(n); im = glow(icon(slug)); s = 21 / max(im.size); f.image(im, x - im.width * s / 2, y - im.height * s / 2, im.width * s, im.height * s); f.text(x, y + 18.4, name)
     for n in entry: t.mark(n)
     x, y = t.at((2, 4)); f.text(t.at((2, 2))[0], t.at((2, 2))[1] + 14.6, 'Basic'); f.text(t.at((0, 4))[0], y + 17, 'Entry'); f.text(t.at((4, 4))[0], y + 17, 'Entry'); f.arrow((x, t.y + t.S + 13), (x, y), 0, 10.4); return f
+
+
+def small_card(f, x, y, w, sign=None, face_up=False, tone=INK, r=1.4):
+    """A card with its top left corner at x, y; sign: an icon, or a drawing given the centre and the size of the card."""
+    h = w * 1.45
+    if face_up: f.rect(x, y, w, h, IVORY, INK, .6, r); f.rect(x + 1.6, y + 1.6, w - 3.2, h - 3.2, 'none', '#9c8141', .4, .6)
+    else: f.rect(x, y, w, h, tone, IVORY, .6, r); f.rect(x + 1.6, y + 1.6, w - 3.2, h - 3.2, 'none', '#9c8141', .4, .6)
+    if callable(sign): sign(x + w / 2, y + h / 2, w)
+    elif sign: im = icon(sign); k = w * .62 / im.width; f.image(im, x + w / 2 - im.width * k / 2, y + h / 2 - im.height * k / 2, im.width * k, im.height * k, 600)
+
+
+def chest(f, fill):
+    """The sign of the treasure cards, drawn."""
+    def sign(x, y, w):
+        k = w / 17; f.add(f'<path transform="translate({n2(x)},{n2(y)}) scale({k:.3f})" d="M-5,-3.4 H5 V-.6 H1.4 V1 H-1.4 V-.6 H-5 Z M-5,.1 H-2.1 V1.7 H2.1 V.1 H5 V4 H-5 Z" fill="{fill}"/>')
+    return sign
+
+
+def dashboard(f, x, y, w, letter):
+    """A character's dashboard as a plan, laid out as the printed one: the cards in their slots, the stat track with its cubes
+    on the base tier, the endurance bar, the three tokens on their spaces, and the ember token beside the board."""
+    h = w * .754; f.rect(x, y, w, h, '#4b3a2c', WALL, .8, 1.6); X = lambda a: x + w * a; Y = lambda b: y + h * b
+    f.rect(X(.02), Y(.03), w * .153, h * .22, '#cdbd96')                                        # the heroic action
+    for a, b, card in ((.02, .27, 1), (.185, .03, 0), (.35, .27, 1), (.185, .51, 1)):
+        f.rect(X(a), Y(b), w * .153, h * .46, '#6a5641', '#9c8141', .4, .6)
+        if card: f.rect(X(a) + 1.2, Y(b) + 1.2, w * .153 - 2.4, h * .36, IVORY, INK, .5, .8)
+    f.character(X(.75), Y(.27), w * .1, letter)
+    for r in range(4):
+        for c in range(4): f.rect(X(.585 + c * .1), Y(.6 + r * .075), w * .07, h * .055, '#6a5641' if c else IVORY, None if c else INK, 0 if c else .4)
+    for i in range(10): f.rect(X(.48 + i * .05), Y(.925), w * .042, h * .05, PAPER)
+    for a, b, col in ((.425, .14, '#c79a3a'), (.945, .52, BLUE), (.425, .86, GREEN)): f.circle(X(a), Y(b), w * .04, col, IVORY, .5)
+    f.circle(X(.0965), Y(.86), w * .04, 'none', '#9c8141', .5); f.circle(x + w + 7.5, y + h - 7, 5, '#d9702a', INK, .6)
+    return h
+
+
+def table_set_up():
+    """Chapter 6 as one picture: everything on the table at the end of the first setup, numbered by the steps of its first
+    list. The road is that of road(): three rows of two, the bonfire tile and the mini-boss tile in opposite corners."""
+    W, H = 512, 328; f = Fig(W, H); S, gap = 62, 7; X0, Y0 = 189, 12
+    cell = {'bonfire': (0, 0), 1: (1, 0), 2: (1, 1), 3: (0, 1), 4: (0, 2), 'mini-boss': (1, 2)}; way = ['bonfire', 1, 2, 3, 4, 'mini-boss']; levels = {1: 1, 2: 1, 3: 2, 4: 2}
+    need([levels[i] for i in range(1, 5)] == sorted(levels.values()) and sum(levels.values()) == 6, '6.5: the levels rise towards the mini-boss')
+    pos = {k: (X0 + c * (S + gap), Y0 + r * (S + gap)) for k, (c, r) in cell.items()}; mid = {k: (x + S / 2, y + S / 2) for k, (x, y) in pos.items()}; doors = {k: '' for k in way}
+    for a, b in zip(way, way[1:]):
+        step = (cell[b][0] - cell[a][0], cell[b][1] - cell[a][1]); need(abs(step[0]) + abs(step[1]) == 1, 'the road goes from tile to tile'); out, into = {(1, 0): 'RL', (-1, 0): 'LR', (0, 1): 'BT'}[step]; doors[a] += out; doors[b] += into
+    for k in way: Tile(f, *pos[k], S, doors[k], nodes=[] if k == 'bonfire' else [n for n in NODES if k != 'mini-boss' or n != (2, 2)], rays=False, r=.16)
+    for a, b in zip(way, way[1:]):
+        (x0, y0), (x1, y1) = mid[a], mid[b]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; v = x0 == x1; f.rect(cx - (4 if v else gap / 2 + 1), cy - (gap / 2 + 1 if v else 4), 8 if v else gap + 2, gap + 2 if v else 8, TILE)
+    # the bonfire and the party
+    im = cut(Image.open(PHOTO / 'ast-0132-token-terrain-bonfire-render.png')); h = 33; w = h * im.width / im.height; bx, by = mid['bonfire']; f.image(im, bx - w / 2 - 1, by - h / 2 - 3, w, h)
+    for dx, dy, c in ((-20, -13, 'A'), (20, -15, 'H'), (-20, 13, 'K'), (21, 17, 'W')): f.character(bx + dx, by + dy, 7, c)
+    # the cards of the road: an encounter card face down by each tile, two treasure cards on it
+    sign = {1: 'ast-0007-encounter-level-1', 2: 'ast-0011-encounter-level-2'}
+    for k in way[1:-1]:
+        x, y = pos[k]; left = cell[k][0] == 0; cx = x - 38 if left else x + S + 8; small_card(f, cx, y + 7, 30, None); im = icon(sign[levels[k]]); f.image(im, cx + 9, y + 11, 12, 12 * im.height / im.width, 600)
+        for d in (0, 4): small_card(f, cx + 6.4 + d, y + 27 + d * .8, 13, chest(f, '#c9ad6a'), tone='#3a322b', r=1)
+    # the mini-boss
+    mx, my = mid['mini-boss']; f.boss(mx, my, 10.4); fx, fy = pos['mini-boss']; f.add(f'<path d="M{n2(fx - 7)},{n2(my - 6)} q4,-3 7,0 t7,0 M{n2(fx - 7)},{n2(my)} q4,-3 7,0 t7,0 M{n2(fx - 7)},{n2(my + 6)} q4,-3 7,0 t7,0" fill="none" stroke="{BLUE}" stroke-width="1.5" stroke-linecap="round"/>')
+    bxx = fx + S + 10; small_card(f, bxx, fy + 8, 30, lambda x, y, w: None, face_up=True); f.image(icon('ast-0069-boss-icon-mini-boss-standard-skull'), bxx + 7.5, fy + 12, 15, 15)
+    for i in range(4): f.line(bxx + 5, fy + 33 + i * 4, bxx + 25, fy + 33 + i * 4, INNER, 1.1)
+    pile(f, bxx + 60, fy + 24, 3, w=22); pile(f, bxx + 105, fy + 24, 3, w=22, heat=True); dx, dy = bxx + 149, fy + 25
+    f.circle(dx, dy, 13.5, INK, IVORY, .6); f.circle(dx, dy, 11.4, 'none', '#9c8141', .5); f.add(f'<path transform="translate({n2(dx)},{n2(dy + .8)}) scale(.72)" d="M0,8.4 C-9,1.6 -9.4,-2.4 -8.2,-5 C-6.6,-8.4 -1.8,-8 0,-4.4 C1.8,-8 6.6,-8.4 8.2,-5 C9.4,-2.4 9,1.6 0,8.4 Z" fill="{IVORY}"/>')
+    # the bonfire's side: the shop, the two treasure decks, the spark dial
+    stock = (('Weapons', 3), ('Armour', 3), ('Shields', 2), ('Upgrades', 2), ('Spells', 2), ('Ember cards', 4)); need(sum(n for _, n in stock[:-1]) == 12, '6.3: the stock of a tier'); cw = 14.5
+    for i, (name, n) in enumerate(stock):
+        col, row = i % 2, i // 2; x = 4 + col * 72; y = 20 + row * 37; f.text(x, y + cw * 1.45 + 8.4, name, 7, anchor='start')
+        for j in range(n): small_card(f, x + j * (cw + 1.6), y, cw, (lambda X, Y, w: flame(f, X, Y, w * .8, '#d9702a')) if name.startswith('Ember') else None, face_up=True, r=1)
+    f.text(4, 13, 'The tier one shop', 7.6, weight=700, anchor='start'); f.text(4, 142, 'The treasure decks', 7.6, weight=700, anchor='start'); dy = 171
+    for x, t, col in ((22, 'Tier one', '#3a322b'), (69, 'Tier two', INK)):
+        for i in range(3, -1, -1): small_card(f, x - 11 + i * 1.5, dy - 16 - i * 1.5, 22, chest(f, '#c9ad6a') if i == 0 else None, tone=col)
+        f.text(x, dy + 25, t)
+    f.circle(120, dy, 15, '#5c5548', INK, .8); f.circle(120, dy, 11.6, 'none', IVORY, .5); f.glyph(120, dy, str(5 - 4), 11, IVORY, 700, 'Libre Caslon Text'); f.text(120, dy + 25, 'Spark dial')
+    # set aside for the main-boss
+    ax = pos[1][0] + S + 54; f.rect(ax, 13, W - ax - 2, 78, 'none', GOLD, .6, 2, ' stroke-dasharray="3 2"'); f.text((ax + W - 2) / 2, 23.6, 'Set aside')
+    f.boss(ax + 23, 48, 11.5, crown=True); f.text(ax + 23, 76, 'Main-boss')
+    for cx, sg, word in ((ax + 65, chest(f, '#c9ad6a'), 'Boss'), (ax + 109, chest(f, '#e08a3c'), 'Legendary')):
+        small_card(f, cx - 12, 32, 19, tone='#3a322b'); small_card(f, cx - 8, 35, 19, sg); f.text(cx, 76, word); f.text(cx, 84.4, 'treasure')
+    # the characters
+    dw = 100; y = 239
+    for i, (c, name) in enumerate((('A', 'Assassin'), ('H', 'Herald'), ('K', 'Knight'), ('W', 'Warrior'))):
+        x = 9 + i * 129; h = dashboard(f, x, y, dw, c); f.text(x + dw / 2, y + h + 8.6, name)
+    # names, and the steps of the list
+    f.text(mid['bonfire'][0], Y0 - 3.4, 'Bonfire tile'); f.text(pos[1][0] + S + 23, Y0 + 60, 'Encounter', 7); f.text(pos[1][0] + S + 23, Y0 + 68, 'card', 7)
+    f.text(mx, fy + S + 9, 'Mini-boss tile'); f.text(bxx + 14, fy + 62, 'Data card'); f.text(bxx + 60, fy + 50, 'Behaviour'); f.text(bxx + 60, fy + 58, 'deck'); f.text(bxx + 105, fy + 50, 'Heat-up'); f.text(bxx + 105, fy + 58, 'cards'); f.text(dx, fy + 50, 'Health'); f.text(dx, fy + 58, 'dial')
+    f.text(fx - 29, fy + S + 9, 'Fog gate'); f.line(fx - 12, fy + S + 3, fx - 4, my + 10, IVORY, 2, cap='round'); f.line(fx - 12, fy + S + 3, fx - 4, my + 10, RUBRIC, .8, cap='round')
+    for k, (x, y) in {5: (mid[1][0], mid[1][1])}.items(): f.badge(x, y, k, 7.4)
+    f.badge(bxx + 82, fy - 2, 1, 7.4, None); f.badge(ax + 1, 13, 1, 7.4, None); f.badge(9, 239, 2, 7.4, None); f.badge(100, 9.6, 3, 7.4, None); f.badge(105, 138.6, 3, 7.4, None); f.badge(136, dy - 13, 4, 7.4, None); f.badge(pos['bonfire'][0] - 1, Y0 + 1, 4, 7.4, None)
+    return f
+
+
+def dashboard_parts():
+    """3.1: the printed dashboard with its eleven parts named round it, and the four slots of 3.2 named where they are."""
+    im = Image.open(PHOTO / 'ast-0135-character-board-2017-herald.png').convert('RGB'); w = 223; h = w * im.height / im.width; L, T = 96, 22; f = Fig(w + 2 * L, h + 2 * T); f.image(im, L, T, w, h); f.rect(L, T, w, h, 'none', WALL, .8); r = 5.2
+    X = lambda a: L + w * a; Y = lambda b: T + h * b
+    parts = [(3, 'L', .13, (.035, .13), 'Heroic action'), (4, 'L', .40, (.035, .40), 'Equipment slots'), (11, 'L', .855, (.055, .855), 'Ember token'), (8, 'T', .423, (.423, .075), 'Heroic action token'), (7, 'T', .70, (.553, .475), 'Threat'),
+             (2, 'R', .16, (.80, .24), 'Illustration'), (1, 'R', .36, (.80, .49), 'Name'), (9, 'R', .53, (.975, .525), 'Luck token'), (6, 'R', .73, (.985, .73), 'Stat track'), (5, 'R', .945, (.985, .945), 'Endurance bar'), (10, 'B', .423, (.423, .905), 'Estus flask token')]
+    for n, side, at, (px, py), name in parts:
+        x, y = {'L': (L - 13, Y(at)), 'R': (L + w + 13, Y(at)), 'T': (X(at), T - 10), 'B': (X(at), T + h + 10)}[side]; q = math.hypot(X(px) - x, Y(py) - y); x0, y0 = x + (X(px) - x) * r / q, y + (Y(py) - y) * r / q
+        f.line(x0, y0, X(px), Y(py), IVORY, 2.2, cap='round'); f.line(x0, y0, X(px), Y(py), RUBRIC, .9, cap='round'); f.circle(X(px), Y(py), 1.5, RUBRIC, IVORY, .4); f.badge(x, y, n, r, case=None)
+        left = side == 'L' or n == 8; f.text(x - r - 3.5 if left else x + r + 3.5, y + 2.5, name, 7.2, anchor='end' if left else 'start')
+    for a, b, t in ((.0965, .335, 'Weapon'), (.2615, .095, 'Back-up'), (.4245, .335, 'Weapon'), (.2615, .575, 'Armour')): f.text(X(a), Y(b), t, 7, weight=700, fam='Libre Caslon Text', ls=0)
+    return f
 
 
 def flame(f, x, y, h, fill):
@@ -772,9 +927,17 @@ FIGURES = [
     ('F21', 184, 'enemy-data-card', '8.2', 'Each enemy type has a', 'side', enemy_card, '',
      'An enemy data card, the Skeleton Soldier, with ten numbered parts: name, threat, starting health, enemy icon, attack range, block, resist, dodge difficulty, behaviour icons and set symbol.'),
     ('F22', 185, 'boss-data-card', '15.4', 'A boss *data card* holds', 'side', boss_card, '',
-     'A boss data card, Gravelord Nito, with ten numbered parts: name, threat, starting health, boss type icon, behaviour deck size, block, resist, heat-up point, special ability and set symbol.'),
+     'A boss data card, the Dancer of the Boreal Valley, with eleven numbered parts: name, threat, starting health, boss type icon, behaviour deck size, block, resist, heat-up point, special ability, set symbol, and at the lower left three discs with the numbers 0, 2 and 2, for encounters of Levels 1, 2 and 3.'),
     ('F23', 186, 'behaviour-card', '15.5', 'Every boss *behaviour card* is laid out', 'side', behaviour_card, '',
      'The boss behaviour card Blade Dance with seven numbered parts: name, attack range, dodge difficulty, heat-up symbol, repeat icon, behaviour icons and arc diagram.'),
+    ('F24', 187, 'road-to-the-main-boss', '6.6', 'Deal one event card beside each', '', road_on, '**The road to the main-boss.** The bonfire tile, the four encounter tiles and the two boss tiles joined as one. The chain may bend in another way; the arrow is the order of play.',
+     'A chain of tiles in two rows. The road runs from the bonfire tile right through tiles 1 and 2, down to tile 3, right to tile 4 and right again into the main-boss tile, which is two tiles tall, through a doorway each time.'),
+    ('F25', 188, 'the-table-set-up', '6', '', 'top', table_set_up, '**The table set up** for four characters and a mini-boss. The numbers are the steps of the list below. Each encounter card lies face down by its tile, with two treasure cards on it; the levels rise along the road.',
+     'A plan of the whole table. In the middle the road of six tiles, from the bonfire tile at the upper left, where four characters stand, to the mini-boss tile at the lower right; by each of the four encounter tiles an encounter card with two treasure cards on it. At the left the shop, face up: three weapons, three armour cards, two shields, two upgrades, two spells and four ember cards; below it the tier one and tier two treasure decks and the spark dial. At the right the mini-boss: data card, behaviour deck, heat-up cards and health dial; above, set aside, the main-boss, the boss treasure and the legendary treasure. Along the foot four dashboards, for the Assassin, the Herald, the Knight and the Warrior.'),
+    ('F26', 189, 'character-dashboard', '3', '', 'top', dashboard_parts, '**A character dashboard,** the Herald\'s. The numbers are those of the list in §3.1.',
+     'The dashboard of the Herald with eleven numbered parts, named round it: name, illustration, heroic action, equipment slots, endurance bar, stat progression track, threat, and the slots of the heroic action, luck, estus flask and ember tokens. The equipment slots are named on the board: a weapon slot at the left and at the right, between them the back-up slot at the top and the armour slot below it.'),
+    ('F27', 190, 'dodge', '9.5', 'Keep the two highest results and work', '', dodge, '**A dodge.** Two green dice against a dodge difficulty of 1: one dodge icon is enough.',
+     'One stamina cube is spent. Of two green dodge dice one shows the dodge icon and one is blank. The result, one, equals the dodge difficulty of 1: the attack does not hit and the Assassin moves to an adjacent node.'),
 ]
 
 

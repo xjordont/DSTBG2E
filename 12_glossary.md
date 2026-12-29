@@ -176,7 +176,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Transposition.** The campaign exchange, made during a rest, of a boss treasure card and souls for a legendary treasure card (see §18.8).
 
-**Trap.** {{icon:ast-0021-trapped-encounter}} A token dealt face down to a node, blank or showing damage that strikes when a character enters the node (see §5.5).
+**Trap.** {{icon:ast-0068-trapped-encounter-icon-2017}} A token dealt face down to a node, blank or showing damage that strikes when a character enters the node (see §5.5).
 
 **Two-handed.** {{icon:ast-0045-two-handed-weapon}} Said of a weapon that needs both hands, or of a one-handed weapon held with the other weapon slot empty (see §10.4).
 

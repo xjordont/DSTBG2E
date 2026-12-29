@@ -42,7 +42,7 @@ Some enemies of Tomb of Giants and Painted World of Ariamis leap. An enemy whose
 
 ## 9.3 Enemy Attacks
 
-The attack icon {{icon:ast-0037-enemy-attack-composite-symbol}} shows the attack an enemy makes. Crossed swords mark a physical attack and a white circle {{icon:ast-0042-deal-magical-damage}} marks a magical attack. The number in the centre of the icon is the attack value. Smaller icons beside it modify the attack.
+The attack icon {{icon:ast-0037-enemy-attack-composite-symbol}} shows the attack an enemy makes. Crossed swords mark a physical attack, and four flames round a white circle {{icon:ast-0042-deal-magical-damage}} mark a magical attack. The number in the centre of the icon is the attack value. Smaller icons beside it modify the attack.
 
 - A skull or a ring gives the target, as it does for movement (see §9.2). If the target is beyond the enemy's *range*, the attack is skipped.
 - The *area-of-effect* icon {{icon:ast-0054-node-attack}} makes a node attack, which targets every character on the target's *node*. Each defends separately.
@@ -63,7 +63,7 @@ An attack on several characters is resolved for one character at a time. If the 
 
 ### Resurrect
 
-The Necromancer of Tomb of Giants shows the Resurrect icon, a skeletal hand. At the end of each of its turns, place a Skeleton Soldier on the enemy *spawn node* closest to the Necromancer; the players choose between nodes equally close. If all three Skeleton Soldier models are on the tile, nothing is placed. A Skeleton Soldier placed this way must be killed like any other before the encounter is *cleared*. The Black Hollow Mage's Raise Skeleton icon is explained with its boss (see §17.9).
+The Necromancer of Tomb of Giants shows the Resurrect icon, a skeletal hand. At the end of each of its turns, place a Skeleton Soldier on the enemy *spawn node* closest to the Necromancer; the players choose between nodes equally close. If all three Skeleton Soldier models are on the tile, nothing is placed. A Skeleton Soldier placed this way must be killed like any other before the encounter is *cleared*. A card of Gravelord Nito shows the same icon (see §17.7). The Black Hollow Mage's Raise Skeleton icon is explained with its boss (see §17.9).
 
 ## 9.4 Block and Resist
 

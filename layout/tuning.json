@@ -7,91 +7,27 @@
   "21"
  ],
  "toc_no_sections": [
-  "21"
+  "21",
+  "app-c"
  ],
  "figures": [
   {
-   "file": "assets/diagrams/ast-0105-character-board-anatomy-2017.png",
-   "asset": "AST-0105",
+   "file": "assets/diagrams/ast-0189-character-dashboard.svg",
+   "asset": "AST-0189",
    "at": "top",
    "chapter": "03",
-   "width": "296pt",
-   "crop": [
-    0.07,
-    0.075,
-    0.93,
-    0.935
-   ],
-   "caption": "<strong>A character dashboard.</strong>",
-   "alt": "A character dashboard with eleven numbered parts, as the list in section 3.1 names them: name, illustration, heroic action, equipment slots, endurance bar, stat progression track, threat printed as Taunt Level, and the slots of the heroic action, luck, estus flask and ember tokens.",
-   "badges": [
-    [
-     0.731,
-     0.464,
-     1,
-     0.0275
-    ],
-    [
-     0.807,
-     0.139,
-     2,
-     0.0275
-    ],
-    [
-     0.102,
-     0.206,
-     3,
-     0.0275
-    ],
-    [
-     0.262,
-     0.496,
-     4,
-     0.0275
-    ],
-    [
-     0.724,
-     0.939,
-     5,
-     0.0275
-    ],
-    [
-     0.639,
-     0.647,
-     6,
-     0.0275
-    ],
-    [
-     0.537,
-     0.46,
-     7,
-     0.0275
-    ],
-    [
-     0.481,
-     0.134,
-     8,
-     0.0275
-    ],
-    [
-     0.932,
-     0.462,
-     9,
-     0.0275
-    ],
-    [
-     0.423,
-     0.782,
-     10,
-     0.0275
-    ],
-    [
-     0.105,
-     0.782,
-     11,
-     0.0275
-    ]
-   ]
+   "width": "415pt",
+   "caption": "<strong>A character dashboard,</strong> the Herald's. The numbers are those of the list in §3.1.",
+   "alt": "The dashboard of the Herald with eleven numbered parts, named round it: name, illustration, heroic action, equipment slots, endurance bar, stat progression track, threat, and the slots of the heroic action, luck, estus flask and ember tokens. The equipment slots are named on the board: a weapon slot at the left and at the right, between them the back-up slot at the top and the armour slot below it."
+  },
+  {
+   "file": "assets/diagrams/ast-0188-the-table-set-up.svg",
+   "asset": "AST-0188",
+   "at": "top",
+   "chapter": "06",
+   "width": "512pt",
+   "caption": "<strong>The table set up</strong> for four characters and a mini-boss. The numbers are the steps of the list below. Each encounter card lies face down by its tile, with two treasure cards on it; the levels rise along the road.",
+   "alt": "A plan of the whole table. In the middle the road of six tiles, from the bonfire tile at the upper left, where four characters stand, to the mini-boss tile at the lower right; by each of the four encounter tiles an encounter card with two treasure cards on it. At the left the shop, face up: three weapons, three armour cards, two shields, two upgrades, two spells and four ember cards; below it the tier one and tier two treasure decks and the spark dial. At the right the mini-boss: data card, behaviour deck, heat-up cards and health dial; above, set aside, the main-boss, the boss treasure and the legendary treasure. Along the foot four dashboards, for the Assassin, the Herald, the Knight and the Warrior."
   },
   {
    "file": "assets/diagrams/ast-0091-equipment-card-anatomy-2022.png",
@@ -99,7 +35,7 @@
    "at": "in",
    "section": "sec-4-1",
    "width": "142pt",
-   "caption": "<strong>An equipment card.</strong>",
+   "caption": "<strong>An equipment card.</strong> In the attack options (7) the number in square brackets is the <em>stamina</em> cost. A die shows how many of its colour are rolled: the second option costs three stamina and rolls two black dice.",
    "after_text": "Each equipment card shows the following",
    "alt": "An equipment card with eleven numbered parts: name, card type, equipment slot, set symbol, range, stat requirements, attack options, block dice, resist dice, dodge dice and upgrade slots.",
    "badges": [
@@ -172,11 +108,59 @@
    ]
   },
   {
+   "name": "equipment-kinds",
+   "asset": "AST-0086",
+   "at": "in",
+   "section": "sec-4-1",
+   "after_text": "A character may equip a card only if each stat",
+   "row": [
+    {
+     "file": "assets/frames/ast-0086-equipment-card-shortsword-2017.png",
+     "width": "70pt",
+     "label": "One-handed",
+     "alt": "The Shortsword, an equipment card with the icon of a one-handed weapon."
+    },
+    {
+     "file": "assets/frames/ast-0086-equipment-card-greataxe-2017.png",
+     "width": "70pt",
+     "label": "Two-handed",
+     "alt": "The Greataxe, an equipment card with the icon of a two-handed weapon."
+    },
+    {
+     "file": "assets/frames/ast-0086-equipment-card-sunless-armour-2017.png",
+     "width": "70pt",
+     "label": "Armour",
+     "alt": "Sunless Armour, an equipment card with the armour icon."
+    }
+   ]
+  },
+  {
+   "name": "upgrade-kinds",
+   "asset": "AST-0086",
+   "at": "in",
+   "section": "sec-4-2",
+   "after_text": "Upgrade cards enhance equipment",
+   "row": [
+    {
+     "file": "assets/frames/ast-0086-equipment-card-titanite-shard-2017.png",
+     "width": "70pt",
+     "label": "Weapon upgrade",
+     "alt": "Titanite Shard, an upgrade card marked with a sword."
+    },
+    {
+     "file": "assets/frames/ast-0086-equipment-card-obscuring-ring.png",
+     "width": "70pt",
+     "label": "Armour upgrade",
+     "alt": "Obscuring Ring, an upgrade card marked with a suit of armour."
+    }
+   ]
+  },
+  {
    "file": "assets/diagrams/ast-0095-enemy-movement-symbol-anatomy.png",
    "asset": "AST-0095",
    "at": "in",
    "section": "sec-9-2",
-   "width": "112pt",
+   "width": "100pt",
    "caption": "<strong>A movement icon.</strong> 1 Target. 2 Nodes moved towards the target. 3 Nodes moved away from the target. 4 Push icon. 5 Leap icon.",
    "class": "beside",
    "after_text": "The movement icon",
@@ -258,13 +242,51 @@
    "alt": "Six tiles in three rows of two. The road runs from the bonfire tile right to tile 1, down to tile 2, left to tile 3, down to tile 4 and right to the mini-boss tile, through a doorway each time."
   },
   {
+   "name": "encounter-levels",
+   "asset": "AST-0087",
+   "at": "in",
+   "section": "sec-6-5",
+   "after_text": "Then set out the cards",
+   "row": [
+    {
+     "file": "assets/frames/ast-0087-encounter-card-ghostly-keep-2017.png",
+     "width": "56pt",
+     "label": "Level 1",
+     "alt": "The encounter card Ghostly Keep, with a pale disc at its lower left."
+    },
+    {
+     "file": "assets/frames/ast-0087-encounter-card-demon-ruins-2017.png",
+     "width": "56pt",
+     "label": "Level 2, trapped",
+     "alt": "The encounter card Demon Ruins, with a blue disc at its lower left and two level spears, points inward, along its foot."
+    },
+    {
+     "file": "assets/frames/ast-0087-encounter-card-pit-of-the-dead-2017.png",
+     "width": "56pt",
+     "label": "Level 3",
+     "alt": "The encounter card Pit of the Dead, with a purple disc at its lower left."
+    }
+   ],
+   "caption": "<strong>Encounter cards.</strong> The disc at the lower left is the level. The two spears along the foot of the second card mark a trapped encounter (see §5.5)."
+  },
+  {
+   "file": "assets/diagrams/ast-0187-road-to-the-main-boss.svg",
+   "asset": "AST-0187",
+   "at": "in",
+   "section": "sec-6-6",
+   "after_text": "Deal one event card beside each",
+   "width": "246pt",
+   "caption": "<strong>The road to the main-boss.</strong> The bonfire tile, the four encounter tiles and the two boss tiles joined as one. The chain may bend in another way; the arrow is the order of play.",
+   "alt": "A chain of tiles in two rows. The road runs from the bonfire tile right through tiles 1 and 2, down to tile 3, right to tile 4 and right again into the main-boss tile, which is two tiles tall, through a doorway each time."
+  },
+  {
    "file": "assets/diagrams/ast-0168-encounter-set-up.svg",
    "asset": "AST-0168",
    "at": "in",
    "section": "sec-7-5",
    "after_text": "Place the aggro token on the character",
    "width": "252pt",
-   "caption": "<strong>An encounter set up.</strong> Each row of the card, 1 to 4, is one node: its icon, then what is placed there. A blank disc is empty. The two spears at the foot mark a trapped encounter: a face-down <em>trap</em> token (?) lies on each <em>basic node</em> away from the walls with doorways. The characters start on the <em>entry nodes</em>, here along the bottom wall.",
+   "caption": "<strong>An encounter set up.</strong> Rows 1 to 4 of the card are four nodes and what is placed there: two Hollow Soldiers, a Silver Knight Greatbowman, a barrel; a blank disc is empty. The two spears mean traps: a face-down token (?) on each <em>basic node</em> away from the walls with doorways.",
    "alt": "The encounter card The Forgotten beside its tile. Two Hollow Soldiers stand at the primary spawn node, a Silver Knight Greatbowman at the secondary, a barrel at the primary terrain node; the secondary terrain node is empty. Four trap tokens lie on basic nodes. The four characters stand in pairs on two nodes of the bottom wall."
   },
   {
@@ -298,6 +320,65 @@
    "class": "beside",
    "caption": "<strong>An attack icon.</strong> 1 Target. 2 Attack value, on crossed swords for a physical attack. 3 Node attack. 4 Push.",
    "alt": "An attack icon: a black shield with the value 4 on crossed swords, and round it a ring for the nearest character, the node attack icon and the push icon, numbered 1 to 4."
+  },
+  {
+   "file": "assets/photography/ast-0131-miniature-necromancer.png",
+   "asset": "AST-0131",
+   "at": "h3",
+   "section": "sec-9-3",
+   "heading": "Resurrect",
+   "width": "52pt",
+   "class": "float",
+   "label": "Necromancer",
+   "tone": true,
+   "alt": "A Necromancer, a stooped old man in rags with a severed head hanging from one hand."
+  },
+  {
+   "file": "assets/photography/ast-0138-expansion-miniature-silver-knight-spearman.png",
+   "asset": "AST-0138",
+   "at": "in",
+   "section": "sec-9-3",
+   "after_text": "A character attacked by an enemy must",
+   "class": "float",
+   "width": "42pt",
+   "label": "Silver Knight Spearman",
+   "tone": true,
+   "alt": "A knight with a shield and a long upright spear."
+  },
+  {
+   "file": "assets/photography/ast-0138-expansion-miniature-falchion-skeleton.png",
+   "asset": "AST-0138",
+   "at": "in",
+   "section": "sec-9-5",
+   "after_text": "The dodge result is the number",
+   "class": "float",
+   "width": "66pt",
+   "label": "Falchion Skeleton",
+   "tone": true,
+   "alt": "A skeleton with a curved sword in each hand."
+  },
+  {
+   "file": "assets/photography/ast-0138-expansion-miniature-firebomb-hollow.png",
+   "asset": "AST-0138",
+   "at": "in",
+   "section": "sec-9-6",
+   "after_text": "If the result equals or exceeds",
+   "class": "float",
+   "width": "56pt",
+   "label": "Firebomb Hollow",
+   "tone": true,
+   "alt": "A hollow with a sword and a firebomb."
+  },
+  {
+   "file": "assets/frames/ast-0086-equipment-card-dragonslayer-spear-2017.png",
+   "asset": "AST-0086",
+   "at": "in",
+   "section": "sec-10-3",
+   "after_text": "Some attack options show a range",
+   "width": "84pt",
+   "class": "beside",
+   "caption": "<strong>The Dragonslayer Spear.</strong> The yellow disc marks magical damage. All three attack options have it, and the shaft icon. The third has a range of its own, 4.",
+   "alt": "The Dragonslayer Spear, a treasure card with three attack options. Each shows its stamina cost, its dice and the shaft icon; the third also shows a range of 4."
   },
   {
    "file": "assets/diagrams/ast-0172-boss-turn.svg",
@@ -337,7 +418,7 @@
    "section": "sec-7-5",
    "after_text": "Rounds continue until every enemy",
    "width": "252pt",
-   "caption": "<strong>A round.</strong> Above, an encounter. Below, a boss encounter: the boss takes a turn before each character's.",
+   "caption": "<strong>A round</strong> of an encounter, above, and of a boss encounter, below.",
    "alt": "Two rows. Encounter: every enemy, by threat, then every character, in any order. Boss encounter: the boss and then one character, four times over."
   },
   {
@@ -349,6 +430,16 @@
    "width": "252pt",
    "caption": "<strong>A block.</strong> An attack of 5 against three block dice. The two highest count.",
    "alt": "An attack value of 5, less the two highest dice, 2 and 1, equals two damage. The third die, 0, is struck out."
+  },
+  {
+   "file": "assets/diagrams/ast-0190-dodge.svg",
+   "asset": "AST-0190",
+   "at": "in",
+   "section": "sec-9-5",
+   "after_text": "Keep the two highest results and work",
+   "width": "252pt",
+   "caption": "<strong>A dodge.</strong> Two green dice against a dodge difficulty of 1: one dodge icon is enough.",
+   "alt": "One stamina cube is spent. Of two green dodge dice one shows the dodge icon and one is blank. The result, one, equals the dodge difficulty of 1: the attack does not hit and the Assassin moves to an adjacent node."
   },
   {
    "file": "assets/diagrams/ast-0177-character-tokens.svg",
@@ -368,7 +459,7 @@
    "after_text": "Some attacks inflict",
    "width": "252pt",
    "alt": "Four black six-sided tokens: a red splash for bleed, a green drop for poison, a blue ice crystal for frostbite, an arrow breaking a shield for stagger.",
-   "caption": "<strong>Condition tokens.</strong> Bleed, poison, frostbite and stagger."
+   "caption": "<strong>Condition tokens.</strong> They lie on an enemy's base or on a character's dashboard."
   },
   {
    "file": "assets/diagrams/ast-0179-nodes-of-a-tile.svg",
@@ -438,7 +529,8 @@
      "file": "assets/diagrams/ast-0184-enemy-data-card.svg",
      "alt": "An enemy data card, the Skeleton Soldier, with ten numbered parts: name, threat, starting health, enemy icon, attack range, block, resist, dodge difficulty, behaviour icons and set symbol."
     }
-   ]
+   ],
+   "caption": "<strong>A Skeleton Soldier</strong> and its data card. The red splash beside the behaviour icons is <em>bleed</em> (see §8.5)."
   },
   {
    "file": "assets/diagrams/ast-0185-boss-data-card.svg",
@@ -448,7 +540,8 @@
    "after_text": "A boss data card holds",
    "width": "126pt",
    "class": "side",
-   "alt": "A boss data card, Gravelord Nito, with ten numbered parts: name, threat, starting health, boss type icon, behaviour deck size, block, resist, heat-up point, special ability and set symbol."
+   "alt": "A boss data card, the Dancer of the Boreal Valley, with eleven numbered parts: name, threat, starting health, boss type icon, behaviour deck size, block, resist, heat-up point, special ability, set symbol, and at the lower left three discs with the numbers 0, 2 and 2, for encounters of Levels 1, 2 and 3.",
+   "caption": "11 Encounters of Levels 1, 2 and 3 on the road to this boss (see §6.5)."
   },
   {
    "file": "assets/diagrams/ast-0186-behaviour-card.svg",
@@ -475,8 +568,8 @@
    "asset": "AST-0089",
    "at": "in",
    "section": "sec-2-6",
-   "after_text": "In all, 133 encounter cards",
-   "class": "float",
+   "after_text": "An encounter card shows the level",
+   "class": "float bytable",
    "row": [
     {
      "file": "assets/frames/ast-0089-card-back-encounter-level-1.png",
@@ -552,42 +645,16 @@
    "alt": "Four round soul tokens of growing size, of value 1, 3, 5 and 8, each with a white flame."
   },
   {
-   "name": "enemy-models",
+   "file": "assets/photography/ast-0138-expansion-miniature-ironclad-soldier.png",
    "asset": "AST-0138",
    "at": "in",
    "section": "sec-9-1",
-   "after_text": "Resolve the icons from left to right",
-   "ground": true,
-   "row": [
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-falchion-skeleton.png",
-     "width": "64pt",
-     "label": "Falchion Skeleton",
-     "alt": "A skeleton with a curved sword in each hand.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-firebomb-hollow.png",
-     "width": "46.3pt",
-     "label": "Firebomb Hollow",
-     "alt": "A hollow with a sword and a firebomb.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-silver-knight-spearman.png",
-     "width": "38.6pt",
-     "label": "Silver Knight Spearman",
-     "alt": "A knight with a shield and a long upright spear.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-ironclad-soldier.png",
-     "width": "41.9pt",
-     "label": "Ironclad Soldier",
-     "alt": "A soldier in heavy plate with a great club on his shoulder.",
-     "tone": true
-    }
-   ]
+   "after_text": "A non-boss enemy follows the behaviour icons",
+   "class": "float",
+   "width": "44pt",
+   "label": "Ironclad Soldier",
+   "tone": true,
+   "alt": "A soldier in heavy plate with a great club on his shoulder."
   },
   {
    "name": "mimic-pair",
@@ -595,7 +662,6 @@
    "at": "in",
    "section": "ch-13",
    "after_text": "Leave it closed",
-   "ground": true,
    "row": [
     {
      "file": "assets/photography/ast-0138-expansion-miniature-mimic-closed.png",
@@ -612,20 +678,43 @@
    ]
   },
   {
+   "name": "crystal-lizard",
+   "asset": "AST-0138",
+   "at": "in",
+   "section": "ch-14",
+   "after_text": "Crystal lizards take their turns",
+   "row": [
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-crystal-lizard.png",
+     "alt": "A crystal lizard, low on its four legs, with crystals along its back.",
+     "tone": true,
+     "width": "71pt",
+     "label": "A crystal lizard"
+    },
+    {
+     "file": "assets/frames/ast-0088-enemy-card-crystal-lizard.png",
+     "alt": "The data card of the Crystal Lizard.",
+     "width": "60pt",
+     "label": "Its data card"
+    }
+   ]
+  },
+  {
    "name": "unit-pursuer",
    "asset": "AST-0138",
    "at": "h3",
    "section": "sec-17-6",
    "heading": "Pursuer",
    "boss": true,
-   "unit": 78,
+   "unit": 114,
    "row": [
     {
      "file": "assets/photography/ast-0138-expansion-miniature-the-pursuer.png",
      "alt": "The Pursuer, a knight in mid-leap above rubble, with a large shield and a broad sword.",
      "tone": true
     }
-   ]
+   ],
+   "caption": "<strong>The Pursuer.</strong>"
   },
   {
    "name": "unit-asylum-demon",
@@ -633,7 +722,7 @@
    "at": "in",
    "section": "sec-17-3",
    "boss": true,
-   "unit": 138,
+   "unit": 114,
    "row": [
     {
      "file": "assets/photography/ast-0163-asylum-demon-miniature.png",
@@ -645,7 +734,7 @@
      "alt": "The mega-boss side of the game board of the Asylum Demon: a tiled hall with pots and torches along its walls. The doorway is at the foot, the red spawn node near the top, and four pillar nodes stand to its sides."
     }
    ],
-   "caption": "<strong>The Asylum Demon and its board.</strong> The model starts on the red node. The four nodes with a dark sign are the pillar nodes."
+   "caption": "<strong>The Asylum Demon and its board.</strong> The model starts on the red node. The four nodes with a dark sign are the pillar nodes. Its decks: see §17.1."
   },
   {
    "name": "unit-chariot",
@@ -653,7 +742,7 @@
    "at": "in",
    "section": "sec-17-9",
    "boss": true,
-   "unit": 128,
+   "unit": 114,
    "row": [
     {
      "file": "assets/photography/ast-0138-expansion-miniature-executioners-chariot.png",
@@ -665,7 +754,7 @@
      "alt": "The game board of the Executioner's Chariot: a ring of stone paving, lit by torches, round a dark centre. A red spawn node stands in each corner, the Chariot's own at the upper right of the ring."
     }
    ],
-   "caption": "<strong>The Chariot and its board.</strong> The two models start on the red node at the upper right. The four red nodes in the corners are the enemy spawn nodes. The dark centre is the wall."
+   "caption": "<strong>The Chariot and its board.</strong> The two models start on the red node at the upper right. The four red nodes in the corners are the enemy spawn nodes. The dark centre, with its crossed node, is the wall. Its decks: see §17.1."
   },
   {
    "name": "unit-four-kings",
@@ -673,7 +762,7 @@
    "at": "h3",
    "section": "sec-17-10",
    "boss": true,
-   "unit": 128,
+   "unit": 114,
    "heading": "The Four Kings",
    "row": [
     {
@@ -687,7 +776,7 @@
      "lift": 0.55
     }
    ],
-   "caption": "<strong>One king and the board.</strong> Every king arrives on the red node. The board is shown lighter than it is printed."
+   "caption": "<strong>One king and the board.</strong> Every king arrives on the red node. The board is shown lighter than it is printed. Its decks: see §17.1."
   },
   {
    "name": "unit-gaping-dragon",
@@ -695,7 +784,7 @@
    "at": "h3",
    "section": "sec-17-10",
    "boss": true,
-   "unit": 128,
+   "unit": 114,
    "heading": "Gaping Dragon",
    "row": [
     {
@@ -708,7 +797,7 @@
      "alt": "The mega-boss side of the game board of the Gaping Dragon: a flooded brick chamber with fallen rubble, its red spawn node near the top."
     }
    ],
-   "caption": "<strong>The Gaping Dragon and its board.</strong> The model starts on the red node."
+   "caption": "<strong>The Gaping Dragon and its board.</strong> The model starts on the red node. Its decks: see §17.1."
   },
   {
    "name": "unit-guardian-dragon",
@@ -716,7 +805,7 @@
    "at": "h3",
    "section": "sec-17-10",
    "boss": true,
-   "unit": 128,
+   "unit": 114,
    "heading": "Guardian Dragon",
    "row": [
     {
@@ -730,7 +819,7 @@
      "alt": "The mega-boss side of the game board of the Guardian Dragon: a round iron cage with torn hides on its floor, a red cage node in each corner and the red spawn node in the upper half."
     }
    ],
-   "caption": "<strong>The Guardian Dragon and its board.</strong> The model starts on the red node in the upper half. The red corner nodes are the cage nodes."
+   "caption": "<strong>The Guardian Dragon and its board.</strong> The model starts on the red node in the upper half. The red corner nodes are the cage nodes. Its decks: see §17.1."
   },
   {
    "name": "unit-old-iron-king",
@@ -738,7 +827,7 @@
    "at": "h3",
    "section": "sec-17-10",
    "boss": true,
-   "unit": 128,
+   "unit": 114,
    "heading": "Old Iron King",
    "row": [
     {
@@ -751,7 +840,7 @@
      "alt": "The mega-boss side of the game board of the Old Iron King: a paved platform in a lake of lava, with three red Iron King nodes at its upper edge and at either side."
     }
    ],
-   "caption": "<strong>The Old Iron King and its board.</strong> The three red nodes are the Iron King nodes. The model starts on the upper one, opposite the doorway."
+   "caption": "<strong>The Old Iron King and its board.</strong> The three red nodes are the Iron King nodes. The model starts on the upper one, opposite the doorway. Its decks: see §17.1."
   },
   {
    "name": "unit-last-giant",
@@ -759,7 +848,7 @@
    "at": "h3",
    "section": "sec-17-10",
    "boss": true,
-   "unit": 128,
+   "unit": 114,
    "heading": "The Last Giant",
    "row": [
     {
@@ -772,7 +861,7 @@
      "alt": "The Level 4 encounter side of the game board of the Last Giant: a forest clearing with pale bare trees."
     }
    ],
-   "caption": "<strong>The Last Giant.</strong> The board is shown from its Level 4 encounter side; the boss is fought on the other side."
+   "caption": "<strong>The Last Giant.</strong> The board is shown from its Level 4 encounter side, with that encounter's nodes; the boss is fought on the other side. Its decks: see §17.1."
   },
   {
    "name": "unit-manus",
@@ -780,7 +869,7 @@
    "at": "h3",
    "section": "sec-17-10",
    "boss": true,
-   "unit": 128,
+   "unit": 114,
    "heading": "Manus, Father of the Abyss",
    "row": [
     {
@@ -793,7 +882,7 @@
      "alt": "The Level 4 encounter side of the game board of Manus: a dark cavern of blue rock."
     }
    ],
-   "caption": "<strong>Manus.</strong> The board is shown from its Level 4 encounter side; the boss is fought on the other side."
+   "caption": "<strong>Manus.</strong> The board is shown from its Level 4 encounter side, with that encounter's nodes; the boss is fought on the other side."
   },
   {
    "name": "unit-vordt",
@@ -801,7 +890,7 @@
    "at": "h3",
    "section": "sec-17-10",
    "boss": true,
-   "unit": 128,
+   "unit": 114,
    "heading": "Vordt of the Boreal Valley",
    "row": [
     {
@@ -814,7 +903,7 @@
      "alt": "The Level 4 encounter side of the game board of Vordt: a stone courtyard with broad steps and autumn trees."
     }
    ],
-   "caption": "<strong>Vordt.</strong> The board is shown from its Level 4 encounter side; the boss is fought on the other side."
+   "caption": "<strong>Vordt.</strong> The board is shown from its Level 4 encounter side, with that encounter's nodes; the boss is fought on the other side. Its decks: see §17.1."
   },
   {
    "name": "unit-sif",
@@ -835,7 +924,8 @@
      "file": "assets/frames/ast-0088-boss-card-great-grey-wolf-sif.png",
      "alt": "The data card of Great Grey Wolf Sif."
     }
-   ]
+   ],
+   "caption": "<strong>Great Grey Wolf Sif</strong> and its data card. Its decks: see §17.1."
   },
   {
    "name": "unit-artorias",
@@ -856,7 +946,8 @@
      "file": "assets/frames/ast-0088-boss-card-knight-artorias.png",
      "alt": "The data card of Artorias."
     }
-   ]
+   ],
+   "caption": "<strong>Artorias</strong> and its data card."
   },
   {
    "name": "unit-smelter-demon",
@@ -864,19 +955,16 @@
    "at": "h3",
    "section": "sec-17-5",
    "boss": true,
-   "unit": 116,
+   "unit": 114,
    "heading": "Smelter Demon",
    "row": [
     {
      "file": "assets/photography/ast-0138-expansion-miniature-smelter-demon.png",
      "alt": "The Smelter Demon, a horned and armoured giant with a great sword.",
      "tone": true
-    },
-    {
-     "file": "assets/frames/ast-0088-boss-card-smelter-demon.png",
-     "alt": "The data card of the Smelter Demon."
     }
-   ]
+   ],
+   "caption": "<strong>The Smelter Demon.</strong>"
   },
   {
    "name": "unit-kalameet",
@@ -884,7 +972,7 @@
    "at": "in",
    "section": "sec-17-8",
    "boss": true,
-   "unit": 128,
+   "unit": 114,
    "row": [
     {
      "file": "assets/photography/ast-0138-expansion-miniature-black-dragon-kalameet.png",
@@ -896,7 +984,7 @@
      "alt": "The Level 4 encounter side of the game board of Black Dragon Kalameet: forest floor crossed by a dark stream."
     }
    ],
-   "caption": "<strong>Black Dragon Kalameet.</strong> The board is shown from its Level 4 encounter side; the boss is fought on the other side."
+   "caption": "<strong>Black Dragon Kalameet.</strong> The board is shown from its Level 4 encounter side, with that encounter's nodes; the boss is fought on the other side. Its decks: see §17.1."
   },
   {
    "name": "unit-nito",
@@ -905,14 +993,19 @@
    "section": "sec-17-7",
    "heading": "Gravelord Nito",
    "boss": true,
-   "unit": 72,
+   "unit": 114,
    "row": [
     {
      "file": "assets/photography/ast-0131-miniature-gravelord-nito.png",
      "alt": "Gravelord Nito, a great heap of bones in a ragged shroud, with a long curved blade.",
      "tone": true
+    },
+    {
+     "file": "assets/frames/ast-0088-boss-card-gravelord-nito.png",
+     "alt": "The data card of Gravelord Nito."
     }
-   ]
+   ],
+   "caption": "<strong>Gravelord Nito</strong> and its data card."
   }
  ],
  "target_pages": 64,
@@ -943,11 +1036,7 @@
     "file": "assets/art/ast-0121-tomb-cavern-with-skull-pillar.jpg"
    }
   },
-  "06": {
-   "header": {
-    "file": "assets/art/ast-0129-concept-ruined-gate-with-roots-wide.jpg"
-   }
-  },
+  "06": {},
   "07": {
    "header": {
     "file": "assets/art/ast-0128-ashen-one-key-art.jpg"
@@ -1017,12 +1106,12 @@
    }
   },
   "14": {
-   "end": [
-    "assets/photography/ast-0138-expansion-miniature-crystal-lizard.png",
-    "assets/frames/ast-0088-enemy-card-crystal-lizard.png"
-   ],
    "header": {
     "file": "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png"
+   },
+   "end_art": {
+    "file": "assets/art/ast-0130-chariot-rope-bridge-at-dusk.png",
+    "max_h": 330
    }
   },
   "15": {
@@ -1035,13 +1124,12 @@
     "file": "assets/art/ast-0126-tomb-colossus-and-lone-knight.jpg"
    },
    "end": [
-    "assets/frames/ast-0088-behaviour-card-deaths-embrace.png",
     "assets/frames/ast-0088-behaviour-card-overhead-cleave.png",
     "assets/frames/ast-0088-behaviour-card-sword-slam.png"
    ],
    "caption": "Boss behaviour cards",
    "rows": 1,
-   "max_row": 130
+   "max_row": 118
   },
   "17": {
    "header": {
@@ -1055,7 +1143,8 @@
   },
   "19": {
    "header": {
-    "file": "assets/art/ast-0123-anor-londo-spires-at-sunset.jpg"
+    "file": "assets/art/ast-0129-env-kalameet-breath-and-knight.png",
+    "max_h": 170
    }
   },
   "20": {
@@ -1329,7 +1418,8 @@
     ]
    ],
    "rim": 0.455,
-   "keep": 0.09
+   "keep": 0.09,
+   "cell": 4
   },
   "ast-0028-block-resist-shield": {
    "inpaint": [
@@ -1345,7 +1435,8 @@
      0.8,
      0.68
     ]
-   ]
+   ],
+   "cell": 4
   },
   "ast-0029-starting-health": {
    "ink": 120,
@@ -1359,7 +1450,8 @@
      0.7,
      0.62
     ]
-   ]
+   ],
+   "cell": 4
   },
   "ast-0030-heat-up-point": {
    "ink": 120,
@@ -1372,7 +1464,8 @@
     ]
    ],
    "rim": 0.455,
-   "keep": 0.09
+   "keep": 0.09,
+   "cell": 4
   },
   "ast-0060-attack-range": {
    "ink": 130,
@@ -1385,7 +1478,8 @@
     ]
    ],
    "rim": 0.455,
-   "keep": 0.09
+   "keep": 0.09,
+   "cell": 4
   },
   "ast-0061-repeat-behaviour-or-attack": {
    "ink": 120,
@@ -1398,7 +1492,8 @@
     ]
    ],
    "rim": 0.455,
-   "keep": 0.09
+   "keep": 0.09,
+   "cell": 4
   },
   "ast-0062-dodge": {
    "ink": 120,
@@ -1411,7 +1506,8 @@
     ]
    ],
    "rim": 0.455,
-   "keep": 0.09
+   "keep": 0.09,
+   "cell": 4
   },
   "ast-0057-shift": {
    "inpaint": [
@@ -1460,17 +1556,304 @@
   "ast-0009-treasure-chest": {
    "ink": 110,
    "rim": 0.44,
-   "keep": 0.09
+   "keep": 0.09,
+   "cell": 4
   },
   "ast-0013-barrel": {
-   "ink": 110,
+   "ink": 105,
    "rim": 0.44,
-   "keep": 0.09
+   "keep": 0.09,
+   "cell": 4,
+   "span": 150
   },
   "ast-0017-gravestone": {
    "ink": 110,
    "rim": 0.44,
-   "keep": 0.09
+   "keep": 0.09,
+   "cell": 4
+  },
+  "ast-0006-primary-spawn-node": {
+   "cell": 4
+  },
+  "ast-0010-secondary-spawn-node": {
+   "cell": 4
+  },
+  "ast-0014-primary-terrain-node": {
+   "cell": 4
+  },
+  "ast-0018-secondary-terrain-node": {
+   "cell": 4
+  },
+  "ast-0007-encounter-level-1": {
+   "cell": 4
+  },
+  "ast-0011-encounter-level-2": {
+   "cell": 4
+  },
+  "ast-0015-encounter-level-3": {
+   "cell": 4
+  },
+  "ast-0039-neutral-boss-arc": {
+   "cell": 4
+  },
+  "ast-0040-attack-boss-arc": {
+   "cell": 4
+  },
+  "ast-0041-weak-boss-arc": {
+   "cell": 4
+  },
+  "ast-0063-bleed": {
+   "cell": 4
+  },
+  "ast-0064-frostbite": {
+   "cell": 4
+  },
+  "ast-0065-poison": {
+   "cell": 4
+  },
+  "ast-0066-stagger": {
+   "cell": 4
+  },
+  "ast-0043-one-handed-weapon": {
+   "cell": 4,
+   "ink": 128,
+   "span": 90,
+   "disc": true,
+   "crop": [
+    0.16,
+    0.14,
+    0.87,
+    0.88
+   ],
+   "rim": 0.475
+  },
+  "ast-0045-two-handed-weapon": {
+   "cell": 4,
+   "ink": 110,
+   "span": 70,
+   "disc": true,
+   "crop": [
+    0.16,
+    0.14,
+    0.87,
+    0.88
+   ],
+   "rim": 0.475
+  },
+  "ast-0047-armour": {
+   "cell": 4,
+   "ink": 110,
+   "span": 70,
+   "disc": true,
+   "crop": [
+    0.16,
+    0.14,
+    0.87,
+    0.88
+   ],
+   "rim": 0.475
+  },
+  "ast-0044-weapon-upgrade": {
+   "cell": 4,
+   "ink": 110,
+   "span": 70,
+   "disc": true
+  },
+  "ast-0046-armour-upgrade": {
+   "cell": 4,
+   "ink": 110,
+   "span": 70,
+   "disc": true
+  },
+  "ast-0049-upgrade-slots": {
+   "cell": 4,
+   "ink": 110,
+   "span": 70,
+   "disc": true,
+   "crop": [
+    0.16,
+    0.14,
+    0.87,
+    0.88
+   ],
+   "rim": 0.475
+  },
+  "ast-0008-skeleton-soldier": {
+   "cell": 4,
+   "ink": 110,
+   "span": 70,
+   "disc": true
+  },
+  "ast-0012-skeleton-archer": {
+   "cell": 4,
+   "ink": 110,
+   "span": 70,
+   "disc": true
+  },
+  "ast-0016-giant-skeleton-soldier": {
+   "cell": 4,
+   "ink": 110,
+   "span": 70,
+   "disc": true
+  },
+  "ast-0019-giant-skeleton-archer": {
+   "cell": 4,
+   "ink": 110,
+   "span": 70,
+   "disc": true
+  },
+  "ast-0020-lever": {
+   "cell": 4,
+   "ink": 110,
+   "span": 70,
+   "disc": true
+  },
+  "ast-0022-skeleton-beast": {
+   "cell": 4,
+   "ink": 110,
+   "span": 70,
+   "disc": true
+  },
+  "ast-0023-shrine": {
+   "cell": 4,
+   "ink": 110,
+   "span": 70,
+   "disc": true
+  },
+  "ast-0024-necromancer": {
+   "cell": 4,
+   "ink": 110,
+   "span": 70,
+   "disc": true
+  },
+  "ast-0025-torch": {
+   "cell": 4,
+   "ink": 110,
+   "span": 70,
+   "disc": true
+  },
+  "ast-0051-black-dice": {
+   "flat": [
+    [
+     0.26,
+     0.2,
+     0.74,
+     0.8
+    ]
+   ]
+  },
+  "ast-0053-blue-dice": {
+   "flat": [
+    [
+     0.26,
+     0.2,
+     0.74,
+     0.8
+    ]
+   ]
+  },
+  "ast-0055-orange-dice": {
+   "flat": [
+    [
+     0.26,
+     0.2,
+     0.74,
+     0.8
+    ]
+   ]
+  },
+  "ast-0136-green-dice": {
+   "flat": [
+    [
+     0.12,
+     0.2,
+     0.88,
+     0.8
+    ]
+   ],
+   "sign": "ast-0062-dodge"
+  },
+  "ast-0052-deal-magical-damage": {
+   "crop": [
+    0.07,
+    0.23,
+    0.75,
+    0.79
+   ],
+   "cell": 4,
+   "orb": [
+    0.5,
+    0.5,
+    0.49
+   ]
+  },
+  "ast-0068-trapped-encounter-icon-2017": {
+   "crop": [
+    0.11,
+    0.22,
+    0.87,
+    0.8
+   ],
+   "ink": 205,
+   "colour": true,
+   "span": 50,
+   "pair": true
+  },
+  "ast-0067-enemy-icon-core-crossbow-hollow": {
+   "blank": [
+    [
+     0.25,
+     0.09,
+     0.8,
+     0.24
+    ],
+    [
+     0.17,
+     0.17,
+     0.3,
+     0.3
+    ],
+    [
+     0.08,
+     0.28,
+     0.2,
+     0.5
+    ],
+    [
+     0.78,
+     0.17,
+     0.88,
+     0.3
+    ]
+   ]
+  },
+  "ast-0067-enemy-icon-core-hollow-soldier": {
+   "blank": [
+    [
+     0.25,
+     0.09,
+     0.8,
+     0.24
+    ],
+    [
+     0.17,
+     0.17,
+     0.3,
+     0.3
+    ],
+    [
+     0.08,
+     0.28,
+     0.2,
+     0.5
+    ],
+    [
+     0.78,
+     0.17,
+     0.88,
+     0.3
+    ]
+   ]
   }
  },
  "plates": {},
@@ -1487,10 +1870,13 @@
   "cost_split": 160,
   "end_min": 240,
   "force": {
-   "sec-7-5": "page"
+   "sec-7-5": "page",
+   "sec-17-6": "run",
+   "sec-19-8": "column",
+   "sec-19-13": "column"
   }
  },
- "back_cover_art": "assets/art/ast-0120-knight-resting-at-bonfire.jpg",
+ "back_cover_art": "assets/art/ast-0130-characters-pilgrim-before-golden-city.jpg",
  "captions_fixed": {
   "asylum-demon-game-board-boss-side": "Asylum Demon",
   "four-kings-game-board-boss-side": "The Four Kings",
@@ -1613,7 +1999,7 @@
   "chariot-warrior-against-skeletons": "A warrior in red fights skeletons with shields in a hall, fire between them.",
   "ruined-keep-over-graveyard-wide-2017": "A ruined keep on a floating crag above a graveyard, under a grey sky.",
   "explorers-rain-lashed-ruined-stair": "A ruined stair in heavy rain, between broken walls and tall statues with spears.",
-  "chariot-rope-bridge-at-dusk": "A rope bridge hangs between two cliffs at dusk.",
+  "chariot-rope-bridge-at-dusk": "A rope bridge hangs between dark cliffs over a misty gorge, under a green evening sky.",
   "game-tile-bonfire-2017": "The bonfire tile seen from above, a fire in its middle.",
   "token-terrain-bonfire-render": "The bonfire model: a coiled sword in a heap of bones and ash.",
   "expansion-miniature-crystal-lizard": "The crystal lizard, a small domed creature on a square base.",
@@ -1637,7 +2023,9 @@
   "env-white-city-spires-2017": "A pale city of cathedrals and pointed towers, stair upon stair, lost in mist.",
   "behaviour-card-deaths-embrace": "The boss behaviour card Death's Embrace: a turn of one physical attack that poisons, then a grasping hand.",
   "behaviour-card-overhead-cleave": "The boss behaviour card Overhead Cleave: a push-move, then a physical attack that staggers.",
-  "behaviour-card-sword-slam": "The boss behaviour card Sword Slam: a push-move, then a physical attack that staggers."
+  "behaviour-card-sword-slam": "The boss behaviour card Sword Slam: a push-move, then a physical attack that staggers.",
+  "env-kalameet-breath-and-knight": "A knight with drawn sword faces a horned black dragon, light bursting from its eye, under a burning yellow sky.",
+  "characters-pilgrim-before-golden-city": "A lone pilgrim with a staff looks out over a golden city of spires under a heavy sky."
  },
  "keep_parts": [
   "sec-17-2",
@@ -1650,5 +2038,15 @@
    "Gaping Dragon",
    "Manus, Father of the Abyss"
   ]
- }
+ },
+ "toc_entries": [
+  "17"
+ ],
+ "rule_heads": [
+  "Setup",
+  "Marked-Node Attacks",
+  "Placing a Boss Model",
+  "Pillars of Woe",
+  "Wind Up"
+ ]
 }

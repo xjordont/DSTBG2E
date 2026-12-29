@@ -72,15 +72,15 @@
 <line x1="85.13" y1="62" x2="88.22" y2="62" stroke="#231f20" stroke-width="1.6"/>
 <line x1="89.77" y1="62" x2="92.87" y2="62" stroke="#231f20" stroke-width="1.6"/>
 <polygon points="97.07,62 91.07,64.76 92.39,62 91.07,59.24" fill="#231f20"/>
-<text x="28.32" y="53" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Attack</text>
-<text x="74.28" y="53" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Push</text>
+<text x="27.94" y="53" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Attack</text>
+<text x="74.02" y="53" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Push</text>
 <circle cx="21.33" cy="62" r="7.2" fill="#231f20" stroke="#fbf6e8" stroke-width="0.7"/>
 <g transform="translate(21.33,62.43) scale(0.720)"><path d="M-5,-1 C-5,-7.4 5,-7.4 5,-1 L5,4 L2,7 L1,2 L-1,2 L-2,7 L-5,4 Z" fill="#fbf6e8"/><path d="M-3.6,-1 L-0.8,0.2 L-0.8,1.2 L-3.6,0.6 Z M3.6,-1 L0.8,0.2 L0.8,1.2 L3.6,0.6 Z" fill="#231f20"/></g>
-<text x="9.24" y="76.6" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Enemy</text>
+<text x="8.89" y="76.6" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Enemy</text>
 <circle cx="62" cy="62" r="7.2" fill="#fbf6e8" stroke="#231f20" stroke-width="1"/>
 <circle cx="62" cy="62" r="5.6" fill="none" stroke="#7a622b" stroke-width="0.4"/>
 <text x="59.04" y="64.66" font-family="Cinzel" font-weight="700" font-size="7.61" fill="#231f20">K</text>
-<text x="48.25" y="76.6" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Knight</text>
+<text x="47.86" y="76.6" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Knight</text>
 <rect x="129" y="1" width="122" height="122" fill="#dccda6"/>
 <rect x="132" y="4" width="116" height="116" fill="none" stroke="#c6b485" stroke-width="0.5"/>
 <rect x="129" y="1" width="122" height="122" fill="none" stroke="#3a322b" stroke-width="1.4"/>
@@ -176,5 +176,5 @@
 <circle cx="210.33" cy="41.67" r="7.2" fill="#fbf6e8" stroke="#231f20" stroke-width="1"/>
 <circle cx="210.33" cy="41.67" r="5.6" fill="none" stroke="#7a622b" stroke-width="0.4"/>
 <text x="207.38" y="44.33" font-family="Cinzel" font-weight="700" font-size="7.61" fill="#231f20">K</text>
-<text x="217.27" y="76" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Either</text>
+<text x="216.92" y="76" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Either</text>
 </svg>

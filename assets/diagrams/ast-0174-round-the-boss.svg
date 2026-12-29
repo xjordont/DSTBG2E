@@ -96,7 +96,7 @@
 <circle cx="80" cy="132.67" r="8.4" fill="#fbf6e8" stroke="#231f20" stroke-width="1"/>
 <circle cx="80" cy="132.67" r="6.8" fill="none" stroke="#7a622b" stroke-width="0.4"/>
 <text x="76.55" y="135.77" font-family="Cinzel" font-weight="700" font-size="8.88" fill="#231f20">K</text>
-<text x="66.25" y="148.47" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Knight</text>
+<text x="65.86" y="148.47" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Knight</text>
 <circle cx="90" cy="110" r="6.7" fill="#dccda6"/>
 <circle cx="90" cy="110" r="5.6" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
 <text x="88.4" y="112.74" font-family="Libre Caslon Text" font-weight="700" font-size="7.1" fill="#fbf6e8">1</text>
@@ -106,8 +106,8 @@
 <circle cx="51" cy="69.4" r="6.7" fill="#dccda6"/>
 <circle cx="51" cy="69.4" r="5.6" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
 <text x="49.02" y="72.07" font-family="Libre Caslon Text" font-weight="700" font-size="7.01" fill="#fbf6e8">3</text>
-<text x="68.16" y="11.4" font-family="Cinzel" font-weight="700" font-size="6.8" letter-spacing="0.2" fill="#231f20">Front</text>
-<text x="19.16" y="71" font-family="Cinzel" font-weight="700" font-size="6.8" letter-spacing="0.2" fill="#231f20">Left</text>
-<text x="121.59" y="71" font-family="Cinzel" font-weight="700" font-size="6.8" letter-spacing="0.2" fill="#231f20">Right</text>
-<text x="96.68" y="135.07" font-family="Cinzel" font-weight="700" font-size="6.8" letter-spacing="0.2" fill="#231f20">Back</text>
+<text x="67.82" y="11.4" font-family="Cinzel" font-weight="700" font-size="7" letter-spacing="0.2" fill="#231f20">Front</text>
+<text x="18.92" y="71" font-family="Cinzel" font-weight="700" font-size="7" letter-spacing="0.2" fill="#231f20">Left</text>
+<text x="121.28" y="71" font-family="Cinzel" font-weight="700" font-size="7" letter-spacing="0.2" fill="#231f20">Right</text>
+<text x="96.41" y="135.07" font-family="Cinzel" font-weight="700" font-size="7" letter-spacing="0.2" fill="#231f20">Back</text>
 </svg>

@@ -10,8 +10,8 @@ Based on Dark Souls: The Board Game by Steamforged Games Ltd. Dark Souls is a tr
 
 ## Foreword
 
-This book is the complete rulebook for Dark Souls: The Board Game, Second Edition. It gathers the rules of the core game and of every expansion into one text. Nothing beyond this book and the game components is needed to play. Chapters 2 to 6 cover the components and setup, chapters 7 to 17 the standard game, chapters 18 and 19 campaign play, and chapter 20 player versus player (PvP).
+This book is the complete rulebook for Dark Souls: The Board Game, Second Edition. It gathers the rules of the core game and of every expansion into one text. Nothing is needed to play but this book, the game components and, for some expansions, the print-and-play files kept with it. Chapters 2 to 6 cover the components and setup, chapters 7 to 17 the standard game, chapters 18 and 19 campaign play, and chapter 20 player versus player (PvP).
 
 Content from an expansion is in play whenever the party owns that expansion. Its rules are introduced by the name of the set. Chapters 12, 13 and 14 are needed only with the Phantoms, Explorers and Iron Keep expansions. The published cards are played as printed (see §4.5). Players who know the printed rules will find what has changed in Appendix B, and Appendix C is a summary of play for use at the table.
 
-Terms set in italics are defined in the glossary (see §21). An example begins *Example.* and is not itself a rule. Numbered steps are carried out in order. A reference such as (see §7.5) names the section that holds a rule.
+Terms set in italics are defined in the glossary (see §21). An example stands in a box and is not itself a rule. Numbered steps are carried out in order. A reference such as (see §7.5) names the section that holds a rule.

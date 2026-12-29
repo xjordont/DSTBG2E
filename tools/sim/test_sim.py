@@ -1627,6 +1627,20 @@ check('swap start: one loadout is put on at the start of a turn, from cards the 
       all(ok_ for _, ok_, _x in _sl) and sum(k_ == 'defend' for k_, *_ in _sl) > 100 and sum(x_ for k_, _o, x_ in _sl) > 10 and all(c.sets is None and c.blk == c.profile()['blk'] for c in _made),
       (len(_sl), sum(x_ for *_, x_ in _sl)))
 
+# 17.7: the Resurrect icon on Nito's Death's Embrace, at the end of his turn, on the mini-boss spawn node, not scaled, three models at most
+_rh = _r50; _off = _r50.but(nito_hand=False); _count = []
+for _rr in (_rh, _off):
+    _fh = E.Fight([Char(c, _rr) for c in ('Knight', 'Warrior', 'Herald')], _rr, random.Random(1), boss='Gravelord Nito'); _nh = _fh.foes[0]
+    for _c in _fh.party: _c.node = E.IDX[(4, 0)]
+    _hand = [c for c in _nh.heat_cards if c.get('resurrect')]
+    _seen = []
+    for _k in range(2):
+        for _c in _fh.party: _c.dmg = 0; _c.alive = True
+        _nh.deck = list(_hand); _fh.boss_turn(_nh); _seen.append(sum(1 for x in _fh.foes_alive() if x.name == 'Skeleton Soldier'))
+    _count.append((len(_hand), _seen, [(x.max, x.atk_bonus, x.node) for x in _fh.foes if x.name == 'Skeleton Soldier' and x not in _fh.escort]))
+check("17.7: one card of Nito's raises a Skeleton Soldier, unscaled, on the mini-boss spawn node, and never a fourth; earlier rulesets leave the icon out",
+      _count[0] == (1, [3, 3], [(E.ENEMIES['Skeleton Soldier']['hp'], 0, E.IDX[(0, 0)])]) and _count[1][1] == [2, 2], _count)
+
 print()
 print('%d checks failed' % len(FAILS) if FAILS else 'all checks passed')
 sys.exit(1 if FAILS else 0)

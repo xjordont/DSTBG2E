@@ -5121,6 +5121,7 @@
      "dodge": 2,
      "repeat": 1,
      "heatup": true,
+     "resurrect": true,
      "attacks": [
       {
        "dmg": 5,

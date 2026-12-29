@@ -664,6 +664,12 @@ class Fight:
             known = card['name'] in f.seen; f.seen.add(card['name'])
             f.weak = rng.random() < (self.WEAK_KNOWN if known else self.WEAK)
             self.resolve(f, card, known)
+        # the book, 17.7: a card of Nito's with the Resurrect icon places a Skeleton Soldier on the mini-boss spawn node
+        # at the end of his turn, not scaled, unless all three models are on the tile
+        if card.get('resurrect') and getattr(r, 'nito_hand', False) and f.hp > 0 and self.live() and not self.failed():
+            back = ENEMIES['Necromancer']['resurrect']
+            if sum(1 for x in self.foes_alive() if x.name == back['name']) < back['models']:
+                raised = ENEMIES[back['name']]; self.foes.append(Foe(back['name'], raised, raised['hp'], IDX[(0, 0)]))
         self.end_activation(f)
 
     def pair_turn(self, f):

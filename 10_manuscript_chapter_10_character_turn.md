@@ -33,7 +33,7 @@ To make an attack:
 5. Subtract the enemy's *block* from a physical attack value, or its *resist* from a magical one. Both are printed on its *data card*.
 6. Place wound tokens on the enemy's base to the value of the damage left (see §8.2).
 
-All weapons do physical damage. An attack option marked with the magical damage icon {{icon:ast-0042-deal-magical-damage}}, as on certain weapons and most spells, does magical damage instead. An attack on a boss also depends on the *arc* it is made from (see §15.6).
+All weapons do physical damage. An attack option marked with the magical damage icon {{icon:ast-0052-deal-magical-damage}}, as on certain weapons and most spells, does magical damage instead. An attack on a boss also depends on the *arc* it is made from (see §15.6).
 
 Some weapons have special abilities given in the text on their cards or by icons: the magical damage icon, the *push* icon {{icon:ast-0058-push-affected-enemies}} (see §8.4), the *condition* icons {{icon:ast-0063-bleed}} {{icon:ast-0065-poison}} {{icon:ast-0064-frostbite}} {{icon:ast-0066-stagger}} and the icons below.
 

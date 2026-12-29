@@ -81,5 +81,5 @@
 <circle cx="80" cy="80" r="9" fill="#fbf6e8" stroke="#231f20" stroke-width="1"/>
 <circle cx="80" cy="80" r="7.4" fill="none" stroke="#7a622b" stroke-width="0.4"/>
 <text x="76.3" y="83.33" font-family="Cinzel" font-weight="700" font-size="9.51" fill="#231f20">K</text>
-<text x="66.25" y="96.4" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Knight</text>
+<text x="65.86" y="96.4" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Knight</text>
 </svg>

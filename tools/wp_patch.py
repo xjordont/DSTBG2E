@@ -110,7 +110,7 @@ def _column_layout(context, box, bottom_space, skip_stack, *args, **kwargs):
         node = node.children[index]
     while node is not None and getattr(node, 'element_tag', None) in _FLUSH + ('div',):
         margin = node.style['margin_top']
-        if node.element_tag != 'div' and margin != 'auto' and margin.value > 0:
+        if (node.element_tag != 'div' or 'example' in (node.element.get('class') or '').split()) and margin != 'auto' and margin.value > 0:
             changed.append((node, node.style)); node.style = node.style.copy(); node.style['margin_top'] = margin._replace(value=0)
         node = next((c for c in getattr(node, 'children', ()) if c.is_in_normal_flow()), None)
     try:
@@ -174,3 +174,126 @@ def _add_word_spacing(context, box, justification_spacing, x_advance):
 _word_spacing = winline.add_word_spacing
 winline.add_word_spacing = _add_word_spacing       # the original walks the line and calls this one for each piece
 winline.justify_line = _justify_line
+
+
+# Fifth patch: pictures.
+# With optimize_images every JPEG is encoded a second time, and one finer than the wanted dpi is written at Pillow's
+# default quality: the even parchment of the pages then shows the 8-dot squares of the codec. A JPEG is passed on as
+# it is, a reduced one is written finely, and a large picture with a clear ground (a model, a card) goes in as a JPEG
+# with its mask beside it, a tenth of its size as plain dots.
+import io
+import numpy as _np
+import pydyf
+import weasyprint.images as wimages
+from PIL import Image as _Image
+
+_raster_init, _raster_x = wimages.RasterImage.__init__, wimages.RasterImage.get_x_object
+
+
+def _raster(self, pillow_image, image_id, image_data, filename=None, cache=None, orientation='none', options=wimages.DEFAULT_OPTIONS):
+    if pillow_image.format in ('JPEG', 'MPO'):
+        options = {**options, 'optimize_images': False, 'jpeg_quality': None}
+    _raster_init(self, pillow_image, image_id, image_data, filename, cache, orientation, options)
+
+
+def _jpeg(im, extra, interpolate):
+    f = io.BytesIO(); im.save(f, 'JPEG', quality=92, subsampling=0, optimize=True)
+    d = pydyf.Dictionary({'Type': '/XObject', 'Subtype': '/Image', 'Width': im.width, 'Height': im.height, 'ColorSpace': '/DeviceRGB', 'BitsPerComponent': 8,
+                          'Interpolate': 'true' if interpolate else 'false', 'Filter': '/DCTDecode'})
+    d.update(extra); return pydyf.Stream([f.getvalue()], d)
+
+
+def _x_object(self, interpolate, dpi_ratio):
+    photo = self.mode == 'RGBA' and self.width * self.height * min(1, dpi_ratio) ** 2 >= 40000
+    if self.format == 'JPEG' and self.mode == 'RGB' and dpi_ratio < 1 or photo:
+        im = _Image.open(io.BytesIO(self.image_data.data)); im.load()
+        if photo:                                  # colour runs on under the clear parts, so that no edge rings
+            a = _np.asarray(im.convert('RGBA')).astype(_np.float32); k = a[..., 3:] / 255; mean = (a[..., :3] * k).sum(axis=(0, 1)) / max(k.sum(), 1)
+            rgb = _np.where(k > .02, a[..., :3], mean); im = _Image.fromarray(rgb.astype('uint8')); mask = _Image.fromarray(a[..., 3].astype('uint8'))
+        size = (max(1, round(self.width * min(1, dpi_ratio))), max(1, round(self.height * min(1, dpi_ratio))))
+        if size != im.size: im = im.resize(size, _Image.LANCZOS)
+        if not photo: return _jpeg(im, {}, interpolate)
+        if size != mask.size: mask = mask.resize(size, _Image.LANCZOS)
+        if mask.getextrema()[0] == 255: return _jpeg(im, {}, interpolate)
+        return _jpeg(im, {'SMask': pydyf.Stream([mask.tobytes()], {'Type': '/XObject', 'Subtype': '/Image', 'Width': size[0], 'Height': size[1], 'ColorSpace': '/DeviceGray',
+                                                                   'BitsPerComponent': 8, 'Interpolate': 'true' if interpolate else 'false'}, compress=True)}, interpolate)
+    return _raster_x(self, interpolate, dpi_ratio)
+
+
+wimages.RasterImage.__init__ = _raster
+wimages.RasterImage.get_x_object = _x_object
+
+
+# Sixth patch: links. WeasyPrint lays a link over every box inside a linked block, one upon another, and describes it by
+# the raw name of its anchor. A link lying within one to the same place is left out, and so is one without a height;
+# the description is the name of the place (LINK_NAMES, set by the build) or the words of the link.
+import weasyprint.pdf as wpdf
+LINK_NAMES = {}
+_add_links = wpdf.add_links
+
+
+def _links_once(links_and_anchors, matrix, pdf, page, names, tags):
+    links, anchors = links_and_anchors; kept = []
+    for kind, target, r, box in links:
+        if abs(r[2] - r[0]) < 1 or abs(r[3] - r[1]) < 1: continue
+        if any(t == target and q[0] - 4 <= r[0] and q[1] - 6 <= r[1] and r[2] <= q[2] + 4 and r[3] <= q[3] + 6 for _, t, q, _ in kept): continue
+        kept.append((kind, target, r, box))
+    _add_links((kept, anchors), matrix, pdf, page, names, tags)
+    for kind, target, r, box in kept:
+        note = getattr(box, 'link_annotation', None)
+        if note is not None and 'Contents' in note:
+            words = ' '.join(''.join(box.element.itertext()).split()) if box.element is not None else ''
+            note['Contents'] = pydyf.String(LINK_NAMES.get(target.lstrip('#')) or words or target)
+
+
+wpdf.add_links = _links_once
+
+
+# Seventh patch: the tags. A block that WeasyPrint makes inside an element for its own ends (round the words of a flex
+# or inline block) took the tag of the element again: a heading within the heading, a link within the link. The box of a
+# figure was given in CSS pixels from the top of the page; PDF counts points from its foot. A header cell says of
+# what it is the head. The rows of the Contents are tagged as such.
+import weasyprint.pdf.tags as wtags
+PAGE_HEIGHT = 792
+_src = inspect.getsource(wtags)
+_subs = [
+    ("    tag = _get_pdf_tag(element_tag)\n", "    tag = _get_pdf_tag(element_tag)\n    if tag == 'Div' and box.element.get('class') in ('toc', 'tc'):\n        tag = {'toc': 'TOC', 'tc': 'TOCI'}[box.element.get('class')]\n"
+     "    if tag in _ONCE and box.element is not None and _OWNER.get(id(parent)) is box.element:\n        tag = 'NonStruct'\n"),
+    ("        'P': parent.reference,\n    })\n    pdf.add_object(element)\n", "        'P': parent.reference,\n    })\n    pdf.add_object(element)\n    if box.element is not None:\n        _OWNER[id(element)] = box.element; _KEEP.append(element)\n"),
+    ("            'BBox': pydyf.Array((x1, y1, x2, y2)),\n", "            'BBox': pydyf.Array((round(x1 * .75, 2), round(PAGE_HEIGHT - y2 * .75, 2), round(x2 * .75, 2), round(PAGE_HEIGHT - y1 * .75, 2))),\n"),
+    ("        element['A'] = pydyf.Dictionary({'O': '/Table'})\n", "        element['A'] = pydyf.Dictionary({'O': '/Table'})\n        if tag == 'TH':\n            element['A']['Scope'] = '/Row' if box.element is not None and box.element.get('scope') == 'row' else '/Column'\n"),
+]
+if all(a in _src for a, _ in _subs):
+    for a, b in _subs: _src = _src.replace(a, b)
+    wtags.__dict__.update(PAGE_HEIGHT=PAGE_HEIGHT, _OWNER={}, _KEEP=[], _ONCE=('H1', 'H2', 'H3', 'H4', 'Link', 'Caption', 'P', 'TOC', 'TOCI', 'Div', 'Figure'))
+    exec(compile(_src, wtags.__file__, 'exec'), wtags.__dict__)
+    wpdf.add_tags = wtags.add_tags
+else:
+    print('wp_patch: WeasyPrint source differs from the tested version; tag patch NOT applied'); PATCH_APPLIED = False
+
+
+# Eighth patch: the space at the end of a line. It is dropped from the drawn text, so that a program reading the tagged text
+# joins the last word of a line to the first of the next. It is drawn again here: it has no ink and moves nothing.
+import weasyprint.draw as wdraw
+import weasyprint.draw.text as wtext
+_src = inspect.getsource(wtext)
+_old = "    # Draw text.\n    stream.show_text(string)\n"
+if _old in _src:
+    _src = _src.replace(_old, """    if getattr(textbox, 'goes_on', False) and string.endswith('>'):
+        space = next((g for g, u in font.to_unicode.items() if u == ' '), None)
+        if space is not None:
+            string += f'<{space:04x}>'
+""" + _old)
+    exec(compile(_src, wtext.__file__, 'exec'), wtext.__dict__)
+    _inline_level = wdraw.draw_inline_level
+
+    def _with_line_ends(stream, page, box, *args, **kwargs):
+        if isinstance(box, wboxes.LineBox) and getattr(box, 'resume_at', None) is not None:
+            last = box
+            while isinstance(last, (wboxes.LineBox, wboxes.InlineBox)) and last.children: last = last.children[-1]
+            if isinstance(last, wboxes.TextBox) and last.text and last.text[-1] not in ' -\u2010\u2011\u2013\u2014/': last.goes_on = True
+        return _inline_level(stream, page, box, *args, **kwargs)
+    wdraw.draw_inline_level = _with_line_ends
+    wdraw.draw_text = wtext.draw_text
+else:
+    print('wp_patch: WeasyPrint source differs from the tested version; line-end patch NOT applied'); PATCH_APPLIED = False

@@ -23,9 +23,9 @@
 <line x1="112.5" y1="13.8" x2="112.5" y2="20.2" stroke="#231f20" stroke-width="1.4"/>
 <line x1="158" y1="17" x2="200.8" y2="17" stroke="#231f20" stroke-width="1.6"/>
 <polygon points="205,17 199,19.76 200.32,17 199,14.24" fill="#231f20"/>
-<text x="166.48" y="12" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">shuffle</text>
-<text x="17.47" y="37.4" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Deck</text>
-<text x="60.28" y="37.4" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Discard pile</text>
-<text x="115.58" y="37.4" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Heat-up card</text>
-<text x="203.66" y="37.4" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">New deck</text>
+<text x="166.07" y="12" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">shuffle</text>
+<text x="17.19" y="37.4" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Deck</text>
+<text x="59.61" y="37.4" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Discard pile</text>
+<text x="114.86" y="37.4" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Heat-up card</text>
+<text x="203.15" y="37.4" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">New deck</text>
 </svg>

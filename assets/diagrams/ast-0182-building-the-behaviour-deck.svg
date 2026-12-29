@@ -22,17 +22,17 @@
 <path transform="translate(219,57) scale(0.625)" d="M.6,-8 C1.6,-4.6 5.6,-2.4 5.6,2.4 C5.6,5.8 3.2,8 0,8 C-3.2,8 -5.6,5.8 -5.6,2.6 C-5.6,.6 -4.6,-1 -3.6,-2.2 C-3.4,-.8 -3,0 -2.2,.6 C-2.6,-3 -1.4,-6 .6,-8 Z" fill="#e08a3c"/>
 <line x1="140" y1="17" x2="200.8" y2="17" stroke="#231f20" stroke-width="1.6"/>
 <polygon points="205,17 199,19.76 200.32,17 199,14.24" fill="#231f20"/>
-<text x="145.78" y="12" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">the deck size</text>
+<text x="145.07" y="12" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">the deck size</text>
 <line x1="108" y1="17" x2="61.2" y2="17" stroke="#231f20" stroke-width="1.6"/>
 <polygon points="57,17 63,14.24 61.68,17 63,19.76" fill="#231f20"/>
-<text x="66.21" y="12" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">the rest</text>
+<text x="65.77" y="12" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">the rest</text>
 <line x1="140" y1="57" x2="200.8" y2="57" stroke="#231f20" stroke-width="1.6"/>
 <polygon points="205,57 199,59.76 200.32,57 199,54.24" fill="#231f20"/>
 <rect x="3" y="6" width="50" height="22" fill="#dccda6" rx="1" stroke="#7a622b" stroke-width="0.6"/>
 <line x1="3" y1="12" x2="53" y2="12" stroke="#7a622b" stroke-width="0.6"/>
-<text x="13.17" y="23" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">The box</text>
-<text x="97.53" y="37.4" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Other cards</text>
-<text x="188.78" y="37.4" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Behaviour deck</text>
-<text x="94.78" y="77.4" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Heat-up cards</text>
-<text x="191.21" y="77.4" font-family="Cinzel" font-weight="600" font-size="6.8" letter-spacing="0.2" fill="#231f20">Beside the tile</text>
+<text x="12.76" y="23" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">The box</text>
+<text x="96.84" y="37.4" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Other cards</text>
+<text x="187.93" y="37.4" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Behaviour deck</text>
+<text x="94.01" y="77.4" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Heat-up cards</text>
+<text x="190.44" y="77.4" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Beside the tile</text>
 </svg>
