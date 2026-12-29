@@ -17,6 +17,7 @@ After each boss is defeated (*mini-boss*, *main-boss* and *mega-boss*), a player
 - Where a card or a *heroic action* names an enemy, it means another character.
 - The attacker's roll is the attack value. The defender may *block*, *resist*, *dodge* or *parry* as against an enemy's attack (see §9).
 - A *push* or a *condition* on the attack applies to each character it hits.
+- A player with several characters plays each of them for itself.
 - A choice this book gives to the players is made by the player whose character attacks or moves.
 - A dead character's model is removed from the tile.
 - The *dodge difficulty* depends on the *stamina* cost of the attack option used:

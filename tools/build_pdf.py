@@ -214,14 +214,13 @@ def end_panel(soup, cid, key, taken=()):
     avail = free - 22
     art = spec.get('end_art')
     if not pool and art and cid not in NO_PANEL and free > T_END:
-        # a chapter whose last page is more than `end_min` empty closes on a painting: whole, in its own shape, as
-        # large as the room under the closing ornament allows, and 26 pt or more clear of the folio's rule
+        # a chapter whose last page is more than `end_min` empty closes on a painting: whole, in its own shape, and in
+        # one of two widths (`w`), the measure or 288 pt. All stand on one line, just above the foot of the text block
         pw, ph = img_size(art['file'])
-        h = min(avail - 8, float(art.get('max_h', 330)), ph * PT_PER_PX, 520.0 * ph / pw); w = h * pw / ph
+        h = min(free - 6, ph * PT_PER_PX, float(art.get('w', 288)) * ph / pw); w = h * pw / ph
         panel = soup.new_tag('div', id=f'panel-{cid}'); panel['class'] = ['endpanel', 'endart']
-        # the painting is the close: the ornament before it is not drawn (its room stays), and the painting stands
-        # between the text and the foot of the text block, a little nearer the text
-        panel['style'] = f'margin-top:{min(30.0, max(2.0, 0.46 * (free - h) - 10)):.1f}pt'
+        # the painting is the close: the ornament before it is not drawn (its room stays)
+        panel['style'] = f'margin-top:{max(0.0, free - h - 4):.1f}pt'
         im = soup.new_tag('img', src=art['file'], alt=alt_for(art['file'], art)); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'
         panel.append(framed(soup, im, w, h))
         return panel
@@ -340,11 +339,12 @@ def gallery(soup, pid, pool, free, spec, foot=False):
 
 
 LOOSE, TIGHT = set(), set()
+GLOSS = {}           # the terms of the glossary, by anchor
 
 
 def line_ends(doc):
     """Look at the last two lines of every paragraph, step and point (`data-k`) in a render, and settle its binding afresh:
-    LOOSE if the two bound words leave the line above under 80 % of its measure; TIGHT if a reference alone makes the last
+    LOOSE if the two bound words leave the line above under 84 % of its measure; TIGHT if a reference alone makes the last
     line and the line above can give it a word and stay as full as that. Each is settled once. True if any is new."""
     new = False
     def text(b): return b.text if hasattr(b, 'text') else ''.join(text(c) for c in getattr(b, 'children', []))
@@ -365,7 +365,7 @@ def line_ends(doc):
             if re.fullmatch(r'\((?:see )?\u00a7[^()]*\)[.;:]?', t):
                 word = text(above).split()[-1:] or ['']; share = len(word[0]) + 1
                 if w - share * w / max(1, len(text(above).strip())) * 1.05 >= .8 * full and '\u00a7' not in word[0]: TIGHT.add(key); new = True
-            elif w < .8 * full and len(re.split(r'[ \u00a0]', t)) == 2 and len(t) <= 26 and '\u00a7' not in t:
+            elif w < .84 * full and len(re.split(r'[ \u00a0]', t)) == 2 and len(t) <= 26 and '\u00a7' not in t:
                 LOOSE.add(key); new = True
         for c in kids: walk(c, key)
     for page in doc.pages: walk(page._page_box, None)
@@ -375,8 +375,8 @@ def line_ends(doc):
 def icon_alt(slug):
     """What an icon shows, in words: its name in the Icon Reference, or the enemy, boss or phantom it stands for."""
     name = slug.split('-', 2)[2] if slug.count('-') >= 2 else slug
-    if name in ICON_NAMES:
-        name = re.sub(r'\s*\([^)]*\)', '', ICON_NAMES[name])
+    if slug in ICON_NAMES or name in ICON_NAMES:
+        name = re.sub(r'\s*\([^)]*\)|,.*', '', ICON_NAMES.get(slug) or ICON_NAMES[name])
         name = name[0].lower() + name[1:]
     else:
         name = re.sub(r'^(enemy|boss|mega-boss|phantom)-icon-((core|pwa|darkroot|summon|invader)-)?', '', name).replace('-', ' ')
@@ -392,7 +392,7 @@ def icon_tag(slug):
     from PIL import Image
     q = ROOT / 'build/icons' / p.name
     with Image.open(q if q.exists() else p) as im: broad = im.width / im.height
-    h = 1.28 / broad ** .5 if broad > 1.12 else 1.28
+    h = max(1.28 / broad ** .5, 0.62) if broad > 1.12 else 1.28        # the two level spears: as high as a small letter and a little more
     style = f' style="height:{h:.2f}em;vertical-align:{0.35 - h / 2:.2f}em"' if h < 1.27 else ''
     return f'<img class="icon" src="build/icons/{slug}.png" alt="{icon_alt(slug)}"{style}>'
 
@@ -533,7 +533,7 @@ class Chapter:
                 flow.contents[-1].append(plate_tag(soup, sid, plate))    # stands at the foot of the section before the break
             for h3 in d.find_all('h3'):
                 h3['id'] = f'{sid}-{slugify(h3.get_text(" ", strip=True))}'; self.ids.add(h3['id'])
-                if key in TUNING.get('toc_entries', []):          # a sub-heading is a boss, or a rule (`rule_heads`), which looks otherwise
+                if {key, sid} & set(TUNING.get('toc_entries', [])):          # a sub-heading is a boss, or a rule (`rule_heads`), which looks otherwise
                     if plain(h3.get_text()) in TUNING.get('rule_heads', []): h3['class'] = 'rule'
                     else: self.entries.setdefault(sid, []).append((h3['id'], h3.get_text(' ', strip=True)))
             flow.append(d)
@@ -561,11 +561,10 @@ class Chapter:
         if self.id not in NO_ENDMARK:
             end = soup.new_tag('div', id=f'end-{self.id}'); end['class'] = 'endmark'
             end.append(soup.new_tag('i'))              # the ornament is a background of the stylesheet, not a picture to be read
-            sec.append(end)
             panel = end_panel(soup, self.id, key, shown) if not spec_h.get('end_page') else None
-            if panel is not None:
-                if 'endart' in panel['class']: end['class'] = ['endmark', 'gone']
-                sec.append(panel)
+            if panel is None: sec.append(end)
+            elif 'endart' in panel['class']: end['class'] = ['endmark', 'gone']; sec.append(end); sec.append(panel)      # a painting takes the place of the ornament
+            else: sec.append(panel); sec.append(end)       # pictures of components belong to the chapter, which the ornament closes
         if spec_h.get('end_page'):
             # the chapter's component pictures as a plate of their own: the page after the text, the rows set
             # a little above its middle
@@ -629,6 +628,7 @@ class Chapter:
                         for i, c in enumerate(cells):
                             c.attrs.pop('style', None)
                             if not cols: c['class'] = 'num' if i or name in spec.get('centred', []) else 'lab'
+                        if cells[0].name == 'td': cells[0]['scope'] = 'row'
                         icon = spec.get('icons', {}).get(cells[0].get_text(strip=True)) if cells[0].name == 'td' else None
                         if icon:
                             b = soup.new_tag('i'); b['class'] = 'qic'; b['style'] = f'background-image: url(\'build/icons/{icon}.png\')'      # an ornament: the name stands beside it
@@ -695,9 +695,23 @@ class Chapter:
                     lab = soup.new_tag('span'); lab['class'] = 'ql'; lab.string = label[0]; first.replace_with(lab)
                 elif is_gloss and label.endswith('.'):
                     p['class'] = 'gloss'; gid = heads.get(norm_term(label))
-                    if gid: p['id'] = gid; self.ids.add(gid)
+                    if gid:
+                        p['id'] = gid; self.ids.add(gid); GLOSS[gid] = label.rstrip('.')
+                        if gid in RUN: p['data-run'] = RUN[gid]
                 elif label.endswith('.') and 'substep' not in (p.get('class') or []):
                     p['class'] = (p.get('class') or []) + ['defn']
+        for p in soup.find_all('p'):                     # rulings on single cards (`set_apart`), their sentence and its list: smaller, between two rules
+            lst = p.find_next_sibling()
+            if plain(p.get_text()) in TUNING.get('set_apart', []) and lst is not None and lst.name == 'ul':
+                box = soup.new_tag('div'); box['class'] = 'cardrules'; p.wrap(box); box.append(lst.extract())
+        if self.num == '02':                             # a list of enemies or phantoms: the icon stands in a column of its own before the name
+            for img in soup.select('li > img.icon'):
+                li = img.parent
+                if not re.search(r'(enemy|phantom)-icon|skeleton|necromancer', img['src']) or li.find('img') is not img: continue
+                prev, nxt = img.previous_sibling, img.next_sibling
+                if isinstance(prev, NavigableString): prev.replace_with(str(prev).rstrip() + (' ' if nxt is not None and str(nxt).strip() else ''))
+                if isinstance(nxt, NavigableString): nxt.replace_with(str(nxt).lstrip())
+                li.insert(0, img.extract()); img['class'] = ['icon', 'li']; li['class'] = 'ico'; li.parent['class'] = 'icolist'
         for t in soup.find_all('table'):
             rows = t.find_all('tr')
             if len(rows) <= 10: t['class'] = 'nobreak'
@@ -712,6 +726,7 @@ class Chapter:
                     cell['class'] = 'num'
             # a header cell above an all-numeric column is centred too
             body = [r.find_all('td') for r in rows if r.find('td')]
+            for r in body: r[0]['scope'] = 'row'          # for the tags: the first cell is the head of its row
             for i in range(max((len(r) for r in body), default=0)):
                 col = [r[i] for r in body if i < len(r)]
                 if (len(col) > 2 and sum('num' in (c.get('class') or []) for c in col) >= 0.6 * len(col)
@@ -740,8 +755,6 @@ class Chapter:
             if heads == ['Section', 'Encounters', 'Boss']:       # the campaign tables share one grid
                 t['class'] = ([t['class']] if isinstance(t.get('class'), str) else (t.get('class') or [])) + ['camp']
                 lists = [r[1] for r in body if len(r) > 1]
-                if not any('(' in c.get_text() for c in lists): t['class'] = t['class'] + ['bare']                       # levels alone: the names take the room
-                elif all(r[2].get_text(strip=True) == 'None' for r in body if len(r) > 2): t['class'] = t['class'] + ['nobody']    # no boss: so do the invaders
                 for c in lists:                                  # "2 (Maneater Mildred)" is one thing: a line ends after a comma, not within it
                     items = re.split(r'(?<=,) (?=\d)', c.get_text().strip())
                     if '(' in c.get_text() and not c.find(True):
@@ -828,7 +841,7 @@ class Chapter:
                 tail = own[-1] if isinstance(own[-1], NavigableString) else None
                 if tail is not None and re.search(r'\S \((?:see )?\u00a7[^()]*\)[.;:]?\s*$', str(tail)): tail.replace_with(re.sub(r' (\((?:see )?\u00a7[^()]*\)[.;:]?\s*)$', '\u00a0\\1', str(tail)))
                 continue
-            if not m or '\u00a7' in m.group(0) or len(m.group(0).strip()) > 24:            # (references are bound in `link`)
+            if not m or '\u00a7' in m.group(0) or len(m.group(0).strip()) > 24 or len(re.sub(r'\W', '', m.group(0).split()[-1])) >= 9:      # (references are bound in `link`; a long word may stand alone)
                 continue
             need, take = len(m.group(0)), []
             for c in reversed(own):
@@ -925,6 +938,31 @@ def figure_files(f):
     return [r['file'] for r in f['row']] if f.get('row') else [f['file']]
 
 
+def even_lines(html, width, size=7.6):
+    """A caption set in a strip beside its figure: its lines are broken here, as few as the strip allows and as even as
+    they can be, so that none ends on a word alone."""
+    from PIL import ImageFont
+    face = {k: ImageFont.truetype(str(ROOT / f'assets/fonts/static/LibreCaslonText-{k}.ttf'), 1000) for k in ('Italic', 'BoldItalic', 'Regular')}
+    words, bold, em = [], False, False                 # each word with its tags, and its width
+    for word in html.replace('\u00a0', ' ').split(' '):
+        w = 0
+        for piece in re.split(r'(<[^>]+>)', word):
+            if piece.startswith('<'): bold, em = {'<strong>': True, '</strong>': False}.get(piece, bold), {'<em>': True, '</em>': False}.get(piece, em)
+            else: w += face['BoldItalic' if bold else 'Regular' if em else 'Italic'].getlength(piece) * size / 1000
+        words.append((word, w))
+    gap = face['Italic'].getlength(' ') * size / 1000
+
+    def wrap(limit):
+        out, room = [[]], limit
+        for word, w in words:
+            if out[-1] and w + gap > room: out.append([]); room = limit + gap
+            out[-1].append(word); room -= w + gap
+        return out
+    n, limit = len(wrap(width)), width
+    while limit > 30 and len(wrap(limit - 1)) == n and max(w for _, w in words) < limit - 1: limit -= 1
+    return '<br/>'.join(' '.join(l) for l in wrap(limit))
+
+
 def figures_for(soup, key, where):
     """Figures placed by layout/tuning.json, each {"file" or "row", "at": "top|end|in|h3", "chapter"/"section", ...}:
     after_text  the first words of the paragraph, step or point the figure follows (it is set after the whole list);
@@ -987,6 +1025,9 @@ def figures_for(soup, key, where):
             ctext = f['caption'].replace("'", '\u2019'); parts = re.split(r'(?<![\w.])(\d{1,2}) (?=[A-Z])', ctext)
             ctext = parts[0].rstrip() + ''.join(f' <span class="cstep"><b class="cdisc">{n}</b> {t.strip()}</span>' for n, t in zip(parts[1::2], parts[2::2]))
             ctext = re.sub(r' (\S+)$', lambda m: '\u00a0' + m.group(1) if len(m.group(1)) <= 12 and '<' not in m.group(1) else m.group(0), ctext.rstrip()) if len(parts) == 1 else re.sub(r' (\S{1,12})</span>', '\u00a0\\1</span>', ctext)      # no last word alone on a line
+            if 'beside' in cls:
+                room = COL_W - float(f['width'].rstrip('pt')) - 10 - 1.5
+                ctext = even_lines(parts[0].strip(), room) + ''.join(f' <span class="cstep"><b class="cdisc">{n}</b> {even_lines(t.strip(), room - 12.5)}</span>' for n, t in zip(parts[1::2], parts[2::2]))
             cap = soup.new_tag('figcaption'); cap.append(BeautifulSoup(ctext, 'html.parser')); fig.append(cap)
             if len(cap.get_text()) < 48 and 'beside' not in (fig.get('class') or []): cap['class'] = 'title'      # a name alone stands under the middle of its picture
         if where == 'in':
@@ -1045,7 +1086,12 @@ def front_matter(md):
     rule = '<div class="ftrule"><i></i></div>'
     # The colophon has the page behind the cover to itself, as a copyright page does, and the Foreword opens on the
     # right-hand page after it. With an even number of pages in all, the back cover is then the outside of the last leaf.
-    fore = f'''<section class="front colophon-page"><div class="colophon">{rule}{nobreak("".join(parts.get("Colophon", [])))}</div></section>
+    # Above the credits stands a painting, whole (tuning `frontispiece`).
+    art, pic = TUNING.get('frontispiece'), ''
+    if art:
+        pw, ph = img_size(art['file']); h = min(float(art['height']), ph * PT_PER_PX); w = h * pw / ph; tmp = BeautifulSoup('', 'html.parser')
+        im = tmp.new_tag('img', src=art['file'], alt=alt_for(art['file'], art)); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'; pic = str(framed(tmp, im, w, h))
+    fore = f'''<section class="front colophon-page">{pic}<div class="colophon">{rule}{nobreak("".join(parts.get("Colophon", [])))}</div></section>
 <section class="front" id="foreword"><div class="foreword"><h1 class="ft">Foreword</h1>{rule}{"".join(parts.get("Foreword", []))}</div></section>'''
     return cover, fore
 
@@ -1070,24 +1116,24 @@ ICON_NAMES = {
     'encounter-level-3': 'Level 3 encounter', 'green-dice': 'Green die', 'aggro-target-skull': 'Character with the aggro token', 'leap': 'Leap',
     'boss-icon-mini-boss-standard-skull': 'Mini-boss', 'boss-icon-main-boss-advanced-crowned-skull': 'Main-boss',
     'treasure-chest': 'Chest', 'barrel': 'Barrel', 'gravestone': 'Gravestone', 'primary-terrain-node': 'Terrain node',
-    'trapped-encounter': 'Trapped encounter', 'threat-level': 'Threat', 'taunt': 'Threat (dashboard)', 'behaviour-deck-size': 'Behaviour deck size',
+    'trapped-encounter-icon-2017': 'Trapped encounter', 'threat-level': 'Threat', 'taunt': 'Threat (dashboard)', 'behaviour-deck-size': 'Behaviour deck size',
     'block-resist-shield': 'Block and resist values', 'starting-health': 'Health', 'heat-up-point': 'Heat-up point',
     'push-with-damage-satellite-glyph': 'Push with a damage value', 'target-nearest-character': 'Nearest character',
-    'enemy-movement-composite-symbol': 'Movement icon', 'turn-90-right': 'Turn 90\u00b0 right', 'turn-90-left': 'Turn 90\u00b0 left', 'turn-around': 'Turn around',
+    'enemy-movement-composite-symbol': 'Movement icon', 'turn-90-right': 'Turn 90\u00b0 right', 'turn-90-left': 'Turn 90\u00b0 left', 'turn-around': 'Rotate',
     'enemy-attack-composite-symbol': 'Attack icon', 'area-attack-icon': 'Area attack', 'neutral-boss-arc': 'Normal arc', 'attack-boss-arc': 'Attack arc',
-    'weak-boss-arc': 'Weak arc', 'deal-magical-damage': 'Magical damage', 'one-handed-weapon': 'One-handed weapon', 'weapon-upgrade': 'Weapon upgrade',
+    'weak-boss-arc': 'Weak arc', 'ast-0042-deal-magical-damage': 'Magical damage, enemy attacks', 'ast-0052-deal-magical-damage': 'Magical damage, equipment', 'one-handed-weapon': 'One-handed weapon', 'weapon-upgrade': 'Weapon upgrade',
     'two-handed-weapon': 'Two-handed weapon', 'armour-upgrade': 'Armour upgrade', 'armour': 'Armour', 'block': 'Block', 'upgrade-slots': 'Upgrade slots',
     'resist': 'Resist', 'black-dice': 'Black die', 'blue-dice': 'Blue die', 'node-attack': 'Node attack and area-of-effect', 'orange-dice': 'Orange die',
     'shaft': 'Shaft', 'shift': 'Shift', 'push-affected-enemies': 'Push', 'attack-range': 'Range', 'repeat-behaviour-or-attack': 'Repeat', 'dodge': 'Dodge',
     'bleed': 'Bleed', 'frostbite': 'Frostbite', 'poison': 'Poison', 'stagger': 'Stagger'}
 
 
-# where an icon is explained, if not at its first use; and the icons printed on the 2017 cards that the text does not show
-ICON_HOME = {'treasure-chest': '5.5', 'barrel': '5.5', 'gravestone': '5.5', 'trapped-encounter': '5.5', 'bleed': '8.5', 'poison': '8.5', 'frostbite': '8.5', 'stagger': '8.5',
+# where an icon is explained, if not at its first use. One sign that is drawn in two ways is entered by its full file name
+ICON_HOME = {'attack-range': '5.4', 'treasure-chest': '5.5', 'barrel': '5.5', 'gravestone': '5.5', 'trapped-encounter-icon-2017': '5.5', 'bleed': '8.5', 'poison': '8.5', 'frostbite': '8.5', 'stagger': '8.5',
              'dodge': '9.5', 'block': '9.4', 'resist': '9.4', 'enemy-movement-composite-symbol': '9.2', 'enemy-attack-composite-symbol': '9.3', 'heat-up-point': '15.4',
-             'behaviour-deck-size': '15.4', 'weak-boss-arc': '16.3', 'encounter-level-1': '6.5', 'encounter-level-2': '6.5', 'encounter-level-3': '6.5',
-             'boss-icon-mini-boss-standard-skull': '15.4', 'boss-icon-main-boss-advanced-crowned-skull': '15.4', 'push-affected-enemies': '8.4', 'deal-magical-damage': '9.3'}
-ICON_MORE = [('ast-0052-deal-magical-damage', 'Magical damage, on equipment', '10.3'), ('ast-0068-trapped-encounter-icon-2017', 'Trapped encounter, on 2017 cards', '5.5')]
+             'behaviour-deck-size': '15.4', 'weak-boss-arc': '15.6', 'encounter-level-1': '6.5', 'encounter-level-2': '6.5', 'encounter-level-3': '6.5',
+             'boss-icon-mini-boss-standard-skull': '15.4', 'boss-icon-main-boss-advanced-crowned-skull': '15.4', 'push-affected-enemies': '8.4',
+             'ast-0042-deal-magical-damage': '9.3', 'ast-0052-deal-magical-damage': '10.3'}
 
 
 def icon_reference(chapters):
@@ -1102,11 +1148,10 @@ def icon_reference(chapters):
             first.setdefault(slug, (h2.get('id') if h2 else c.id, (h2.find('span', class_='secnum').get_text() if h2 and h2.find('span', class_='secnum') else '')))
     rows = []
     for slug, (tid, num) in first.items():
-        key = slug.split('-', 2)[2]
+        key = slug if slug in ICON_NAMES else slug.split('-', 2)[2]
         if key not in ICON_NAMES: continue
         if key in ICON_HOME: num = ICON_HOME[key]; tid = 'sec-' + num.replace('.', '-')
         rows.append((ICON_NAMES[key], slug, tid, num))
-    rows += [(name, slug, 'sec-' + num.replace('.', '-'), num) for slug, name, num in ICON_MORE]
     cells = []
     for name, slug, tid, num in sorted(rows, key=lambda r: r[0].lower()):
         ref = f' <a class="xref" href="#{tid}">\u00a7{num}</a>' if num else ''
@@ -1479,7 +1524,11 @@ def spans(pm):
     first = {}
     for e in pm:
         if e['tag'] == 'h2' and re.match(r'sec-\d+-\d+$', e['id']): first.setdefault(e['page'], e['id'])
-    return {sid: f'{num(on[p][0])} to {num(on[p][-1])}' for p, sid in first.items() if len(set(on.get(p, []))) > 1}
+    out = {sid: f'{num(on[p][0])} to {num(on[p][-1])}' for p, sid in first.items() if len(set(on.get(p, []))) > 1}
+    terms = {}                                           # a page of the glossary: its first and its last term
+    for e in pm:
+        if e['id'] in GLOSS: terms.setdefault(e['page'], []).append(e['id'])
+    out.update({t[0]: f'{GLOSS[t[0]]} to {GLOSS[t[-1]]}' for t in terms.values()}); return out
 
 
 def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False, start_page=1):

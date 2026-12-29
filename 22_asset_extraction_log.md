@@ -378,7 +378,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (200, 201, 199)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0021-trapped-encounter.png
 - Proposed placement: icon set — encounter card legend / Encounters chapter
-- Final usage: icon reference page; inline icon, §2.6; inline icon, §5.5; inline icon, chapter 21
+- Final usage: not placed: no rule in the book uses this icon (earlier-edition variant, duplicate, or a component these rules do not use)
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead. placed as three 6.3×30.4 pt strips of the same image
 
@@ -643,7 +643,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (243, 242, 237)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0041-weak-boss-arc.png
 - Proposed placement: icon set — Enemy Turns chapter (attacks) and Boss arcs
-- Final usage: icon reference page; inline icon, §15.6; inline icon, §17.2; inline icon, chapter 21
+- Final usage: icon reference page; inline icon, §15.6; inline icon, §16.3; inline icon, §17.2; and 1 more sections
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead.
 
@@ -656,7 +656,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (226, 226, 223)); vector artwork in PDF (also croppable from work/svg/tg_p32.svg)
 - Cleaned file: assets/icons/ast-0042-deal-magical-damage.png
 - Proposed placement: icon set — Enemy Turns chapter (attacks) and Boss arcs
-- Final usage: icon reference page; inline icon, §9.3; inline icon, §10.3; inline icon, §17.8
+- Final usage: icon reference page; inline icon, §9.3; inline icon, §17.8
 - Licensing: authorised under owner's rights assertion
 - Notes: Vector artwork in the PDF: a lossless SVG can be cut from work/svg/tg_p32.svg with tools/svg_crop.py using the same bbox.
 
@@ -786,7 +786,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (245, 243, 238)); raster XObject with soft mask in PDF (srcsize small; 600 dpi render used instead)
 - Cleaned file: assets/icons/ast-0052-deal-magical-damage.png
 - Proposed placement: icon set — Character Turns chapter
-- Final usage: icon reference page
+- Final usage: icon reference page; inline icon, §10.3
 - Licensing: authorised under owner's rights assertion
 - Notes: Raster XObject with soft mask in the PDF (native size only 37–66 px), so the 600 dpi render crop was used instead. Changed after extraction (was 234×259 px).
 
@@ -1022,7 +1022,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: pdftoppm 600 dpi render crop → parchment-key alpha (bg (220, 216, 213)) → trimmed to inked bounds
 - Cleaned file: assets/icons/ast-0068-trapped-encounter-icon-2017.png
 - Proposed placement: icon set — alternative trap glyph
-- Final usage: icon reference page
+- Final usage: icon reference page; inline icon, §2.6; inline icon, §5.5; inline icon, chapter 21
 - Licensing: authorised under owner's rights assertion
 - Notes: Source is a flattened 91×39 px raster on parchment (×4 upsample, keyed). Reference only: the 2022 three-spear trap icon supersedes it. Phase 0 note: 2022 edition replaced it with the three-spear trap icon (extracted). Keep for reference only.
 
@@ -1381,7 +1381,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: Phase 2B and Phase 3 (tools/extract_phase2b.py, tools/extract_phase3.py): see the sub-entries, one per file
 - Cleaned file: assets/frames/ast-0088-*.png (37 files, listed as sub-entries AST-0088.1 to AST-0088.37)
 - Proposed placement: enemy chapter card callouts
-- Final usage: 6 of 37 files placed (see the sub-entries)
+- Final usage: 4 of 37 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion (provenance confirmed by the author, 2026-11-11)
 - Notes: Phase 2B and Phase 3 extraction, one file per subject from DS-Core-Rules-lores.pdf p.4; DS-Core-Rules-lores.pdf p.24; DS-Core-Rules-lores.pdf p.26; DS-Core-Rules-lores.pdf p.27; DS-Darkroot-Rules-web.pdf p.4; DS-Darkroot-Rules-web.pdf p.5; DS-IronKeep-Rules-Web.pdf p.2; DS-IronKeep-Rules-Web.pdf p.3; DS-TG-Rulebook-Compressed_compressed.pdf p.4; DS-TG-Rulebook-Compressed_compressed.pdf p.5; DS-TG-Rulebook-Compressed_compressed.pdf p.24; DS-TG-Rulebook-Compressed_compressed.pdf p.28. 2 related candidate(s) were held for provenance review and cleared on 2026-11-11: see Provenance Review, section F. Phase 0 note: Composite from pdfimages output (image + smask) — 300 ppi sources exist for the two p.28 cards. Provenance confirmed by the author, 2026-11-11.
 
@@ -1399,7 +1399,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0088.10 | Black Knight mini-boss data card (2022 core p.5) | `assets/frames/ast-0088-boss-card-black-knight.png` | 133×186 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | object 332 (pdfimages #12) | pdfimages -png p.5 image #12 (object 332, 133×186 cmyk, no soft mask); native resolution, no resampling | Under 200 px on the long side (about 135 ppi as printed): thumbnail size only. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0088.11 | Overhead Swing boss behaviour card (2022 core p.5) | `assets/frames/ast-0088-behaviour-card-overhead-swing.png` | 133×186 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | object 330 (pdfimages #10) | pdfimages -png p.5 image #10 (object 330, 133×186 cmyk, no soft mask); native resolution, no resampling | Under 200 px on the long side (about 135 ppi as printed): thumbnail size only. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0088.12 | Lunging Cleave boss behaviour card (2022 core p.5) | `assets/frames/ast-0088-behaviour-card-lunging-cleave.png` | 133×186 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | object 324 (pdfimages #4) | pdfimages -png p.5 image #4 (object 324, 133×186 cmyk, no soft mask); native resolution, no resampling | Under 200 px on the long side (about 135 ppi as printed): thumbnail size only. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
-| AST-0088.13 | Hollow Soldier enemy data card (2017 core p.24) | `assets/frames/ast-0088-enemy-card-hollow-soldier-2017.png` | 267×372 px | DS-Core-Rules-lores.pdf, p.24 | object 1336 (pdfimages #1) | pdfimages -png p.24 image #1 (object 1336, 267×372 rgb, no soft mask); native resolution, no resampling | A smaller copy on p.20 was not extracted. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
+| AST-0088.13 | Hollow Soldier enemy data card (2017 core p.24) | `assets/frames/ast-0088-enemy-card-hollow-soldier-2017.png` | 267×372 px | DS-Core-Rules-lores.pdf, p.24 | object 1336 (pdfimages #1) | pdfimages -png p.24 image #1 (object 1336, 267×372 rgb, no soft mask); native resolution, no resampling | A smaller copy on p.20 was not extracted. Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0193. |
 | AST-0088.14 | Large Hollow Soldier enemy data card (2017 core p.4) | `assets/frames/ast-0088-enemy-card-large-hollow-soldier-2017.png` | 108×177 px | DS-Core-Rules-lores.pdf, p.4 | object 252 (pdfimages #46) | pdfimages -png p.4 image #46 (object 252, 108×177 rgb, no soft mask); native resolution, no resampling | Under 200 px on the long side (about 135 ppi as printed): thumbnail size only. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0088.15 | Crossbow Hollow enemy data card (2017 core p.4) | `assets/frames/ast-0088-enemy-card-crossbow-hollow-2017.png` | 127×177 px | DS-Core-Rules-lores.pdf, p.4 | object 238 (pdfimages #301) | pdfimages -png p.4 image #301 (object 238, 127×177 rgb, no soft mask); native resolution, no resampling | Under 200 px on the long side (about 135 ppi as printed): thumbnail size only. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0088.16 | Dancer of the Boreal Valley boss data card (2017 core p.26) | `assets/frames/ast-0088-boss-card-dancer-of-the-boreal-valley-2017.png` | 267×372 px | DS-Core-Rules-lores.pdf, p.26 | object 1349 (pdfimages #1) | pdfimages -png p.26 image #1 (object 1349, 267×372 rgb, no soft mask); native resolution, no resampling | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0185. |
@@ -1413,8 +1413,8 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0088.24 | Stone Guardian enemy data card (Darkroot p.5) | `assets/frames/ast-0088-enemy-card-stone-guardian.png` | 252×353 px | DS-Darkroot-Rules-web.pdf, p.5 | object 352 (pdfimages #50) | pdfimages -png p.5 image #50 (object 352, 252×353 cmyk, no soft mask); native resolution, no resampling | — Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0088.25 | Knight Artorias boss data card (Darkroot p.5) | `assets/frames/ast-0088-boss-card-knight-artorias.png` | 237×331 px | DS-Darkroot-Rules-web.pdf, p.5 | object 358 (pdfimages #10) | pdfimages -png p.5 image #10 (object 358, 237×331 cmyk, no soft mask); native resolution, no resampling | — Final usage: figure, §17.4. |
 | AST-0088.26 | Great Grey Wolf Sif boss data card (Darkroot p.5) | `assets/frames/ast-0088-boss-card-great-grey-wolf-sif.png` | 237×331 px | DS-Darkroot-Rules-web.pdf, p.5 | object 359 (pdfimages #12) | pdfimages -png p.5 image #12 (object 359, 237×331 cmyk, no soft mask); native resolution, no resampling | — Final usage: figure, §17.4. |
-| AST-0088.27 | Overhead Cleave boss behaviour card (Darkroot p.5) | `assets/frames/ast-0088-behaviour-card-overhead-cleave.png` | 237×331 px | DS-Darkroot-Rules-web.pdf, p.5 | object 326 (pdfimages #2) | pdfimages -png p.5 image #2 (object 326, 237×331 cmyk, no soft mask); native resolution, no resampling | — Final usage: gallery, end of chapter 16. |
-| AST-0088.28 | Sword Slam boss behaviour card (Darkroot p.5) | `assets/frames/ast-0088-behaviour-card-sword-slam.png` | 237×331 px | DS-Darkroot-Rules-web.pdf, p.5 | object 327 (pdfimages #4) | pdfimages -png p.5 image #4 (object 327, 237×331 cmyk, no soft mask); native resolution, no resampling | — Final usage: gallery, end of chapter 16. |
+| AST-0088.27 | Overhead Cleave boss behaviour card (Darkroot p.5) | `assets/frames/ast-0088-behaviour-card-overhead-cleave.png` | 237×331 px | DS-Darkroot-Rules-web.pdf, p.5 | object 326 (pdfimages #2) | pdfimages -png p.5 image #2 (object 326, 237×331 cmyk, no soft mask); native resolution, no resampling | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0194. |
+| AST-0088.28 | Sword Slam boss behaviour card (Darkroot p.5) | `assets/frames/ast-0088-behaviour-card-sword-slam.png` | 237×331 px | DS-Darkroot-Rules-web.pdf, p.5 | object 327 (pdfimages #4) | pdfimages -png p.5 image #4 (object 327, 237×331 cmyk, no soft mask); native resolution, no resampling | — Final usage: not placed: the behaviour card read out in §16.3 (AST-0194) shows the same parts with their numbers. |
 | AST-0088.29 | Alonne Bow Knight enemy data card (Iron Keep p.2) | `assets/frames/ast-0088-enemy-card-alonne-bow-knight.png` | 127×177 px | DS-IronKeep-Rules-Web.pdf, p.2 | object 136 (pdfimages #16) | pdfimages -png p.2 image #16 (object 136, 127×177 rgb, no soft mask); native resolution, no resampling | Under 200 px on the long side (about 135 ppi as printed): thumbnail size only. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0088.30 | Alonne Knight Captain enemy data card (Iron Keep p.2) | `assets/frames/ast-0088-enemy-card-alonne-knight-captain.png` | 127×177 px | DS-IronKeep-Rules-Web.pdf, p.2 | object 134 (pdfimages #12) | pdfimages -png p.2 image #12 (object 134, 127×177 rgb, no soft mask); native resolution, no resampling | Under 200 px on the long side (about 135 ppi as printed): thumbnail size only. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0088.31 | Alonne Sword Knight enemy data card (Iron Keep p.2) | `assets/frames/ast-0088-enemy-card-alonne-sword-knight.png` | 127×177 px | DS-IronKeep-Rules-Web.pdf, p.2 | object 138 (pdfimages #20) | pdfimages -png p.2 image #20 (object 138, 127×177 rgb, no soft mask); native resolution, no resampling | Under 200 px on the long side (about 135 ppi as printed): thumbnail size only. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
@@ -1810,13 +1810,13 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: Phase 2B (tools/extract_phase2b.py): see the sub-entries, one per file
 - Cleaned file: assets/photography/ast-0117-*.png (3 files, listed as sub-entries AST-0117.1 to AST-0117.3)
 - Proposed placement: Mega Boss chapter (if included)
-- Final usage: 2 of 3 files placed (see the sub-entries)
+- Final usage: 1 of 3 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion
 - Notes: Phase 2B extraction, one file per subject from DS-BDK-Rules-web.pdf p.5; DS-EC-Rules-Web.pdf p.5; DS-EC-Rules-Web.pdf p.9. Phase 0 note: SFG tile art; crop via pdfimages.
 
 | Sub-entry | Subject | Cleaned file | Dimensions | Source | Region / image object | Method | Notes |
 |---|---|---|---|---|---|---|---|
-| AST-0117.1 | Black Dragon Kalameet mega-boss game board, Level 4 encounter side (forest clearing, node markers printed on the board) | `assets/photography/ast-0117-mega-boss-board-kalameet-forest.png` | 1352×1352 px | DS-BDK-Rules-web.pdf, p.5 | object 663 (pdfimages #99) | pdfimages -png p.5 image #99 (object 663, 1352×1352 cmyk + soft mask #100 composited to RGBA); trimmed to alpha bounds; native resolution, no resampling | The Level 4 encounter side of the board, not the mega-boss side: checked against the printed booklet. The mega-boss side was not extracted. Square board art with its own soft mask (rounded outline). Final usage: figure, §17.8. |
+| AST-0117.1 | Black Dragon Kalameet mega-boss game board, Level 4 encounter side (forest clearing, node markers printed on the board) | `assets/photography/ast-0117-mega-boss-board-kalameet-forest.png` | 1352×1352 px | DS-BDK-Rules-web.pdf, p.5 | object 663 (pdfimages #99) | pdfimages -png p.5 image #99 (object 663, 1352×1352 cmyk + soft mask #100 composited to RGBA); trimmed to alpha bounds; native resolution, no resampling | The Level 4 encounter side of the board, not the mega-boss side: checked against the printed booklet. The mega-boss side was not extracted. Square board art with its own soft mask (rounded outline). Final usage: not placed: the Level 4 encounter side of a board; beside the boss it would show the side the boss is not fought on, and one such side is shown in §6.7. |
 | AST-0117.2 | Executioner's Chariot mega-boss game board (round arena) | `assets/photography/ast-0117-mega-boss-board-executioners-chariot-arena.png` | 654×654 px | DS-EC-Rules-Web.pdf, p.5 | object 1127 (pdfimages #143) | pdfimages -png p.5 image #143 (object 1127, 654×654 rgb + soft mask #144 composited to RGBA); trimmed to alpha bounds; native resolution, no resampling | — Final usage: figure, §17.9. |
 | AST-0117.3 | Executioner's Chariot game board, second board image on p.9 | `assets/photography/ast-0117-mega-boss-board-executioners-chariot-reverse.png` | 604×604 px | DS-EC-Rules-Web.pdf, p.9 | object 1823 (pdfimages #1) | pdfimages -png p.9 image #1 (object 1823, 604×604 rgb + soft mask #2 composited to RGBA); trimmed to alpha bounds; native resolution, no resampling | — Final usage: not placed: reference plate: it carries source text, shows components these rules do not use, or duplicates a placed plate. |
 
@@ -1881,7 +1881,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 
 | Sub-entry | Subject | Cleaned file | Dimensions | Source | Region / image object | Method | Notes |
 |---|---|---|---|---|---|---|---|
-| AST-0121.1 | Cavern tomb with a skull-studded pillar (2022 core p.31, 300 ppi) | `assets/art/ast-0121-tomb-cavern-with-skull-pillar.jpg` | 1967×1553 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.31 | object 1488 (pdfimages #1) | pdfimages -png p.31 image #1 (object 1488, 1967×1553 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | The catalogue entry cites p.31 of the 2022 book for "knight resting at bonfire"; the image object on that page is this cavern painting. The bonfire painting named by the entry is the next file (2017 p.31) and AST-0120. Final usage: frontispiece, chapter 5. |
+| AST-0121.1 | Cavern tomb with a skull-studded pillar (2022 core p.31, 300 ppi) | `assets/art/ast-0121-tomb-cavern-with-skull-pillar.jpg` | 1967×1553 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.31 | object 1488 (pdfimages #1) | pdfimages -png p.31 image #1 (object 1488, 1967×1553 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | The catalogue entry cites p.31 of the 2022 book for "knight resting at bonfire"; the image object on that page is this cavern painting. The bonfire painting named by the entry is the next file (2017 p.31) and AST-0120. Final usage: closing painting, chapter 7. |
 | AST-0121.2 | Knight resting at a bonfire among ruins, wider framing (2017 core p.31) | `assets/art/ast-0121-knight-resting-at-bonfire-wide-2017.jpg` | 982×1142 px | DS-Core-Rules-lores.pdf, p.31 | objects 1476, 1477, 1478, 1479, 1480, 1481; bbox (pt) x 48.1–518.8, y 198.1–745.1 | pdfimages -png p.31: 6 abutting image tiles (objects 1476 to 1481) re-joined edge to edge exactly as placed on the page; native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | Stored in the 2017 PDF as six abutting tiles at 150 ppi. Shows more of the scene than AST-0120 (which is sharper where they overlap). Final usage: frontispiece, chapter 11. |
 
 ### [AST-0122] Graveyard and ruined tower under storm sky (full-page painting)
@@ -1899,8 +1899,8 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 
 | Sub-entry | Subject | Cleaned file | Dimensions | Source | Region / image object | Method | Notes |
 |---|---|---|---|---|---|---|---|
-| AST-0122.1 | Ruined keep above a misty graveyard under a storm sky, portrait framing (2022 core p.7, 300 ppi) | `assets/art/ast-0122-ruined-keep-over-graveyard-portrait.jpg` | 1970×2905 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.7 | object 793 (pdfimages #1) | pdfimages -png p.7 image #1 (object 793, 1970×2905 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | Largest version in the sources. The catalogue entry cites p.32; the painting is on p.7 of the 2022 book and p.32 of the 2017 book. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
-| AST-0122.2 | Ruined keep above a misty graveyard, wide framing (2017 core p.32) | `assets/art/ast-0122-ruined-keep-over-graveyard-wide-2017.jpg` | 984×900 px | DS-Core-Rules-lores.pdf, p.32 | object 1484 (pdfimages #1) | pdfimages -png p.32 image #1 (object 1484, 984×900 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | Wider field of view than the portrait framing of the 2022 book, at 150 ppi. Final usage: closing painting, Appendix A. |
+| AST-0122.1 | Ruined keep above a misty graveyard under a storm sky, portrait framing (2022 core p.7, 300 ppi) | `assets/art/ast-0122-ruined-keep-over-graveyard-portrait.jpg` | 1970×2905 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.7 | object 793 (pdfimages #1) | pdfimages -png p.7 image #1 (object 793, 1970×2905 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | Largest version in the sources. The catalogue entry cites p.32; the painting is on p.7 of the 2022 book and p.32 of the 2017 book. Final usage: closing painting, Appendix A. |
+| AST-0122.2 | Ruined keep above a misty graveyard, wide framing (2017 core p.32) | `assets/art/ast-0122-ruined-keep-over-graveyard-wide-2017.jpg` | 984×900 px | DS-Core-Rules-lores.pdf, p.32 | object 1484 (pdfimages #1) | pdfimages -png p.32 image #1 (object 1484, 984×900 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | Wider field of view than the portrait framing of the 2022 book, at 150 ppi. Final usage: not placed: a closing painting weighed for the book; another of the same scene or a stronger one was taken, and no more than seven close a chapter. |
 
 ### [AST-0123] Anor Londo spires at sunset (full-page painting)
 - Source: DS-TG-Rulebook-Compressed_compressed.pdf, p.23
@@ -1911,13 +1911,13 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: Phase 3 (tools/extract_phase3.py): see the sub-entries, one per file
 - Cleaned file: assets/art/ast-0123-anor-londo-spires-at-sunset.jpg (sub-entry AST-0123.1)
 - Proposed placement: cover and chapter art: candidates listed in layout/art_candidates.json
-- Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed
+- Final usage: 1 of 1 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion (provenance confirmed by the author, 2026-11-11)
 - Notes: Phase 3 extraction, one file per subject from DS-TG-Rulebook-Compressed_compressed.pdf p.23. Phase 0 note: FromSoftware / Bandai Namco concept or key art reproduced under SFG's licence. Held, not extracted, in Phase 0. Provenance confirmed by the author, 2026-11-11.
 
 | Sub-entry | Subject | Cleaned file | Dimensions | Source | Region / image object | Method | Notes |
 |---|---|---|---|---|---|---|---|
-| AST-0123.1 | Cathedral spires stacked up a cliff in red evening light (2022 core p.23, 300 ppi) | `assets/art/ast-0123-anor-londo-spires-at-sunset.jpg` | 1966×2900 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.23 | object 1278 (pdfimages #1) | pdfimages -png p.23 image #1 (object 1278, 1966×2900 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | — Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
+| AST-0123.1 | Cathedral spires stacked up a cliff in red evening light (2022 core p.23, 300 ppi) | `assets/art/ast-0123-anor-londo-spires-at-sunset.jpg` | 1966×2900 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.23 | object 1278 (pdfimages #1) | pdfimages -png p.23 image #1 (object 1278, 1966×2900 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | — Final usage: frontispiece of the book, above the credits. |
 
 ### [AST-0124] Black Knight with greatsword in flame light (character key art)
 - Source: DS-TG-Rulebook-Compressed_compressed.pdf, p.19
@@ -2013,7 +2013,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: Phase 3 (tools/extract_phase3.py): see the sub-entries, one per file
 - Cleaned file: ast-0129-* in assets/art (28 files, jpg/png, listed as sub-entries AST-0129.1 to AST-0129.28)
 - Proposed placement: cover and chapter art: candidates listed in layout/art_candidates.json
-- Final usage: 7 of 28 files placed (see the sub-entries)
+- Final usage: 8 of 28 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion (provenance confirmed by the author, 2026-11-11)
 - Notes: Phase 3 extraction, one file per subject from DS-BDK-Rules-web.pdf p.15; DS-Core-Rules-lores.pdf p.15; DS-Core-Rules-lores.pdf p.16; DS-Core-Rules-lores.pdf p.23; DS-Core-Rules-lores.pdf p.34; DS-Core-Rules-lores.pdf p.35; DS-Core-Rules-lores.pdf p.37; DS-Darkroot-Rules-web.pdf p.11; DS-EC-Rules-Web.pdf p.19; DS-Explorers-Rules-Web.pdf p.15; DS-IronKeep-Rules-Web.pdf p.7; DS-Phantoms-Rules-lores.pdf p.16 and others. Phase 0 note: FromSoftware / Bandai Namco concept or key art reproduced under SFG's licence. Held, not extracted, in Phase 0. Provenance confirmed by the author, 2026-11-11.
 
@@ -2021,10 +2021,10 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 |---|---|---|---|---|---|---|---|
 | AST-0129.1 | Environment sketch: gate tower at the end of a walled road (2017 core p.35) | `assets/art/ast-0129-env-gate-tower-2017.png` | 639×455 px | DS-Core-Rules-lores.pdf, p.35 | object 1492 (pdfimages #1) | pdfimages -png p.35 image #1 (object 1492, 639×455 rgb, no soft mask); native resolution, no resampling | — Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0129.2 | Environment sketch: boulder engine in a dark fortress (2017 core p.35) | `assets/art/ast-0129-env-fortress-boulder-engine-2017.png` | 639×455 px | DS-Core-Rules-lores.pdf, p.35 | object 1493 (pdfimages #2) | pdfimages -png p.35 image #2 (object 1493, 639×455 rgb, no soft mask); native resolution, no resampling | — Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
-| AST-0129.3 | Environment sketch: white cathedral city (2017 core p.35) | `assets/art/ast-0129-env-white-city-spires-2017.png` | 639×455 px | DS-Core-Rules-lores.pdf, p.35 | object 1494 (pdfimages #3) | pdfimages -png p.35 image #3 (object 1494, 639×455 rgb, no soft mask); native resolution, no resampling | — Final usage: closing painting, chapter 7. |
+| AST-0129.3 | Environment sketch: white cathedral city (2017 core p.35) | `assets/art/ast-0129-env-white-city-spires-2017.png` | 639×455 px | DS-Core-Rules-lores.pdf, p.35 | object 1494 (pdfimages #3) | pdfimages -png p.35 image #3 (object 1494, 639×455 rgb, no soft mask); native resolution, no resampling | — Final usage: frontispiece, chapter 5. |
 | AST-0129.4 | Key art: knight before a burning town and castle (2017 core p.37) | `assets/art/ast-0129-env-burning-town-below-castle.png` | 639×451 px | DS-Core-Rules-lores.pdf, p.37 | object 1500 (pdfimages #1) | pdfimages -png p.37 image #1 (object 1500, 639×451 rgb, no soft mask); native resolution, no resampling | — Final usage: frontispiece, chapter 9. |
 | AST-0129.5 | Key art: armoured figure trailing frost, sword drawn (2017 core p.37) | `assets/art/ast-0129-env-frost-knight.png` | 639×455 px | DS-Core-Rules-lores.pdf, p.37 | object 1501 (pdfimages #2) | pdfimages -png p.37 image #2 (object 1501, 639×455 rgb, no soft mask); native resolution, no resampling | — Final usage: frontispiece, chapter 4. |
-| AST-0129.6 | Key art: veiled figure with a flaming curved blade (2017 core p.37) | `assets/art/ast-0129-env-dancer-flaming-blade.png` | 639×455 px | DS-Core-Rules-lores.pdf, p.37 | object 1502 (pdfimages #3) | pdfimages -png p.37 image #3 (object 1502, 639×455 rgb, no soft mask); native resolution, no resampling | — Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
+| AST-0129.6 | Key art: veiled figure with a flaming curved blade (2017 core p.37) | `assets/art/ast-0129-env-dancer-flaming-blade.png` | 639×455 px | DS-Core-Rules-lores.pdf, p.37 | object 1502 (pdfimages #3) | pdfimages -png p.37 image #3 (object 1502, 639×455 rgb, no soft mask); native resolution, no resampling | — Final usage: closing painting, chapter 8. |
 | AST-0129.7 | Environment sketch: boulder engine in a dark fortress, squarer framing (Phantoms p.17, 300 ppi) | `assets/art/ast-0129-env-fortress-boulder-engine-phantoms.png` | 710×682 px | DS-Phantoms-Rules-lores.pdf, p.17 | object 470 (pdfimages #2) | pdfimages -png p.17 image #2 (object 470, 710×682 cmyk, no soft mask); native resolution, no resampling | — Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0129.8 | Environment sketch: gate tower, upright framing (Phantoms p.17, 300 ppi) | `assets/art/ast-0129-env-gate-tower-phantoms.png` | 583×657 px | DS-Phantoms-Rules-lores.pdf, p.17 | object 469 (pdfimages #1) | pdfimages -png p.17 image #1 (object 469, 583×657 cmyk, no soft mask); native resolution, no resampling | — Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0129.9 | Environment sketch: white cathedral city, close framing (Phantoms p.17, 300 ppi) | `assets/art/ast-0129-env-white-city-spires-phantoms.png` | 579×585 px | DS-Phantoms-Rules-lores.pdf, p.17 | object 471 (pdfimages #3) | pdfimages -png p.17 image #3 (object 471, 579×585 cmyk, no soft mask); native resolution, no resampling | — Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
@@ -2057,7 +2057,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: Phase 3 (tools/extract_phase3.py): see the sub-entries, one per file
 - Cleaned file: ast-0130-* in assets/art (45 files, jpg/png, listed as sub-entries AST-0130.1 to AST-0130.45)
 - Proposed placement: cover and chapter art: candidates listed in layout/art_candidates.json
-- Final usage: 9 of 45 files placed (see the sub-entries)
+- Final usage: 8 of 45 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion (provenance confirmed by the author, 2026-11-11)
 - Notes: Phase 3 extraction, one file per subject from DS-BDK-Rules-web.pdf p.1; DS-BDK-Rules-web.pdf p.3; DS-BDK-Rules-web.pdf p.6; DS-BDK-Rules-web.pdf p.10; DS-BDK-Rules-web.pdf p.16; DS-Characters-Rules-lores.pdf p.1; DS-Characters-Rules-lores.pdf p.3; DS-Characters-Rules-lores.pdf p.8; DS-Darkroot-Rules-web.pdf p.1; DS-Darkroot-Rules-web.pdf p.3; DS-Darkroot-Rules-web.pdf p.8; DS-Darkroot-Rules-web.pdf p.9 and others. Phase 0 note: FromSoftware / Bandai Namco concept or key art reproduced under SFG's licence. Held, not extracted, in Phase 0. Provenance confirmed by the author, 2026-11-11.
 
@@ -2086,16 +2086,16 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0130.21 | Characters back cover: suit of dark plate armour on black | `assets/art/ast-0130-backcover-characters-armour.jpg` | 1754×2551 px | DS-Characters-Rules-lores.pdf, p.8 | object 200 (pdfimages #1) | pdfimages -png p.8 image #1 (object 200, 1754×2551 cmyk + soft mask #2 (opaque everywhere, dropped)); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | — Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0130.22 | Phantoms p.3: red phantom figure on black | `assets/art/ast-0130-phantoms-red-phantom-smear.jpg` | 1259×2106 px | DS-Phantoms-Rules-lores.pdf, p.3 | object 62 (pdfimages #1) | pdfimages -png p.3 image #1 (object 62, 1259×2106 index + soft mask #2 (opaque everywhere, dropped)); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0130.23 | Phantoms p.9: armoured knight silhouetted against blue spirits | `assets/art/ast-0130-phantoms-knight-among-blue-spirits.jpg` | 1559×881 px | DS-Phantoms-Rules-lores.pdf, p.9 | object 265 (pdfimages #5) | pdfimages -png p.9 image #5 (object 265, 1559×881 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: frontispiece, chapter 20. |
-| AST-0130.24 | Phantoms p.12: monochrome sketch of warriors on a great stair | `assets/art/ast-0130-phantoms-procession-sketch.jpg` | 1258×760 px | DS-Phantoms-Rules-lores.pdf, p.12 | object 386 (pdfimages #1) | pdfimages -png p.12 image #1 (object 386, 1258×760 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
+| AST-0130.24 | Phantoms p.12: monochrome sketch of warriors on a great stair | `assets/art/ast-0130-phantoms-procession-sketch.jpg` | 1258×760 px | DS-Phantoms-Rules-lores.pdf, p.12 | object 386 (pdfimages #1) | pdfimages -png p.12 image #1 (object 386, 1258×760 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: not placed: a sketch, unfinished beside the paintings of the book. |
 | AST-0130.25 | Phantoms p.13: ruined castle of spires on a cliff | `assets/art/ast-0130-phantoms-ruined-castle-on-cliff.jpg` | 1416×1287 px | DS-Phantoms-Rules-lores.pdf, p.13 | object 419 (pdfimages #1) | pdfimages -png p.13 image #1 (object 419, 1416×1287 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: frontispiece, chapter 2. |
 | AST-0130.26 | Phantoms p.15: shanty town on stilts in a murky cavern | `assets/art/ast-0130-phantoms-shanty-town-in-the-murk.jpg` | 1250×1609 px | DS-Phantoms-Rules-lores.pdf, p.15 | object 440 (pdfimages #1) | pdfimages -png p.15 image #1 (object 440, 1250×1609 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. The 2017 book (p.21) carries a smaller copy inside a photographed art-book spread with caption text; that object was not extracted. Final usage: frontispiece, chapter 12. |
 | AST-0130.27 | Kalameet p.3: the black dragon close from below | `assets/art/ast-0130-kalameet-close-from-below.jpg` | 640×1080 px | DS-BDK-Rules-web.pdf, p.3 | object 56 (pdfimages #1) | pdfimages -png p.3 image #1 (object 56, 640×1080 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | In-game render rather than a painting. Uncropped frame of the back-cover image, 640 px wide. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0130.28 | Kalameet p.10: overgrown temple gate in a red-gold forest | `assets/art/ast-0130-kalameet-overgrown-forest-gate.jpg` | 1402×1542 px | DS-BDK-Rules-web.pdf, p.10 | object 1348 (pdfimages #1) | pdfimages -png p.10 image #1 (object 1348, 1402×1542 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: closing painting, chapter 4. |
 | AST-0130.29 | Executioner's Chariot p.3: knight seated by a bonfire below a cliff fortress | `assets/art/ast-0130-chariot-knight-by-bonfire.jpg` | 626×1063 px | DS-EC-Rules-Web.pdf, p.3 | object 55 (pdfimages #1) | pdfimages -png p.3 image #1 (object 55, 626×1063 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | In-game render rather than a painting. 626 px wide. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
-| AST-0130.30 | Executioner's Chariot p.6: rope bridge under a green dusk sky | `assets/art/ast-0130-chariot-rope-bridge-at-dusk.png` | 626×504 px | DS-EC-Rules-Web.pdf, p.6 | object 1151 (pdfimages #1) | pdfimages -png p.6 image #1 (object 1151, 626×504 rgb, no soft mask); native resolution, no resampling | In-game render rather than a painting. 626 px wide. Final usage: closing painting, chapter 14. |
+| AST-0130.30 | Executioner's Chariot p.6: rope bridge under a green dusk sky | `assets/art/ast-0130-chariot-rope-bridge-at-dusk.png` | 626×504 px | DS-EC-Rules-Web.pdf, p.6 | object 1151 (pdfimages #1) | pdfimages -png p.6 image #1 (object 1151, 626×504 rgb, no soft mask); native resolution, no resampling | In-game render rather than a painting. 626 px wide. Final usage: not placed: a closing painting weighed for the book; another of the same scene or a stronger one was taken, and no more than seven close a chapter. |
 | AST-0130.31 | Executioner's Chariot p.10: the chariot horse breathing mist in the arena | `assets/art/ast-0130-chariot-horse-in-the-arena.png` | 626×691 px | DS-EC-Rules-Web.pdf, p.10 | object 1858 (pdfimages #1) | pdfimages -png p.10 image #1 (object 1858, 626×691 rgb, no soft mask); native resolution, no resampling | In-game render rather than a painting. 626 px wide. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0130.32 | Executioner's Chariot p.13: torch-bearer in a fire-lit corridor | `assets/art/ast-0130-chariot-torch-bearer-in-corridor.jpg` | 626×879 px | DS-EC-Rules-Web.pdf, p.13 | object 2731 (pdfimages #1) | pdfimages -png p.13 image #1 (object 2731, 626×879 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | In-game render rather than a painting. 626 px wide. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
-| AST-0130.33 | Executioner's Chariot p.15: red-armoured warrior fighting shield-bearing skeletons | `assets/art/ast-0130-chariot-warrior-against-skeletons.png` | 626×502 px | DS-EC-Rules-Web.pdf, p.15 | object 2845 (pdfimages #1) | pdfimages -png p.15 image #1 (object 2845, 626×502 rgb, no soft mask); native resolution, no resampling | In-game render rather than a painting. 626 px wide. Final usage: closing painting, chapter 8. |
+| AST-0130.33 | Executioner's Chariot p.15: red-armoured warrior fighting shield-bearing skeletons | `assets/art/ast-0130-chariot-warrior-against-skeletons.png` | 626×502 px | DS-EC-Rules-Web.pdf, p.15 | object 2845 (pdfimages #1) | pdfimages -png p.15 image #1 (object 2845, 626×502 rgb, no soft mask); native resolution, no resampling | In-game render rather than a painting. 626 px wide. Final usage: not placed: a screen picture, not a painting. |
 | AST-0130.34 | Darkroot p.3: ink sketch of a great gravestone ringed by planted swords | `assets/art/ast-0130-darkroot-grave-with-planted-swords.jpg` | 1055×1759 px | DS-Darkroot-Rules-web.pdf, p.3 | object 74 (pdfimages #1) | pdfimages -png p.3 image #1 (object 74, 1055×1759 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0130.35 | Darkroot p.8: ruined gate overgrown with roots, upright framing (300 ppi) | `assets/art/ast-0130-darkroot-ruined-gate-with-roots-upright.jpg` | 1259×1484 px | DS-Darkroot-Rules-web.pdf, p.8 | object 388 (pdfimages #1) | pdfimages -png p.8 image #1 (object 388, 1259×1484 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Upright, sharper framing of the 2017 p.16 painting. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0130.36 | Darkroot p.9: Artorias concept art, front and back views | `assets/art/ast-0130-darkroot-artorias-concept-front-and-back.jpg` | 1250×1480 px | DS-Darkroot-Rules-web.pdf, p.9 | object 409 (pdfimages #1) | pdfimages -png p.9 image #1 (object 409, 1250×1480 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
@@ -2103,7 +2103,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0130.38 | Iron Keep p.4: iron throne-keep in clouds of fire, wide | `assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png` | 628×317 px | DS-IronKeep-Rules-Web.pdf, p.4 | object 319 (pdfimages #1) | pdfimages -png p.4 image #1 (object 319, 628×317 rgb, no soft mask); native resolution, no resampling | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. 628 px wide (about 2:1): too small for a full-width strip. Final usage: frontispiece, chapter 14. |
 | AST-0130.39 | Explorers p.3: gothic castle over water in red dusk | `assets/art/ast-0130-explorers-castle-at-dusk.jpg` | 630×1051 px | DS-Explorers-Rules-Web.pdf, p.3 | object 55 (pdfimages #1) | pdfimages -png p.3 image #1 (object 55, 630×1051 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. 630 px wide. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0130.40 | Explorers p.7: shrine mirrored in still water under a column of light | `assets/art/ast-0130-explorers-shrine-mirrored-in-water.jpg` | 632×1080 px | DS-Explorers-Rules-Web.pdf, p.7 | object 797 (pdfimages #1) | pdfimages -png p.7 image #1 (object 797, 632×1080 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. 632 px wide. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
-| AST-0130.41 | Explorers p.8: rain-lashed ruined stair lined with statues | `assets/art/ast-0130-explorers-rain-lashed-ruined-stair.png` | 628×680 px | DS-Explorers-Rules-Web.pdf, p.8 | object 806 (pdfimages #1) | pdfimages -png p.8 image #1 (object 806, 628×680 rgb, no soft mask); native resolution, no resampling | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. 628 px wide. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
+| AST-0130.41 | Explorers p.8: rain-lashed ruined stair lined with statues | `assets/art/ast-0130-explorers-rain-lashed-ruined-stair.png` | 628×680 px | DS-Explorers-Rules-Web.pdf, p.8 | object 806 (pdfimages #1) | pdfimages -png p.8 image #1 (object 806, 628×680 rgb, no soft mask); native resolution, no resampling | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. 628 px wide. Final usage: closing painting, chapter 14. |
 | AST-0130.42 | Explorers p.9: chapel interior with a great stained-glass window | `assets/art/ast-0130-explorers-chapel-with-stained-glass.jpg` | 632×800 px | DS-Explorers-Rules-Web.pdf, p.9 | object 815 (pdfimages #1) | pdfimages -png p.9 image #1 (object 815, 632×800 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. 632 px wide. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0130.43 | Explorers p.13: lone wanderer before a great buried doorway | `assets/art/ast-0130-explorers-wanderer-before-buried-door.jpg` | 632×792 px | DS-Explorers-Rules-Web.pdf, p.13 | object 1001 (pdfimages #1) | pdfimages -png p.13 image #1 (object 1001, 632×792 rgb, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. 632 px wide. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0130.44 | Explorers p.14: knight on a fallen column in a golden hall | `assets/art/ast-0130-explorers-knight-in-golden-hall.png` | 406×605 px | DS-Explorers-Rules-Web.pdf, p.14 | object 1012 (pdfimages #1) | pdfimages -png p.14 image #1 (object 1012, 406×605 rgb, no soft mask); native resolution, no resampling | No catalogue entry of its own: attached to AST-0130 as the closest existing entry. 406 px wide. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
@@ -2670,7 +2670,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: Phase 3 (tools/extract_phase3.py): see the sub-entries, one per file
 - Cleaned file: ast-0159-* in assets/art, assets/photography (5 files, jpg/png, listed as sub-entries AST-0159.1 to AST-0159.5)
 - Proposed placement: Boss Encounters, Boss Turns, Boss Special Rules and Campaigns chapters
-- Final usage: 2 of 5 files placed (see the sub-entries)
+- Final usage: 1 of 5 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion (provenance confirmed by the author, 2026-11-11)
 - Notes: Phase 3 extraction, one file per subject from DS-TLG-Rules.pdf p.1; DS-TLG-Rules.pdf p.4; DS-TLG-Rules.pdf p.5; DS-TLG-Rules.pdf p.9; DS-TLG-Rules.pdf p.10. Phase 0 note: Booklet supplied by the author on 2026-11-11, after the reconnaissance pass; catalogued in Phase 3, which took the essentials only. Not extracted: the cover with its baked-in logo, the back cover, the other interior paintings, and the card faces and special-rule plates (these exist only as a texture, an art layer and live text, so they need page-region crops). Provenance confirmed by the author, 2026-11-11.
 
@@ -2679,8 +2679,8 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0159.1 | The Last Giant front cover, art above the logo | `assets/art/ast-0159-last-giant-cover-art-only.jpg` | 1754×1569 px | DS-TLG-Rules.pdf, p.1 | object 20 (pdfimages #0), crop px (0, 0, 1754, 1569) | pdfimages -png p.1 image #0 (object 20, 1754×2551 cmyk + soft mask #1 (opaque everywhere, dropped)); cropped to px box (0, 0, 1754, 1569) of the object; native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | Text-free crop: the top 61.5 % of the cover image, ending just above the logo flourish. The lower third of the cover carries the baked-in game logo. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0159.2 | The Last Giant booklet p.10: Last Giant concept art, front and back views | `assets/art/ast-0159-last-giant-concept-front-and-back.png` | 1196×1187 px | DS-TLG-Rules.pdf, p.10 | object 1582 (pdfimages #1) | pdfimages -png p.10 image #1 (object 1582, 1261×1292 cmyk + soft mask #2 composited to RGBA); trimmed to alpha bounds; native resolution, no resampling | — Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0159.3 | The Last Giant mega-boss miniature render | `assets/photography/ast-0159-last-giant-miniature.png` | 844×1553 px | DS-TLG-Rules.pdf, p.4 | object 77 (pdfimages #13) | pdfimages -png p.4 image #13 (object 77, 844×1553 cmyk + soft mask #14 composited to RGBA); trimmed to alpha bounds; native resolution, no resampling | SFG miniature render, cut out by its own soft mask. Largest copy in the booklet. Final usage: figure, chapter 17. |
-| AST-0159.4 | The Last Giant mega-boss game board, Level 4 encounter side (p.5) | `assets/photography/ast-0159-last-giant-game-board-boss-side.png` | 1404×1404 px | DS-TLG-Rules.pdf, p.5 | object 842 (pdfimages #2) | pdfimages -png p.5 image #2 (object 842, 1404×1404 cmyk + soft mask #3 (opaque everywhere, dropped)); native resolution, no resampling | The Level 4 encounter side of the board, not the mega-boss side: checked against the printed booklet. The mega-boss side was not extracted. Node markers are printed on the board. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
-| AST-0159.5 | The Last Giant mega-boss game board, encounter side (p.9, larger of the two copies) | `assets/photography/ast-0159-last-giant-game-board-encounter-side.png` | 1300×1300 px | DS-TLG-Rules.pdf, p.9 | object 1540 (pdfimages #1) | pdfimages -png p.9 image #1 (object 1540, 1300×1300 cmyk + soft mask #2 (opaque everywhere, dropped)); native resolution, no resampling | The tokens and the card that lie on it on p.9 are separate objects and are not in this image. Final usage: figure, chapter 17. |
+| AST-0159.4 | The Last Giant mega-boss game board, Level 4 encounter side (p.5) | `assets/photography/ast-0159-last-giant-game-board-boss-side.png` | 1404×1404 px | DS-TLG-Rules.pdf, p.5 | object 842 (pdfimages #2) | pdfimages -png p.5 image #2 (object 842, 1404×1404 cmyk + soft mask #3 (opaque everywhere, dropped)); native resolution, no resampling | The Level 4 encounter side of the board, not the mega-boss side: checked against the printed booklet. The mega-boss side was not extracted. Node markers are printed on the board. Final usage: not placed: the Level 4 encounter side of a board; beside the boss it would show the side the boss is not fought on, and one such side is shown in §6.7. |
+| AST-0159.5 | The Last Giant mega-boss game board, encounter side (p.9, larger of the two copies) | `assets/photography/ast-0159-last-giant-game-board-encounter-side.png` | 1300×1300 px | DS-TLG-Rules.pdf, p.9 | object 1540 (pdfimages #1) | pdfimages -png p.9 image #1 (object 1540, 1300×1300 cmyk + soft mask #2 (opaque everywhere, dropped)); native resolution, no resampling | The tokens and the card that lie on it on p.9 are separate objects and are not in this image. Final usage: not placed: the Level 4 encounter side of a board; beside the boss it would show the side the boss is not fought on, and one such side is shown in §6.7. |
 
 ### [AST-0160] Manus, Father of the Abyss mega-boss expansion booklet: logo-free cover art, boss painting or concept, miniature render, game board (both sides)
 - Source: DS-MFA-Rules.pdf, p.1
@@ -2691,7 +2691,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: Phase 3 (tools/extract_phase3.py): see the sub-entries, one per file
 - Cleaned file: ast-0160-* in assets/art, assets/photography (5 files, jpg/png, listed as sub-entries AST-0160.1 to AST-0160.5)
 - Proposed placement: Boss Encounters, Boss Turns, Boss Special Rules and Campaigns chapters
-- Final usage: 2 of 5 files placed (see the sub-entries)
+- Final usage: 1 of 5 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion (provenance confirmed by the author, 2026-11-11)
 - Notes: Phase 3 extraction, one file per subject from DS-MFA-Rules.pdf p.1; DS-MFA-Rules.pdf p.4; DS-MFA-Rules.pdf p.5; DS-MFA-Rules.pdf p.9; DS-MFA-Rules.pdf p.15. Phase 0 note: Booklet supplied by the author on 2026-11-11, after the reconnaissance pass; catalogued in Phase 3, which took the essentials only. Not extracted: the cover with its baked-in logo, the back cover, the other interior paintings, and the card faces and special-rule plates (these exist only as a texture, an art layer and live text, so they need page-region crops). Provenance confirmed by the author, 2026-11-11.
 
@@ -2700,8 +2700,8 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0160.1 | Manus, Father of the Abyss front cover, art above the logo | `assets/art/ast-0160-manus-cover-art-only.jpg` | 1754×1569 px | DS-MFA-Rules.pdf, p.1 | object 20 (pdfimages #0), crop px (0, 0, 1754, 1569) | pdfimages -png p.1 image #0 (object 20, 1754×2551 cmyk + soft mask #1 (opaque everywhere, dropped)); cropped to px box (0, 0, 1754, 1569) of the object; native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | Text-free crop: the top 61.5 % of the cover image, ending just above the logo flourish. The lower third of the cover carries the baked-in game logo. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0160.2 | Manus, Father of the Abyss booklet p.15: Manus looming over a small blue figure | `assets/art/ast-0160-manus-art-manus-over-small-figure.jpg` | 757×844 px | DS-MFA-Rules.pdf, p.15 | object 1997 (pdfimages #3) | pdfimages -png p.15 image #3 (object 1997, 757×844 cmyk + soft mask #4 (opaque everywhere, dropped)); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | — Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0160.3 | Manus, Father of the Abyss mega-boss miniature render | `assets/photography/ast-0160-manus-miniature.png` | 2240×1941 px | DS-MFA-Rules.pdf, p.4 | object 67 (pdfimages #3) | pdfimages -png p.4 image #3 (object 67, 2240×1941 cmyk + soft mask #4 composited to RGBA); trimmed to alpha bounds; native resolution, no resampling | SFG miniature render, cut out by its own soft mask. Largest copy in the booklet. Final usage: figure, chapter 17. |
-| AST-0160.4 | Manus, Father of the Abyss mega-boss game board, Level 4 encounter side (p.5) | `assets/photography/ast-0160-manus-game-board-boss-side.png` | 1446×1446 px | DS-MFA-Rules.pdf, p.5 | object 592 (pdfimages #106) | pdfimages -png p.5 image #106 (object 592, 1446×1446 cmyk + soft mask #107 (opaque everywhere, dropped)); native resolution, no resampling | The Level 4 encounter side of the board, not the mega-boss side: checked against the printed booklet. The mega-boss side was not extracted. Node markers are printed on the board. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
-| AST-0160.5 | Manus, Father of the Abyss mega-boss game board, encounter side (p.9, larger of the two copies) | `assets/photography/ast-0160-manus-game-board-encounter-side.png` | 1217×1217 px | DS-MFA-Rules.pdf, p.9 | object 1227 (pdfimages #1) | pdfimages -png p.9 image #1 (object 1227, 1217×1217 cmyk + soft mask #2 (opaque everywhere, dropped)); native resolution, no resampling | The tokens and the card that lie on it on p.9 are separate objects and are not in this image. Final usage: figure, chapter 17. |
+| AST-0160.4 | Manus, Father of the Abyss mega-boss game board, Level 4 encounter side (p.5) | `assets/photography/ast-0160-manus-game-board-boss-side.png` | 1446×1446 px | DS-MFA-Rules.pdf, p.5 | object 592 (pdfimages #106) | pdfimages -png p.5 image #106 (object 592, 1446×1446 cmyk + soft mask #107 (opaque everywhere, dropped)); native resolution, no resampling | The Level 4 encounter side of the board, not the mega-boss side: checked against the printed booklet. The mega-boss side was not extracted. Node markers are printed on the board. Final usage: not placed: the Level 4 encounter side of a board; beside the boss it would show the side the boss is not fought on, and one such side is shown in §6.7. |
+| AST-0160.5 | Manus, Father of the Abyss mega-boss game board, encounter side (p.9, larger of the two copies) | `assets/photography/ast-0160-manus-game-board-encounter-side.png` | 1217×1217 px | DS-MFA-Rules.pdf, p.9 | object 1227 (pdfimages #1) | pdfimages -png p.9 image #1 (object 1227, 1217×1217 cmyk + soft mask #2 (opaque everywhere, dropped)); native resolution, no resampling | The tokens and the card that lie on it on p.9 are separate objects and are not in this image. Final usage: not placed: the Level 4 encounter side of a board; beside the boss it would show the side the boss is not fought on, and one such side is shown in §6.7. |
 
 ### [AST-0161] Old Iron King mega-boss expansion booklet: logo-free cover art, boss painting or concept, miniature render, game board (both sides)
 - Source: DS-OIK-Rules-web.pdf, p.1
@@ -2712,7 +2712,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: Phase 3 (tools/extract_phase3.py): see the sub-entries, one per file
 - Cleaned file: ast-0161-* in assets/art, assets/photography (4 files, jpg/png, listed as sub-entries AST-0161.1 to AST-0161.4)
 - Proposed placement: Boss Encounters, Boss Turns, Boss Special Rules and Campaigns chapters
-- Final usage: 2 of 4 files placed (see the sub-entries)
+- Final usage: 3 of 4 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion (provenance confirmed by the author, 2026-11-11)
 - Notes: Phase 3 extraction, one file per subject from DS-OIK-Rules-web.pdf p.1; DS-OIK-Rules-web.pdf p.4; DS-OIK-Rules-web.pdf p.5; DS-OIK-Rules-web.pdf p.9. Phase 0 note: Booklet supplied by the author on 2026-11-11, after the reconnaissance pass; catalogued in Phase 3, which took the essentials only. Not extracted: the cover with its baked-in logo, the back cover, the other interior paintings, and the card faces and special-rule plates (these exist only as a texture, an art layer and live text, so they need page-region crops). Provenance confirmed by the author, 2026-11-11.
 
@@ -2721,7 +2721,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0161.1 | Old Iron King front cover, art above the logo | `assets/art/ast-0161-old-iron-king-cover-art-only.jpg` | 846×766 px | DS-OIK-Rules-web.pdf, p.1 | object 22 (pdfimages #0), crop px (0, 0, 846, 766) | pdfimages -png p.1 image #0 (object 22, 846×1245 icc + soft mask #1 (opaque everywhere, dropped)); cropped to px box (0, 0, 846, 766) of the object; native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | Text-free crop: the top 61.5 % of the cover image, ending just above the logo flourish. The lower third of the cover carries the baked-in game logo. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0161.2 | Old Iron King mega-boss miniature render | `assets/photography/ast-0161-old-iron-king-miniature.png` | 695×584 px | DS-OIK-Rules-web.pdf, p.4 | object 80 (pdfimages #1) | pdfimages -png p.4 image #1 (object 80, 695×584 icc + soft mask #2 composited to RGBA); trimmed to alpha bounds; native resolution, no resampling | SFG miniature render, cut out by its own soft mask. Largest copy in the booklet. Final usage: figure, chapter 17. |
 | AST-0161.3 | Old Iron King mega-boss game board, boss side (p.5) | `assets/photography/ast-0161-old-iron-king-game-board-boss-side.png` | 654×654 px | DS-OIK-Rules-web.pdf, p.5 | object 815 (pdfimages #109) | pdfimages -png p.5 image #109 (object 815, 654×654 icc + soft mask #110 (opaque everywhere, dropped)); native resolution, no resampling | Node markers are printed on the board. Use this side to show where the special rule plays out. Final usage: figure, chapter 17. |
-| AST-0161.4 | Old Iron King mega-boss game board, encounter side (p.9, larger of the two copies) | `assets/photography/ast-0161-old-iron-king-game-board-encounter-side.png` | 604×604 px | DS-OIK-Rules-web.pdf, p.9 | object 1548 (pdfimages #1) | pdfimages -png p.9 image #1 (object 1548, 604×604 icc + soft mask #2 (opaque everywhere, dropped)); native resolution, no resampling | The tokens and the card that lie on it on p.9 are separate objects and are not in this image. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
+| AST-0161.4 | Old Iron King mega-boss game board, encounter side (p.9, larger of the two copies) | `assets/photography/ast-0161-old-iron-king-game-board-encounter-side.png` | 604×604 px | DS-OIK-Rules-web.pdf, p.9 | object 1548 (pdfimages #1) | pdfimages -png p.9 image #1 (object 1548, 604×604 icc + soft mask #2 (opaque everywhere, dropped)); native resolution, no resampling | The tokens and the card that lie on it on p.9 are separate objects and are not in this image. Final usage: figure, §6.7. |
 
 ### [AST-0162] Vordt of the Boreal Valley mega-boss expansion booklet: logo-free cover art, boss painting or concept, miniature render, game board (both sides)
 - Source: DS-VotBV-Rules-web.pdf, p.1
@@ -2732,7 +2732,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: Phase 3 (tools/extract_phase3.py): see the sub-entries, one per file
 - Cleaned file: ast-0162-* in assets/art, assets/photography (5 files, jpg/png, listed as sub-entries AST-0162.1 to AST-0162.5)
 - Proposed placement: Boss Encounters, Boss Turns, Boss Special Rules and Campaigns chapters
-- Final usage: 3 of 5 files placed (see the sub-entries)
+- Final usage: 2 of 5 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion (provenance confirmed by the author, 2026-11-11)
 - Notes: Phase 3 extraction, one file per subject from DS-VotBV-Rules-web.pdf p.1; DS-VotBV-Rules-web.pdf p.4; DS-VotBV-Rules-web.pdf p.5; DS-VotBV-Rules-web.pdf p.9; DS-VotBV-Rules-web.pdf p.10. Phase 0 note: Booklet supplied by the author on 2026-11-11, after the reconnaissance pass; catalogued in Phase 3, which took the essentials only. Not extracted: the cover with its baked-in logo, the back cover, the other interior paintings, and the card faces and special-rule plates (these exist only as a texture, an art layer and live text, so they need page-region crops). Provenance confirmed by the author, 2026-11-11.
 
@@ -2741,8 +2741,8 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0162.1 | Vordt of the Boreal Valley front cover, art above the logo | `assets/art/ast-0162-vordt-cover-art-only.jpg` | 1754×1569 px | DS-VotBV-Rules-web.pdf, p.1 | object 20 (pdfimages #0), crop px (0, 0, 1754, 1569) | pdfimages -png p.1 image #0 (object 20, 1754×2551 cmyk + soft mask #1 (opaque everywhere, dropped)); cropped to px box (0, 0, 1754, 1569) of the object; native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | Text-free crop: the top 61.5 % of the cover image, ending just above the logo flourish. The lower third of the cover carries the baked-in game logo. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
 | AST-0162.2 | Vordt of the Boreal Valley booklet p.10: Vordt of the Boreal Valley on black | `assets/art/ast-0162-vordt-art-vordt-on-black.jpg` | 1261×1383 px | DS-VotBV-Rules-web.pdf, p.10 | object 1750 (pdfimages #1) | pdfimages -png p.10 image #1 (object 1750, 1261×1383 cmyk, no soft mask); native resolution, no resampling; saved as JPEG quality 92 (4:4:4) | — Final usage: frontispiece, chapter 17. |
 | AST-0162.3 | Vordt of the Boreal Valley mega-boss miniature render | `assets/photography/ast-0162-vordt-miniature.png` | 1236×1056 px | DS-VotBV-Rules-web.pdf, p.4 | object 79 (pdfimages #15) | pdfimages -png p.4 image #15 (object 79, 1236×1056 cmyk + soft mask #16 composited to RGBA); trimmed to alpha bounds; native resolution, no resampling | SFG miniature render, cut out by its own soft mask. Largest copy in the booklet. Final usage: figure, chapter 17. |
-| AST-0162.4 | Vordt of the Boreal Valley mega-boss game board, Level 4 encounter side (p.5) | `assets/photography/ast-0162-vordt-game-board-boss-side.png` | 1347×1347 px | DS-VotBV-Rules-web.pdf, p.5 | object 899 (pdfimages #37) | pdfimages -png p.5 image #37 (object 899, 1347×1347 cmyk + soft mask #38 (opaque everywhere, dropped)); native resolution, no resampling | The Level 4 encounter side of the board, not the mega-boss side: checked against the printed booklet. The mega-boss side was not extracted. Node markers are printed on the board. Final usage: not placed: cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed. |
-| AST-0162.5 | Vordt of the Boreal Valley mega-boss game board, encounter side (p.9, larger of the two copies) | `assets/photography/ast-0162-vordt-game-board-encounter-side.png` | 1244×1244 px | DS-VotBV-Rules-web.pdf, p.9 | object 1419 (pdfimages #2) | pdfimages -png p.9 image #2 (object 1419, 1244×1244 cmyk + soft mask #3 (opaque everywhere, dropped)); native resolution, no resampling | The tokens and the card that lie on it on p.9 are separate objects and are not in this image. Final usage: figure, chapter 17. |
+| AST-0162.4 | Vordt of the Boreal Valley mega-boss game board, Level 4 encounter side (p.5) | `assets/photography/ast-0162-vordt-game-board-boss-side.png` | 1347×1347 px | DS-VotBV-Rules-web.pdf, p.5 | object 899 (pdfimages #37) | pdfimages -png p.5 image #37 (object 899, 1347×1347 cmyk + soft mask #38 (opaque everywhere, dropped)); native resolution, no resampling | The Level 4 encounter side of the board, not the mega-boss side: checked against the printed booklet. The mega-boss side was not extracted. Node markers are printed on the board. Final usage: not placed: the Level 4 encounter side of a board; beside the boss it would show the side the boss is not fought on, and one such side is shown in §6.7. |
+| AST-0162.5 | Vordt of the Boreal Valley mega-boss game board, encounter side (p.9, larger of the two copies) | `assets/photography/ast-0162-vordt-game-board-encounter-side.png` | 1244×1244 px | DS-VotBV-Rules-web.pdf, p.9 | object 1419 (pdfimages #2) | pdfimages -png p.9 image #2 (object 1419, 1244×1244 cmyk + soft mask #3 (opaque everywhere, dropped)); native resolution, no resampling | The tokens and the card that lie on it on p.9 are separate objects and are not in this image. Final usage: not placed: the Level 4 encounter side of a board; beside the boss it would show the side the boss is not fought on, and one such side is shown in §6.7. |
 
 ### [AST-0163] Asylum Demon mega-boss expansion booklet: logo-free cover art, boss painting or concept, miniature render, game board (both sides)
 - Source: DS-AD-Rules-web-EN.pdf, p.1
@@ -2818,7 +2818,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Proposed placement: beside the rule it shows, §6.5
 - Final usage: figure, §6.5
 - Licensing: drawn for this book; the icons and photographs in it are authorised under owner's rights assertion
-- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: Six tiles in three rows of two. The road runs from the bonfire tile right to tile 1, down to tile 2, left to tile 3, down to tile 4 and right to the mini-boss tile, through a doorway each time.
+- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: Six tiles in three rows of two. The road runs from the bonfire tile right to tile 1, down to tile 2, left to tile 3, down to tile 4 and right to the mini-boss tile, through a doorway each time. The mini-boss stands on the node by the wall opposite the doorway.
 
 ### [AST-0168] Drawn figure F5: An encounter set up
 - Source: drawn for this book by tools/make_diagrams.py, p.—
@@ -2831,7 +2831,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Proposed placement: beside the rule it shows, §7.5
 - Final usage: figure, §7.5
 - Licensing: drawn for this book; the icons and photographs in it are authorised under owner's rights assertion
-- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: The encounter card The Forgotten beside its tile. Two Hollow Soldiers stand at the primary spawn node, a Silver Knight Greatbowman at the secondary, a barrel at the primary terrain node; the secondary terrain node is empty. Four trap tokens lie on basic nodes. The four characters stand in pairs on two nodes of the bottom wall.
+- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: The encounter card The Forgotten beside its tile. Two Hollow Soldiers stand on the primary spawn node, a Silver Knight Greatbowman at the secondary, a barrel at the primary terrain node; the secondary terrain node is empty. Four trap tokens lie on basic nodes. The four characters stand in pairs on two nodes of the bottom wall.
 
 ### [AST-0169] Drawn figure F6: A push-attack
 - Source: drawn for this book by tools/make_diagrams.py, p.—
@@ -2889,14 +2889,14 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Source: drawn for this book by tools/make_diagrams.py, p.—
 - Type: drawn figure
 - Region: —
-- Dimensions: 252×124 pt (vector)
+- Dimensions: 160×160 pt (vector)
 - Format: svg
 - Method: drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)
 - Cleaned file: assets/diagrams/ast-0173-boss-arcs.svg
 - Proposed placement: beside the rule it shows, §15.6
 - Final usage: figure, §15.6
 - Licensing: drawn for this book; the icons and photographs in it are authorised under owner's rights assertion
-- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: Two tiles, each with a boss in the middle and lines that divide the nodes into front, right, back and left arcs. Left: the lines run to the corners; the Herald stands in front, the Knight behind, the Assassin on the line between front and left; left and back are dotted red as weak. Right: the boss faces the upper right corner and the lines run along its row and column.
+- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: A tile with a boss in the middle facing up and lines that run to the corners and divide the nodes into front, right, back and left arcs. The Herald stands in front, the Knight behind, the Assassin on the line between front and left; left and back are dotted red as weak.
 
 ### [AST-0174] Drawn figure F11: Round the boss
 - Source: drawn for this book by tools/make_diagrams.py, p.—
@@ -2928,14 +2928,14 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Source: drawn for this book by tools/make_diagrams.py, p.—
 - Type: drawn figure
 - Region: —
-- Dimensions: 252×47 pt (vector)
+- Dimensions: 252×59 pt (vector)
 - Format: svg
 - Method: drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)
 - Cleaned file: assets/diagrams/ast-0176-block.svg
 - Proposed placement: beside the rule it shows, §9.4
 - Final usage: figure, §9.4
 - Licensing: drawn for this book; the icons and photographs in it are authorised under owner's rights assertion
-- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: An attack value of 5, less the two highest dice, 2 and 1, equals two damage. The third die, 0, is struck out.
+- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: An attack value of 5 on crossed swords, less the two highest dice, 2 and 1, equals two damage. The third die, 0, is struck out.
 
 ### [AST-0177] Drawn figure F14: Character tokens
 - Source: drawn for this book by tools/make_diagrams.py, p.—
@@ -3000,7 +3000,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Proposed placement: beside the rule it shows, §15.3
 - Final usage: figure, §15.3
 - Licensing: drawn for this book; the icons and photographs in it are authorised under owner's rights assertion
-- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: The two printed boss tiles joined along one edge, one above the other. The upper is the main-boss tile, with a crowned skull on its red spawn node; the lower is the mini-boss tile, with a plain skull.
+- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: The two printed boss tiles joined along one edge, one above the other. Together they are the main-boss tile, whose spawn node, with a crowned skull, lies in the middle of the upper one. The lower one alone is the mini-boss tile; its spawn node, with a plain skull, lies in the middle of the row farthest from its doorway.
 
 ### [AST-0182] Drawn figure F19: Building the behaviour deck
 - Source: drawn for this book by tools/make_diagrams.py, p.—
@@ -3032,7 +3032,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Source: drawn for this book by tools/make_diagrams.py, p.—
 - Type: drawn figure
 - Region: —
-- Dimensions: 140×173.35 pt (vector)
+- Dimensions: 142.8×174.75 pt (vector)
 - Format: svg
 - Method: drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)
 - Cleaned file: assets/diagrams/ast-0184-enemy-data-card.svg
@@ -3045,7 +3045,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Source: drawn for this book by tools/make_diagrams.py, p.—
 - Type: drawn figure
 - Region: —
-- Dimensions: 140×172.83 pt (vector)
+- Dimensions: 142.8×174.23 pt (vector)
 - Format: svg
 - Method: drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)
 - Cleaned file: assets/diagrams/ast-0185-boss-data-card.svg
@@ -3058,7 +3058,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Source: drawn for this book by tools/make_diagrams.py, p.—
 - Type: drawn figure
 - Region: —
-- Dimensions: 126×153.33 pt (vector)
+- Dimensions: 128.8×154.73 pt (vector)
 - Format: svg
 - Method: drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)
 - Cleaned file: assets/diagrams/ast-0186-behaviour-card.svg
@@ -3084,14 +3084,14 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Source: drawn for this book by tools/make_diagrams.py, p.—
 - Type: drawn figure
 - Region: —
-- Dimensions: 512×328 pt (vector)
+- Dimensions: 512×341 pt (vector)
 - Format: svg
 - Method: drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)
 - Cleaned file: assets/diagrams/ast-0188-the-table-set-up.svg
 - Proposed placement: beside the rule it shows, §6
 - Final usage: figure, chapter 6
 - Licensing: drawn for this book; the icons and photographs in it are authorised under owner's rights assertion
-- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: A plan of the whole table. In the middle the road of six tiles, from the bonfire tile at the upper left, where four characters stand, to the mini-boss tile at the lower right; by each of the four encounter tiles an encounter card with two treasure cards on it. At the left the shop, face up: three weapons, three armour cards, two shields, two upgrades, two spells and four ember cards; below it the tier one and tier two treasure decks and the spark dial. At the right the mini-boss: data card, behaviour deck, heat-up cards and health dial; above, set aside, the main-boss, the boss treasure and the legendary treasure. Along the foot four dashboards, for the Assassin, the Herald, the Knight and the Warrior.
+- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: A plan of the whole table. In the middle the road of six tiles, from the bonfire tile at the upper left, where four characters stand, to the mini-boss tile at the lower right, on which lie the model, on the node farthest from the fog gate, and the data card; by each of the four encounter tiles an encounter card with two treasure cards on it. At the left the shop, face up: three weapons, three armour cards, two shields, two upgrades, two spells and four ember cards; below it the tier one and tier two treasure decks and the spark dial. At the right the mini-boss's behaviour deck, heat-up cards and health dial; above, set aside, the main-boss, the boss treasure and the legendary treasure. Along the foot four dashboards, for the Assassin, the Herald, the Knight and the Warrior. The Herald has a card in the back-up slot; the others have none. A key names the four tokens: heroic action, luck, estus flask and ember.
 
 ### [AST-0189] Drawn figure F26: A character dashboard
 - Source: drawn for this book by tools/make_diagrams.py, p.—
@@ -3118,6 +3118,71 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Final usage: figure, §9.5
 - Licensing: drawn for this book; the icons and photographs in it are authorised under owner's rights assertion
 - Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: One stamina cube is spent. Of two green dodge dice one shows the dodge icon and one is blank. The result, one, equals the dodge difficulty of 1: the attack does not hit and the Assassin moves to an adjacent node.
+
+### [AST-0191] Drawn figure F28: A round played out
+- Source: drawn for this book by tools/make_diagrams.py, p.—
+- Type: drawn figure
+- Region: —
+- Dimensions: 520×160.2 pt (vector)
+- Format: svg
+- Method: drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)
+- Cleaned file: assets/diagrams/ast-0191-a-round-played-out.svg
+- Proposed placement: beside the rule it shows, §10
+- Final usage: figure, chapter 10
+- Licensing: drawn for this book; the icons and photographs in it are authorised under owner's rights assertion
+- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: Four pictures of one tile. 1 A Hollow Soldier stands one node from the Assassin and two from the Warrior; with two characters it has 2 health and attacks for 5. 2 The Soldier moves onto the Assassin's node and attacks; the Assassin spends one stamina, rolls one dodge icon against a dodge difficulty of 1 and steps to an adjacent node. 3 The Warrior walks one node and runs one more for one stamina, onto the Soldier's node. 4 The Warrior rolls 2 and 2 on two black dice; less the block of 1 that is 3 wounds. The Soldier is struck out.
+
+### [AST-0192] Drawn figure F29: The arcs turn with the boss
+- Source: drawn for this book by tools/make_diagrams.py, p.—
+- Type: drawn figure
+- Region: —
+- Dimensions: 160×160 pt (vector)
+- Format: svg
+- Method: drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)
+- Cleaned file: assets/diagrams/ast-0192-boss-arcs-turned.svg
+- Proposed placement: beside the rule it shows, §15.6
+- Final usage: figure, §15.6
+- Licensing: drawn for this book; the icons and photographs in it are authorised under owner's rights assertion
+- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: The same tile with the boss facing the upper right corner. The lines between the arcs run along its row and its column, and the front arc lies at the upper right.
+
+### [AST-0193] Drawn figure F30: A card read out
+- Source: drawn for this book by tools/make_diagrams.py, p.—
+- Type: drawn figure
+- Region: —
+- Dimensions: 132.8×160.3 pt (vector)
+- Format: svg
+- Method: drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)
+- Cleaned file: assets/diagrams/ast-0193-hollow-soldier-card-read.svg
+- Proposed placement: beside the rule it shows, §9.3
+- Final usage: figure, §9.3
+- Licensing: drawn for this book; the icons and photographs in it are authorised under owner's rights assertion
+- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: The data card of the Hollow Soldier: threat 5, health 1, block 1, resist 1. Four of its parts are numbered: the movement icon with a 1 in its upper arrow and a ring, the attack icon with a 4 on crossed swords and a ring, the range of 0 and the dodge difficulty of 1.
+
+### [AST-0194] Drawn figure F31: A behaviour card read out
+- Source: drawn for this book by tools/make_diagrams.py, p.—
+- Type: drawn figure
+- Region: —
+- Dimensions: 132.8×160.65 pt (vector)
+- Format: svg
+- Method: drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)
+- Cleaned file: assets/diagrams/ast-0194-overhead-cleave-card-read.svg
+- Proposed placement: beside the rule it shows, §16.3
+- Final usage: figure, §16.3
+- Licensing: drawn for this book; the icons and photographs in it are authorised under owner's rights assertion
+- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: The boss behaviour card Overhead Cleave of Artorias. Six of its parts are numbered: the movement icon with a push icon, a 1 and a ring; the attack icon with a 6 on crossed swords and the area icon; the arc diagram, its front arc green, its left arc red and the other two black; the stagger icon; the range of 1 and the dodge difficulty of 1.
+
+### [AST-0195] Drawn figure F32: The marks
+- Source: drawn for this book by tools/make_diagrams.py, p.—
+- Type: drawn figure
+- Region: —
+- Dimensions: 252×43 pt (vector)
+- Format: svg
+- Method: drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)
+- Cleaned file: assets/diagrams/ast-0195-treasure-marks.svg
+- Proposed placement: beside the rule it shows, §6.2
+- Final usage: figure, §6.2
+- Licensing: drawn for this book; the icons and photographs in it are authorised under owner's rights assertion
+- Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: Six round marks. Starting: a black key. Class: a treasure chest with a small white key at its lower left. Transposed: the same with a blue light above. Common: a plain treasure chest. Legendary: a chest over an orange light. Boss: the head of a wolf over an orange light.
 
 ## Provenance Review
 

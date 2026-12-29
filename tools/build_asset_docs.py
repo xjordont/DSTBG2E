@@ -294,8 +294,18 @@ WHY_NOT={'logo':'the wordmark is used nominatively only and the title is set in 
 # files that a drawn figure (tools/make_diagrams.py) holds: they are in the book as a part of that figure only
 EMBEDDED={'assets/photography/ast-0132-token-terrain-bonfire-render.png':'AST-0167','assets/frames/ast-0087-encounter-card-the-forgotten-2017.png':'AST-0168',
  'assets/photography/ast-0132-token-array-souls-wounds-conditions-terrain.png':'AST-0177','assets/diagrams/ast-0098-boss-behaviour-card-anatomy-2022.png':'AST-0181',
- 'assets/frames/ast-0088-enemy-card-skeleton-soldier.png':'AST-0184','assets/frames/ast-0088-boss-card-dancer-of-the-boreal-valley-2017.png':'AST-0185','assets/photography/ast-0135-character-board-2017-herald.png':'AST-0189','assets/frames/ast-0088-behaviour-card-blade-dance-2017.png':'AST-0186'}
-def within(f): return f'set on its own nowhere; it is part of the drawn figure {EMBEDDED[f]}' if f in EMBEDDED else None
+ 'assets/frames/ast-0088-enemy-card-skeleton-soldier.png':'AST-0184','assets/frames/ast-0088-boss-card-dancer-of-the-boreal-valley-2017.png':'AST-0185','assets/photography/ast-0135-character-board-2017-herald.png':'AST-0189','assets/frames/ast-0088-behaviour-card-blade-dance-2017.png':'AST-0186',
+ 'assets/frames/ast-0088-enemy-card-hollow-soldier-2017.png':'AST-0193','assets/frames/ast-0088-behaviour-card-overhead-cleave.png':'AST-0194'}
+# files left out for a reason of their own
+_ENC='the Level 4 encounter side of a board; beside the boss it would show the side the boss is not fought on, and one such side is shown in §6.7'
+_ART='a closing painting weighed for the book; another of the same scene or a stronger one was taken, and no more than seven close a chapter'
+LEFT_OUT={**{f'assets/photography/ast-{b}-game-board-{side}-side.png':_ENC for b in ('0159-last-giant','0160-manus','0162-vordt') for side in ('encounter','boss')},
+ 'assets/photography/ast-0117-mega-boss-board-kalameet-forest.png':_ENC,
+ 'assets/frames/ast-0088-behaviour-card-sword-slam.png':'the behaviour card read out in §16.3 (AST-0194) shows the same parts with their numbers',
+ 'assets/art/ast-0130-phantoms-procession-sketch.jpg':'a sketch, unfinished beside the paintings of the book','assets/art/ast-0130-chariot-warrior-against-skeletons.png':'a screen picture, not a painting',
+ 'assets/art/ast-0130-chariot-rope-bridge-at-dusk.png':_ART,'assets/art/ast-0122-ruined-keep-over-graveyard-wide-2017.jpg':_ART}
+for _f in list(EMBEDDED)+list(LEFT_OUT): assert os.path.exists(_f), _f
+def within(f): return f'set on its own nowhere; it is part of the drawn figure {EMBEDDED[f]}' if f in EMBEDDED else LEFT_OUT.get(f)
 def why_not(e): return 'held under Provenance Review (Gate 1 OQ-33)' if e['lic']==PROV else WHY_NOT.get(e['type'],'held in reserve')
 def usage(e):
     """(status, placement text) for a catalogue entry, from the files it owns."""

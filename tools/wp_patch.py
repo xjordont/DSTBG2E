@@ -257,6 +257,10 @@ import weasyprint.pdf.tags as wtags
 PAGE_HEIGHT = 792
 _src = inspect.getsource(wtags)
 _subs = [
+    # the first cell of a body row (scope="row", set by the build) is the head of its row, and is linked to its cells
+    ("        # Ignore anonymous blocks created for table cells.\n", "        # Ignore anonymous blocks created for table cells.\n        if tag == 'TD' and box.element.get('scope') == 'row':\n            tag = 'TH'\n"),
+    ("cell.element_tag == 'th'", "(cell.element_tag == 'th' or cell.element.get('scope') == 'row')"),
+    ("cell.element_tag == 'td'", "cell.element_tag == 'td' and cell.element.get('scope') != 'row'"),
     ("    tag = _get_pdf_tag(element_tag)\n", "    tag = _get_pdf_tag(element_tag)\n    if tag == 'Div' and box.element.get('class') in ('toc', 'tc'):\n        tag = {'toc': 'TOC', 'tc': 'TOCI'}[box.element.get('class')]\n"
      "    if tag in _ONCE and box.element is not None and _OWNER.get(id(parent)) is box.element:\n        tag = 'NonStruct'\n"),
     ("        'P': parent.reference,\n    })\n    pdf.add_object(element)\n", "        'P': parent.reference,\n    })\n    pdf.add_object(element)\n    if box.element is not None:\n        _OWNER[id(element)] = box.element; _KEEP.append(element)\n"),
@@ -274,6 +278,8 @@ else:
 
 # Eighth patch: the space at the end of a line. It is dropped from the drawn text, so that a program reading the tagged text
 # joins the last word of a line to the first of the next. It is drawn again here: it has no ink and moves nothing.
+# Capitals set far apart (a chapter's kicker, the title on the cover) are read by such a program as single letters: the
+# words are given with them, as the ActualText of a span.
 import weasyprint.draw as wdraw
 import weasyprint.draw.text as wtext
 _src = inspect.getsource(wtext)
@@ -284,6 +290,16 @@ if _old in _src:
         if space is not None:
             string += f'<{space:04x}>'
 """ + _old)
+    _begin, _end = "    stream.begin_text()\n", "    stream.end_text()\n"
+    assert _src.count(_begin) == _src.count(_end) == 1
+    _src = _src.replace(_begin, "    spelled = _open_words(stream, textbox)\n" + _begin).replace(_end, _end + "    if spelled: pydyf.Stream.end_marked_content(stream)\n")
+
+    def _open_words(stream, textbox):
+        spacing = textbox.style['letter_spacing']
+        if getattr(stream, '_tags', None) is None or spacing == 'normal' or spacing < 0.1 * textbox.style['font_size'] or not textbox.text.strip(): return False
+        words = textbox.text + (' ' if getattr(textbox, 'goes_on', False) else '')
+        pydyf.Stream.begin_marked_content(stream, 'Span', pydyf.Dictionary({'ActualText': pydyf.String(words)})); return True
+    wtext.__dict__.update(pydyf=pydyf, _open_words=_open_words)
     exec(compile(_src, wtext.__file__, 'exec'), wtext.__dict__)
     _inline_level = wdraw.draw_inline_level
 

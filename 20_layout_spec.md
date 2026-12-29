@@ -44,7 +44,7 @@ Target extent: 64 pages (QA tolerance 10%).
 | Caption | Libre Caslon Text Italic | 7.6 / 10 pt | flush left, bold lead-in; beside the figure where the figure is narrower than the column |
 | Glossary | Libre Caslon Text | 8.5 / 11.6 pt | bold headword |
 | Quick reference (Appendix C) | Libre Caslon Text | 8.25 / 10.45 pt | one page of framed panels across the measure; panel heads Cinzel Bold 9.6 pt on a gold bar, with their sections at the right |
-| Running head | Cinzel SemiBold | 6.6 pt | chapter left, section right; omitted on chapter openers |
+| Running head | Cinzel SemiBold | 7 pt | the sections of the page at the outer edge (in the glossary its first and last term), the chapter at the fold; omitted on chapter openers |
 | Folio | Cinzel SemiBold | 8 pt | centred on a rule across the measure, knotted (AST-0075) at the outer end of the leaf |
 | Notes to tables | Libre Caslon Text | 8.9 pt | the book has no footnotes: a note is a sentence after its table |
 
@@ -83,7 +83,7 @@ Book-specific derivatives: gold accent `#c9ad6a` (cover rule), dark gold `#7a622
 
 ## 5. Iconography
 
-The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/icons/`). Icons are set inline at 1.12 em high, aligned 0.22 em below the baseline, trimmed to their inked bounds (`tools/make_layout_assets.py`). All are placed on the parchment ground; no dark-ground variants are needed because banners carry text only. 104 icons are used in the chapters; the others appear only on the icon reference page.
+The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/icons/`). Icons are set inline at 1.12 em high, aligned 0.22 em below the baseline, trimmed to their inked bounds (`tools/make_layout_assets.py`). All are placed on the parchment ground; no dark-ground variants are needed because banners carry text only. 105 icons are used in the chapters; the others appear only on the icon reference page.
 
 | Asset ID | Icon | Meaning | Uses | Chapters |
 |---|---|---|---|---|
@@ -102,7 +102,7 @@ The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/ico
 | AST-0018 | `ast-0018-secondary-terrain-node` | Secondary terrain node | 1 | 05 |
 | AST-0019 | `ast-0019-giant-skeleton-archer` | Giant Skeleton Archer | 1 | 02 |
 | AST-0020 | `ast-0020-lever` | Lever | 0 | reference page only |
-| AST-0021 | `ast-0021-trapped-encounter` | Trapped encounter (trap icon, three spears) | 2 | 02, 05 |
+| AST-0021 | `ast-0021-trapped-encounter` | Trapped encounter (trap icon, three spears) | 0 | reference page only |
 | AST-0022 | `ast-0022-skeleton-beast` | Skeleton Beast | 1 | 02 |
 | AST-0023 | `ast-0023-shrine` | Shrine | 0 | reference page only |
 | AST-0024 | `ast-0024-necromancer` | Necromancer | 1 | 02 |
@@ -124,8 +124,8 @@ The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/ico
 | AST-0038 | `ast-0038-area-attack-icon` | Area attack icon (damage all nodes in specified arcs) | 2 | 16, 17 |
 | AST-0039 | `ast-0039-neutral-boss-arc` | Neutral boss arc | 1 | 16 |
 | AST-0040 | `ast-0040-attack-boss-arc` | Attack boss arc | 1 | 16 |
-| AST-0041 | `ast-0041-weak-boss-arc` | Weak boss arc | 2 | 15, 17 |
-| AST-0042 | `ast-0042-deal-magical-damage` | Deal magical damage (enemy attack star) | 3 | 09, 10, 17 |
+| AST-0041 | `ast-0041-weak-boss-arc` | Weak boss arc | 3 | 15, 16, 17 |
+| AST-0042 | `ast-0042-deal-magical-damage` | Deal magical damage (enemy attack star) | 2 | 09, 17 |
 | AST-0043 | `ast-0043-one-handed-weapon` | One-handed weapon | 3 | 03, 04, 10 |
 | AST-0044 | `ast-0044-weapon-upgrade` | Weapon upgrade | 2 | 04, 11 |
 | AST-0045 | `ast-0045-two-handed-weapon` | Two-handed weapon | 3 | 03, 04, 10 |
@@ -135,7 +135,7 @@ The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/ico
 | AST-0049 | `ast-0049-upgrade-slots` | Upgrade slots | 1 | 04 |
 | AST-0050 | `ast-0050-resist` | Resist (vs magic) | 3 | 04, 09 |
 | AST-0051 | `ast-0051-black-dice` | Black dice | 3 | 02, 04, 15 |
-| AST-0052 | `ast-0052-deal-magical-damage` | Deal magical damage (character attack orb) | 0 | reference page only |
+| AST-0052 | `ast-0052-deal-magical-damage` | Deal magical damage (character attack orb) | 1 | 10 |
 | AST-0053 | `ast-0053-blue-dice` | Blue dice | 2 | 02, 04 |
 | AST-0054 | `ast-0054-node-attack` | Node attack (damage all enemies on target node) | 2 | 09, 10 |
 | AST-0055 | `ast-0055-orange-dice` | Orange dice | 2 | 02, 04 |
@@ -175,7 +175,7 @@ The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/ico
 | AST-0067 | `ast-0067-enemy-icon-pwa-phalanx` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
 | AST-0067 | `ast-0067-enemy-icon-pwa-phalanx-hollow` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
 | AST-0067 | `ast-0067-enemy-icon-pwa-snow-rat` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
-| AST-0068 | `ast-0068-trapped-encounter-icon-2017` | Trapped-encounter sword icon (2017 horizontal variant) | 0 | reference page only |
+| AST-0068 | `ast-0068-trapped-encounter-icon-2017` | Trapped-encounter sword icon (2017 horizontal variant) | 2 | 02, 05 |
 | AST-0069 | `ast-0069-boss-icon-main-boss-advanced-crowned-skull` | Mini-boss (standard) and Main-boss (advanced) skull icons | 2 | 02, 15 |
 | AST-0069 | `ast-0069-boss-icon-mini-boss-standard-skull` | Mini-boss (standard) and Main-boss (advanced) skull icons | 2 | 02, 15 |
 | AST-0070 | `ast-0070-mega-boss-icon-black-dragon-kalameet` | Mega-boss icon (dragon silhouette in flame ring) | 1 | 15 |
@@ -225,10 +225,10 @@ The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/ico
 |---|---|---|
 | Cover | AST-0118 (the cover composition: lava scales with the DARK SOULS: THE BOARD GAME logo) | full bleed, anchored to the head; the subtitle in gold capitals on a soft dark ground beneath the logo; the words of the title are kept in the text layer |
 | Chapter opener | a painting for each chapter (table below) | the kicker and the title between two knotted rules; the painting follows whole, in its own shape, as a frontispiece at the head of the first column or across the measure, in a keyline frame with a compass ornament (AST-0077) on each corner. No painting is cropped, stretched or enlarged beyond 150 ppi |
-| Chapter end | AST-0082 (knot, rule, knot divider) | centred beneath the balanced columns; omitted when it would stand alone on a page |
-| Chapter-end gallery | product images from the chapter's pool (table below) | fills the empty foot of a chapter's last page |
+| Chapter end | AST-0082 (knot, rule, knot divider) | centred beneath the balanced columns or beneath the chapter-end gallery; omitted when it would stand alone on a page and where a closing painting takes its place |
+| Chapter-end gallery | product images from the chapter's pool (table below) | before the closing ornament, in the empty foot of a chapter's last page |
 | Foot gallery | product images from the chapter's pool | one captioned row across the foot of a page whose next section was moved to the following page |
-| Closing painting | a painting (the list is below the table of frontispieces) | whole, in its own shape, under the closing ornament of a chapter that has no component pictures of its own, where at least 240 pt is free |
+| Closing painting | a painting (the list is below the table of frontispieces) | whole, in its own shape, 520 or 288 pt wide (less where the room is low), on the foot line of the text block, in the place of the closing ornament of a chapter that has no component pictures of its own, where at least 240 pt is free |
 | Back cover | AST-0143 (dark stone ground, its light panel warmed to the parchment by the build) | the title, a framed painting, the first two paragraphs and the last line of the Introduction, and the fan-work notice of the colophon, centred in the panel |
 | Folio | AST-0075 (knot square) | at the outer end of the folio rule |
 | Framed paintings | AST-0077 (compass corner) | every painting (frontispiece, closing painting, back cover) stands in a 0.6 pt keyline with the ornament centred on each corner; miniatures, tokens, cards and boards are not framed |
@@ -243,13 +243,13 @@ Figures placed (from `layout/tuning.json`):
 |---|---|---|---|
 | AST-0189 | top of chapter 03 | 415pt | A character dashboard, the Herald's. The numbers are those of the list in §3.1. |
 | AST-0188 | top of chapter 06 | 512pt | The table set up for four characters and a mini-boss. The numbers are the steps of the list below. Each encoun |
-| AST-0091 | in §4.1 | 142pt | An equipment card. In the attack options (7) the number in square brackets is the stamina cost. A die shows ho |
+| AST-0091 | in §4.1 | 142pt | An equipment card. The second attack option (7) costs three stamina and rolls two black dice. |
 | AST-0086 | in §4.1 | 70pt | One-handed |
 | AST-0086 | in §4.1 | 70pt | Two-handed |
 | AST-0086 | in §4.1 | 70pt | Armour |
 | AST-0086 | in §4.2 | 70pt | Weapon upgrade |
 | AST-0086 | in §4.2 | 70pt | Armour upgrade |
-| AST-0095 | in §9.2 | 100pt | A movement icon. 1 Target. 2 Nodes moved towards the target. 3 Nodes moved away from the target. 4 Push icon.  |
+| AST-0095 | in §9.2 | 100pt | A movement icon with every part it may have; no card shows them all. 1 Target. 2 Nodes moved towards the targe |
 | AST-0164 | in §5.2 | 160pt | Adjacent nodes. Every marked node is adjacent to the character's node, the one two rows below included. |
 | AST-0165 | in §5.4 | 160pt | Range. The number on each node is its range from the Assassin. The Assassin's own node is at range 0. |
 | AST-0166 | in §3.4 | 252pt | The endurance bar. Above: four stamina cubes, five damage cubes and one free space. Below: a hollow character, |
@@ -266,24 +266,26 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | in §9.3 | 42pt | Silver Knight Spearman |
 | AST-0138 | in §9.5 | 66pt | Falchion Skeleton |
 | AST-0138 | in §9.6 | 56pt | Firebomb Hollow |
-| AST-0086 | in §10.3 | 84pt | The Dragonslayer Spear. The yellow disc marks magical damage. All three attack options have it, and the shaft  |
+| AST-0086 | in §10.3 | 69pt | The Dragonslayer Spear. The yellow disc marks magical damage. All three attack options have it, and the shaft  |
 | AST-0172 | in §16.3 | 252pt | A boss turn. 1 The boss turns to face the adjacent node nearest its target, the Knight. 2 It moves; the Assass |
-| AST-0173 | in §15.6 | 252pt | Boss arcs. Left: the boss faces along a column; the left and back arcs are weak, as in the example. Right: the |
+| AST-0192 | in §15.6 | 160pt | The arcs turn with the boss. Here it faces along a diagonal. |
+| AST-0173 | in §15.6 | 160pt | Boss arcs. The boss faces along a column of nodes. The left and back arcs are weak, as in the example. The Ass |
 | AST-0174 | in §15.6 | 160pt | Round the boss. Three nodes of movement. 1 The Knight steps onto the boss's node and keeps the back arc. 2 The |
 | AST-0175 | in §7.5 | 252pt | A round of an encounter, above, and of a boss encounter, below. |
 | AST-0176 | in §9.4 | 252pt | A block. An attack of 5 against three block dice. The two highest count. |
 | AST-0190 | in §9.5 | 252pt | A dodge. Two green dice against a dodge difficulty of 1: one dodge icon is enough. |
+| AST-0191 | end of chapter 10 | 520pt | A round played out. The enemy is dead before the Assassin’s turn comes, so that turn is not taken. |
 | AST-0177 | in §3.5 | 252pt | Character tokens. Heroic action, luck and estus flask show their ready side in front, their used side behind. |
 | AST-0178 | in §8.5 | 252pt | Condition tokens. They lie on an enemy's base or on a character's dashboard. |
 | AST-0179 | in §5.1 | 160pt | The nodes of a tile. Rings without a sign are basic nodes. For a party that comes in by this doorway, the thre |
 | AST-0180 | in §15.2 | 252pt | A boss encounter set up. The characters stand on entry nodes along the wall of the doorway. The boss stands on |
-| AST-0181 | in §15.3 | 252pt | The boss tiles, joined as one large tile for a main-boss encounter. |
+| AST-0181 | in §15.3 | 252pt | The boss tiles. A main-boss is fought on both, a mini-boss on the lower one alone. |
 | AST-0182 | in §15.5 | 252pt | Building the behaviour deck. The heat-up cards are set aside first. |
 | AST-0183 | in §15.5 | 252pt | Heating up. One heat-up card joins the deck and its discard pile. |
-| AST-0131 | in §8.2 |  | A Skeleton Soldier and its data card. The red splash beside the behaviour icons is bleed (see §8.5). |
-| AST-0184 | in §8.2 |  | A Skeleton Soldier and its data card. The red splash beside the behaviour icons is bleed (see §8.5). |
-| AST-0185 | in §15.4 | 126pt | 11 Encounters of Levels 1, 2 and 3 on the road to this boss (see §6.5). |
-| AST-0186 | in §15.5 | 126pt | The boss behaviour card Blade Dance with seven numbered parts: name, attack range, dodge difficulty, heat-up s |
+| AST-0131 | in §8.2 |  | A Skeleton Soldier and its data card. The red splash is bleed (see §8.5). |
+| AST-0184 | in §8.2 |  | A Skeleton Soldier and its data card. The red splash is bleed (see §8.5). |
+| AST-0185 | in §15.4 | 128pt | A boss data card, the Dancer of the Boreal Valley, with eleven numbered parts: name, threat, starting health,  |
+| AST-0186 | in §15.5 | 128pt | The boss behaviour card Blade Dance with seven numbered parts: name, attack range, dodge difficulty, heat-up s |
 | AST-0136 | in §2.7 | 84pt | The dice: five black, four blue, two orange and four green. |
 | AST-0089 | in §2.6 | 37pt | Encounter |
 | AST-0089 | in §2.6 | 37pt | Event |
@@ -296,7 +298,7 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | in chapter 13 | 59.6pt | A mimic at rest |
 | AST-0138 | in chapter 13 | 48.7pt | A mimic revealed |
 | AST-0138 | in chapter 14 | 71pt | A crystal lizard |
-| AST-0088 | in chapter 14 | 60pt | Its data card |
+| AST-0088 | in chapter 14 | 61pt | Its data card |
 | AST-0138 | in §17.6 |  | The Pursuer. |
 | AST-0163 | in §17.3 |  | The Asylum Demon and its board. The model starts on the red node. The four nodes with a dark sign are the pill |
 | AST-0163 | in §17.3 |  | The Asylum Demon and its board. The model starts on the red node. The four nodes with a dark sign are the pill |
@@ -310,21 +312,23 @@ Figures placed (from `layout/tuning.json`):
 | AST-0158 | in §17.10 |  | The Guardian Dragon and its board. The model starts on the red node in the upper half. The red corner nodes ar |
 | AST-0161 | in §17.10 |  | The Old Iron King and its board. The three red nodes are the Iron King nodes. The model starts on the upper on |
 | AST-0161 | in §17.10 |  | The Old Iron King and its board. The three red nodes are the Iron King nodes. The model starts on the upper on |
-| AST-0159 | in §17.10 |  | The Last Giant. The board is shown from its Level 4 encounter side, with that encounter's nodes; the boss is f |
-| AST-0159 | in §17.10 |  | The Last Giant. The board is shown from its Level 4 encounter side, with that encounter's nodes; the boss is f |
-| AST-0160 | in §17.10 |  | Manus. The board is shown from its Level 4 encounter side, with that encounter's nodes; the boss is fought on  |
-| AST-0160 | in §17.10 |  | Manus. The board is shown from its Level 4 encounter side, with that encounter's nodes; the boss is fought on  |
-| AST-0162 | in §17.10 |  | Vordt. The board is shown from its Level 4 encounter side, with that encounter's nodes; the boss is fought on  |
-| AST-0162 | in §17.10 |  | Vordt. The board is shown from its Level 4 encounter side, with that encounter's nodes; the boss is fought on  |
+| AST-0159 | in §17.10 |  | The Last Giant. Its decks: see §17.1. |
+| AST-0160 | in §17.10 |  | Manus. |
+| AST-0162 | in §17.10 |  | Vordt. Its decks: see §17.1. |
 | AST-0138 | in §17.4 |  | Great Grey Wolf Sif and its data card. Its decks: see §17.1. |
 | AST-0088 | in §17.4 |  | Great Grey Wolf Sif and its data card. Its decks: see §17.1. |
 | AST-0138 | in §17.4 |  | Artorias and its data card. |
 | AST-0088 | in §17.4 |  | Artorias and its data card. |
 | AST-0138 | in §17.5 |  | The Smelter Demon. |
-| AST-0138 | in §17.8 |  | Black Dragon Kalameet. The board is shown from its Level 4 encounter side, with that encounter's nodes; the bo |
-| AST-0117 | in §17.8 |  | Black Dragon Kalameet. The board is shown from its Level 4 encounter side, with that encounter's nodes; the bo |
+| AST-0138 | in §17.8 |  | Black Dragon Kalameet. Its decks: see §17.1. |
 | AST-0131 | in §17.7 |  | Gravelord Nito and its data card. |
 | AST-0088 | in §17.7 |  | Gravelord Nito and its data card. |
+| AST-0193 | in §9.3 | 132.8pt | A card read out. The Hollow Soldier of the example. 1 It moves one node towards the nearest character. 2 It th |
+| AST-0194 | in §16.3 | 132.8pt | A behaviour card read out. 1 A push-move, one node towards the nearest character. 2 An area attack: physical,  |
+| AST-0195 | in §6.2 | 252pt | The marks, at the top right of a card. A common card shows the plain chest. The class emblem and the boss are  |
+| AST-0161 | in §6.7 | 128pt | A mega-boss’s game board with its Level 4 encounter side up: that of the Old Iron King. It has spawn nodes and |
+
+Frontispiece of the book: AST-0123 `anor-londo-spires-at-sunset`, whole, above the credits on page 2 (tuning key `frontispiece`). It is not one of the closing paintings.
 
 Frontispieces: every chapter opens with a painting shown whole (from `layout/tuning.json`, key `heroes`, entry `header`); chapter 3 opens with the dashboard diagram instead, and the appendices carry no painting. At the head of the first column a painting is as wide as the column (252 pt) or, where it is upright, up to 400 pt tall and narrower; across the measure it is up to 300 pt tall. The planner may set it at 86%, 72% or 60% of that, or across the measure where the painting is broad, when that keeps a section whole or saves a page; the size it chose is in the table.
 
@@ -333,7 +337,7 @@ Frontispieces: every chapter opens with a painting shown whole (from `layout/tun
 | Chapter 1 | AST-0129 | `concept-misty-ruins-panorama` | across the measure, 240.5 pt high |
 | Chapter 2 | AST-0130 | `phantoms-ruined-castle-on-cliff` | in the column, 229.0 pt high |
 | Chapter 4 | AST-0129 | `env-frost-knight` | in the column, 179.4 pt high |
-| Chapter 5 | AST-0121 | `tomb-cavern-with-skull-pillar` | in the column, 199.0 pt high |
+| Chapter 5 | AST-0129 | `env-white-city-spires-2017` | in the column, 179.4 pt high |
 | Chapter 7 | AST-0128 | `ashen-one-key-art` | in the column, 315.0 pt high |
 | Chapter 8 | AST-0124 | `black-knight-in-flames` | in the column, 372.6 pt high |
 | Chapter 9 | AST-0129 | `env-burning-town-below-castle` | in the column, 177.9 pt high |
@@ -350,17 +354,16 @@ Frontispieces: every chapter opens with a painting shown whole (from `layout/tun
 | Chapter 20 | AST-0130 | `phantoms-knight-among-blue-spirits` | in the column, 142.4 pt high |
 | Chapter 21 | AST-0125 | `ruined-cathedral-interior` | in the column, 373.1 pt high |
 
-Closing paintings: chapter 4 AST-0130 `kalameet-overgrown-forest-gate`; chapter 7 AST-0129 `env-white-city-spires-2017`; chapter 8 AST-0130 `chariot-warrior-against-skeletons`; chapter 14 AST-0130 `chariot-rope-bridge-at-dusk`; Appendix A AST-0122 `ruined-keep-over-graveyard-wide-2017`. One is placed only where its chapter ends with 240 pt or more free and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
+Closing paintings: chapter 4 AST-0130 `kalameet-overgrown-forest-gate`; chapter 7 AST-0121 `tomb-cavern-with-skull-pillar`; chapter 8 AST-0129 `env-dancer-flaming-blade`; chapter 14 AST-0130 `explorers-rain-lashed-ruined-stair`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`. One is placed only where its chapter ends with 240 pt or more free and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
 
 Foot galleries in this build: none (the section named starts the page after the gallery). Their pictures come from the chapter's `foot` pool, or its gallery pool where it has none, and are not shown again at the chapter's end.
 
-Chapter-end galleries: where the last page of a chapter has 114 pt or more of empty text block under the closing ornament, the build fills it with product images from that chapter's pool, in one to three centred rows with captions in the display face. The build measures the room on a first pass and sizes the rows on a second; no image is set larger than 150 ppi allows; a gallery that would not fit is withdrawn. A gallery that nearly fills the room stands on the foot of the text block, and a smaller one is centred in the room.
+Chapter-end galleries: where the last page of a chapter has 114 pt or more of empty text block, the build fills it before the closing ornament with product images from that chapter's pool, in one to three centred rows with captions in the display face. The build measures the room on a first pass and sizes the rows on a second; no image is set larger than 150 ppi allows; a gallery that would not fit is withdrawn. A gallery that nearly fills the room stands on the foot of the text block, and a smaller one is centred in the room.
 
 | Chapter | Gallery pool (in order; the build places as many as fit) |
 |---|---|
 | Chapter 11 | AST-0133 `game-tile-bonfire-2017`, AST-0132 `token-terrain-bonfire-render` |
 | Chapter 12 | AST-0138 `expansion-miniature-summon-solaire-of-astora`, AST-0138 `expansion-miniature-summon-eygon-of-carim`, AST-0138 `expansion-miniature-summon-siegward-of-catarina`, AST-0138 `expansion-miniature-invader-kirk-knight-of-thorns`, AST-0138 `expansion-miniature-invader-paladin-leeroy`, AST-0138 `expansion-miniature-invader-maldron-the-assassin` |
-| Chapter 16 | AST-0088 `behaviour-card-overhead-cleave`, AST-0088 `behaviour-card-sword-slam` |
 
 ## 7. Tables
 
@@ -417,7 +420,7 @@ The author confirmed the rights in all source artwork on 2026-11-11, so the pain
 | Display and body faces of the source books | Cinzel and Libre Caslon Text (rows above) | the logo itself is used as printed, on the cover |
 | Art at 300 ppi | the art as the web-resolution source files hold it, never enlarged beyond 150 ppi | `30_pdf_production_notes.md` §5 |
 | Redrawn anatomy diagrams (Gate 1 OQ-03) | the extracted plates, whole, with their call-out badges set by the build | `layout/tuning.json` |
-| Worked examples of the source books | twenty-three figures drawn for this book, AST-0164 to AST-0186, by `tools/make_diagrams.py`, in one style | `work/phase13/ART_DIRECTION.md` §5 |
+| Worked examples of the source books | thirty-two figures drawn for this book, AST-0164 to AST-0195, by `tools/make_diagrams.py`, in one style | `work/phase13/ART_DIRECTION.md` §5 |
 | Card-style example boxes and framed tables (AST-0083 to AST-0088) | boxes and tables drawn in CSS | manifest placement column |
 | Source diagrams that carry source text or show unused components | not placed; the plates listed in §6 are placed | manifest placement column |
 

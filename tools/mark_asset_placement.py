@@ -82,6 +82,8 @@ def main():
             add(img['src'], 'back cover')
         elif 'hero' in cls:
             add(img['src'], f'banner, {chapter_label(chap)}')
+        elif img.find_parent('section', class_='colophon-page'):
+            add(img['src'], 'frontispiece of the book, above the credits')
         elif img.find_parent('div', class_='frontis'):
             add(img['src'], f'frontispiece, {chapter_label(chap)}')
         elif img.find_parent('div', class_='footgal'):

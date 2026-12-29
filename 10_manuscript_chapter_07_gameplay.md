@@ -91,7 +91,7 @@ When an encounter is failed, resolve it as follows.
 3. Flip the encounter card face down and remove its black cube, if it has one.
 4. The party must spend a *spark* and *rest* at the bonfire.
 
-An encounter that a card ends is neither cleared nor failed. Nothing is gained, no souls are dropped and no spark is spent. The characters recover and return to the bonfire tile without resting. The encounter is *reset* (see §11.5), and a boss is set up afresh. The party goes straight back to it when it sets out again.
+An encounter that a card ends, as Homeward Bone does, is neither cleared nor failed. Nothing is gained, no souls are dropped and no spark is spent. The characters recover and return to the bonfire tile without resting. The encounter is *reset* (see §11.5), and a boss is set up afresh. The party goes straight back to it when it sets out again.
 
 ### Encounter Recovery
 

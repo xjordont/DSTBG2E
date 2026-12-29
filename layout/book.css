@@ -23,11 +23,14 @@
 @page {
   size: letter;
   margin: 52pt 46pt 50pt 46pt;
-  @top-left { content: string(chapter, first-except); font: 600 7pt "Caslon Figures", "Cinzel"; letter-spacing: 0.07em; color: #4a4037; vertical-align: bottom; padding-bottom: 9pt; }
-  @top-right { content: string(section, first); font: 600 7pt "Caslon Figures", "Cinzel"; letter-spacing: 0.07em; color: #4a4037; vertical-align: bottom; padding-bottom: 9pt; }
+  @top-left { font: 600 7pt "Caslon Figures", "Cinzel"; letter-spacing: 0.07em; color: #4a4037; vertical-align: bottom; padding-bottom: 9pt; }
+  @top-right { font: 600 7pt "Caslon Figures", "Cinzel"; letter-spacing: 0.07em; color: #4a4037; vertical-align: bottom; padding-bottom: 9pt; }
   @bottom-center { content: counter(page); font: 600 8pt "Caslon Figures", "Cinzel"; color: #231f20; vertical-align: top; padding-top: 9pt;
                    width: 520pt; text-align: center; }
 }
+/* the running heads: the sections of the page at the outer edge, the chapter in the fold */
+@page :left { @top-left { content: string(section, first) } @top-right { content: string(chapter, first-except) } }
+@page :right { @top-left { content: string(chapter, first-except) } @top-right { content: string(section, first) } }
 /* the folio stands on a rule across the measure, knotted at the outer end of the leaf */
 @page :left { @bottom-center { background: url("../assets/ornaments/ast-0075-knot-square.png") left 0 top 10.4pt / 7pt 7pt no-repeat,
                                url("../build/tex/ink.png") left 10pt top 13.7pt / 234pt 0.45pt no-repeat,
@@ -36,7 +39,8 @@
                                 url("../build/tex/ink.png") right 10pt top 13.7pt / 234pt 0.45pt no-repeat,
                                 url("../build/tex/ink.png") left 0 top 13.7pt / 244pt 0.45pt no-repeat; } }
 @page cover { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-center { content: none; background: none } }
-@page front { @top-left { content: none } @top-right { content: none } }
+@page front:left { @top-left { content: none } @top-right { content: none } }
+@page front:right { @top-left { content: none } @top-right { content: none } }
 body { --tint: rgba(156, 129, 65, 0.13); --tint2: rgba(35, 31, 32, 0.045); --head: rgba(156, 129, 65, 0.24); --rule: #9c8141; }
 
 /* ---------- type ---------- */
@@ -64,7 +68,7 @@ img.icon { height: 1.28em; width: auto; vertical-align: -0.29em; margin: 0 0.05e
    Its height is fixed by the build, so the painting takes whatever the title leaves. */
 .banner { display: flex; flex-direction: column; margin: 0 0 11pt 0; }
 .banner .ktitle { flex: none; text-align: center; padding: 0 0 9pt 0; }
-.banner .kicker { font: 600 7.4pt/9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.26em; padding-left: 0.26em; text-transform: uppercase; color: #5a4416; margin-bottom: 2pt; }
+.banner .kicker { font: 600 7.4pt/9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.14em; padding-left: 0.14em; text-transform: uppercase; color: #5a4416; margin-bottom: 2pt; }
 .trow { display: flex; align-items: center; }
 .banner h1 { flex: 0 1 auto; max-width: 400pt; font: 700 20pt/1.12 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; margin: 0 12pt; text-align: center; hyphens: manual; color: #231f20;
              string-set: chapter attr(data-running), section ""; bookmark-level: 1; bookmark-label: attr(data-bookmark); }
@@ -82,6 +86,7 @@ img.icon { height: 1.28em; width: auto; vertical-align: -0.29em; margin: 0 0.05e
 .fr .c1 { left: -5.2pt; top: -5.45pt; } .fr .c2 { right: -5.2pt; top: -5.45pt; }
 .fr .c3 { left: -5.2pt; bottom: -5.45pt; } .fr .c4 { right: -5.2pt; bottom: -5.45pt; }
 .intro { font-style: italic; font-size: 10pt; line-height: 13.8pt; max-width: 400pt; margin: 2pt auto 12pt auto; text-align: center; hyphens: manual; }
+.ch02 .intro { max-width: 490pt; }
 .intro p { text-align: center; hyphens: manual; }
 .flow { columns: 2; column-gap: 16pt; }
 .flow.single { columns: 1; max-width: 392pt; margin: 4pt auto 0 auto; font-size: 10pt; line-height: 14pt; }
@@ -116,8 +121,6 @@ h2.long { font-size: 10.8pt; letter-spacing: 0; }
 h3 { font: 700 8.7pt/1.2 "Caslon Figures", "Cinzel"; letter-spacing: 0.06em; text-transform: uppercase; margin: 9pt 0 3pt 0; break-after: avoid; bookmark-level: 3; hyphens: manual; text-align: left; color: #5a4416; }
 h4 { font: italic 700 8.9pt/1.25 "Libre Caslon Text"; margin: 6pt 0 2pt 0; break-after: avoid; bookmark-level: none; }
 h3.long { font-size: 8.2pt; letter-spacing: 0.025em; }
-/* a rule under a boss: a red lead-in like those of the text, not the gold capitals that name the bosses */
-h3.rule { font: 700 9pt/1.3 "Libre Caslon Text"; letter-spacing: 0; text-transform: none; color: #7a2616; margin: 7pt 0 1.5pt 0; }
 h2 + p, h3 + p { orphans: 3; }
 h2.attop, h3.attop { margin-top: 0; }
 h2.forcecol, h3.forcecol { break-before: column; }
@@ -156,6 +159,13 @@ ul { list-style: none; }
 ul > li { position: relative; margin-top: 1.7pt; }
 /* chapter 2 is the count of what is in the boxes: its long lists stand a little closer */
 .ch02 ul > li { margin-top: 0.9pt; }
+/* enemies and phantoms: each icon in a column at the left, in the place of the point */
+.icolist { padding-left: 20pt; }
+.icolist > li { min-height: 13.4pt; line-height: 13.4pt; }
+.ch02 .icolist > li { margin-top: 0.7pt; }
+.icolist > li::before { left: -12.4pt; }
+.icolist > li.ico::before { content: none; }
+img.icon.li { position: absolute; left: -18.6pt; top: -0.5pt; width: 14.4pt; height: 14.4pt; margin: 0; object-fit: contain; }
 ul > li::before { content: ""; position: absolute; left: -9.6pt; top: 0.47em; width: 3.1pt; height: 3.1pt; background: #7a622b; transform: rotate(45deg); }
 ol { list-style: none; counter-reset: step; padding-left: 15pt; }
 ol > li { counter-increment: step; position: relative; margin-top: 2.2pt; }
@@ -178,8 +188,12 @@ ul > li:last-child, ol > li:last-child { break-before: avoid; }
 .flow li.deep:nth-child(n) + li { break-before: auto; }
 li > ul, li > ol { break-before: avoid; }
 li.whole { break-inside: avoid; }
-/* the set-up list of the bosses: the name, then each deck or pile on its own line under its label */
+/* the set-up list of the bosses: the name, then each deck or pile on its own line under its label; a fine line between two bosses */
 li.setup { break-inside: avoid; }
+li.setup + li.setup { border-top: 0.4pt solid rgba(122, 98, 43, 0.5); margin-top: 2.6pt; padding-top: 2.4pt; }
+li.setup + li.setup::before { top: calc(0.47em + 2.4pt); }
+/* rulings on single cards: apart from the rules round them, smaller, on a tint between two rules */
+.cardrules { font-size: 8.1pt; line-height: 10.7pt; background: var(--tint2); border-top: 0.6pt solid #7a622b; border-bottom: 0.6pt solid #7a622b; padding: 3.4pt 6pt 4pt 6pt; margin: 6pt 0; box-decoration-break: clone; }
 .su { display: block; padding-left: 9pt; text-indent: -9pt; }
 .sl { font: 600 7pt "Caslon Figures", "Cinzel"; letter-spacing: 0.08em; text-transform: uppercase; color: #5a4416; margin-right: 0.25em; }
 p.leadin { break-after: avoid; }
@@ -201,11 +215,10 @@ td.num, th.num { text-align: center; }
 td.nw { white-space: nowrap; }
 td:first-child, th:first-child { hyphens: manual; }
 table.camp { table-layout: fixed; }
-/* the campaign tables: 252 pt less the padding of 9 pt a cell. With named cards or invaders; with levels alone; without a boss */
-table.camp th:nth-child(1) { width: 62pt; } table.camp th:nth-child(2) { width: 99pt; } table.camp th:nth-child(3) { width: 64pt; }
-table.bare th:nth-child(1) { width: 92pt; } table.bare th:nth-child(2) { width: 53pt; } table.bare th:nth-child(3) { width: 80pt; }
-table.nobody th:nth-child(1) { width: 62pt; } table.nobody th:nth-child(2) { width: 135pt; } table.nobody th:nth-child(3) { width: 28pt; }
-table.bare td, table.bare th { white-space: normal; }
+/* the campaign tables, all on one grid: 252 pt less the padding of 9 pt a cell */
+table.camp th:nth-child(1) { width: 72pt; } table.camp th:nth-child(2) { width: 95.5pt; } table.camp th:nth-child(3) { width: 62pt; }
+table.camp td:nth-child(2), table.camp th:nth-child(2) { padding-right: 0; }
+table.camp td, table.camp th { white-space: normal; }
 .enc { display: inline-block; }
 p.tablenote { font-style: italic; font-size: 8.2pt; margin-top: 2pt; }
 
@@ -213,10 +226,13 @@ p.tablenote { font-style: italic; font-size: 8.2pt; margin-top: 2pt; }
 figure { margin: 6pt 0 7pt 0; break-inside: avoid; text-align: center; }
 figure img { max-width: 100%; height: auto; }
 figcaption { font-style: italic; font-size: 7.6pt; line-height: 10pt; text-align: left; margin-top: 3pt; hyphens: manual; }
-.topfig, .endfig { margin: 0 0 10pt 0; text-align: center; }
+.topfig { margin: 0 0 10pt 0; text-align: center; }
+.endfig { margin: 5pt 0 0 0; text-align: center; }
+.endfig figcaption { margin-top: 1pt; }
 .topfig figure, .endfig figure { margin: 0 auto; }
-figcaption.title { text-align: center; }
-.topfig figcaption, .endfig figcaption { text-align: center; max-width: 430pt; margin-left: auto; margin-right: auto; }
+/* every caption is ranged left on its picture; under a wide figure it keeps to the width of the figure */
+.topfig figcaption, .endfig figcaption { margin-left: auto; margin-right: auto; }
+.ch03 .topfig figcaption { width: 415pt; } .ch06 .topfig figcaption { width: 512pt; }
 figure.boss { break-after: avoid; }
 /* a numbered part of a figure: a line of its own, its number in the red disc it has in the figure */
 .cstep { display: block; padding-left: 12.5pt; text-indent: -12.5pt; margin-top: 1.2pt; }
@@ -226,6 +242,8 @@ figure.boss { break-after: avoid; }
 .upan { flex: none; box-sizing: border-box; background: var(--tint); outline: 0.5pt solid var(--rule); overflow: hidden; }
 .upan > img { display: block; margin-left: auto; margin-right: auto; }
 .upan.cut > img { margin-right: 0; }
+/* only a boss stands on a panel: an enemy stands on the page, as everywhere else */
+.unit.plain .upan { background: none; outline: none; }
 .udr { flex: none; }
 .ubd { flex: none; outline: 0.5pt solid #1c1815; }
 /* beside: a tile plan with its caption at its right, standing on one foot line */
@@ -253,6 +271,7 @@ figure.legend figcaption { columns: 2; column-gap: 12pt; text-align: left; }
 
 /* ---------- glossary and F.A.Q. ---------- */
 p.gloss { margin-top: 3.6pt; text-align: left; hyphens: manual; padding-left: 8pt; text-indent: -8pt; }
+p.gloss[data-run] { string-set: section attr(data-run); }
 p.gloss > strong:first-child { font-weight: 700; }
 p.faq-q { margin-top: 6pt; font-weight: 700; text-align: left; hyphens: manual; break-after: avoid; }
 p.faq-a { margin-top: 1.6pt; }
@@ -290,7 +309,8 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .foreword { max-width: 372pt; margin: 76pt auto 0 auto; font-size: 10.2pt; line-height: 14.6pt; }
 .foreword p + p { margin-top: 7pt; }
 /* the credits stand in the lower half of a page of their own, behind the cover */
-.colophon { max-width: 372pt; margin: 500pt auto 0 auto; font-size: 8.3pt; line-height: 11.6pt; text-align: center; color: #3a322b; }
+.colophon-page > .fr { margin-top: 12pt; }
+.colophon { max-width: 372pt; margin: 26pt auto 0 auto; font-size: 8.3pt; line-height: 11.6pt; text-align: center; color: #3a322b; }
 .colophon p { text-align: center; hyphens: manual; }
 .colophon p + p { margin-top: 5pt; }
 .colophon .ftrule { margin: 0 auto 14pt auto; }
@@ -330,7 +350,7 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 
 /* ---------- quick reference: one page of panels, made for the table ---------- */
 .quickref { font-size: 8.25pt; line-height: 10.45pt; }
-.quickref .kicker { font: 600 7.4pt/9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.26em; padding-left: 0.26em; text-transform: uppercase; color: #5a4416; text-align: center; margin-top: -8pt; }
+.quickref .kicker { font: 600 7.4pt/9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.14em; padding-left: 0.14em; text-transform: uppercase; color: #5a4416; text-align: center; margin-top: -8pt; }
 .quickref h1 { font: 700 18pt/1.1 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; text-align: center; margin: 0 12pt; color: #231f20;
                string-set: chapter attr(data-running), section ""; bookmark-level: 1; bookmark-label: attr(data-bookmark); }
 .quickref .trow { margin-bottom: 3pt; }

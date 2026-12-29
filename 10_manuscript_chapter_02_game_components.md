@@ -21,7 +21,7 @@ The Characters expansion also holds 10x Armour set models, which represent armou
 
 ## 2.2 Enemies
 
-Each enemy has a *data card* and the number of models listed. The icon beside a name is the one the encounter cards show for that enemy.
+Each enemy has a *data card* and the number of models listed. An icon beside a name is the one the encounter cards show for that enemy.
 
 - 3x Alonne Bow Knight (Iron Keep)
 - 3x Alonne Knight Captain (Iron Keep)

@@ -77,7 +77,7 @@ for row in [
     ('Caption', 'Libre Caslon Text Italic', '7.6 / 10 pt', 'flush left, bold lead-in; beside the figure where the figure is narrower than the column'),
     ('Glossary', 'Libre Caslon Text', '8.5 / 11.6 pt', 'bold headword'),
     ('Quick reference (Appendix C)', 'Libre Caslon Text', '8.25 / 10.45 pt', 'one page of framed panels across the measure; panel heads Cinzel Bold 9.6 pt on a gold bar, with their sections at the right'),
-    ('Running head', 'Cinzel SemiBold', '6.6 pt', 'chapter left, section right; omitted on chapter openers'),
+    ('Running head', 'Cinzel SemiBold', '7 pt', 'the sections of the page at the outer edge (in the glossary its first and last term), the chapter at the fold; omitted on chapter openers'),
     ('Folio', 'Cinzel SemiBold', '8 pt', 'centred on a rule across the measure, knotted (AST-0075) at the outer end of the leaf'),
     ('Notes to tables', 'Libre Caslon Text', '8.9 pt', 'the book has no footnotes: a note is a sentence after its table'),
 ]:
@@ -111,10 +111,10 @@ A('| Slot | Asset | Treatment |')
 A('|---|---|---|')
 A('| Cover | AST-0118 (the cover composition: lava scales with the DARK SOULS: THE BOARD GAME logo) | full bleed, anchored to the head; the subtitle in gold capitals on a soft dark ground beneath the logo; the words of the title are kept in the text layer |')
 A('| Chapter opener | a painting for each chapter (table below) | the kicker and the title between two knotted rules; the painting follows whole, in its own shape, as a frontispiece at the head of the first column or across the measure, in a keyline frame with a compass ornament (AST-0077) on each corner. No painting is cropped, stretched or enlarged beyond 150 ppi |')
-A('| Chapter end | AST-0082 (knot, rule, knot divider) | centred beneath the balanced columns; omitted when it would stand alone on a page |')
-A('| Chapter-end gallery | product images from the chapter\'s pool (table below) | fills the empty foot of a chapter\'s last page |')
+A('| Chapter end | AST-0082 (knot, rule, knot divider) | centred beneath the balanced columns or beneath the chapter-end gallery; omitted when it would stand alone on a page and where a closing painting takes its place |')
+A('| Chapter-end gallery | product images from the chapter\'s pool (table below) | before the closing ornament, in the empty foot of a chapter\'s last page |')
 A('| Foot gallery | product images from the chapter\'s pool | one captioned row across the foot of a page whose next section was moved to the following page |')
-A('| Closing painting | a painting (the list is below the table of frontispieces) | whole, in its own shape, under the closing ornament of a chapter that has no component pictures of its own, where at least ' + str(ss.get('end_min', 190)) + ' pt is free |')
+A('| Closing painting | a painting (the list is below the table of frontispieces) | whole, in its own shape, 520 or 288 pt wide (less where the room is low), on the foot line of the text block, in the place of the closing ornament of a chapter that has no component pictures of its own, where at least ' + str(ss.get('end_min', 190)) + ' pt is free |')
 A('| Back cover | AST-0143 (dark stone ground, its light panel warmed to the parchment by the build) | the title, a framed painting, the first two paragraphs and the last line of the Introduction, and the fan-work notice of the colophon, centred in the panel |')
 A('| Folio | AST-0075 (knot square) | at the outer end of the folio rule |')
 A('| Framed paintings | AST-0077 (compass corner) | every painting (frontispiece, closing painting, back cover) stands in a 0.6 pt keyline with the ornament centred on each corner; miniatures, tokens, cards and boards are not framed |')
@@ -134,6 +134,8 @@ A('')
 def _name(path):
     return re.sub(r'^ast-\d{4}-', '', pathlib.Path(path).stem)
 if tun.get('heroes'):
+    fp = tun.get('frontispiece')
+    if fp: A(f"Frontispiece of the book: {_aid(fp['file'])} `{_name(fp['file'])}`, whole, above the credits on page 2 (tuning key `frontispiece`). It is not one of the closing paintings."); A('')
     A('Frontispieces: every chapter opens with a painting shown whole (from `layout/tuning.json`, key `heroes`, entry `header`); chapter 3 opens with the dashboard diagram instead, and the appendices carry no painting. At the head of the first column a painting is as wide as the column (252 pt) or, where it is upright, up to 400 pt tall and narrower; across the measure it is up to 300 pt tall. The planner may set it at 86%, 72% or 60% of that, or across the measure where the painting is broad, when that keeps a section whole or saves a page; the size it chose is in the table.')
     A('')
     A('| Opener | Asset | Painting | Set at |')
@@ -151,7 +153,7 @@ if tun.get('heroes'):
     A('')
     A(f"Foot galleries in this build: {', '.join('§' + s_[4:].replace('-', '.') for s_ in sorted(report.get('foot_galleries', []), key=lambda x: [int(n) for n in x[4:].split('-')])) or 'none'} (the section named starts the page after the gallery). Their pictures come from the chapter's `foot` pool, or its gallery pool where it has none, and are not shown again at the chapter's end.")
     A('')
-    A('Chapter-end galleries: where the last page of a chapter has 114 pt or more of empty text block under the closing ornament, the build fills it with product images from that chapter\'s pool, in one to three centred rows with captions in the display face. The build measures the room on a first pass and sizes the rows on a second; no image is set larger than 150 ppi allows; a gallery that would not fit is withdrawn. A gallery that nearly fills the room stands on the foot of the text block, and a smaller one is centred in the room.')
+    A('Chapter-end galleries: where the last page of a chapter has 114 pt or more of empty text block, the build fills it before the closing ornament with product images from that chapter\'s pool, in one to three centred rows with captions in the display face. The build measures the room on a first pass and sizes the rows on a second; no image is set larger than 150 ppi allows; a gallery that would not fit is withdrawn. A gallery that nearly fills the room stands on the foot of the text block, and a smaller one is centred in the room.')
     A('')
     A('| Chapter | Gallery pool (in order; the build places as many as fit) |')
     A('|---|---|')
@@ -224,7 +226,7 @@ A('| Helvetica (small print) | none: small print is set in the body face | manif
 A('| Display and body faces of the source books | Cinzel and Libre Caslon Text (rows above) | the logo itself is used as printed, on the cover |')
 A('| Art at 300 ppi | the art as the web-resolution source files hold it, never enlarged beyond 150 ppi | `30_pdf_production_notes.md` §5 |')
 A('| Redrawn anatomy diagrams (Gate 1 OQ-03) | the extracted plates, whole, with their call-out badges set by the build | `layout/tuning.json` |')
-A('| Worked examples of the source books | twenty-three figures drawn for this book, AST-0164 to AST-0186, by `tools/make_diagrams.py`, in one style | `work/phase13/ART_DIRECTION.md` §5 |')
+A('| Worked examples of the source books | thirty-two figures drawn for this book, AST-0164 to AST-0195, by `tools/make_diagrams.py`, in one style | `work/phase13/ART_DIRECTION.md` §5 |')
 A('| Card-style example boxes and framed tables (AST-0083 to AST-0088) | boxes and tables drawn in CSS | manifest placement column |')
 A('| Source diagrams that carry source text or show unused components | not placed; the plates listed in §6 are placed | manifest placement column |')
 A('')

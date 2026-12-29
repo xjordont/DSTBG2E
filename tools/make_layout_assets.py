@@ -28,6 +28,7 @@ def leaves(dpi=250):
     """Page grounds, fine enough for the printer (250 ppi, close to the source's own). Each source leaf is resized in nine parts: the outer edge (leather and
     page stack) and the head and foot bands are set to fixed widths in points, the parchment field fills the rest."""
     (OUT / 'tex').mkdir(parents=True, exist_ok=True)
+    from PIL import ImageDraw, ImageFilter
     k = dpi / 72; W, H = round(612 * k), round(792 * k)
     edge, head, foot = round(LEAF['edge'] * k), round(LEAF['head'] * k), round(LEAF['foot'] * k)
     for name, src_name, outer_left in (('leaf_left', 'ast-0141-parchment-left-page-bg.png', True),
@@ -46,6 +47,9 @@ def leaves(dpi=250):
         out = Image.merge('RGB', (r.point(lambda v: round(v * LEAF['warm'][0])), g.point(lambda v: round(v * LEAF['warm'][1])),
                                   b.point(lambda v: round(v * LEAF['warm'][2]))))
         if not outer_left: out = out.transpose(Image.FLIP_LEFT_RIGHT)
+        for x, y in SPOTS.get(name, []):               # a stain that would read as a stray full stop: covered with the paper just above it
+            X, Y, r = round(x * k), round(y * k), round(5 * k); m = Image.new('L', (2 * r, 2 * r)); ImageDraw.Draw(m).ellipse((r * .3, r * .3, r * 1.7, r * 1.7), fill=255)
+            out.paste(out.crop((X - r, Y - 4 * r, X + r, Y - 2 * r)), (X - r, Y - r), m.filter(ImageFilter.GaussianBlur(r * .2)))
         still(out).save(OUT / 'tex' / f'{name}.jpg', quality=93, subsampling=0, optimize=True)
     # one pixel of ink, drawn out into the hairline rules of the folio and the front-matter titles
     Image.new('RGB', (4, 4), (88, 78, 62)).save(OUT / 'tex/ink.png')
@@ -67,6 +71,7 @@ def still(im, field=7, grain=1.5):
 
 # the leaf in points: outer edge (leather and page stack), head and foot bands; and where those parts lie in the source (px)
 LEAF = {'edge': 29, 'head': 13, 'foot': 14, 'src_x': (72, 285), 'src_y': (62, 128, 128, 56), 'warm': (0.995, 0.975, 0.925)}
+SPOTS = {'leaf_right': [(549.4, 425.8)]}              # stains in the scan, in points on the leaf
 
 
 def back():

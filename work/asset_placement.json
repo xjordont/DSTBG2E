@@ -6,10 +6,13 @@
   "frontispiece, chapter 11"
  ],
  "assets/art/ast-0121-tomb-cavern-with-skull-pillar.jpg": [
-  "frontispiece, chapter 5"
+  "closing painting, chapter 7"
  ],
- "assets/art/ast-0122-ruined-keep-over-graveyard-wide-2017.jpg": [
+ "assets/art/ast-0122-ruined-keep-over-graveyard-portrait.jpg": [
   "closing painting, Appendix A"
+ ],
+ "assets/art/ast-0123-anor-londo-spires-at-sunset.jpg": [
+  "frontispiece of the book, above the credits"
  ],
  "assets/art/ast-0124-black-knight-in-flames.jpg": [
   "frontispiece, chapter 8"
@@ -35,6 +38,9 @@
  "assets/art/ast-0129-env-burning-town-below-castle.png": [
   "frontispiece, chapter 9"
  ],
+ "assets/art/ast-0129-env-dancer-flaming-blade.png": [
+  "closing painting, chapter 8"
+ ],
  "assets/art/ast-0129-env-frost-knight.png": [
   "frontispiece, chapter 4"
  ],
@@ -45,16 +51,13 @@
   "frontispiece, chapter 13"
  ],
  "assets/art/ast-0129-env-white-city-spires-2017.png": [
-  "closing painting, chapter 7"
+  "frontispiece, chapter 5"
  ],
  "assets/art/ast-0130-characters-pilgrim-before-golden-city.jpg": [
   "back cover"
  ],
- "assets/art/ast-0130-chariot-rope-bridge-at-dusk.png": [
+ "assets/art/ast-0130-explorers-rain-lashed-ruined-stair.png": [
   "closing painting, chapter 14"
- ],
- "assets/art/ast-0130-chariot-warrior-against-skeletons.png": [
-  "closing painting, chapter 8"
  ],
  "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png": [
   "frontispiece, chapter 14"
@@ -164,6 +167,21 @@
  "assets/diagrams/ast-0190-dodge.svg": [
   "figure, §9.5"
  ],
+ "assets/diagrams/ast-0191-a-round-played-out.svg": [
+  "figure, chapter 10"
+ ],
+ "assets/diagrams/ast-0192-boss-arcs-turned.svg": [
+  "figure, §15.6"
+ ],
+ "assets/diagrams/ast-0193-hollow-soldier-card-read.svg": [
+  "figure, §9.3"
+ ],
+ "assets/diagrams/ast-0194-overhead-cleave-card-read.svg": [
+  "figure, §16.3"
+ ],
+ "assets/diagrams/ast-0195-treasure-marks.svg": [
+  "figure, §6.2"
+ ],
  "assets/frames/ast-0086-equipment-card-dragonslayer-spear-2017.png": [
   "figure, §10.3"
  ],
@@ -190,12 +208,6 @@
  ],
  "assets/frames/ast-0087-encounter-card-pit-of-the-dead-2017.png": [
   "figure, §6.5"
- ],
- "assets/frames/ast-0088-behaviour-card-overhead-cleave.png": [
-  "gallery, end of chapter 16"
- ],
- "assets/frames/ast-0088-behaviour-card-sword-slam.png": [
-  "gallery, end of chapter 16"
  ],
  "assets/frames/ast-0088-boss-card-gravelord-nito.png": [
   "figure, §17.7"
@@ -283,12 +295,6 @@
  ],
  "assets/icons/ast-0019-giant-skeleton-archer.png": [
   "inline icon, §2.2"
- ],
- "assets/icons/ast-0021-trapped-encounter.png": [
-  "icon reference page",
-  "inline icon, §2.6",
-  "inline icon, §5.5",
-  "inline icon, chapter 21"
  ],
  "assets/icons/ast-0022-skeleton-beast.png": [
   "inline icon, §2.2"
@@ -387,13 +393,13 @@
  "assets/icons/ast-0041-weak-boss-arc.png": [
   "icon reference page",
   "inline icon, §15.6",
+  "inline icon, §16.3",
   "inline icon, §17.2",
-  "inline icon, chapter 21"
+  "and 1 more sections"
  ],
  "assets/icons/ast-0042-deal-magical-damage.png": [
   "icon reference page",
   "inline icon, §9.3",
-  "inline icon, §10.3",
   "inline icon, §17.8"
  ],
  "assets/icons/ast-0043-one-handed-weapon.png": [
@@ -451,7 +457,8 @@
   "inline icon, §15.6"
  ],
  "assets/icons/ast-0052-deal-magical-damage.png": [
-  "icon reference page"
+  "icon reference page",
+  "inline icon, §10.3"
  ],
  "assets/icons/ast-0053-blue-dice.png": [
   "icon reference page",
@@ -605,7 +612,10 @@
   "inline icon, §2.2"
  ],
  "assets/icons/ast-0068-trapped-encounter-icon-2017.png": [
-  "icon reference page"
+  "icon reference page",
+  "inline icon, §2.6",
+  "inline icon, §5.5",
+  "inline icon, chapter 21"
  ],
  "assets/icons/ast-0069-boss-icon-main-boss-advanced-crowned-skull.png": [
   "icon reference page",
@@ -704,9 +714,6 @@
  ],
  "assets/photography/ast-0117-mega-boss-board-executioners-chariot-arena.png": [
   "figure, §17.9"
- ],
- "assets/photography/ast-0117-mega-boss-board-kalameet-forest.png": [
-  "figure, §17.8"
  ],
  "assets/photography/ast-0131-miniature-gravelord-nito.png": [
   "figure, §17.7"
@@ -816,13 +823,7 @@
  "assets/photography/ast-0158-guardian-dragon-miniature.png": [
   "figure, chapter 17"
  ],
- "assets/photography/ast-0159-last-giant-game-board-encounter-side.png": [
-  "figure, chapter 17"
- ],
  "assets/photography/ast-0159-last-giant-miniature.png": [
-  "figure, chapter 17"
- ],
- "assets/photography/ast-0160-manus-game-board-encounter-side.png": [
   "figure, chapter 17"
  ],
  "assets/photography/ast-0160-manus-miniature.png": [
@@ -831,10 +832,10 @@
  "assets/photography/ast-0161-old-iron-king-game-board-boss-side.png": [
   "figure, chapter 17"
  ],
- "assets/photography/ast-0161-old-iron-king-miniature.png": [
-  "figure, chapter 17"
+ "assets/photography/ast-0161-old-iron-king-game-board-encounter-side.png": [
+  "figure, §6.7"
  ],
- "assets/photography/ast-0162-vordt-game-board-encounter-side.png": [
+ "assets/photography/ast-0161-old-iron-king-miniature.png": [
   "figure, chapter 17"
  ],
  "assets/photography/ast-0162-vordt-miniature.png": [

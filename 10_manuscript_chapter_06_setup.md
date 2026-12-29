@@ -30,7 +30,7 @@ Every treasure card is of one of six types. Sort them by the mark on the card.
 | *Starting equipment* | the character's icon | The dashboards (see §6.1); that of characters not being played returns to the box |
 | *Class treasure* | a small white class emblem, top right | *Tier one* deck |
 | *Transposed treasure* | a blue light and a small white class emblem, top right | *Tier two* deck |
-| *Common treasure* | no mark of another type | Tier one deck if it asks for less than 25 in every stat, otherwise tier two deck |
+| *Common treasure* | a plain treasure chest, top right, with no light or emblem | Tier one deck if it asks for less than 25 in every stat, otherwise tier two deck |
 | *Legendary treasure* | an orange light under a treasure chest, top right | Shuffled and set aside |
 | *Boss treasure* | the boss's silhouette over an orange light, top right | Set aside for the bosses chosen (see §6.5); that of other bosses is not used |
 
