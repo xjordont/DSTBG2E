@@ -1,0 +1,120 @@
+SIMULATOR, FINAL (phase 13): the settled rules after rulings P5, P6, P8 and P9 of RULINGS_2.md, and The First Journey
+Ruleset: 'settled' in tools/sim/compare.py. New since sim_round2.txt, each a field of SECTION_50 in rules.py that the official
+and the superseded rulesets do not carry: the extra die of a weak arc at any range (weak_die); an upgrade that is a spell is not
+fitted by Andre, and the players do not cast it (spell_ups); the free walk after estus or an ember (major_walk); any upgrade but
+Titanite comes off a card laid aside (andre_off). A line gives games won with a 95% interval; "turns" are character turns and enemy turns
+together. "core" is the core box, "every" every 2017 set and the new cards of the 2022 sets. Classes at random (--roster any).
+
+THE TEST SUITE
+PYTHONHASHSEED=0 python3 tools/sim/test_sim.py
+299 checks, all passed (288 before; 11 new, none changed or removed).
+Seven rulesets measured before (official2017, official2022, manuscript, settled38, settled42, proposed198, ladder) were also played for 100
+games each, 25 at each party size, on the simulator before and after the change: the same results game by game.
+
+(a) THE FINAL TABLE, skill 1.0, probe 400, 1,200 games
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --probe 400 --games 1200 --skill 1.0 --procs 3 --label final
+final                  any   core  n=1 won  66% +/-3  turns 220  fights 10.3  dodge 23%  lost before/after mini 10/24  [81s]
+final                  any   core  n=2 won  56% +/-3  turns 269  fights  9.7  dodge 32%  lost before/after mini 21/23  [111s]
+final                  any   core  n=3 won  60% +/-3  turns 298  fights  9.4  dodge 31%  lost before/after mini 23/17  [122s]
+final                  any   core  n=4 won  57% +/-3  turns 273  fights 12.5  dodge 33%  lost before/after mini 19/24  [138s]
+final                  any   every n=1 won  57% +/-3  turns 234  fights 10.4  dodge 32%  lost before/after mini 16/28  [78s]
+final                  any   every n=2 won  56% +/-3  turns 274  fights  9.8  dodge 45%  lost before/after mini 16/28  [111s]
+final                  any   every n=3 won  62% +/-3  turns 319  fights  9.7  dodge 45%  lost before/after mini 16/21  [127s]
+final                  any   every n=4 won  62% +/-3  turns 292  fights 12.6  dodge 45%  lost before/after mini 16/22  [145s]
+Before the four corrections, same seeds and probe (sim_round1.txt a3, sim_round2.txt a): core 64 / 53 / 57 / 56, every 55 / 56 / 60 / 63.
+After:                                                                                  core 66 / 56 / 60 / 57, every 57 / 56 / 62 / 62.
+
+(b) THE SAME AT SKILL 0.9, probe 400, 600 games
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --probe 400 --games 600 --skill 0.9 --procs 3 --label final-0.9
+final-0.9              any   core  n=1 won  57% +/-4  turns 215  fights 10.4  dodge 24%  lost before/after mini 12/31  [71s]
+final-0.9              any   core  n=2 won  37% +/-4  turns 251  fights  9.3  dodge 33%  lost before/after mini 29/34  [91s]
+final-0.9              any   core  n=3 won  40% +/-4  turns 272  fights  8.8  dodge 32%  lost before/after mini 35/25  [111s]
+final-0.9              any   core  n=4 won  39% +/-4  turns 255  fights 11.8  dodge 33%  lost before/after mini 27/34  [105s]
+final-0.9              any   every n=1 won  40% +/-4  turns 218  fights 10.2  dodge 34%  lost before/after mini 16/44  [72s]
+final-0.9              any   every n=2 won  40% +/-4  turns 262  fights  9.6  dodge 46%  lost before/after mini 22/38  [98s]
+final-0.9              any   every n=3 won  40% +/-4  turns 291  fights  9.2  dodge 45%  lost before/after mini 28/32  [118s]
+final-0.9              any   every n=4 won  42% +/-4  turns 270  fights 11.8  dodge 46%  lost before/after mini 26/32  [125s]
+
+(c) THE FIRST JOURNEY, Sections One to Three, core box, 600 campaigns, probe 150: one Gargoyle for a lone character (17.2)
+PYTHONHASHSEED=0 python3 tools/sim/campaign.py campaign --games 600 --probe 150 --procs 3
+campaign  n=1 won 48.0% +/-4.0  turns 336  fights 13.8 (repeats 0.0)  rests 5.2  tiles rushed 13.4
+     policy: refight up to Level 0, reserve 1, ready -2.0/-0.5, ascetic from section index None (best probe score by ascetic plan {'None': 0.63, '0': 0.54, '1': 0.54, '2': 0.54}); burnt in 0% of games; 0.02 transpositions a game
+     section reached and won: One 82%  Two 75%  Three 48%
+     campaign ends at: One: T1 0% T2 0% T3 12% boss 6%; Two: T1 0% T2 0% T3 1% T4 1% boss 5%; Three: T1 0% T2 0% T3 2% T4 4% T5 6% boss 15%
+     boss fights lost: Gargoyle (17.2) 22% of 627, Titanite Demon 20% of 563, Ornstein & Smough 39% of 473
+     turns a section, campaigns won: 117 / 92 / 172
+campaign  n=2 won 38.8% +/-3.9  turns 501  fights 11.7 (repeats 0.0)  rests 4.1  tiles rushed 9.8
+     policy: refight up to Level 0, reserve 0, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.57, '0': 0.31, '1': 0.31, '2': 0.37}); burnt in 0% of games; 0.01 transpositions a game
+     section reached and won: One 62%  Two 60%  Three 39%
+     campaign ends at: One: T1 0% T2 0% T3 15% boss 22%; Two: T1 0% T2 0% T3 1% T4 0% boss 1%; Three: T1 0% T2 0% T3 1% T4 2% T5 7% boss 10%
+     boss fights lost: Twin Gargoyles 54% of 814, Titanite Demon 3% of 371, Ornstein & Smough 20% of 293
+     turns a section, campaigns won: 283 / 111 / 146
+campaign  n=3 won 53.8% +/-4.0  turns 566  fights 12.5 (repeats 0.0)  rests 2.8  tiles rushed 7.3
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.79, '0': 0.31, '1': 0.34, '2': 0.56}); burnt in 0% of games; 0.03 transpositions a game
+     section reached and won: One 68%  Two 66%  Three 54%
+     campaign ends at: One: T1 0% T2 0% T3 11% boss 21%; Two: T1 0% T2 0% T3 1% T4 1% boss 1%; Three: T1 0% T2 0% T3 0% T4 0% T5 0% boss 12%
+     boss fights lost: Twin Gargoyles 47% of 772, Titanite Demon 5% of 417, Ornstein & Smough 40% of 542
+     turns a section, campaigns won: 334 / 141 / 168
+campaign  n=4 won 61.7% +/-3.9  turns 601  fights 12.9 (repeats 0.0)  rests 0.9  tiles rushed 3.2
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.8, '0': 0.37, '1': 0.37, '2': 0.52}); burnt in 0% of games; 0.03 transpositions a game
+     section reached and won: One 74%  Two 73%  Three 62%
+     campaign ends at: One: T1 0% T2 0% T3 5% boss 21%; Two: T1 0% T2 0% T3 0% T4 0% boss 1%; Three: T1 0% T2 0% T3 0% T4 0% T5 1% boss 11%
+     boss fights lost: Twin Gargoyles 41% of 751, Titanite Demon 6% of 468, Ornstein & Smough 40% of 621
+     turns a section, campaigns won: 350 / 167 / 169
+
+(d) THE SAME WITH A LONGER PROBE (400), 600 campaigns: the figures to quote
+In (c) the probe of 150 gave two characters a plan that is not their best (no spark kept back). The other three party sizes
+get the same plan from either probe, and so the same figures.
+PYTHONHASHSEED=0 python3 tools/sim/campaign.py campaign --games 600 --probe 400 --procs 3 --label probe-400
+campaign probe-400 n=1 won 48.0% +/-4.0  turns 336  fights 13.8 (repeats 0.0)  rests 5.2  tiles rushed 13.4
+     policy: refight up to Level 0, reserve 1, ready -2.0/-0.5, ascetic from section index None (best probe score by ascetic plan {'None': 0.59, '0': 0.52, '1': 0.52, '2': 0.53}); burnt in 0% of games; 0.02 transpositions a game
+     section reached and won: One 82%  Two 75%  Three 48%
+     campaign ends at: One: T1 0% T2 0% T3 12% boss 6%; Two: T1 0% T2 0% T3 1% T4 1% boss 5%; Three: T1 0% T2 0% T3 2% T4 4% T5 6% boss 15%
+     boss fights lost: Gargoyle (17.2) 22% of 627, Titanite Demon 20% of 563, Ornstein & Smough 39% of 473
+     turns a section, campaigns won: 117 / 92 / 172
+campaign probe-400 n=2 won 45.8% +/-4.0  turns 531  fights 12.0 (repeats 0.0)  rests 3.7  tiles rushed 9.1
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.61, '0': 0.32, '1': 0.32, '2': 0.41}); burnt in 0% of games; 0.01 transpositions a game
+     section reached and won: One 62%  Two 58%  Three 46%
+     campaign ends at: One: T1 0% T2 0% T3 15% boss 23%; Two: T1 0% T2 0% T3 1% T4 1% boss 2%; Three: T1 0% T2 0% T3 1% T4 2% T5 2% boss 8%
+     boss fights lost: Twin Gargoyles 56% of 841, Titanite Demon 10% of 388, Ornstein & Smough 31% of 399
+     turns a section, campaigns won: 286 / 119 / 166
+campaign probe-400 n=3 won 53.8% +/-4.0  turns 566  fights 12.5 (repeats 0.0)  rests 2.8  tiles rushed 7.3
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.74, '0': 0.33, '1': 0.33, '2': 0.5}); burnt in 0% of games; 0.03 transpositions a game
+     section reached and won: One 68%  Two 66%  Three 54%
+     campaign ends at: One: T1 0% T2 0% T3 11% boss 21%; Two: T1 0% T2 0% T3 1% T4 1% boss 1%; Three: T1 0% T2 0% T3 0% T4 0% T5 0% boss 12%
+     boss fights lost: Twin Gargoyles 47% of 772, Titanite Demon 5% of 417, Ornstein & Smough 40% of 542
+     turns a section, campaigns won: 334 / 141 / 168
+campaign probe-400 n=4 won 61.7% +/-3.9  turns 601  fights 12.9 (repeats 0.0)  rests 0.9  tiles rushed 3.2
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.76, '0': 0.37, '1': 0.37, '2': 0.56}); burnt in 0% of games; 0.03 transpositions a game
+     section reached and won: One 74%  Two 73%  Three 62%
+     campaign ends at: One: T1 0% T2 0% T3 5% boss 21%; Two: T1 0% T2 0% T3 0% T4 0% boss 1%; Three: T1 0% T2 0% T3 0% T4 0% T5 1% boss 11%
+     boss fights lost: Twin Gargoyles 41% of 751, Titanite Demon 6% of 468, Ornstein & Smough 40% of 621
+     turns a section, campaigns won: 350 / 167 / 169
+Before (sim_round2.txt j, two Gargoyles for every party size): 24 / 46 / 53 / 57. After: 48 / 46 / 54 / 62.
+
+(e) A CHECK ON THE CAMPAIGN LOOP: the standard game played through it, core box, 600 games, probe 150, to be set beside (a)
+PYTHONHASHSEED=0 python3 tools/sim/campaign.py standard --games 600 --probe 150 --procs 3
+standard  n=1 won 64.3% +/-3.8  turns 225  fights 10.5 (repeats 0.0)  rests 4.3  tiles rushed 9.4
+standard  n=2 won 52.7% +/-4.0  turns 268  fights 9.7 (repeats 0.0)  rests 3.4  tiles rushed 7.6
+standard  n=3 won 56.5% +/-4.0  turns 300  fights 9.4 (repeats 0.0)  rests 2.4  tiles rushed 4.9
+standard  n=4 won 56.8% +/-4.0  turns 280  fights 12.6 (repeats 3.7)  rests 1.8  tiles rushed 0.2
+campaign.py was also compared with the script printed in sim_round2.txt over 432 campaigns and games, with the same options: no difference.
+
+WHAT A READER OF THESE FIGURES MUST KNOW
+1. At skill 1.0 three in five attacks of ordinary enemies miss by position, attacks of unlimited range included, though by 5.4 position
+   cannot avoid those (ruling P1: the code stays). The share was set so that the printed 2017 game is won about half the time. The
+   absolute win rates are uncertain by some ten to twenty points; comparisons between rules and party sizes are firmer.
+2. The interval covers the games played, not the choice of policy by the probe. (c) and (d) show what that choice can cost: 7 points.
+3. At skill 0.9 seven cells of eight fall to 37 to 42 in a hundred; a lone character on the core box keeps 57. The band of 50 to 70 is met
+   for the skill the simulator was calibrated at, and not for weaker play.
+4. The four corrections together move no cell by more than 3 points, which is within its interval; six of the eight rose, so the win rate has
+   gone up slightly if at all. Their effects were not measured one by one.
+5. Upgrades that are spells are carried in the decks as dead cards: nobody casts them, which if anything understates the win rate
+   with every set. The core box has none.
+6. Against a boss the characters act in seat order (ruling P7), equipment is not swapped during an encounter, and traps, chests, summons,
+   invaders and event cards are not played.
+7. The campaign is harder than the standard game for one and two characters, a little harder for three and no harder for four;
+   its first boss is the wall for a party: the Twin Gargoyles win 41 to 56 in a hundred of their fights against two to four characters. One Gargoyle wins 22 in a hundred against a
+   lone character. In every party size the players did best never to burn the bonfire ascetic; the greedy spending of the
+   simulator makes little of tier two, so that is weak evidence about the ascetic itself.
+8. The figures of campaign.py come from one campaign, without its Section Four, and have never been set beside a table's.

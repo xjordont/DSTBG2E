@@ -7,7 +7,7 @@ With the Phantoms expansion, *summons* and *invaders* are in play.
 *Embered* characters may *summon* a friendly *phantom* at the *fog gate* before a boss encounter.
 
 1. Each embered character may pay two *souls* to draw one summon *data card* at random: a standard summon before a *mini-boss*, an advanced summon before a *main-boss* or *mega-boss*.
-2. The party must agree on one of the drawn summons. The other cards are returned, and the souls stay spent.
+2. The party chooses one of the drawn summons. The other cards are returned, and the souls stay spent.
 3. Set the summon's health dial to the starting health {{icon:ast-0029-starting-health}} on its data card.
 4. Shuffle all of the summon's *behaviour cards* to form its behaviour deck.
 5. Place the summon's model on an *entry node* of the boss tile, chosen by the party, after the characters have placed their models.
@@ -61,8 +61,8 @@ When the party enters an encounter tile, flip its invader token face up before t
 - On its turn, draw the top card of the invader's behaviour deck and resolve its icons from left to right, as for a boss (see §16.1).
 - An invader has no *heat-up* cards. When its health first falls to the heat-up point {{icon:ast-0030-heat-up-point}} on its data card or below, one of its unused behaviour cards, taken at random, serves as its heat-up card (see §15.5).
 - Characters attack an invader as any other enemy, against the *block* and *resist* values {{icon:ast-0028-block-resist-shield}} on its data card. Damage is marked on its health dial.
-- An invader is not a boss. It has no arcs, counts towards the *node model limit*, and may be *pushed* and parried (see §9.6).
-- The encounter is not *cleared* while the invader is on the tile.
+- An invader is not a boss. It has no *arcs*, counts towards the *node model limit*, and may be *pushed* and parried (see §9.6).
+- The encounter is not cleared while the invader is on the tile.
 - If any character dies, the invader vanishes at once and gives no reward. If it was the last enemy on the tile, its vanishing is the fall of the last enemy.
 - The invader dies when its health dial reaches zero. At once each character gains the invader's *souls* (see §7.6) and the party takes its treasure card.
 - An invader that has been met does not return when its encounter is *reset*.

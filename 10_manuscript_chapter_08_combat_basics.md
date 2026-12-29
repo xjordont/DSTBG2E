@@ -23,7 +23,7 @@ Each enemy type has a *data card*. It gives what is needed to take that enemy's 
 
 When an enemy suffers damage, place wound tokens on the base of its model to the value of the damage not prevented by its block or resist. The enemy dies when the value of its wound tokens equals or exceeds its scaled health (see §8.3) and is removed from the tile. If the wound tokens run short, spare red damage cubes serve.
 
-The Phalanx of Painted World of Ariamis has no model of its own. Three Phalanx Hollow models on one node stand for it. It moves, attacks, takes wounds and is *pushed* as one enemy, and counts as one model for the *node model limit* (see §5.3).
+The Phalanx of Painted World of Ariamis has no model of its own. Three Phalanx Hollow models on one *node* stand for it. It moves, attacks, takes wounds and is *pushed* as one enemy, and counts as one model for the *node model limit* (see §5.3).
 
 ## 8.3 Scaling
 
@@ -72,34 +72,31 @@ Carry out these steps for each node of the movement.
 
 ## 8.5 Conditions
 
-Some attacks inflict *conditions*. When an attack shows a condition icon, place the matching condition token on each model it hits: on an enemy's base or on a character's dashboard.
+Some attacks inflict *conditions*. When an attack shows a condition icon, place the matching condition token on each model it hits: on an enemy's base or on a character's dashboard. A model holds at most one token of each condition except *poison*.
 
 A *frostbite* {{icon:ast-0064-frostbite}} or *stagger* {{icon:ast-0066-stagger}} token placed during a model's own turn stays until the end of its next turn, even if the model already held one.
 
 ### Bleed
 
-- A model holds at most one *bleed* {{icon:ast-0063-bleed}} token.
-- If a second bleed token would be placed on a model, the model suffers three damage and its bleed token is removed.
+- If a second *bleed* {{icon:ast-0063-bleed}} token would be placed on a model, the model suffers three damage and its bleed token is removed.
 - Bleed damage is not reduced by *block*, by *resist* or by an *ember* (see §7.3).
 - A bleed token is not removed at the end of a turn. It stays until the end of the encounter.
 
 ### Poison
 
-- A model may hold any number of *poison* {{icon:ast-0065-poison}} tokens.
+- A model may hold any number of poison {{icon:ast-0065-poison}} tokens.
 - At the end of its turn a model suffers one damage for each poison token it holds, then removes one token.
 - Poison damage is not reduced by block or resist.
 - Poison is not resolved once the last enemy has fallen.
 
 ### Frostbite
 
-- A model holds at most one frostbite token.
 - A frostbitten character recovers no *stamina* by any means and cannot take the *rest* action.
 - Each movement of a frostbitten enemy is one *node* shorter, and a movement cut to nothing is skipped. A *leap* is not shortened.
 - The token is removed at the end of the model's turn.
 
 ### Stagger
 
-- A model holds at most one stagger token.
 - A staggered character subtracts one from each attack value, each block or resist sum and each *dodge* result; a staggered enemy, from each attack value and from its block, resist and *dodge difficulty*.
 - The token is removed at the end of the model's turn.
 
@@ -107,14 +104,12 @@ A *frostbite* {{icon:ast-0064-frostbite}} or *stagger* {{icon:ast-0066-stagger}}
 
 With the Black Dragon Kalameet expansion:
 
-- A model holds at most one *calamity* token.
-- Calamity reduces each of a model's block and resist sums and dodge results by one.
+- *Calamity* reduces each of a model's block and resist sums and dodge results by one.
 - A calamity token stays until the end of the encounter.
 
 ### Corrosion
 
 With the Gaping Dragon expansion:
 
-- A model holds at most one *corrosion* token.
-- Corrosion reduces each of a model's block sums by one.
+- *Corrosion* reduces each of a model's block sums by one.
 - A corrosion token stays until the affected character takes damage.

@@ -795,7 +795,7 @@ class Fight:
             if o.get('area'): targets = [x for x in self.foes_alive() if DIST[c.node][x.node] <= o['area'] and not (o.get('shaft') and x.node == c.node)]
             elif o.get('node'): targets = [x for x in self.foes_alive() if x.node == f.node]
             else: targets = [f]
-            dice = o['dice'] + (('u' if 'weak_blue' in tr else 'b') if (f.boss and f.weak and not f.veil and o['range'] <= 1 and o['dice']) else '')
+            dice = o['dice'] + (('u' if 'weak_blue' in tr else 'b') if (f.boss and f.weak and not f.veil and o['dice'] and (o['range'] <= 1 or getattr(r, 'weak_die', None) == 'any')) else '')
             faces = roll(dice, rng); c.rolls += 1
             if o.get('reroll') and faces:                            # two-handed grip: one die may be rolled again
                 i = min(range(len(faces)), key=lambda j: faces[j] - sum(DIE[dice[j]]) / 6)
@@ -1001,7 +1001,7 @@ class Fight:
         # an ember card (the manuscript): an action that clears all damage and the hollow state and leaves the character embered
         if c.ember_card and (c.dmg >= pol.estus_at + 1 or (c.hollow and c.dmg >= 3)) and not c.estus:
             c.ember_card = False; c.ember = True; c.dmg = 0; c.hollow = False; c.was_hollow = False    # no longer hollow if it dies
-            self.say('  ', c.name, 'uses an ember'); self.end_turn(c); return
+            self.say('  ', c.name, 'uses an ember'); self.after_major(c); return
         # heroic actions that mend: the Thief's own wounds and stamina, the Cleric's and its neighbours' wounds
         if c.heroic and c.name == 'Thief' and c.dmg >= 2 and (c.sta >= 2 or c.dmg >= 4):
             self.hero(c); c.dmg = max(0, c.dmg - 2); c.luck = True      # Lucky Break: and the luck token is readied
@@ -1017,7 +1017,7 @@ class Fight:
             c.estus = False; c.dmg = 0
             self.say('  ', c.name, 'drinks')
             if r.estus == 'full': c.sta = 0; free = c.cap
-            else: self.end_turn(c); return                           # a major action: the turn ends
+            else: self.after_major(c); return                        # a major action: no attack this turn
         if c.heroic and c.name == 'Herald' and (sum(x.sta for x in self.live()) >= 2 * len(self.live())):
             self.hero(c)                                             # Perseverance: each character gains 2 stamina
             for x in self.live():
@@ -1136,6 +1136,12 @@ class Fight:
             budget = min(2, free - 1 - int(pol.caution * 0.5 * self.incoming(c)))
             if rested: budget = min(budget, 0)               # Rest and Run cannot share a turn: only the free Walk is left
             self.reposition(c, budget, walk_free=not moved)
+        self.end_turn(c)
+
+    def after_major(self, c):
+        """The end of a turn whose major action was a drink of estus or an ember: the free walk is left (10.1), and is used to step
+        out of reach. Before section 50 the turn ended on the spot."""
+        if getattr(self.r, 'major_walk', False) and self.pol.kite and not self.is_boss and self.foes_alive(): self.reposition(c, 0, walk_free=True)
         self.end_turn(c)
 
     def variants(self, c, o, d):

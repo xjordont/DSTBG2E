@@ -174,6 +174,10 @@ SECTION_50 = dict(
     push_own=True,          # 9.2: and it attacks those it pushes off the enemy's own node too
     boss_rest='first',      # 16.5, 6.6: the free rest after a boss comes before the shops are restocked
     spell_kind='colour',    # 4.3: the colour of its magic effect says whether a spell is a pyromancy, a sorcery or a miracle
+    weak_die='any',         # 15.6: any attack from a weak arc gains the extra die, whatever its range
+    spell_ups='cast',       # 4.2: an upgrade that is a spell is cast during an encounter, never fitted by Andre; the players do not cast it
+    major_walk=True,        # 10.1: a character who drinks estus or uses an ember still has the free walk
+    andre_off=True,         # 11.4: Andre takes any upgrade but Titanite off a card that is laid aside
 )
 # How equipment may be swapped among the back-up slot (two cards), the weapon slots and the armour slot during an encounter
 # (section 50, the open question of 10.1; characters.Char.best_kit states the assumptions): swap='none', the default, one

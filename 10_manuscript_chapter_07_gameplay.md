@@ -5,7 +5,7 @@
 - The players win when the final boss is defeated. The victory is shared.
 - The final boss is the *main-boss*, or the *mega-boss* if the party chose one at setup.
 - With two or more characters, a player versus player (PvP) encounter is fought after every boss (see §20).
-- The players lose if an encounter is *failed* and no *spark* remains.
+- The players lose if an encounter is *failed* and the party has no *spark* to spend on the *rest*.
 
 ## 7.2 Death and Hollowing
 
@@ -19,7 +19,7 @@
 - A hollow character who dies is *lost*: out of play until the party next rests at the bonfire.
   - A lost character still gains the souls of every reward.
   - A lost character suffers no damage when an encounter is skipped.
-  - If every character is lost, the party must rest at once. If no *spark* remains, the players lose the game.
+  - If every character is lost, the party must rest at once. If it has no *spark* to spend, the players lose the game.
 
 ## 7.3 Embering
 
@@ -46,7 +46,7 @@
 
 The party fights the encounters in order, from the tile closest to the *bonfire* towards the boss tile. It may skip one that it has *cleared* before, as set out below. To begin an encounter:
 
-1. The characters enter the tile by placing their models on its *entry nodes* (see §5.1). No more than three characters may start on the same node.
+1. The characters enter the tile by placing their models on its *entry nodes* (see §5.1). No more than three characters may start on the same *node*.
 2. Reveal the tile's *encounter card*. With the Phantoms expansion, flip the tile's *invader* token first (see §12.2).
 3. With the Events Expansion II, reveal the tile's *event card*.
 4. Place the enemy models on the *spawn nodes* {{icon:ast-0006-primary-spawn-node}} and the terrain on the *terrain nodes* {{icon:ast-0014-primary-terrain-node}} that the encounter card shows. Each icon on the card matches the icon printed on a node of the tile. Deal *trap* tokens to a trapped encounter that has none yet (see §5.5).
@@ -66,17 +66,20 @@ An encounter is fought in rounds.
 
 Whenever a character deals damage, the aggro token passes to that character. If no character deals damage, it stays where it is.
 
-A boss takes a turn before each character's turn; a *summon* and an *invader* take one after it (see §16.1, §12.1, §12.2).
+A boss takes a turn before each character's turn; a *summon* and an invader take one after it (see §16.1, §12.1, §12.2).
 
 ### Encounter Resolution
 
-An encounter is cleared when every enemy model has been killed. It is failed when two characters have died in it, or when its last character dies. If the last enemy dies at the same moment, the encounter is cleared instead. An encounter ends the moment it is cleared or failed: no further action or turn is taken.
+An encounter ends the moment it is cleared or failed: no further action or turn is taken.
 
-When an encounter is cleared, resolve it as follows. It is a first clear while the treasure cards dealt to its tile still lie there; they stay on the tile until the party takes them.
+- It is cleared when every enemy model has been killed.
+- It is failed when two characters have died in it, or when its last character dies. If the last enemy dies at the same moment, it is cleared instead.
+
+When an encounter is cleared, carry out these steps in order. With the Explorers expansion, an unopened chest is settled first (see §13).
 
 1. Each character takes back their dropped *souls* (see §7.6).
 2. Each character gains the soul reward for the encounter's level, those who died in the encounter included.
-3. On a first clear, the party takes the tile's treasure cards. A *reset* encounter fought again gives no treasure.
+3. On a first clear, the party takes the treasure cards dealt to the tile. They lie there until the encounter is cleared for the first time. A later clear gives no treasure.
 4. The party takes the treasure card under each chest it opens (see §5.5).
 5. Mark the encounter card with a black cube.
 6. The characters recover.
@@ -88,7 +91,7 @@ When an encounter is failed, resolve it as follows.
 3. Flip the encounter card face down and remove its black cube, if it has one.
 4. The party must spend a *spark* and *rest* at the bonfire.
 
-An encounter that a card ends is neither cleared nor failed. Nothing is gained, no souls are dropped and no spark is spent. The characters recover and return to the bonfire tile without resting. The encounter is reset (see §11.5), and a boss is set up afresh. The party goes straight back to it when it sets out again.
+An encounter that a card ends is neither cleared nor failed. Nothing is gained, no souls are dropped and no spark is spent. The characters recover and return to the bonfire tile without resting. The encounter is *reset* (see §11.5), and a boss is set up afresh. The party goes straight back to it when it sets out again.
 
 ### Encounter Recovery
 
@@ -113,15 +116,15 @@ A reset encounter that has been cleared before carries a black cube on its encou
 
 - To skip it, each character suffers one damage and the party passes through to the next tile. A skipped encounter gives no souls and no treasure.
 - Several encounters may be skipped one after another, each at the same cost.
-- The party cannot skip while any character's endurance bar is full.
+- The party cannot skip while any character who is not lost has a full endurance bar.
 - A failed encounter cannot be skipped. Once reset, it must be fought.
 
 ### Event Cards
 
 The Events Expansion II (see §2.6) is in play if the party owns it. Its cards are used as printed (see §4.5), but for five whose text is changed in the print-and-play file kept with this book.
 
-- Reveal the *event card* beside an encounter card each time the party enters that tile, and resolve it as its text says. Its effect lasts for that encounter unless the card gives another end.
-- Read a node diagram with the foot of the card towards the entry nodes.
+- Reveal the event card beside an encounter card each time the party enters that tile, and resolve it as its text says. Its effect lasts for that encounter unless the card gives another end.
+- Read a node diagram with the foot of the card towards the entry nodes. Enemies that a card adds without naming a node go on spawn nodes the players choose.
 - Discard and replace a card that calls for an invader or a *mimic* if the party lacks the Phantoms or the Explorers expansion.
 
 When the encounters are reset:
@@ -136,23 +139,23 @@ Some cards need a further rule.
 - **Travellers.** Rebirth, Maiden of the Sable Church, Loyal Swindler, Transposition, Draw Out True Strength and The Great Deceiver each bring a traveller to the bonfire. The card stays beside the bonfire tile for the rest of the game. A traveller is visited whenever the party may visit Blacksmith Andre.
 - **Yuria** (Maiden of the Sable Church) holds all six Purging Stones and sells no more than four for each boss. She gives the Irreverent Morion Blade as her card says.
 - **Patches** (The Great Deceiver) sells the Red Tearstone Ring, Divine Blessing, Great Heal Excerpt and the Horsehoof Ring, and the three Masks once his card allows.
-- **Treasure.** The expansion's treasure cards never enter a treasure deck or the *shop*.
-- **Hollowing.** A Hollowing card limits each character's endurance bar to the number of spaces it names, hollow cubes included. Only one applies at a time. A Purging Stone removes that limit, and every hollow cube, from the character who uses it.
-- **Reparations** is fought by the rules of player versus player (see §20.2). Dying in it carries no penalty, and the encounter is then cleared.
+- **Treasure.** The expansion's treasure cards never enter a treasure deck or the *shop*. An inactive boss is one the party did not choose.
+- **Hollowing.** A Hollowing card leaves each character's endurance bar no more than the number of spaces it names. A hollow character already has only eight, so only Hollowing III takes one more. Only one applies at a time. A Purging Stone removes that limit, and every hollow cube, from the character who uses it.
+- **Reparations** is fought by the rules of player versus player (see §20.2). Dying in it carries no penalty: when it ends, put each character's cubes and tokens back as they stood before it. The encounter is then cleared.
+- **Wrong Turn.** Draw the mini-boss from those the party did not choose. It is fought as a boss beside the enemies left, but its fall is not the defeat of a boss (see §16.5). The encounter is cleared when it and every enemy have fallen, and the card then gives its reward.
+- **Hidden Wall.** Shuffle the spare *ambush card* with those still face down beside other tiles and deal one to each of the three chests. Afterwards shuffle them all and deal those tiles their cards again.
 
 ## 7.6 Souls
 
 - Each character tracks their own *souls* by placing soul tokens on their dashboard. A written tally serves as well, for souls held and souls dropped.
 - Souls cannot be given to another character.
-- Every soul reward is paid in full to each character.
 - When an encounter is *failed*, every character's souls are dropped on that tile, each character's in a separate pile.
-- When the party later clears that encounter, each character takes their own souls back.
 - If the party fails an encounter where dropped souls already lie, those souls are lost before the new ones are placed.
-- When a boss is defeated, dropped souls on any tile go back to their owners at once (see §16.5).
+- Dropped souls go back to their owners when the party clears the encounter where they lie or defeats a boss (see §7.5, §16.5).
 
 ### Soul Reward Table
 
-| Souls for each character | First clear | *Reset* encounter fought again |
+| Souls for each character | First clear | Later clear |
 |---|---|---|
 | Level 1 encounter | 3 | 1 |
 | Level 2 encounter | 4 | 2 |
@@ -163,7 +166,5 @@ Some cards need a further rule.
 
 ## 7.7 Treasure Rewards
 
-- The party decides which character takes each treasure card it gains. If it cannot agree, the character holding the *aggro* token decides. This holds for every shared reward in the book.
+- The party decides which character takes each treasure card it gains. If it cannot agree, the character holding the *aggro* token decides. This holds for every choice the book gives to the party.
 - A treasure card goes into the *inventory* of the character who takes it.
-- With the Explorers expansion, a *chest* may hide a *mimic*. Before it recovers or collects any reward, the party decides whether to open the chest (see §13).
-- With the Iron Keep expansion, a *crystal lizard* killed during the encounter gives *Titanite* (see §14).

@@ -1,6 +1,6 @@
 # 19. Campaigns
 
-Each entry gives the sets a campaign needs, any rules of its own and a table of its *sections*, played in order (see §18.1). The numbers under Encounters are encounter levels, in order from the *bonfire*. A name in brackets after a level is the *encounter card* placed on that tile, or the *invader* that joins it where the campaign says so. Where a section lists the Twin Gargoyles, two are fought (see §17.2).
+Each entry gives the sets a campaign needs, any rules of its own and a table of its *sections*, played in order (see §18.1). The numbers under Encounters are encounter levels, in order from the *bonfire*. A name in brackets after a level is the *encounter card* placed on that tile, or the *invader* that joins it where the campaign says so. The Twin Gargoyles have a rule of their own (see §17.2).
 
 ## 19.1 The First Journey
 
@@ -91,7 +91,7 @@ Needs the core set and the Explorers expansion. The *chest* in Gallery of the Hi
 
 Needs the core set and the Darkroot, Explorers, Vordt of the Boreal Valley and Executioner's Chariot expansions.
 
-- The Level 1 to 3 encounter decks combine the core set, Darkroot and Explorers. The Level 4 deck combines the Level 4 cards of both mega-boss expansions, and each Level 4 encounter is fought on the game board its card belongs to.
+- The Level 1 to 3 encounter decks combine the core set, Darkroot and Explorers. The Level 4 deck combines the Level 4 cards of both *mega-boss* expansions, and each Level 4 encounter is fought on the game board its card belongs to.
 - The six named encounters are Executioner's Chariot *encounter cards*.
 - A *cleared* encounter does not *reset*: it is not fought again, and the party passes its tile at no cost.
 - Each cleared encounter pays every character two *souls* more than the reward for its level.
@@ -170,7 +170,7 @@ Needs the core set and the Phantoms and Vordt of the Boreal Valley expansions. T
 
 - Both invaders join the encounter every time the party enters it, until both are killed in one visit.
 - An encounter *cleared* before both are killed is fought again, the Level 4 encounter included, and cannot be skipped.
-- The second invader is placed on a node adjacent to the first, chosen by the players. Each has its own behaviour deck and takes a turn after each character's turn, in the order the players choose. A spare health dial records the second's health.
+- The second invader is placed on a *node* adjacent to the first, chosen by the players. Each has its own behaviour deck and takes a turn after each character's turn, in the order the players choose. A spare health dial records the second's health.
 - The *souls* and treasure cards of both are given when the second is killed.
 - The section ends when the encounter is cleared with both invaders killed.
 

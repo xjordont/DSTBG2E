@@ -1,0 +1,886 @@
+SIMULATOR, ROUND 2 (phase 13): the final table measured by a second playtester
+Ruleset: 'settled' (tools/sim/compare.py), unchanged. Skill 1.0. test_sim.py: all checks passed. "turns" are character turns and
+enemy turns together. Blocks (b) and (e) to (k) come from three small scripts that import the repository's simulator and change
+nothing in it; they are printed at the end of this file. $S is the folder they were run in. Where a block names a patch, one rule
+is altered in memory only. The intervals cover the games played, not the choice of campaign policy by the probe.
+
+(a) EVERY 2017 SET, probe 400, 1,200 games (the core box is block a3 of sim_round1.txt: 64 / 53 / 57 / 56)
+PYTHONHASHSEED=0 python3 tools/sim/cell.py --roster any --probe 400 --games 1200 --worlds every --procs 3 --label b-every
+b-every                any   every n=1 won  55% +/-3  turns 248  fights 10.4  dodge 33%  lost before/after mini 15/30  [86s]
+b-every                any   every n=2 won  56% +/-3  turns 300  fights  9.8  dodge 45%  lost before/after mini 17/28  [155s]
+b-every                any   every n=3 won  60% +/-3  turns 340  fights  9.7  dodge 44%  lost before/after mini 16/25  [240s]
+b-every                any   every n=4 won  63% +/-3  turns 308  fights 12.7  dodge 45%  lost before/after mini 16/21  [276s]
+
+(b) THE CORE BOX AGAIN ON OTHER SEEDS, with where games end (T1 to T4 are the tiles of the road)
+cell.py has no --seed, so this is its loop with the seeds moved: 1,200 games from seed 100000, probe 400.
+"game ends at": games in a hundred that are lost there for good. "fights lost": of every fight there, first tries and later ones.
+PYTHONHASHSEED=0 python3 $S/pt.py detail --world core --seed0 100000 --games 1200 --probe 400
+core n=1 settled seeds 100000-101199  policy {'ready2': -2.0, 'ready3': -0.5, 'reserve': 1} (probe of six: [56, 62, 60, 67, 54, 62])
+      won 65.3% +/-2.7  turns 230 (chars 83, enemies 147)  rounds 85  fights 10.4 (repeats 0.0)  rests 4.3  deaths 1.4
+      games won only: turns 222  fights 10.5  rests 4.1
+      before mini-boss falls: game ends at T1  0.1%  T2  2.0%  T3  2.5%  T4  1.6%  boss  3.2%
+                              fights lost     T1  6.8%  T2 15.9%  T3 11.9%  T4  9.3%  boss 15.5%
+                              turns a fight   T1  15.5  T2  20.4  T3  18.4  T4  17.2  boss  39.1
+      after:                  game ends at T1  0.0%  T2  0.5%  T3  2.6%  T4  3.2%  boss 19.0%
+                              fights lost     T1  0.4%  T2  7.0%  T3 11.8%  T4 12.6%  boss 42.1%
+                              turns a fight   T1  12.5  T2  20.2  T3  25.5  T4  24.8  boss  26.6
+      boss fights lost: Ornstein & Smough 47%, Dancer of the Boreal Valley 37%, Boreal Outrider Knight 19%, Winged Knight 18%, Titanite Demon 13%, Gargoyle 13%
+      won with the class in the party: Knight 76%, Warrior 74%, Assassin 56%, Herald 55%
+
+core n=2 settled seeds 100000-101199  policy {'ready2': -9, 'ready3': -9, 'reserve': 1} (probe of six: [49, 56, 40, 55, 34, 55])
+      won 52.0% +/-2.8  turns 279 (chars 123, enemies 156)  rounds 72  fights 9.6 (repeats 0.0)  rests 3.4  deaths 5.2
+      games won only: turns 275  fights 10.6  rests 3.3
+      before mini-boss falls: game ends at T1  0.0%  T2  3.5%  T3  9.9%  T4  6.2%  boss  3.7%
+                              fights lost     T1  3.4%  T2 20.2%  T3 39.8%  T4 18.0%  boss 10.0%
+                              turns a fight   T1  14.4  T2  23.6  T3  33.2  T4  23.9  boss  71.0
+      after:                  game ends at T1  0.2%  T2  2.3%  T3  5.1%  T4  8.9%  boss  8.2%
+                              fights lost     T1  1.9%  T2 14.6%  T3 20.4%  T4 29.0%  boss 26.0%
+                              turns a fight   T1  13.5  T2  21.2  T3  25.0  T4  23.6  boss  46.9
+      boss fights lost: Ornstein & Smough 31%, Dancer of the Boreal Valley 21%, Titanite Demon 17%, Winged Knight 15%, Boreal Outrider Knight 8%, Gargoyle 3%
+      won with the class in the party: Warrior 62%, Assassin 56%, Knight 48%, Herald 43%
+
+core n=3 settled seeds 100000-101199  policy {'ready2': -9, 'ready3': -9, 'reserve': 1} (probe of six: [46, 56, 38, 52, 37, 52])
+      won 57.2% +/-2.8  turns 307 (chars 156, enemies 151)  rounds 60  fights 9.4 (repeats 0.0)  rests 2.4  deaths 5.1
+      games won only: turns 319  fights 10.6  rests 2.4
+      before mini-boss falls: game ends at T1  0.0%  T2  2.8%  T3  9.2%  T4  6.2%  boss  5.5%
+                              fights lost     T1  2.0%  T2 13.7%  T3 33.1%  T4 16.8%  boss 12.5%
+                              turns a fight   T1  16.7  T2  25.8  T3  38.4  T4  27.3  boss  81.5
+      after:                  game ends at T1  0.0%  T2  1.2%  T3  3.2%  T4  7.5%  boss  7.3%
+                              fights lost     T1  0.9%  T2 11.1%  T3 16.0%  T4 25.5%  boss 25.7%
+                              turns a fight   T1  15.9  T2  23.4  T3  27.4  T4  26.9  boss  43.0
+      boss fights lost: Ornstein & Smough 32%, Titanite Demon 27%, Winged Knight 19%, Dancer of the Boreal Valley 19%, Boreal Outrider Knight 5%, Gargoyle 2%
+      won with the class in the party: Warrior 60%, Knight 57%, Assassin 56%, Herald 55%
+
+core n=4 settled seeds 100000-101199  policy {'ready2': -9, 'ready3': -9, 'reserve': 0} (probe of six: [54, 51, 46, 50, 45, 49])
+      won 57.7% +/-2.8  turns 277 (chars 155, enemies 122)  rounds 45  fights 12.6 (repeats 3.7)  rests 1.8  deaths 2.9
+      games won only: turns 303  fights 14.2  rests 2.0
+      before mini-boss falls: game ends at T1  0.0%  T2  2.7%  T3  7.1%  T4  3.8%  boss  5.1%
+                              fights lost     T1  0.2%  T2  4.0%  T3 10.6%  T4  4.2%  boss  5.9%
+                              turns a fight   T1  11.8  T2  16.7  T3  24.5  T4  17.4  boss  67.8
+      after:                  game ends at T1  0.0%  T2  1.1%  T3  3.8%  T4  5.4%  boss 13.3%
+                              fights lost     T1  0.1%  T2  2.1%  T3  4.9%  T4  7.1%  boss 18.8%
+                              turns a fight   T1  12.5  T2  16.9  T3  21.7  T4  21.6  boss  39.2
+      boss fights lost: Ornstein & Smough 25%, Dancer of the Boreal Valley 13%, Winged Knight 10%, Titanite Demon 9%, Boreal Outrider Knight 4%, Gargoyle 2%
+      won with the class in the party: Knight 58%, Warrior 58%, Assassin 58%, Herald 58%
+
+(c) WHERE GAMES END, EVERY 2017 SET (the games of block a)
+PYTHONHASHSEED=0 python3 $S/pt.py detail --world every --seed0 0 --games 1200 --probe 400
+every n=1 settled seeds 0-1199  policy {'ready2': -9, 'ready3': -9, 'reserve': 1} (probe of six: [52, 53, 51, 52, 43, 47])
+      won 54.8% +/-2.8  turns 248 (chars 89, enemies 158)  rounds 92  fights 10.4 (repeats 0.0)  rests 4.4  deaths 2.1
+      games won only: turns 235  fights 10.8  rests 4.1
+      before mini-boss falls: game ends at T1  0.2%  T2  3.5%  T3  3.8%  T4  3.2%  boss  4.5%
+                              fights lost     T1  9.4%  T2 26.5%  T3 18.6%  T4 19.1%  boss 21.0%
+                              turns a fight   T1  14.7  T2  20.1  T3  17.9  T4  19.8  boss  43.1
+      after:                  game ends at T1  1.2%  T2  2.9%  T3  4.3%  T4  5.7%  boss 16.1%
+                              fights lost     T1  8.1%  T2 19.2%  T3 20.0%  T4 20.0%  boss 42.7%
+                              turns a fight   T1  17.0  T2  24.2  T3  24.5  T4  26.4  boss  31.3
+      boss fights lost: Ornstein & Smough 54%, Dancer of the Boreal Valley 50%, Great Grey Wolf Sif 48%, Sir Alonne 39%, Artorias 38%, The Pursuer 35%, Boreal Outrider Knight 34%, Smelter Demon 34%, Winged Knight 26%, Titanite Demon 23%, Gargoyle 12%, Old Dragonslayer 9%
+      won with the class in the party: Thief 72%, Warrior 69%, Knight 66%, Cleric 62%, Mercenary 58%, Pyromancer 55%, Sorcerer 47%, Assassin 47%, Herald 43%, Deprived 28%
+
+every n=2 settled seeds 0-1199  policy {'ready2': -9, 'ready3': -9, 'reserve': 1} (probe of six: [48, 57, 38, 54, 34, 52])
+      won 55.6% +/-2.8  turns 300 (chars 136, enemies 164)  rounds 80  fights 9.8 (repeats 0.0)  rests 3.5  deaths 5.1
+      games won only: turns 303  fights 10.7  rests 3.3
+      before mini-boss falls: game ends at T1  0.1%  T2  1.8%  T3  5.9%  T4  5.4%  boss  3.3%
+                              fights lost     T1  4.5%  T2 12.9%  T3 28.3%  T4 17.4%  boss 10.7%
+                              turns a fight   T1  12.9  T2  19.1  T3  25.8  T4  23.3  boss  79.6
+      after:                  game ends at T1  1.3%  T2  3.8%  T3  6.0%  T4  9.0%  boss  7.7%
+                              fights lost     T1  8.8%  T2 18.2%  T3 21.0%  T4 28.8%  boss 23.7%
+                              turns a fight   T1  18.8  T2  23.4  T3  24.5  T4  26.1  boss  66.4
+      boss fights lost: Ornstein & Smough 35%, Dancer of the Boreal Valley 29%, Artorias 27%, Great Grey Wolf Sif 26%, Boreal Outrider Knight 22%, Smelter Demon 21%, Titanite Demon 16%, Winged Knight 16%, Sir Alonne 15%, The Pursuer 14%, Gargoyle 3%, Old Dragonslayer 0%
+      won with the class in the party: Thief 73%, Warrior 63%, Mercenary 61%, Sorcerer 57%, Pyromancer 55%, Assassin 53%, Knight 52%, Cleric 51%, Herald 46%, Deprived 44%
+
+every n=3 settled seeds 0-1199  policy {'ready2': -9, 'ready3': -9, 'reserve': 1} (probe of six: [51, 63, 35, 55, 31, 54])
+      won 59.8% +/-2.8  turns 340 (chars 175, enemies 165)  rounds 67  fights 9.7 (repeats 0.0)  rests 2.4  deaths 4.8
+      games won only: turns 359  fights 10.5  rests 2.3
+      before mini-boss falls: game ends at T1  0.0%  T2  1.3%  T3  6.0%  T4  5.2%  boss  3.0%
+                              fights lost     T1  2.3%  T2  9.5%  T3 24.1%  T4 15.0%  boss 10.0%
+                              turns a fight   T1  14.5  T2  21.0  T3  29.0  T4  25.0  boss  97.8
+      after:                  game ends at T1  1.1%  T2  2.2%  T3  5.5%  T4  9.3%  boss  6.5%
+                              fights lost     T1  7.1%  T2 14.4%  T3 19.6%  T4 24.9%  boss 20.7%
+                              turns a fight   T1  22.1  T2  27.6  T3  28.2  T4  29.8  boss  66.2
+      boss fights lost: Ornstein & Smough 35%, Dancer of the Boreal Valley 29%, Great Grey Wolf Sif 24%, Titanite Demon 18%, Winged Knight 18%, Smelter Demon 17%, Artorias 16%, Boreal Outrider Knight 16%, Sir Alonne 13%, The Pursuer 10%, Gargoyle 2%, Old Dragonslayer 0%
+      won with the class in the party: Thief 68%, Pyromancer 64%, Warrior 64%, Mercenary 62%, Assassin 61%, Sorcerer 61%, Cleric 60%, Knight 58%, Deprived 52%, Herald 47%
+
+every n=4 settled seeds 0-1199  policy {'ready2': -9, 'ready3': -9, 'reserve': 0} (probe of six: [62, 58, 50, 58, 50, 58])
+      won 63.0% +/-2.7  turns 308 (chars 172, enemies 136)  rounds 49  fights 12.7 (repeats 3.7)  rests 1.8  deaths 2.7
+      games won only: turns 343  fights 14.0  rests 2.0
+      before mini-boss falls: game ends at T1  0.3%  T2  1.8%  T3  4.4%  T4  3.9%  boss  5.1%
+                              fights lost     T1  0.4%  T2  3.4%  T3  7.0%  T4  4.2%  boss  5.7%
+                              turns a fight   T1  10.8  T2  14.4  T3  19.0  T4  17.5  boss  91.5
+      after:                  game ends at T1  0.1%  T2  1.4%  T3  4.2%  T4  6.1%  boss  9.7%
+                              fights lost     T1  0.5%  T2  3.0%  T3  5.0%  T4  7.7%  boss 13.3%
+                              turns a fight   T1  14.1  T2  19.2  T3  22.2  T4  23.8  boss  60.1
+      boss fights lost: Ornstein & Smough 25%, Great Grey Wolf Sif 20%, Dancer of the Boreal Valley 19%, Titanite Demon 16%, Artorias 11%, Smelter Demon 10%, Winged Knight 9%, The Pursuer 7%, Sir Alonne 5%, Boreal Outrider Knight 4%, Gargoyle 2%, Old Dragonslayer 0%
+      won with the class in the party: Thief 67%, Pyromancer 65%, Sorcerer 64%, Warrior 64%, Mercenary 63%, Assassin 63%, Cleric 62%, Knight 62%, Deprived 60%, Herald 59%
+
+(d) THE CORE BOX: WHICH ENCOUNTER CARDS ARE LOST, 1,500 games a party size from seed 300000
+Cards with the same enemies share a line.
+PYTHONHASHSEED=0 python3 $S/cards.py --games 1500
+Level 1: fights lost in a hundred, 1/2/3/4 characters (every try counted; 1500 games a party size)
+  Unlighted Chamber         18 /  11 /   5 /   1   1 Crossbow Hollow, 1 Hollow Soldier, 1 Silver Knight Swordsman
+  Broken Passageway         12 /   8 /   4 /   2   2 Hollow Soldier, 1 Silver Knight Swordsman
+  Forsaken Depths            8 /   7 /   5 /   0   2 Crossbow Hollow, 2 Hollow Soldier
+  The Forgotten              5 /   2 /   2 /   0   2 Hollow Soldier, 1 Silver Knight Greatbowman
+  Shattered Dungeon          5 /   3 /   1 /   0   2 Crossbow Hollow, 1 Hollow Soldier
+  Ash Gardens                3 /   1 /   1 /   1   1 Crossbow Hollow, 1 Silver Knight Greatbowman
+  Ghostly Keep               3 /   1 /   1 /   0   1 Crossbow Hollow, 2 Hollow Soldier
+  Dark Hollow                2 /   0 /   0 /   0   1 Large Hollow Soldier
+  Hollow Cave                0 /   0 /   0 /   0   3 Hollow Soldier
+Level 2: fights lost in a hundred, 1/2/3/4 characters (every try counted; 1500 games a party size)
+  Black Dungeon             24 /  50 /  53 /  18   1 Silver Knight Greatbowman, 3 Silver Knight Swordsman
+  Weathered Peak            20 /  48 /  43 /  14   1 Crossbow Hollow, 1 Hollow Soldier, 1 Silver Knight Greatbowman, 2 Silver Knight Swordsman
+  Burned Gardens             9 /  30 /  22 /   8   1 Large Hollow Soldier, 2 Silver Knight Swordsman
+  Prison Tower              10 /  26 /  24 /   6   1 Silver Knight Greatbowman, 2 Silver Knight Swordsman
+  Sentinel's Wrath          18 /  22 /  17 /   7   1 Sentinel
+  Forgotten Gorge            8 /  19 /  17 /   4   3 Hollow Soldier, 2 Silver Knight Greatbowman
+  Demon Ruins                7 /  20 /  15 /   4   1 Large Hollow Soldier, 1 Silver Knight Greatbowman, 1 Silver Knight Swordsman
+  Temple of the Deeps        9 /  16 /  12 /   2   2 Crossbow Hollow, 3 Hollow Soldier
+  Sunrise Pass               5 /  16 /  11 /   3   1 Large Hollow Soldier, 2 Silver Knight Greatbowman
+  High Wall of Lothric       2 /   4 /   4 /   0   1 Crossbow Hollow, 2 Hollow Soldier, 1 Large Hollow Soldier
+  Lightless Passage          1 /   3 /   2 /   1   3 Hollow Soldier, 1 Large Hollow Soldier
+  Lost Labyrinth             0 /   1 /   1 /   0   2 Large Hollow Soldier
+Level 3: fights lost in a hundred, 1/2/3/4 characters (every try counted; 1500 games a party size)
+  Lost Shrine               19 /  46 /  40 /  15   3 Silver Knight Greatbowman, 3 Silver Knight Swordsman
+  Desecrated Church         19 /  45 /  36 /  10   1 Large Hollow Soldier, 2 Silver Knight Greatbowman, 3 Silver Knight Swordsman
+  Cemetery of Ash           15 /  39 /  32 /  10   2 Large Hollow Soldier, 2 Silver Knight Greatbowman, 2 Silver Knight Swordsman
+  Pit of the Dead           27 /  29 /  23 /   9   2 Sentinel, 1 Silver Knight Greatbowman
+  Profane Shrine             6 /  22 /  21 /   5   2 Hollow Soldier, 1 Large Hollow Soldier, 3 Silver Knight Swordsman
+  Silent Tombs               6 /  23 /  18 /   2   2 Large Hollow Soldier, 1 Silver Knight Greatbowman, 2 Silver Knight Swordsman
+  Empty Crypt               21 /  13 /  11 /   3   2 Sentinel
+  Untended Graves            9 /  18 /  15 /   4   1 Sentinel, 2 Silver Knight Greatbowman, 1 Silver Knight Swordsman
+  Perished Depths           10 /  20 /   8 /   8   2 Crossbow Hollow, 2 Hollow Soldier, 1 Sentinel
+  Dilapidated Bridge         9 /  15 /  14 /   3   2 Crossbow Hollow, 2 Hollow Soldier, 2 Large Hollow Soldier
+  Wretched Gardens           7 /   7 /   7 /   3   1 Large Hollow Soldier, 1 Sentinel, 1 Silver Knight Greatbowman
+  Central Irithyll           5 /  10 /   5 /   2   2 Large Hollow Soldier, 1 Sentinel
+
+(e) THE TEN CLASSES ALONE AND IN PAIRS, core box, 200 games each (+/-7), the policy of (b)
+PYTHONHASHSEED=0 python3 $S/pt.py classes --games 200
+ALONE
+  Knight       75%  turns 237
+  Warrior      72%  turns 202
+  Thief        71%  turns 248
+  Cleric       69%  turns 273
+  Mercenary    62%  turns 201
+  Assassin     61%  turns 211
+  Sorcerer     60%  turns 250
+  Herald       57%  turns 248
+  Pyromancer   56%  turns 261
+  Deprived     48%  turns 213
+PAIRS
+  Warrior + Mercenary       78%  turns 255
+  Sorcerer + Thief          78%  turns 317
+  Mercenary + Thief         75%  turns 313
+  Warrior + Thief           74%  turns 286
+  Warrior + Sorcerer        72%  turns 263
+  Warrior + Pyromancer      70%  turns 272
+  Mercenary + Sorcerer      70%  turns 280
+  Knight + Thief            70%  turns 310
+  Pyromancer + Thief        68%  turns 332
+  Cleric + Thief            68%  turns 317
+  Assassin + Thief          67%  turns 295
+  Mercenary + Pyromancer    66%  turns 298
+  Assassin + Pyromancer     64%  turns 281
+  Deprived + Thief          64%  turns 294
+  Knight + Sorcerer         63%  turns 276
+  Cleric + Mercenary        62%  turns 301
+  Warrior + Assassin        62%  turns 250
+  Assassin + Sorcerer       62%  turns 275
+  Herald + Thief            60%  turns 330
+  Warrior + Deprived        58%  turns 257
+  Cleric + Sorcerer         58%  turns 299
+  Knight + Pyromancer       58%  turns 308
+  Knight + Warrior          57%  turns 265
+  Cleric + Pyromancer       57%  turns 306
+  Knight + Mercenary        56%  turns 281
+  Assassin + Mercenary      56%  turns 264
+  Pyromancer + Sorcerer     55%  turns 317
+  Deprived + Pyromancer     52%  turns 284
+  Warrior + Cleric          52%  turns 280
+  Knight + Assassin         50%  turns 250
+  Deprived + Sorcerer       50%  turns 255
+  Herald + Sorcerer         50%  turns 303
+  Herald + Mercenary        48%  turns 299
+  Warrior + Herald          48%  turns 300
+  Deprived + Mercenary      48%  turns 248
+  Assassin + Cleric         48%  turns 272
+  Herald + Pyromancer       45%  turns 346
+  Herald + Assassin         44%  turns 296
+  Assassin + Deprived       44%  turns 231
+  Knight + Cleric           42%  turns 279
+  Knight + Herald           32%  turns 310
+  Knight + Deprived         32%  turns 235
+  Herald + Deprived         28%  turns 252
+  Herald + Cleric           28%  turns 309
+  Cleric + Deprived         28%  turns 231
+MEAN OF THE NINE PAIRS OF EACH CLASS
+  Thief        69%
+  Warrior      63%
+  Mercenary    62%
+  Sorcerer     62%
+  Pyromancer   60%
+  Assassin     55%
+  Knight       51%
+  Cleric       49%
+  Deprived     45%
+  Herald       42%
+
+(f) DOES A CHEAP EARLY PURCHASE DOMINATE? 6,000 games. The opening shop is dealt at random, so games with a card in it are compared with the rest
+PYTHONHASHSEED=0 python3 $S/pt.py shop --world core --chars 1 2 --games 6000 --seed0 200000
+OPENING SHOP core n=1: 6000 games, won 64.3%. Card: games in which it lay in the opening shop, won, difference from the rest in standard errors, equipped among the first six cards
+   Tiny Being's Ring                  874 games  won  83%  (+21.9 points, +15.2 se)  equipped early  80%
+   Lothric Knight Armour             1655 games  won  75%  (+14.5 points, +11.1 se)  equipped early  69%
+   Sun Princess Ring                  876 games  won  76%  (+13.3 points, +8.3 se)  equipped early  38%
+   Great Wooden Hammer                809 games  won  69%  (+5.8 points, +3.3 se)  equipped early  19%
+   Composite Bow                      814 games  won  68%  (+4.3 points, +2.4 se)  equipped early   2%
+   Winged Spear                       815 games  won  68%  (+4.2 points, +2.4 se)  equipped early   4%
+   Silver Knight Straight Sword       848 games  won  68%  (+3.8 points, +2.2 se)  equipped early  25%
+   Thrall Axe                         842 games  won  67%  (+3.1 points, +1.8 se)  equipped early  37%
+   Dragon Crest Shield               3080 games  won  66%  (+3.0 points, +2.5 se)  equipped early  55%
+   Black Armour                      1624 games  won  66%  (+1.9 points, +1.4 se)  equipped early  30%
+   Pierce Shield                      879 games  won  61%  (-4.2 points, -2.4 se)  equipped early  39%
+   Lightning Gem                      802 games  won  61%  (-4.3 points, -2.3 se)  equipped early  20%
+   Silver Knight Shield               840 games  won  60%  (-4.8 points, -2.6 se)  equipped early  17%
+   Simple Gem                         845 games  won  59%  (-6.3 points, -3.5 se)  equipped early  15%
+   Hornet Ring                        853 games  won  58%  (-6.9 points, -3.8 se)  equipped early  38%
+OPENING SHOP core n=2: 6000 games, won 53.0%. Card: games in which it lay in the opening shop, won, difference from the rest in standard errors, equipped among the first six cards
+   Tiny Being's Ring                  874 games  won  64%  (+13.3 points, +7.6 se)  equipped early  30%
+   Lothric Knight Armour             1655 games  won  59%  (+8.6 points, +6.1 se)  equipped early  67%
+   Sun Princess Ring                  876 games  won  57%  (+4.2 points, +2.3 se)  equipped early  13%
+   Fireball                          1367 games  won  56%  (+3.9 points, +2.6 se)  equipped early  72%
+   Firebombs                          833 games  won  56%  (+3.5 points, +1.9 se)  equipped early  35%
+   Great Wooden Hammer                809 games  won  56%  (+3.4 points, +1.8 se)  equipped early  32%
+   Thrall Axe                         842 games  won  56%  (+3.4 points, +1.8 se)  equipped early  36%
+   Spotted Whip                       822 games  won  55%  (+2.8 points, +1.5 se)  equipped early  21%
+   Lightning Gem                      802 games  won  55%  (+2.7 points, +1.4 se)  equipped early  22%
+   Spiked Mace                        817 games  won  55%  (+2.5 points, +1.4 se)  equipped early   8%
+   Sunless Armour                    1605 games  won  50%  (-3.7 points, -2.5 se)  equipped early  42%
+   Blood Gem                          862 games  won  50%  (-3.7 points, -2.0 se)  equipped early  29%
+   Lothric's Holy Sword               778 games  won  50%  (-3.9 points, -2.0 se)  equipped early   2%
+   Pierce Shield                      879 games  won  48%  (-5.7 points, -3.1 se)  equipped early  55%
+   Simple Gem                         845 games  won  47%  (-6.9 points, -3.7 se)  equipped early  14%
+The same, alone, with Tiny Being's Ring read as 1 health in place of the turn's stamina (patch tinytrade)
+PYTHONHASHSEED=0 python3 $S/pt.py shop --world core --chars 1 --games 6000 --seed0 200000 --patch tinytrade
+OPENING SHOP core n=1: 6000 games, won 62.9%. Card: games in which it lay in the opening shop, won, difference from the rest in standard errors, equipped among the first six cards
+   Tiny Being's Ring                  874 games  won  77%  (+16.2 points, +10.2 se)  equipped early  80%
+   Sun Princess Ring                  876 games  won  76%  (+15.4 points, +9.6 se)  equipped early  38%
+   Lothric Knight Armour             1655 games  won  74%  (+15.3 points, +11.7 se)  equipped early  69%
+   Great Wooden Hammer                809 games  won  67%  (+5.1 points, +2.9 se)  equipped early  19%
+   Silver Knight Straight Sword       848 games  won  67%  (+4.6 points, +2.6 se)  equipped early  25%
+   Composite Bow                      814 games  won  67%  (+4.4 points, +2.5 se)  equipped early   2%
+   Thrall Axe                         842 games  won  66%  (+3.6 points, +2.1 se)  equipped early  37%
+   Dragon Crest Shield               3080 games  won  65%  (+3.4 points, +2.7 se)  equipped early  56%
+   Winged Spear                       815 games  won  66%  (+3.2 points, +1.8 se)  equipped early   4%
+   Morning Star                       787 games  won  66%  (+3.0 points, +1.7 se)  equipped early  29%
+   Fireball                          1367 games  won  60%  (-4.3 points, -2.8 se)  equipped early  77%
+   Pierce Shield                      879 games  won  59%  (-4.3 points, -2.4 se)  equipped early  39%
+   Silver Knight Shield               840 games  won  59%  (-4.6 points, -2.5 se)  equipped early  17%
+   Simple Gem                         845 games  won  58%  (-5.9 points, -3.2 se)  equipped early  15%
+   Hornet Ring                        853 games  won  57%  (-7.5 points, -4.1 se)  equipped early  38%
+PYTHONHASHSEED=0 python3 $S/pt.py patches --world core --games 2000 --chars 1 2 --patch tinytrade
+tinytrade   core  n=1 won 63.3% +/-2.1
+tinytrade   core  n=2 won 53.7% +/-2.2
+
+(g) WHERE THE SIMULATOR DEPARTS FROM THE BOOK, each put right alone, 1,200 games on the seeds of a3 and (a), policy kept
+core box as settled: 64 / 53 / 57 / 56.  every set as settled: 55 / 56 / 60 / 63
+  noinf       an attack of unlimited range is never "avoided by position" (5.4; engine.py line 322)
+  weakany     the weak-arc die at any range (15.6; engine.py line 798)
+  estuswalk   the free walk goes with drinking estus or using an ember (10.1; engine.py lines 1004 and 1020)
+  bossorder   the party chooses its order against a boss, here the most hurt first (16.1; engine.py line 1226)
+  freeups     a gem or ring comes off a card laid aside, starting equipment included (11.4; characters.py, Economy.equip)
+  nospellup   spell upgrades are not fitted by Andre for good, here not played at all (4.2; characters.py line 199)
+  noember     not a departure: the players buy no ember cards
+Not measured: no node model limit (5.3); a skipped encounter wounds nobody who has one space left, where the book fills the bar
+(7.5; game.py line 199); an ember card is never used between encounters (4.4).
+PYTHONHASHSEED=0 python3 $S/pt.py patches --world core --games 1200 --patch NAME      (nospellup: --world every)
+noinf       core  n=1 won 31.6% +/-2.6
+noinf       core  n=2 won 14.0% +/-2.0
+noinf       core  n=3 won 16.7% +/-2.1
+noinf       core  n=4 won 21.8% +/-2.3
+weakany     core  n=1 won 66.0% +/-2.7
+weakany     core  n=2 won 54.2% +/-2.8
+weakany     core  n=3 won 57.9% +/-2.8
+weakany     core  n=4 won 55.7% +/-2.8
+estuswalk   core  n=1 won 63.4% +/-2.7
+estuswalk   core  n=2 won 53.6% +/-2.8
+estuswalk   core  n=3 won 58.5% +/-2.8
+estuswalk   core  n=4 won 57.0% +/-2.8
+bossorder   core  n=1 won 64.4% +/-2.7
+bossorder   core  n=2 won 53.5% +/-2.8
+bossorder   core  n=3 won 58.1% +/-2.8
+bossorder   core  n=4 won 56.0% +/-2.8
+noember     core  n=1 won 60.8% +/-2.8
+noember     core  n=2 won 51.1% +/-2.8
+noember     core  n=3 won 53.1% +/-2.8
+noember     core  n=4 won 45.7% +/-2.8
+nospellup   every n=1 won 54.8% +/-2.8
+nospellup   every n=2 won 54.8% +/-2.8
+nospellup   every n=3 won 59.9% +/-2.8
+nospellup   every n=4 won 63.0% +/-2.7
+freeups     core  n=1 won 64.8% +/-2.7
+freeups     core  n=2 won 53.1% +/-2.8
+freeups     core  n=3 won 56.8% +/-2.8
+freeups     core  n=4 won 55.9% +/-2.8
+
+(h) THE CALIBRATION, IF UNLIMITED RANGE CANNOT BE SIDE-STEPPED. Core box, 500 games (+/-4), probe 100
+"others avoided" is the share of all other ordinary attacks avoided by position (0.60 at skill 1.0). The printed 2017 game is the
+anchor: its players are to win about half their games.
+PYTHONHASHSEED=0 python3 $S/calib.py --inf --evade 0.6 ; PYTHONHASHSEED=0 python3 $S/calib.py --evade 0.75 0.9
+unlimited range avoided as any other, others avoided 0.60  official2017 won 50% / 53% / 56% / 37%
+unlimited range avoided as any other, others avoided 0.60  settled      won 66% / 53% / 50% / 50%
+unlimited range never avoided, others avoided 0.75  official2017 won 39% / 43% / 55% / 38%
+unlimited range never avoided, others avoided 0.75  settled      won 36% / 30% / 33% / 34%
+unlimited range never avoided, others avoided 0.90  official2017 won 41% / 50% / 71% / 47%
+unlimited range never avoided, others avoided 0.90  settled      won 42% / 42% / 45% / 50%
+
+(i) A CHECK ON THE CAMPAIGN LOOP: the standard game played through it, core box, 800 games, probe 150 (cell.py: 64 / 53 / 57 / 56)
+The repository's simulator has no campaign mode; campaign.py is new and nobody else has reviewed it.
+PYTHONHASHSEED=0 python3 $S/campaign.py standard --games 800 --probe 150
+standard  n=1 won 63.0% +/-3.3  turns 231  fights 10.4 (repeats 0.0)  rests 4.4  tiles rushed 9.5
+standard  n=2 won 50.1% +/-3.5  turns 285  fights 9.7 (repeats 0.0)  rests 3.4  tiles rushed 7.3
+standard  n=3 won 54.8% +/-3.4  turns 312  fights 9.4 (repeats 0.0)  rests 2.4  tiles rushed 4.9
+standard  n=4 won 56.6% +/-3.4  turns 280  fights 12.6 (repeats 3.7)  rests 1.8  tiles rushed 0.2
+
+(j) THE FIRST JOURNEY, Sections One to Three, chapter 18 as written, core classes at random, 600 campaigns
+Played: souls 2/3/4 and 0/1/2, 5 for a boss; stats at 4/8/16/24; sparks capped at the start; the scaling never doubled; the ascetic
+for 16 souls and +1 damage; no shortcut; both Gargoyles; boss treasure, transposition, shops restocked at a section's end.
+Not played: Section Four, player versus player, leaving and joining, and all the simulator itself leaves out. The policy is picked
+from 30 (when to burn the ascetic, what to fight again, when to rest).
+PYTHONHASHSEED=0 python3 $S/campaign.py campaign --games 600 --probe 150
+campaign  n=1 won 24.2% +/-3.4  turns 332  fights 10.1 (repeats 0.0)  rests 4.6  tiles rushed 11.6
+     policy: refight up to Level 0, reserve 1, ready -2.0/-0.5, ascetic from section index None (best probe score by ascetic plan {'None': 0.3, '0': 0.24, '1': 0.24, '2': 0.24}); burnt in 0% of games; 0.01 transpositions a game
+     section reached and won: One 42%  Two 39%  Three 24%
+     campaign ends at: One: T1 0% T2 0% T3 13% boss 45%; Two: T1 0% T2 0% T3 0% T4 0% boss 3%; Three: T1 0% T2 0% T3 2% T4 3% T5 2% boss 8%
+     boss fights lost: Twin 77% of 1088, Titanite Demon 19% of 290, Ornstein & Smough 36% of 227
+     turns a section, campaigns won: 177 / 93 / 171
+campaign  n=2 won 46.2% +/-4.0  turns 563  fights 12.2 (repeats 0.0)  rests 3.8  tiles rushed 9.2
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.51, '0': 0.24, '1': 0.24, '2': 0.29}); burnt in 0% of games; 0.01 transpositions a game
+     section reached and won: One 64%  Two 60%  Three 46%
+     campaign ends at: One: T1 0% T2 0% T3 12% boss 24%; Two: T1 0% T2 0% T3 1% T4 1% boss 2%; Three: T1 0% T2 0% T3 0% T4 1% T5 2% boss 10%
+     boss fights lost: Twin 56% of 860, Titanite Demon 10% of 397, Ornstein & Smough 32% of 408
+     turns a section, campaigns won: 300 / 131 / 185
+campaign  n=3 won 52.8% +/-4.0  turns 579  fights 12.6 (repeats 0.0)  rests 2.8  tiles rushed 7.2
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.75, '0': 0.33, '1': 0.33, '2': 0.49}); burnt in 0% of games; 0.02 transpositions a game
+     section reached and won: One 68%  Two 67%  Three 53%
+     campaign ends at: One: T1 0% T2 0% T3 11% boss 20%; Two: T1 0% T2 0% T3 0% T4 0% boss 1%; Three: T1 0% T2 0% T3 0% T4 0% T5 1% boss 14%
+     boss fights lost: Twin 46% of 756, Titanite Demon 7% of 434, Ornstein & Smough 41% of 539
+     turns a section, campaigns won: 339 / 153 / 172
+campaign  n=4 won 57.2% +/-4.0  turns 613  fights 13.1 (repeats 0.0)  rests 0.9  tiles rushed 3.1
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.74, '0': 0.39, '1': 0.39, '2': 0.59}); burnt in 0% of games; 0.04 transpositions a game
+     section reached and won: One 76%  Two 74%  Three 57%
+     campaign ends at: One: T1 0% T2 0% T3 6% boss 18%; Two: T1 0% T2 0% T3 0% T4 1% boss 1%; Three: T1 0% T2 0% T3 0% T4 0% T5 0% boss 16%
+     boss fights lost: Twin 39% of 748, Titanite Demon 6% of 470, Ornstein & Smough 44% of 611
+     turns a section, campaigns won: 355 / 173 / 172
+
+(k) THE SAME, VARIED, probe 100
+twinrec: a test, not a rule: the characters recover between the two Gargoyles as after a cleared encounter
+ascetic-burnt-after-...: the party must burn it at the first rest from the end of that section at which it holds 16 souls
+one-gargoyle-for-one: a test, not a rule: a lone character fights one Gargoyle
+PYTHONHASHSEED=0 python3 $S/campaign.py campaign --games 600 --probe 100 --label twinrec --mods '{"twinrec":true,"plan":null}'
+PYTHONHASHSEED=0 python3 $S/campaign.py campaign --games 600 --probe 100 --chars 2 3 --label ascetic-burnt-after-Two --mods '{"plan":2}'      (after-One: "plan":1)
+PYTHONHASHSEED=0 python3 $S/campaign.py campaign --games 600 --probe 100 --chars 1 --label one-gargoyle-for-one --mods '{"lone":true,"plan":null}'
+campaign twinrec n=1 won 25.7% +/-3.5  turns 340  fights 10.2 (repeats 0.0)  rests 4.6  tiles rushed 11.7
+     policy: refight up to Level 0, reserve 1, ready -2.0/-0.5, ascetic from section index None (best probe score by ascetic plan {'None': 0.3}); burnt in 0% of games; 0.01 transpositions a game
+     section reached and won: One 43%  Two 40%  Three 26%
+     campaign ends at: One: T1 0% T2 0% T3 13% boss 44%; Two: T1 0% T2 0% T3 0% T4 0% boss 2%; Three: T1 0% T2 0% T3 1% T4 4% T5 2% boss 8%
+     boss fights lost: Twin 76% of 1066, Titanite Demon 18% of 294, Ornstein & Smough 35% of 236
+     turns a section, campaigns won: 172 / 94 / 174
+campaign twinrec n=2 won 51.5% +/-4.0  turns 554  fights 13.0 (repeats 0.0)  rests 3.8  tiles rushed 9.3
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.72}); burnt in 0% of games; 0.01 transpositions a game
+     section reached and won: One 73%  Two 68%  Three 52%
+     campaign ends at: One: T1 0% T2 0% T3 12% boss 14%; Two: T1 0% T2 0% T3 1% T4 1% boss 3%; Three: T1 0% T2 0% T3 0% T4 1% T5 4% boss 11%
+     boss fights lost: Twin 40% of 735, Titanite Demon 10% of 449, Ornstein & Smough 33% of 459
+     turns a section, campaigns won: 288 / 125 / 182
+campaign twinrec n=3 won 58.8% +/-3.9  turns 595  fights 13.5 (repeats 0.0)  rests 2.9  tiles rushed 7.4
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.81}); burnt in 0% of games; 0.02 transpositions a game
+     section reached and won: One 78%  Two 76%  Three 59%
+     campaign ends at: One: T1 0% T2 0% T3 11% boss 11%; Two: T1 0% T2 0% T3 0% T4 1% boss 1%; Three: T1 0% T2 0% T3 0% T4 0% T5 1% boss 16%
+     boss fights lost: Twin 31% of 680, Titanite Demon 5% of 478, Ornstein & Smough 42% of 609
+     turns a section, campaigns won: 343 / 152 / 172
+campaign twinrec n=4 won 60.8% +/-3.9  turns 616  fights 13.6 (repeats 0.0)  rests 0.9  tiles rushed 3.1
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.89}); burnt in 0% of games; 0.04 transpositions a game
+     section reached and won: One 82%  Two 79%  Three 61%
+     campaign ends at: One: T1 0% T2 0% T3 6% boss 12%; Two: T1 0% T2 0% T3 0% T4 1% boss 2%; Three: T1 0% T2 0% T3 0% T4 0% T5 0% boss 17%
+     boss fights lost: Twin 28% of 676, Titanite Demon 9% of 519, Ornstein & Smough 46% of 672
+     turns a section, campaigns won: 342 / 177 / 170
+campaign ascetic-burnt-after-Two n=2 won 19.8% +/-3.2  turns 550  fights 12.0 (repeats 0.0)  rests 4.0  tiles rushed 9.7
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index 2 (best probe score by ascetic plan {'2': 0.35}); burnt in 56% of games; 0.00 transpositions a game
+     section reached and won: One 64%  Two 60%  Three 20%
+     campaign ends at: One: T1 0% T2 0% T3 12% boss 24%; Two: T1 0% T2 0% T3 1% T4 1% boss 2%; Three: T1 0% T2 0% T3 6% T4 8% T5 11% boss 14%
+     boss fights lost: Twin 56% of 860, Titanite Demon 10% of 397, Ornstein & Smough 54% of 257
+     turns a section, campaigns won: 280 / 118 / 194
+campaign ascetic-burnt-after-Two n=3 won 29.0% +/-3.6  turns 553  fights 11.5 (repeats 0.0)  rests 3.1  tiles rushed 7.2
+     policy: refight up to Level 0, reserve 1, ready -2.0/-0.5, ascetic from section index 2 (best probe score by ascetic plan {'2': 0.44}); burnt in 59% of games; 0.00 transpositions a game
+     section reached and won: One 61%  Two 59%  Three 29%
+     campaign ends at: One: T1 0% T2 0% T3 12% boss 27%; Two: T1 0% T2 0% T3 0% T4 1% boss 1%; Three: T1 0% T2 0% T3 0% T4 3% T5 5% boss 21%
+     boss fights lost: Twin 49% of 728, Titanite Demon 7% of 382, Ornstein & Smough 59% of 421
+     turns a section, campaigns won: 342 / 157 / 201
+campaign ascetic-burnt-after-One n=2 won 14.2% +/-2.8  turns 561  fights 11.4 (repeats 0.0)  rests 3.9  tiles rushed 9.5
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index 1 (best probe score by ascetic plan {'1': 0.27}); burnt in 61% of games; 0.00 transpositions a game
+     section reached and won: One 64%  Two 46%  Three 14%
+     campaign ends at: One: T1 0% T2 0% T3 12% boss 24%; Two: T1 0% T2 0% T3 5% T4 6% boss 7%; Three: T1 0% T2 0% T3 6% T4 6% T5 9% boss 11%
+     boss fights lost: Twin 56% of 860, Titanite Demon 25% of 369, Ornstein & Smough 57% of 196
+     turns a section, campaigns won: 279 / 147 / 219
+campaign ascetic-burnt-after-One n=3 won 17.7% +/-3.1  turns 583  fights 11.3 (repeats 0.0)  rests 2.9  tiles rushed 7.6
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index 1 (best probe score by ascetic plan {'1': 0.34}); burnt in 68% of games; 0.00 transpositions a game
+     section reached and won: One 68%  Two 45%  Three 18%
+     campaign ends at: One: T1 0% T2 0% T3 11% boss 20%; Two: T1 0% T2 0% T3 8% T4 9% boss 6%; Three: T1 0% T2 0% T3 3% T4 4% T5 5% boss 16%
+     boss fights lost: Twin 46% of 756, Titanite Demon 24% of 357, Ornstein & Smough 62% of 278
+     turns a section, campaigns won: 319 / 210 / 201
+campaign one-gargoyle-for-one n=1 won 45.8% +/-4.0  turns 347  fights 13.7 (repeats 0.0)  rests 5.2  tiles rushed 13.4
+     policy: refight up to Level 0, reserve 1, ready -2.0/-0.5, ascetic from section index None (best probe score by ascetic plan {'None': 0.61}); burnt in 0% of games; 0.03 transpositions a game
+     section reached and won: One 81%  Two 74%  Three 46%
+     campaign ends at: One: T1 0% T2 0% T3 13% boss 6%; Two: T1 0% T2 0% T3 0% T4 1% boss 5%; Three: T1 0% T2 0% T3 2% T4 5% T5 4% boss 17%
+     boss fights lost: Twin 22% of 626, Titanite Demon 24% of 582, Ornstein & Smough 41% of 466
+     turns a section, campaigns won: 120 / 98 / 177
+
+THE SCRIPTS (pt.py, calib.py, cards.py, campaign.py, in one folder; policies.json is written by 'pt.py detail', which is run first)
+
+============================== pt.py ==============================
+#!/usr/bin/env python3
+"""Playtest helper (phase 13, round 2). Uses the repository's simulator unchanged; 'patches' alter a rule in memory only.
+  pt.py detail WORLD n --games G --probe P --seed0 S [--patch name ...] [--policy '{...}']"""
+import sys, os, json, random, time, argparse, collections
+SIM = '/home/user/DSTBG2E/tools/sim'; sys.path.insert(0, SIM)
+from multiprocessing import Pool
+import rules as RU, engine as EN, characters as CH, game as GA, cell as CE
+from cell import WORLDS, NAMES, POL, GRID, CORE4, ALL10, ci
+
+FIRST = {}
+def patch(names):
+    for p in names:
+        if p == 'noinf':                                     # an attack of unlimited range is never avoided by position
+            old = EN.Fight.enemy_turn
+            def et(self, f, old=old):
+                far = any(s.get('range', 0) >= 9 and 'dmg' in s for s in f.card['steps']); ev = self.pol.evade
+                if far: self.pol.evade = 0.0
+                try: old(self, f)
+                finally: self.pol.evade = ev
+            EN.Fight.enemy_turn = et
+        elif p == 'weakany':                                 # 15.6: the weak-arc die at any range
+            src = open(SIM + '/engine.py').read()
+            a = "f.weak and not f.veil and o['range'] <= 1 and o['dice']"; assert src.count(a) == 1
+            ns = {'__name__': 'engine_x', '__file__': SIM + '/engine.py'}; exec(compile(src.replace(a, "f.weak and not f.veil and o['dice']"), 'engine_x', 'exec'), ns)
+            EN.Fight.strike = type(EN.Fight.strike)(ns['Fight'].strike.__code__, EN.__dict__, 'strike', ns['Fight'].strike.__defaults__)
+        elif p == 'estuswalk':                               # 10.1: the free Walk goes with drinking or an ember
+            old2 = EN.Fight.end_turn; oldct = EN.Fight.char_turn
+            def ct(self, c, oldct=oldct):
+                c._e0 = (c.estus, c.ember_card); c._inturn = True
+                oldct(self, c); c._inturn = False
+            def en(self, c, old2=old2):
+                if getattr(c, '_inturn', False) and (c.estus, c.ember_card) != c._e0 and self.pol.kite and not self.is_boss and c.alive and self.foes_alive():
+                    self.reposition(c, 0, walk_free=True)
+                old2(self, c)
+            EN.Fight.char_turn = ct; EN.Fight.end_turn = en
+        elif p == 'noember':
+            oi = CH.Economy.__init__
+            def ini(self, *a, oi=oi): oi(self, *a); self.embers = 0
+            CH.Economy.__init__ = ini
+        elif p == 'nospellup':                               # 4.2: spell upgrades are not fitted by Andre (here: not played at all)
+            old3 = CH.up_of
+            CH.up_of = lambda it, r, old3=old3: None if CH._base(it['name']) in CH.SPELL_UPS else old3(it, r)
+        elif p == 'bossorder':                               # 16.1: the party chooses its order against a boss: the most hurt acts first
+            class Seats(list): pass
+            oldrun = EN.Fight.run
+            def run(self, max_rounds=60, oldrun=oldrun):
+                if not self.is_boss: return oldrun(self, max_rounds)
+                f = self; real = self.party; acted = set()
+                class P(list):
+                    def __getitem__(s, i):
+                        if not isinstance(i, int): return list.__getitem__(s, i)
+                        live = [c for c in real if c.alive]; left = [c for c in live if id(c) not in acted]
+                        if not left: acted.clear(); left = live
+                        if not left: return list.__getitem__(s, i)
+                        c = max(left, key=lambda c: (c.dmg + 0.5 * c.sta)); acted.add(id(c)); return c
+                self.party = P(real)
+                return oldrun(self, max_rounds)
+            EN.Fight.run = run
+        elif p == 'tinytrade':                               # Tiny Being's Ring: 1 health in place of the turn's stamina, not on top of it
+            oct2 = EN.Fight.char_turn
+            def ct2(self, c, oct2=oct2):
+                if 'tinybeing' in c.traits and c.dmg > 0 and not (c.frost and self.r.frost == 'author') and c.sta <= 1:
+                    c.dmg = max(0, c.dmg - self.mend(c, 1)); st = c.sta; tr = c.traits
+                    c.traits = {t for t in tr if t != 'tinybeing'}; c.sta = min(c.cap - c.dmg, st + self.r.regen); oct2(self, c)
+                    if c.traits is not tr and 'tinybeing' not in c.traits: c.traits = tr
+                else:
+                    tr = c.traits
+                    if 'tinybeing' in tr: c.traits = {t for t in tr if t != 'tinybeing'}
+                    oct2(self, c); c.traits = tr
+            EN.Fight.char_turn = ct2
+        elif p == 'freeups':                                 # 11.4: Andre takes a gem or ring off a card laid aside, starting equipment included
+            oe = CH.Economy.equip
+            def eq(self, c, it, tiers, slot, oe=oe):
+                oe(self, c, it, tiers, slot)
+                worn = {x['name'] for x in (c.R, c.L, c.A) if x}
+                for k in list(c.up_cards):
+                    if k in worn: continue
+                    back = [u for u in c.up_cards[k] if 'Titanite' not in u['name']]
+                    if not back: continue
+                    keep = [u for u in c.up_cards[k] if 'Titanite' in u['name']]; c.up_cards[k] = keep
+                    c.plus[k] = tuple(t for u in keep for t in CH.up_of(u, self.r)); c.bag.extend(back)
+            CH.Economy.equip = eq
+        else: raise SystemExit('unknown patch ' + p)
+
+def one(job):
+    spec, n, seeds, tk, roster, fixed = job
+    r = RU.make(spec); t = GA.Table(**tk); out = []
+    for s in seeds:
+        cls = list(fixed) if fixed else (random.Random('party %d' % s).sample(roster, n) if roster else None)
+        FIRST.clear()
+        x = GA.play(n, r, s, table=t, classes=cls); x['seed'] = s; x['shop'] = FIRST.get('shop'); x['buys'] = FIRST.get('buys')
+        out.append(x)
+    return out
+
+_i = CH.Economy.__init__
+def _init(self, *a):
+    _i(self, *a); FIRST['shop'] = [i['name'] for i in getattr(self, 'shop1', [])]; FIRST['buys'] = []
+CH.Economy.__init__ = _init
+_e = CH.Economy.equip
+def _equip(self, c, it, tiers, slot):
+    if FIRST.get('buys') is not None and len(FIRST['buys']) < 12: FIRST['buys'].append((c.name, it['name'], slot))
+    return _e(self, c, it, tiers, slot)
+CH.Economy.equip = _equip
+
+def games(pool, spec, n, seeds, tk, roster=None, fixed=None, step=10):
+    seeds = list(seeds); jobs = [(spec, n, seeds[i:i + step], tk, roster, fixed) for i in range(0, len(seeds), step)]
+    return [y for p in pool.imap_unordered(one, jobs) for y in p]
+
+def best_policy(pool, spec, n, probe, roster, fixed=None, skill=1.0):
+    top = None; allw = []
+    for g in GRID:
+        tk = dict(g, skill=skill, count_dead=True, **POL[n])
+        w = sum(x['win'] for x in games(pool, spec, n, range(10 ** 6, 10 ** 6 + probe), tk, roster, fixed)) / probe
+        allw.append(round(100 * w))
+        if top is None or w > top[0]: top = (w, tk)
+    return top[1], allw
+
+PLACE = ['T1', 'T2', 'T3', 'T4', 'boss']
+def describe(res):
+    N = len(res); w = sum(x['win'] for x in res) / N; L = collections.Counter(x['lost_pos'] for x in res if not x['win'])
+    pos = {}
+    for x in res:
+        for k, q in x['by_pos'].items():
+            a = pos.setdefault(k, collections.Counter()); a.update(q); a['games'] += 1
+    f = lambda k: sum(x[k] for x in res) / N
+    s = 'won %.1f%% +/-%.1f  turns %.0f (chars %.0f, enemies %.0f)  rounds %.0f  fights %.1f (repeats %.1f)  rests %.1f  deaths %.1f\n' % (
+        100 * w, 100 * ci(w, N), f('char_turns') + f('enemy_acts'), f('char_turns'), f('enemy_acts'), f('rounds'), f('fights'), f('repeats'), f('rests'), f('deaths'))
+    W = [x for x in res if x['win']]; g = lambda k: sum(x[k] for x in W) / max(1, len(W))
+    s += '      games won only: turns %.0f  fights %.1f  rests %.1f\n' % (g('char_turns') + g('enemy_acts'), g('fights'), g('rests'))
+    for st in (0, 1):
+        s += '      %s game ends at ' % ('before mini-boss falls:' if st == 0 else 'after:                 ') + '  '.join('%s %4.1f%%' % (PLACE[i], 100 * L.get((st, i), 0) / N) for i in range(5)) + '\n'
+        s += '      %s fights lost     ' % ('                       ') + '  '.join('%s %4.1f%%' % (PLACE[i], 100 * pos[(st, i)]['fail'] / max(1, pos[(st, i)]['n'])) if (st, i) in pos else PLACE[i] + '   - ' for i in range(5)) + '\n'
+        s += '      %s turns a fight   ' % ('                       ') + '  '.join('%s %5.1f' % (PLACE[i], pos[(st, i)]['turns'] / max(1, pos[(st, i)]['n'])) if (st, i) in pos else PLACE[i] + '   - ' for i in range(5)) + '\n'
+    b = collections.defaultdict(lambda: [0, 0])
+    for x in res:
+        for st, k in enumerate(('mini', 'main')):
+            q = x['by_pos'].get((st, 4))
+            if k in x and q: b[x[k]][0] += q['n']; b[x[k]][1] += q['fail']
+    s += '      boss fights lost: ' + ', '.join('%s %.0f%%' % (k, 100 * v[1] / v[0]) for k, v in sorted(b.items(), key=lambda t: -t[1][1] / t[1][0])) + '\n'
+    if len(res[0]['classes']) > 0:
+        c = collections.defaultdict(lambda: [0, 0])
+        for x in res:
+            for k in x['classes']: c[k][0] += 1; c[k][1] += x['win']
+        s += '      won with the class in the party: ' + ', '.join('%s %.0f%%' % (k, 100 * v[1] / v[0]) for k, v in sorted(c.items(), key=lambda t: -t[1][1] / t[1][0])) + '\n'
+    return s
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('what'); ap.add_argument('--world', default='core'); ap.add_argument('--chars', type=int, nargs='*', default=[1, 2, 3, 4])
+    ap.add_argument('--games', type=int, default=1200); ap.add_argument('--probe', type=int, default=400); ap.add_argument('--seed0', type=int, default=0)
+    ap.add_argument('--patch', nargs='*', default=[]); ap.add_argument('--procs', type=int, default=3); ap.add_argument('--policies', default='policies.json'); a = ap.parse_args()
+    patch(a.patch); spec = WORLDS[NAMES[a.world]]; roster = CORE4 if a.world == 'core' else ALL10
+    P = json.load(open(a.policies)) if os.path.exists(a.policies) else {}
+    with Pool(a.procs) as pool:
+        if a.what == 'detail':
+            for n in a.chars:
+                key = '%s%d' % (a.world, n)
+                if key not in P: tk, allw = best_policy(pool, spec, n, a.probe, roster); P[key] = [tk, allw]; json.dump(P, open(a.policies, 'w'))
+                tk, allw = P[key]
+                res = games(pool, spec, n, range(a.seed0, a.seed0 + a.games), tk, roster)
+                print('%s n=%d %s seeds %d-%d  policy %s (probe of six: %s)\n      %s' % (a.world, n, ' '.join(a.patch) or 'settled', a.seed0, a.seed0 + a.games - 1,
+                      {k: tk[k] for k in ('ready2', 'ready3', 'reserve')}, allw, describe(res)), flush=True)
+        elif a.what == 'patches':                             # one line a cell, the settled policy kept
+            for n in a.chars:
+                tk = P['%s%d' % (a.world, n)][0]; res = games(pool, spec, n, range(a.seed0, a.seed0 + a.games), tk, roster); N = len(res); w = sum(x['win'] for x in res) / N
+                print('%-11s %-5s n=%d won %.1f%% +/-%.1f' % (' '.join(a.patch) or 'settled', a.world, n, 100 * w, 100 * ci(w, N)), flush=True)
+        elif a.what == 'classes':
+            for n in (1, 2):
+                tk = P['core%d' % n][0]; rows = []
+                groups = [(c,) for c in ALL10] if n == 1 else [(x, y) for i, x in enumerate(ALL10) for y in ALL10[i + 1:]]
+                for g in groups:
+                    res = games(pool, spec, n, range(a.seed0, a.seed0 + a.games), tk, None, g); w = sum(x['win'] for x in res) / len(res)
+                    rows.append((w, g, sum(x['char_turns'] + x['enemy_acts'] for x in res) / len(res)))
+                rows.sort(reverse=True)
+                if n == 1: print('ALONE'); [print('  %-11s %3.0f%%  turns %3.0f' % (g[0], 100 * w, t)) for w, g, t in rows]
+                else:
+                    print('PAIRS'); [print('  %-24s %3.0f%%  turns %3.0f' % (' + '.join(g), 100 * w, t)) for w, g, t in rows]
+                    print('MEAN OF THE NINE PAIRS OF EACH CLASS'); m = {c: sum(w for w, g, t in rows if c in g) / 9 for c in ALL10}
+                    [print('  %-11s %3.0f%%' % (c, 100 * v)) for c, v in sorted(m.items(), key=lambda t: -t[1])]
+                sys.stdout.flush()
+        elif a.what == 'shop':
+            for n in a.chars:
+                tk = P['%s%d' % (a.world, n)][0]; res = games(pool, spec, n, range(a.seed0, a.seed0 + a.games), tk, roster); N = len(res); w = sum(x['win'] for x in res) / N
+                d = collections.defaultdict(lambda: [0, 0, 0])
+                for x in res:
+                    for k in set(x['shop']):
+                        d[k][0] += 1; d[k][1] += x['win']; d[k][2] += any(b[1] == k for b in x['buys'][:6])
+                print('OPENING SHOP %s n=%d: %d games, won %.1f%%. Card: games in which it lay in the opening shop, won, difference from the rest in standard errors, equipped among the first six cards' % (a.world, n, N, 100 * w))
+                rows = []
+                for k, (m, v, u) in d.items():
+                    if m < 60: continue
+                    p = v / m; q = (w * N - v) / (N - m); se = (p * (1 - p) / m + q * (1 - q) / (N - m)) ** .5; rows.append((p - q, k, m, p, (p - q) / se, u / m))
+                rows.sort(reverse=True)
+                for r in rows[:10] + rows[-5:]: print('   %-32s %5d games  won %3.0f%%  (%+4.1f points, %+.1f se)  equipped early %3.0f%%' % (r[1], r[2], 100 * r[3], 100 * r[0], r[4], 100 * r[5]))
+                sys.stdout.flush()
+
+============================== calib.py ==============================
+#!/usr/bin/env python3
+"""Attacks of unlimited range cannot be side-stepped (patch noinf); how often must every other attack be, for the printed 2017 game to be won
+as often as tables report, and what are the settled rules then worth?  calib.py --games 500 --probe 100"""
+import pt, sys, json, argparse
+from pt import *
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('--games', type=int, default=500); ap.add_argument('--probe', type=int, default=100); ap.add_argument('--evade', type=float, nargs='*', default=[0.6, 0.75, 0.9]); ap.add_argument('--inf', action='store_true'); a = ap.parse_args()
+    if not a.inf: patch(['noinf'])
+    P = json.load(open('policies.json'))
+    with Pool(3) as pool:
+        for ev in a.evade:
+            for who, spec in (('official2017', {'base': 'official2017'}), ('settled', WORLDS[NAMES['core']])):
+                row = []
+                for n in (1, 2, 3, 4):
+                    base = dict(skill=1.0, count_dead=True, evade=ev, **(POL[n] if who == 'settled' else {})); top = None
+                    for g in GRID:
+                        tk = dict(base, **g); w = sum(x['win'] for x in games(pool, spec, n, range(10 ** 6, 10 ** 6 + a.probe), tk, CORE4 if who == 'settled' else None)) / a.probe
+                        if top is None or w > top[0]: top = (w, tk)
+                    res = games(pool, spec, n, range(a.games), top[1], CORE4 if who == 'settled' else None); row.append(100 * sum(x['win'] for x in res) / len(res))
+                print('%s, others avoided %.2f  %-12s won %s' % ('unlimited range avoided as any other' if a.inf else 'unlimited range never avoided', ev, who, ' / '.join('%2.0f%%' % w for w in row)), flush=True)
+
+============================== cards.py ==============================
+#!/usr/bin/env python3
+"""Which core encounter cards are lost, in whole games of the settled rules with the policies of policies.json: cards.py --chars 1 2 3 4 --games 1500"""
+import pt, sys, json, collections, argparse, random
+from pt import *
+LOG = []
+_run = EN.Fight.run
+def run(self, m=60):
+    ok = _run(self, m)
+    if not self.is_boss: LOG.append((tuple(sorted(f.name for f in self.foes)), ok, self.char_turns + self.enemy_acts))
+    return ok
+EN.Fight.run = run
+NAME = {(lv, tuple(sorted(e['enemies']))): e['name'] for lv in '123' for e in EN.ENCOUNTERS[lv] if e.get('set', 'Core') == 'Core'}
+def one2(job):
+    LOG.clear(); res = one(job); return list(LOG)
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('--chars', type=int, nargs='*', default=[1, 2, 3, 4]); ap.add_argument('--games', type=int, default=1500); a = ap.parse_args()
+    P = json.load(open('policies.json')); T = {}
+    with Pool(3) as pool:
+        for n in a.chars:
+            tk = P['core%d' % n][0]
+            for part in pool.imap_unordered(one2, [(WORLDS[NAMES['core']], n, list(range(i, i + 10)), tk, CORE4, None) for i in range(300000, 300000 + a.games, 10)]):
+                for k, ok, t in part: q = T.setdefault(k, {}).setdefault(n, [0, 0, 0]); q[0] += 1; q[1] += not ok; q[2] += t
+    for lv in '123':
+        print('Level %s: fights lost in a hundred, 1/2/3/4 characters (every try counted; %d games a party size)' % (lv, a.games))
+        rows = [(sum(T.get(k, {}).get(n, [1, 0, 0])[1] / T.get(k, {}).get(n, [1, 0, 0])[0] for n in a.chars), nm, k) for (l, k), nm in NAME.items() if l == lv]
+        for s, nm, k in sorted(rows, reverse=True):
+            print('  %-24s %s   %s' % (nm, ' / '.join('%3.0f' % (100 * T[k][n][1] / T[k][n][0]) if n in T.get(k, {}) else ' - ' for n in a.chars), ', '.join('%d %s' % (c, e) for e, c in collections.Counter(k).items())))
+
+============================== campaign.py ==============================
+#!/usr/bin/env python3
+"""The First Journey (19.1, Sections One to Three, core set) under chapter 18, on the repository's own engine, characters and economy.
+The repository has no campaign mode: this loop is new and unreviewed. Written for work/phase13/sim_round2.txt.
+  campaign.py campaign|standard [--chars ...] [--games G] [--probe P] [--mods JSON]
+'standard' plays the standard game through the same loop, to be compared with cell.py (a check on the loop)."""
+import sys, json, random, argparse, collections, itertools
+SIM = '/home/user/DSTBG2E/tools/sim'; sys.path.insert(0, SIM)
+from multiprocessing import Pool
+import rules as RU, engine as EN, characters as CH
+from engine import Fight, ENCOUNTERS, BOSSES
+from characters import Char, Economy, CORE4, MORE, ITEMS, LOOT, power, req_of
+from game import Table, souls_cleared, souls_failed, return_dropped, MINIS, MAINS, in_play
+from compare import SETTLED_CORE
+from cell import POL, GRID, ci
+
+FJ = [('One', [1, 1, 2], 'Twin'), ('Two', [1, 1, 2, 2], 'Titanite Demon'), ('Three', [2, 2, 3, 3, 3], 'Ornstein & Smough')]
+CAMP = dict(fog=False, first=[2, 3, 4], again=[0, 1, 2], boss=5, tiers=(4, 8, 16, 24), max_sparks=True, ascetic=16, asc_dmg=1, twinrec=False, lone=False, plan='probe')
+
+
+class Twins(Fight):
+    """17.2: the second Gargoyle takes the place of the first: full health, a new deck, its own heat-up point."""
+    left = 1; recover = False
+    def check_heat(self, f):
+        if f.hp <= 0 and self.left:
+            self.left -= 1; f.hp = f.max; f.heated = False; f.stagger = f.frost = f.bleed = f.fresh = False; f.poison = 0; f.seen = set(); f.node = EN.IDX[(2, 0)]
+            std = [c for c in f.card['cards'] if not c['heatup']]; self.rng.shuffle(std); f.deck = std[:f.card['deck']]; f.discard = []
+            if self.recover:                                 # a test, not a rule of the book: between the two the characters recover as after a cleared encounter
+                for c in self.party:
+                    c.sta = 0; c.stagger = c.frost = c.bleed = False; c.poison = 0
+                    if not c.alive and not c.hollow: c.alive = True; c.hollow = True; c.dmg = 0
+            return
+        super().check_heat(f)
+
+
+def loot_of(boss): return [dict(i) for i in MORE.values() if i['deck'] == 'boss' and i['boss'] in LOOT.get(boss, (boss,))]
+
+
+def play(n, spec, seed, t, plan, o):
+    rng = random.Random(seed); std = o is None; cls = random.Random('party %d' % seed).sample(CORE4, n)
+    r = RU.make(spec if std else dict(spec, scale_at=None, tier_cost=o['tiers']))
+    hot = r if std else r.but(atk=lambda k, a=r.atk: a(k) + o['asc_dmg'])
+    party = [Char(c, r) for c in cls]; eco = Economy(party, r, rng)
+    for c in party: c.dropped = {}; c.lost = False; c.souls = r.solo_souls if n == 1 else 0
+    top = sparks = r.sparks(n); st = dict(burnt=None, sparks=sparks); eco.spend(levels=False)
+    out = dict(win=False, lost_pos=None, turns=0, fights=0, rests=0, rushed=0, done=0, classes=cls, burnt=None, trans=0, sec=[], repeats=0, boss_try=collections.Counter(), boss_lost=collections.Counter(), fightn=collections.Counter(), faill=collections.Counter())
+    if std:
+        mb, xb = rng.choice([b for b in MINIS if BOSSES[b].get('set', 'Core') == 'Core']), rng.choice([b for b in MAINS if BOSSES[b].get('set', 'Core') == 'Core'])
+        secs = [('mini', BOSSES[mb]['levels'], mb), ('main', BOSSES[xb]['levels'], xb)]
+    else: secs = FJ
+    legends = []; used = []
+
+    def burn(sec):
+        # 18.7: at a rest, once the plan allows it and the characters hold the price between them
+        if std or st['burnt'] is not None or plan['asc'] is None or sec < plan['asc'] or sum(c.souls for c in party) < o['ascetic']: return
+        due = o['ascetic']
+        while due: c = max(party, key=lambda c: c.souls); c.souls -= 1; due -= 1
+        st['burnt'] = sec; eco.shop2 = eco.stock(eco.t2); out['burnt'] = sec
+
+    def transpose(sec):
+        # 18.8: a boss treasure card and four souls for one of five legendary cards, where the card gains enough
+        if std or sec < 1 or not st['loot']: return
+        if not legends:
+            legends.extend(i for i in ITEMS.values() if i['deck'] == 'legendary'); rng.shuffle(legends); legends.extend([])
+        show = legends[:5]; best = None
+        for c in party:
+            for it in show:
+                f = eco.fit(c, it)
+                if f and f[0] > 0.6 and f[1] + 4 <= c.souls and (best is None or f[0] / (f[1] + 4) > best[0]): best = (f[0] / (f[1] + 4), c, it, f)
+        if best:
+            _, c, it, f = best; st['loot'].pop(); c.souls -= 4 + f[1]; legends.remove(it); eco.equip(c, it, f[2], f[3]); out['trans'] += 1
+
+    def rest(sec, free=False):
+        if not free:
+            if st['sparks'] <= 0: return False
+            st['sparks'] -= 1; out['rests'] += 1
+        for c in party: c.full_rest(); c.lost = False
+        burn(sec); transpose(sec); eco.spend(); return True
+    st['loot'] = []
+    for sec, (name, levels, bname) in enumerate(secs):
+        boss = 'Gargoyle' if bname == 'Twin' else bname
+        if std: eco.boss_named(boss, sec)
+        ms = BOSSES[boss].get('models') or [BOSSES[boss]]
+        for c in party: c.heavy = (max(m['armor'] for m in ms), max(m['resist'] for m in ms)); c.refresh()
+        cards = []
+        for lv in levels:
+            pool = [e for e in ENCOUNTERS[str(lv)] if e.get('set', 'Core') == 'Core' and not any(e is u for u in (used if std else cards))]
+            e = rng.choice(pool); cards.append(e); used.append(e)
+        L = len(levels); clears = [0] * L; must = [False] * L; done = [False] * L; seen = False; pos = 0; fresh = True; t0 = out['turns']
+        first = [3, 4, 5] if std else o['first']; again = [1, 2, 3] if std else o['again']; fog = std or o['fog']; bsouls = 6 if std else o['boss']
+        late = lambda: (sec == 1) if std else st['burnt'] is not None
+        refight = lambda i: levels[i] <= t.regrind and again[levels[i] - 1] > 0
+        while True:
+            at_boss = pos >= L; want = False
+            if st['sparks'] > t.reserve and not fresh:
+                worn = any(c.hollow or c.lost for c in party) or max(c.dmg for c in party) >= t.worn_at or sum(not c.estus for c in party) * 2 > n
+                lvl = ('mini' if sec < len(secs) - 1 else 'main') if at_boss else levels[pos]
+                goal = t.ready3 if lvl in (3, 'main') else t.ready2 if lvl in (2, 'mini') else -99
+                weak = sum(c._power for c in party) / n < goal
+                grow = sum(c.souls for c in party) >= 2 * n or any(clears[i] and refight(i) for i in range(L))
+                toll = 0 if (at_boss or (fog and seen)) else sum(1 for i in range(pos) if not refight(i))
+                if not fog and at_boss: toll = sum(1 for i in range(L) if not refight(i))
+                if toll and not any(c.hollow or c.lost for c in party) and max(c.dmg for c in party) - toll < 3: worn = False
+                if worn and (at_boss or st['sparks'] > t.reserve + 1): want = True
+                if weak and grow: want = True
+                if t.bank is not None and sum(c.souls for c in party) >= t.bank * n * (1 if std else plan.get('bank', 1)): want = True
+            if want:
+                rest(sec); done = [False] * L; fresh = True
+                pos = L if (fog and seen and not any(clears[i] and refight(i) for i in range(L))) else 0; continue
+            eco.spend(levels=False)
+            if not at_boss and clears[pos] and not must[pos] and not done[pos] and not refight(pos) and not all(c.lost for c in party) \
+                    and all(c.lost or c.dmg < c.cap for c in party) and (fog and seen or max(c.dmg for c in party if not c.lost) < 7):
+                if not (fog and seen):
+                    out['rushed'] += 1
+                    for c in party:
+                        if not c.lost: c.dmg += 1
+                done[pos] = True; pos += 1; continue
+            if not at_boss and done[pos]: pos += 1; continue
+            here = [c for c in party if not c.lost]
+            for c in party: c.sta = 0
+            if at_boss:
+                seen = True; arms = [(c, c.rearm(*c.heavy)) for c in here]
+                f = (Twins if bname == 'Twin' and not (o['lone'] and n == 1) else Fight)(here, r, rng, boss=boss, policy=t, n=n); f.recover = bool(o and o['twinrec']); ok = f.run(200); out['boss_try'][bname] += 1; out['boss_lost'][bname] += not ok
+                for c_, was in arms: c_.restore(was)
+            else:
+                rr = RU.at_place(r, sec, levels[pos]) if std else (hot if st['burnt'] is not None else r)
+                f = Fight(here, rr, rng, enemies=cards[pos]['enemies'], policy=t, n=n); ok = f.run(); out['repeats'] += clears[pos] > 0
+                out['fightn'][(sec, pos)] += 1; out['faill'][(sec, pos)] += not ok
+            fresh = False; out['fights'] += 1; out['turns'] += f.char_turns + f.enemy_acts; tile = (sec, pos)
+            if ok:
+                souls_cleared(party, r, tile)
+                for c in party: c.souls += bsouls if at_boss else (again if clears[pos] else first)[levels[pos] - 1]
+                if not at_boss:
+                    for c in party:
+                        if 'serpent' in c.traits and c.alive: c.souls += 1; break
+                    if not clears[pos]: eco.give([eco.draw(2 if late() else 1) for _ in range(2)])
+                for c in party:
+                    if c.lost: continue
+                    if not c.alive and c.hollow: c.lost = True; continue
+                    if not c.alive: c.alive = True; c.hollow = True; c.dmg = 0
+                    c.sta = 0; c.stagger = c.frost = c.bleed = False; c.poison = 0
+                if at_boss: break
+                clears[pos] += 1; must[pos] = False; done[pos] = True; pos += 1
+                if all(c.lost for c in party):
+                    if not rest(sec): out['lost_pos'] = tile; return out
+                    done = [False] * L; pos = 0; fresh = True
+            else:
+                souls_failed(party, r, tile)
+                if not rest(sec): out['lost_pos'] = tile; out['sec'].append(out['turns'] - t0); return out
+                done = [False] * L; fresh = True
+                if not at_boss: must[pos] = True
+                pos = L if (at_boss and fog and not any(clears[i] and refight(i) for i in range(L))) else 0
+        out['done'] = sec + 1; out['sec'].append(out['turns'] - t0)
+        if sec == len(secs) - 1: break
+        st['sparks'] = st['sparks'] + 1 if std else min(top, st['sparks'] + 1)
+        for c in party: c.ember = True
+        return_dropped(party)
+        if not std:
+            got = rng.choice(loot_of(boss)); fits = [(eco.fit(c, got), c) for c in party]; fits = [(f, c) for f, c in fits if f and f[0] > 0.3]
+            if fits and max(f[0] for f, c in fits) > 0.8: eco.give([got])        # a boss card worth wearing is worn, another is kept to transpose
+            else: st['loot'].append(got)
+        rest(sec + (0 if std else 1), free=True)
+        if std: eco.after_mini_boss()
+        else:
+            eco.shop1 += eco.stock(eco.t1, eco.shop1)
+            if st['burnt'] is not None: eco.shop2 += eco.stock(eco.t2, eco.shop2)
+    out['win'] = True; out['souls'] = 0; return out
+
+
+def work(job):
+    n, spec, seeds, tk, plan, o = job; t = Table(**tk); return [play(n, spec, s, t, plan, o) for s in seeds]
+
+
+def batch(pool, n, spec, seeds, tk, plan, o):
+    seeds = list(seeds); jobs = [(n, spec, seeds[i:i + 10], tk, plan, o) for i in range(0, len(seeds), 10)]
+    return [y for p in pool.imap_unordered(work, jobs) for y in p]
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('what'); ap.add_argument('--chars', type=int, nargs='*', default=[1, 2, 3, 4]); ap.add_argument('--games', type=int, default=600)
+    ap.add_argument('--probe', type=int, default=150); ap.add_argument('--procs', type=int, default=3); ap.add_argument('--mods', default='{}'); ap.add_argument('--label', default=''); ap.add_argument('--skill', type=float, default=1.0); a = ap.parse_args()
+    m = json.loads(a.mods); o = None if a.what == 'standard' else dict(CAMP, **{k: v for k, v in m.items() if k in CAMP}); spec = dict(SETTLED_CORE, **{k: v for k, v in m.items() if k not in CAMP})
+    with Pool(a.procs) as pool:
+        for n in a.chars:
+            W = lambda tk, plan: sum(x['win'] + 0.1 * x['done'] for x in batch(pool, n, spec, range(10 ** 6, 10 ** 6 + a.probe), tk, plan, o)) / a.probe
+            tk = dict(GRID[0], skill=a.skill, count_dead=True, **POL[n]); plan = dict(asc=None)
+            if o is None: tk = max((dict(g, skill=a.skill, count_dead=True, **POL[n]) for g in GRID), key=lambda k: W(k, plan))
+            else:
+                c1 = [(dict(tk, regrind=g, reserve=s), dict(asc=x)) for g in (0, 2, 3) for s in (0, 1) for x in ((None, 0, 1, 2) if o['plan'] == 'probe' else (o['plan'],))]; s1 = [W(*c) for c in c1]; tk, plan = c1[s1.index(max(s1))]
+                s2 = [W(dict(tk, ready2=g['ready2'], ready3=g['ready3'], reserve=g['reserve']), plan) for g in GRID]; g = GRID[s2.index(max(s2))]; tk = dict(tk, **g)
+                by = {str(x): round(max(s for s, c in zip(s1, c1) if c[1]['asc'] == x), 2) for x in {c[1]['asc'] for c in c1}}
+            res = batch(pool, n, spec, range(a.games), tk, plan, o); N = len(res); w = sum(x['win'] for x in res) / N; f = lambda k: sum(x[k] for x in res) / N
+            print('%s %s n=%d won %.1f%% +/-%.1f  turns %.0f  fights %.1f (repeats %.1f)  rests %.1f  tiles rushed %.1f' % (a.what, a.label, n, 100 * w, 100 * ci(w, N), f('turns'), f('fights'), f('repeats'), f('rests'), f('rushed')))
+            if o is None: sys.stdout.flush(); continue
+            print('     policy: refight up to Level %d, reserve %d, ready %s/%s, ascetic from section index %s (best probe score by ascetic plan %s); burnt in %.0f%% of games; %.2f transpositions a game' % (
+                tk['regrind'], tk['reserve'], tk['ready2'], tk['ready3'], plan['asc'], by, 100 * sum(x['burnt'] is not None for x in res) / N, f('trans')))
+            k = len(FJ); print('     section reached and won: ' + '  '.join('%s %.0f%%' % (FJ[i][0], 100 * sum(x['done'] > i for x in res) / N) for i in range(k)))
+            C = collections.Counter(x['lost_pos'] for x in res if not x['win']); print('     campaign ends at: ' + '; '.join('%s: ' % FJ[i][0] + ' '.join('%s %.0f%%' % ('T%d' % (p + 1) if p < len(FJ[i][1]) else 'boss', 100 * C[(i, p)] / N) for p in range(len(FJ[i][1]) + 1)) for i in range(k)))
+            bt = collections.Counter(); bl = collections.Counter(); [(bt.update(x['boss_try']), bl.update(x['boss_lost'])) for x in res]; print('     boss fights lost: ' + ', '.join('%s %.0f%% of %d' % (b, 100 * bl[b] / bt[b], bt[b]) for b in bt))
+            WN = [x for x in res if x['win']]
+            if WN: print('     turns a section, campaigns won: ' + ' / '.join('%.0f' % (sum(x['sec'][i] for x in WN) / len(WN)) for i in range(k)))
+            sys.stdout.flush()

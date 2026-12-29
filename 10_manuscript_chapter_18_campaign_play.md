@@ -12,7 +12,7 @@ Set up as in the standard game (see §6), with these changes.
 
 1. Choose no bosses. The bosses are those the campaign lists.
 2. Build the encounter decks from the *encounter cards* of every set the campaign needs, unless the campaign names the sets to use.
-3. Draw one encounter tile for each encounter in the first section and lay them in a line from the bonfire tile to the boss tile, or to the last encounter tile where the section lists no boss.
+3. Draw one encounter tile for each encounter in the first section and lay them in a chain (see §6.6) from the bonfire tile to the boss tile, or to the last encounter tile where the section lists no boss.
 4. Deal each tile a face-down encounter card of the level the section lists for it. Where the section names an encounter, place that card instead.
 
 With the Phantoms expansion, *embered* characters provoke one *invader* in each section, in place of once before and once after the *mini-boss* (see §12.2). The token drawn is standard until the *bonfire ascetic* is burnt and advanced afterwards (see §18.7).
@@ -23,14 +23,14 @@ A Level 4 encounter is fought on the Level 4 side of a *mega-boss* game board, w
 
 - Use the board and the Level 4 encounter cards of the section's mega-boss. Where the section has no mega-boss, use those of a mega-boss expansion the campaign needs.
 - Deal the board its treasure cards as any other tile, and no *boss treasure* card.
-- Fight two Level 4 encounters of one section on the same board, one after the other.
+- Fight two Level 4 encounters of one section on the same board, one after the other. Clear the board between them.
 - Fight the mega-boss on the other side of the board, once the section's last Level 4 encounter is *cleared*.
 
 ### The End of a Section
 
 A section ends when its last boss is defeated or, if it lists no boss, when its last encounter is first cleared. The players win the campaign when its last section ends. After any other section:
 
-1. If a boss ended the section, carry out steps 1 to 5 of §16.5.
+1. If a boss ended the section, carry out steps 1 to 5 of §16.5, with the rewards of §18.5.
 2. The party *rests* without spending a *spark*.
 3. Clear the old tiles as after the mini-boss (see §6.6), but shuffle the used encounter cards back into their decks. Every tile may be drawn again.
 4. Restock the *shop* (see §18.6).
@@ -38,7 +38,7 @@ A section ends when its last boss is defeated or, if it lists no boss, when its 
 
 The characters keep their stats, treasure cards and *souls*, and the spark dial stays as it stands. The rest of §6.6 and §6.7 is not used.
 
-After the defeat of a boss that is not the last of its section, carry out only steps 1, 4 and 5 of §16.5. The characters then recover as after a cleared encounter (see §7.5) and the party plays on.
+After the defeat of a boss that is not the last of its section, carry out only steps 1, 4 and 5 of §16.5, with the same rewards. The characters then recover as after a cleared encounter (see §7.5) and the party plays on.
 
 ## 18.2 The Fog Gate
 
@@ -59,15 +59,11 @@ A player may join or leave a campaign in progress.
 
 ## 18.5 Encounter Rewards
 
-- Every soul reward is one lower than in the standard game.
-- A *reset* encounter is fought again or skipped as in the standard game (see §7.5).
-- A *cleared* Level 4 encounter is not fought again. The party passes its board at no cost.
+A *cleared* Level 4 encounter is not fought again. The party passes its board at no cost.
 
 ### Campaign Soul Reward Table
 
-Each reward is paid in *souls* to each character.
-
-| Souls for each character | First clear | *Reset* encounter fought again |
+| *Souls* for each character | First clear | Later clear |
 |---|---|---|
 | Level 1 encounter | 2 | 0 |
 | Level 2 encounter | 3 | 1 |
@@ -106,7 +102,7 @@ The *shop* follows the standard game, with these changes.
 
 In a campaign, defeating a boss does not open *tier two* treasure. The party opens it by burning the *bonfire ascetic*.
 
-- The bonfire ascetic is burnt once in a campaign, while the party *rests* at the *bonfire*.
+- The party may burn the bonfire ascetic once in a campaign, while it *rests* at the *bonfire*.
 - It costs 16 *souls* in all, paid by the characters in any combination.
 - The tier two *shop* is stocked at once. The *tier one* shop is not restocked; both are next restocked when the *section* ends.
 - From then on, treasure cards dealt to tiles and placed under *chests* come from the tier two deck.

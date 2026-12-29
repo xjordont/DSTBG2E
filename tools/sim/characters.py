@@ -191,7 +191,9 @@ def text_traits(it, r=None):
 
 
 def up_of(it, r):
-    """The traits an upgrade card gives the card it is fitted to under ruleset r; None if its text is not played."""
+    """The traits an upgrade card gives the card it is fitted to under ruleset r; None if its text is not played, or if the card
+    is a spell that must be cast in the encounter and cannot be fitted (section 50; 4.2)."""
+    if getattr(r, 'spell_ups', None) == 'cast' and _base(it['name']) in SPELL_UPS: return None
     return (it['traits_ms'] if (revised(r) and 'traits_ms' in it) else it.get('up')) or None
 
 
@@ -855,8 +857,18 @@ class Economy:
                 self.inv.append(old)
                 if old['name'] in c.plus:               # an upgrade stays on its weapon, whoever takes it up next
                     self.carried[old['name']] = (c.plus.pop(old['name']), c.up_cards.pop(old['name'], None))
-            else: c.bag.append(old)                     # starting equipment is kept too: it can be taken up again, never sold
+            else:
+                c.bag.append(old)                       # starting equipment is kept too: it can be taken up again, never sold
+                if getattr(self.r, 'andre_off', False) and not any(x is not None and x['name'] == old['name'] for x in (c.R, c.L, c.A)): self.take_off(c, old)
         c.refresh()
+
+    def take_off(self, c, card):
+        """Andre removes every upgrade but Titanite from a card, at no cost, and it goes to the inventory (11.4). Cards are changed on the
+        road too, but an upgrade can only be fitted again at Andre's, who is visited before every fight, so it comes off at once."""
+        ups = c.up_cards.get(card['name'], []); off = [u for u in ups if 'Titanite' not in u['name']]
+        if not off: return
+        keep = [u for u in ups if 'Titanite' in u['name']]
+        c.up_cards[card['name']] = keep; c.plus[card['name']] = tuple(t for u in keep for t in up_of(u, self.r)); c.bag.extend(off)
 
     def in_use(self):
         """Treasure cards the party is using: equipped, fitted as upgrades or stored as spells (starting cards apart)."""

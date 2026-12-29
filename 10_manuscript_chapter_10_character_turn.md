@@ -2,7 +2,7 @@
 
 ## 10.1 Turn Order
 
-1. Recover one *stamina*, then swap equipment cards, if wished, among the *back-up slot*, the weapon slots and the armour slot. The *inventory* is closed during an encounter.
+1. Recover one *stamina* and resolve any effect that acts at the start of a turn. Then, if wished, rearrange the cards in the *back-up slot*, the weapon slots and the armour slot; a slot may be left empty. The *inventory* is closed during an encounter.
 2. Take any of the *minor actions*, in any order, before or after the *major action*.
    - *Walk*, once a turn: move to an adjacent *node* at no cost.
    - *Run*: move one further node for each stamina spent.
@@ -22,7 +22,7 @@ During an encounter a character moves from *node* to node by a *walk*, a *run*, 
 
 ## 10.3 Character Attacks
 
-With the attack action a character may make one attack with the weapon or *spell* in each weapon slot. The two attacks are made one after the other, in either order, at the same target or at different ones. Spell attacks are limited further (see §4.3).
+With the attack action a character may make one attack with the weapon or *spell* in each weapon slot. An attack that a card allows from the *back-up slot* takes the place of one of these. The two attacks are made one after the other, in either order, at the same target or at different ones. Spell attacks are limited further (see §4.3).
 
 To make an attack:
 
@@ -33,9 +33,9 @@ To make an attack:
 5. Subtract the enemy's *block* from a physical attack value, or its *resist* from a magical one. Both are printed on its *data card*.
 6. Place wound tokens on the enemy's base to the value of the damage left (see §8.2).
 
-All weapons do physical damage. An attack option marked with the magical damage icon {{icon:ast-0042-deal-magical-damage}}, as on certain weapons and most spells, does magical damage instead. An attack on a boss also depends on the arc it is made from (see §15.6).
+All weapons do physical damage. An attack option marked with the magical damage icon {{icon:ast-0042-deal-magical-damage}}, as on certain weapons and most spells, does magical damage instead. An attack on a boss also depends on the *arc* it is made from (see §15.6).
 
-Many weapons simply deal damage. Some have special abilities given in the text on their cards or by icons: the magical damage icon, the *push* icon {{icon:ast-0058-push-affected-enemies}} (see §8.4), the *condition* icons {{icon:ast-0063-bleed}} {{icon:ast-0065-poison}} {{icon:ast-0064-frostbite}} {{icon:ast-0066-stagger}} and the icons below.
+Some weapons have special abilities given in the text on their cards or by icons: the magical damage icon, the *push* icon {{icon:ast-0058-push-affected-enemies}} (see §8.4), the *condition* icons {{icon:ast-0063-bleed}} {{icon:ast-0065-poison}} {{icon:ast-0064-frostbite}} {{icon:ast-0066-stagger}} and the icons below.
 
 *Example.* In a game with two characters, the Warrior shares a *node* with a Hollow Soldier that has 2 health and a block of 1. The Warrior holds the Battle Axe, a one-handed weapon with a range of 0, and nothing in the other weapon slot. The Warrior chooses the attack option that costs no stamina and rolls its two black dice, which show 0 and 2. Wielding the axe *two-handed*, the Warrior rerolls the 0 and gets 2. The attack value is 4. Less the block of 1, the Hollow Soldier takes 3 wounds, more than its health, and dies.
 
@@ -53,11 +53,11 @@ An attack with the *area-of-effect* icon {{icon:ast-0054-node-attack}} targets e
 
 ### Shaft
 
-Bows, polearms and other unwieldy weapons are hard to use at close quarters. An attack with the *shaft* icon {{icon:ast-0056-shaft}} cannot target a model on the character's own node.
+An attack with the *shaft* icon {{icon:ast-0056-shaft}} cannot target a model on the character's own node.
 
 ### Repeat
 
-The *repeat* icon {{icon:ast-0061-repeat-behaviour-or-attack}} lets the character use the whole attack option the number of times shown in the circle. This is a rapid flurry of blows, as from an agile sword or a repeating crossbow. The stamina cost is paid once. Each use is rolled separately and may have a different target.
+The *repeat* icon {{icon:ast-0061-repeat-behaviour-or-attack}} lets the character use the whole attack option the number of times shown in the circle. The stamina cost is paid once. Each use is rolled separately and may have a different target.
 
 ### Aid
 

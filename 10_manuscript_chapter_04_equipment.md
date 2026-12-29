@@ -18,9 +18,9 @@ Each equipment card shows the following.
 10. *Dodge* dice {{icon:ast-0062-dodge}}.
 11. *Upgrade* slots {{icon:ast-0049-upgrade-slots}}.
 
-Each equipment card lists four stat requirements. A character may equip the card only if each stat on their dashboard is at least the value the card lists for it.
+A character may equip a card only if each stat on their dashboard is at least the value the card lists for it.
 
-The attack options are the attacks and special effects the card offers during an encounter. Each line on the card is a separate attack option that the character may use as their *major action* (see §10.3).
+Each line of the attack options is a separate attack or special effect, used as part of the character's *major action* (see §10.3).
 
 The block, resist and dodge dice are the card's defence. They are rolled when the character is attacked (see §9.4, §9.5).
 
@@ -34,12 +34,13 @@ Dice are shown by colour, as black {{icon:ast-0051-black-dice}}, blue {{icon:ast
 
 - Upgrades are fitted to equipment only by Blacksmith Andre (see §11.4).
 - A card holds no more upgrades than it has upgrade slots.
+- A character may equip a card only if they also meet the requirements of any upgrade fitted to it.
 
 An upgrade card that shows a magic scroll is a *spell*, and Andre does not fit it.
 
 - The character casts an upgrade spell onto their equipment as a *major action*, in the same way as an attack spell.
-- The upgrade spell must be in one of the character's weapon slots or stored in their catalyst (see §4.3).
-- It is attached to a weapon or armour card *equipped* by the same character.
+- The upgrade spell must be in one of the character's weapon slots, or stored in a catalyst that is (see §4.3).
+- It is attached to a weapon or armour card *equipped* by the same character and takes up no upgrade slot.
 - It stays attached for the rest of the encounter. When the encounter ends it returns to the character's *inventory*.
 
 *Titanite* is unlike the gems and relics of other upgrade cards: it is fused into the weapon it is fitted to and stays on it.
@@ -54,16 +55,18 @@ An upgrade card that shows a magic scroll is a *spell*, and Andre does not fit i
 - Spells gain nothing from *stat scaling*.
 - Spells are never *two-handed* and gain no two-handed bonus.
 - A spell is never used for a *riposte*.
-- Every spell is a pyromancy, a sorcery or a miracle, as the colour of its magic effect shows.
+- Every spell is a sorcery, a pyromancy or a miracle, as listed below.
 - A catalyst is a weapon card that stores up to three spells of one kind. A spell card is stored by attaching it to the catalyst card.
 - While a catalyst is in a weapon slot, the attack options of each spell stored in it are used as if the spell were *equipped*, if the character meets the spell's stat requirements.
 - Spells may be moved freely between a character's catalyst and their *inventory* between encounters.
 
-| Spell | Magic effect | Catalyst |
+| Kind | Catalyst | Spells |
 |---|---|---|
-| Pyromancy | red or purple | Pyromancy Flame |
-| Sorcery | blue or black | Staff or Catalyst |
-| Miracle | yellow or pink | Talisman or Chime |
+| Sorcery | Staff or Catalyst | Aural Decoy, Crystal Hail, Crystal Magic Weapon, Faron Flashsword, Great Magic Weapon, Homing Crystal Soulmass, Pursuers, Soul Arrow, Soul Greatsword, Soul Spear, Soulstream |
+| Pyromancy | Pyromancy Flame | Carthus Flame Arc, Fire Surge, Fire Whip, Fireball, Great Chaos Fireball, Great Combustion, Poison Mist, Rapport |
+| Miracle | Talisman or Chime | Atonement, Blinding Bolt, Bountiful Light, Bountiful Sunlight, Force, Great Heal, Heal, Heal Aid, Magic Barrier, Med Heal, Replenishment, Sacred Oath, Soothing Sunlight |
+
+A spell not listed is of the kind it has in the video games.
 
 ## 4.4 Embers
 
@@ -76,15 +79,20 @@ An upgrade card that shows a magic scroll is a *spell*, and Andre does not fit i
 
 ## 4.5 Reading Printed Cards
 
-Where the text of a treasure card, an *event card* or a dashboard differs from this book, the card or dashboard is followed. Its terms are read as follows.
+Where the text of a treasure card, an *event card* or a dashboard differs from this book, the card or dashboard is followed, except for the *ember* card (see §4.4). Its terms are read as follows.
 
-- An activation is a turn. An effect "during the next enemy activation" or "until the next character activation" lasts until every enemy has taken its next turn. "During the last enemy activation" means on each enemy's latest turn.
-- Health gained is damage removed; health lost is damage suffered. "Characters within range" include the user.
-- "+1 damage" adds 1 to the attack value, "+1 success" adds 1 to the result of a roll, and "1 dodge" is one dodge die. No cost falls below 0.
-- What a card gives "instead of 2" *stamina* replaces the 1 recovered at the start of a turn.
-- "Once per spark" is once between two *rests* at the *bonfire*. A treasure card so used is turned face down until the next rest.
-- The wearer of a card has it, or the card it is fitted to, *equipped*. An *upgrade* that is not consumed works only while so fitted, and a card that its text discards returns to the box. *Souls* or treasure that a card adds to a reward go to its wearer, the treasure on a first clear only (see §7.5).
-- An event card's cost in souls is paid by one character; its reward in souls goes to each.
-- The treasure deck is the deck of the current tier. A party that is defeated or perishes has *failed* the encounter.
-- Taunt is *threat*, a heroic ability is the *heroic action* and a stamina bar is the *endurance bar*. A green drop and a green cloud are both *poison*.
-- "Any entry node" is any *basic node* along a wall that has a doorway.
+- **Activation.** A turn; the party's first activation is one turn of every character. An effect "during the next enemy activation" or "until the next character activation" lasts until every enemy has taken its next turn. "During the last enemy activation" means on each enemy's latest turn.
+- **Any entry node.** Any *basic node* along a wall that has a doorway.
+- **Bonuses.** "+1 damage" adds 1 to the attack value, "+1 success" adds 1 to the result of a roll, and "1 dodge" is one dodge die. No cost falls below 0.
+- **Combat Versatility.** With this *heroic action*, in either printing, the Deprived exchanges any number of cards between their dashboard and their own *inventory*, and may also fit *upgrades*. Nothing is bought or sold.
+- **Defeated, perishes.** Said of a party that has *failed* the encounter.
+- **Discard.** A card that its text discards returns to the box.
+- **Gained and lost.** Health gained is damage removed; health lost is damage suffered; *stamina* gained is stamina recovered.
+- **Green drop, green cloud.** Both are *poison*.
+- **Instead of 2.** What a card gives "instead of 2" stamina replaces the 1 recovered at the start of a turn.
+- **Once per spark.** Once between two *rests* at the *bonfire*. A treasure card so used is turned face down until the next rest.
+- **Rewards.** *Souls* or treasure that a card adds to a reward go to its wearer, the treasure on a first clear only (see §7.5). An event card's cost in souls is paid by one character; its reward in souls goes to each.
+- **Taunt, heroic ability, stamina bar.** These are *threat*, the heroic action and the *endurance bar*.
+- **Treasure deck.** The deck of the current tier.
+- **Wearer.** The character who has the card, or the card it is fitted to, *equipped*. An upgrade that is not consumed works only while so fitted; one that is consumed may also be used from the *back-up slot* by a character who meets its requirements.
+- **Within range.** "Characters within range" include the user.

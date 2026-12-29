@@ -1392,6 +1392,92 @@ _st = [('Cleric', 'Magic Barrier'), ('Cleric', 'Sacred Oath'), ('Sorcerer', 'Sou
 check('spells by colour: the Sacred Chime holds Magic Barrier and Sacred Oath, the Sorcerer\'s Catalyst Soul Greatsword, the Pyromancy Flame Fireball and Fire Surge; none did before',
       all(stores(_r50, *x) for x in _st) and not any(stores(_r42, *x) for x in _st), [(x, stores(_r50, *x), stores(_r42, *x)) for x in _st])
 
+# ---------------------------------------------------------------- section 50, the second review: four more places where the simulator had strayed from the book
+def weak_dice(rules, reach, weak=True, veil=False, ring=False):
+    """The dice a Knight rolls for one black die of this range against a boss: from a weak arc or not."""
+    c, f = duel('Knight', rules, boss='Titanite Demon'); b = f.foes[0]; b.weak, b.veil = weak, veil; seen = []; r0 = E.roll
+    if ring: c.traits = set(c.traits) | {'weak_blue'}
+    if reach: c.node = E.IDX[(0, 0)]; b.node = E.IDX[(4, 4)]
+    try: E.roll = lambda d, rng: (seen.append(d), r0(d, rng))[1]; f.strike(c, b, dict(c.options['R'][0], dice='b', range=reach, repeat=1, reroll=False))
+    finally: E.roll = r0
+    return seen[0]
+_wk = [[weak_dice(r_, k) for k in (0, 1, 4, 9)] for r_ in (_r50, _r42, R17)]
+check('weak arc: any attack made from it gains the extra die, at every range (15.6); the superseded and the official rulesets give it at ranges 0 and 1 alone',
+      _wk == [['bb'] * 4, ['bb', 'bb', 'b', 'b'], ['bb', 'bb', 'b', 'b']], _wk)
+check('weak arc: a card that makes the extra die blue does so at any range; no die from another arc or against an invisible boss',
+      (weak_dice(_r50, 9, ring=True), weak_dice(_r50, 9, weak=False), weak_dice(_r50, 9, veil=True)) == ('bu', 'b', 'b'))
+
+_su = [k for k in CARDS if CH_base(k) in SPELL_UPS]
+check('upgrade spells: Andre fits none of them, for they are cast in the encounter (4.2); a gem is still fitted, and the superseded and the official rulesets fit both; the core box holds no such spell',
+      _su and all(up_of(CARDS[k], _r50) is None and up_of(CARDS[k], _r42) and up_of(CARDS[k], R17) for k in _su) and up_of(CARDS['Heavy Gem'], _r50) == ('die',) and not any(k in ITEMS for k in _su), _su)
+def fitted(spec, seeds):
+    """The upgrade cards fitted in whole games of three characters who find an upgrade spell in every treasure deck they draw from."""
+    got = set(); up0 = Economy.equip
+    def up1(self, c, it, tiers, slot):
+        if slot == 'U': got.add(CH_base(it['name']))
+        up0(self, c, it, tiers, slot)
+    try: Economy.equip = up1; [play(3, RU.make(dict(spec)), sd, table=Table(skill=1.0, bank=6)) for sd in seeds]
+    finally: Economy.equip = up0
+    return got
+_f50, _f42 = fitted(_SP['settled'][1], range(40)), fitted(dict(_SP['settled'][1], spell_ups=None), range(40))
+check('upgrade spells: in whole games with every set none is fitted, and other upgrades are; before the correction they were', _f50 and not _f50 & SPELL_UPS and bool(_f42 & SPELL_UPS), (sorted(_f50)[:6], sorted(_f42 & SPELL_UPS)))
+
+def after_drink(rules, how, boss=None, kite=True):
+    """A badly hurt Knight, one node from three enemies that move one, drinks or uses an ember: (damage left, nodes between it and the
+    nearest enemy, stamina spent, attacks made)."""
+    c, f = duel('Knight', rules, enemies=['Hollow Soldier'] * 3, boss=boss, kite=kite); c.node = E.IDX[(1, 1)]; c.dmg = 8; c.sta = 0; c.heroic = c.luck = False; hits = []; s0 = f.strike
+    if how == 'ember': c.estus = False; c.ember_card = True
+    f.strike = lambda *a: (hits.append(1), s0(*a))[1]; f.char_turn(c); return c.dmg, min(E.DIST[c.node][x.node] for x in f.foes), c.sta, len(hits)
+_ad = {(nm, how): after_drink(r_, how) for nm, r_ in (('settled', _r50), ('superseded', _r42)) for how in ('estus', 'ember')}
+check('a character who drinks estus or uses an ember keeps the free walk and steps out of reach with it, at no cost and with no attack (10.1); before the correction the turn ended on the spot',
+      all(v == (0, 2 if k[0] == 'settled' else 1, 0, 0) for k, v in _ad.items()), _ad)
+check('the walk after a drink is the players\' choice as any other: not taken by players who never step back, nor against a boss',
+      after_drink(_r50, 'estus', kite=False)[1] == 1 == after_drink(_r50, 'estus', boss='Titanite Demon')[1])
+
+def laid_aside(rules):
+    """A Knight whose own armour bears a ring and whose own sword bears a gem and a Titanite Shard lays both aside: (upgrades back in the inventory, what stays on each)."""
+    c = Char('Knight', rules); eco = Economy([c], rules, random.Random(1)); c.bag = []; ring, gem, shard = CARDS['Hornet Ring'], CARDS['Heavy Gem'], ITEMS['Titanite Shard']; arm, sw = c.A, c.R
+    c.up_cards = {arm['name']: [ring], sw['name']: [shard, gem]}; c.plus = {arm['name']: ring['up'], sw['name']: shard['up'] + gem['up']}; c.refresh()
+    eco.equip(c, CARDS['Black Iron Armour'], [3, 3, 3, 3], 'A'); eco.equip(c, CARDS['Dark Sword'], [3, 3, 3, 3], 'R')
+    return sorted(x['name'] for x in c.bag if x['type'] == 'upgrade'), [x['name'] for x in c.up_cards[arm['name']]], [x['name'] for x in c.up_cards[sw['name']]], c.plus[sw['name']], sum(x is arm or x is sw for x in c.bag)
+_l50, _l42 = laid_aside(_r50), laid_aside(_r42)
+check('Andre takes every upgrade but Titanite off a card that is laid aside, starting equipment included, and it can be fitted again (11.4); before the correction it was lost with the card',
+      _l50 == (['Heavy Gem', 'Hornet Ring'], [], ['Titanite Shard'], ('mod',), 2) and _l42 == ([], ['Hornet Ring'], ['Titanite Shard', 'Heavy Gem'], ('mod', 'die'), 2), (_l50, _l42))
+def ring_count(spec, seeds):
+    """Through whole games: no upgrade card is ever on two cards, or both fitted and in the inventory."""
+    ok = True; e0 = Economy.equip
+    def e1(self, c, it, tiers, slot):
+        nonlocal ok
+        e0(self, c, it, tiers, slot); ids = [id(u) for v in c.up_cards.values() for u in v] + [id(x) for x in c.bag if x['type'] == 'upgrade']
+        ok &= all(sum(len(up_of(u, self.r)) for u in v) == len(c.plus.get(k, ())) for k, v in c.up_cards.items()) and all(n <= max(1, CARDS_COPIES.get(i, 1)) for i, n in Counter(ids).items())
+    CARDS_COPIES = {id(v): v.get('copies', 1) for v in CARDS.values()}
+    try: Economy.equip = e1; [play(n, RU.make(dict(spec)), sd, table=Table(skill=1.0, bank=6)) for n in (1, 3) for sd in seeds]
+    finally: Economy.equip = e0
+    return ok
+check('through whole games an upgrade is either fitted to one card or in the inventory, and the traits of a card are those of the upgrades on it', ring_count(_SP['settled'][1], range(25)) and ring_count(SETTLED_CORE, range(25)))
+
+# ---------------------------------------------------------------- campaign.py: The First Journey
+import campaign as CA
+from characters import CORE4
+_opt = CA.CAMPAIGN; _tk = dict(ready2=-9, ready3=-9, reserve=1, skill=1.0, count_dead=True, regrind=0, bank=6)
+check('campaign: a character adventuring alone fights one Gargoyle, a larger party two (17.2); the rule can be switched off for a test, and no other boss is doubled',
+      [CA.fight_class(CA.TWINS, n, _opt) is CA.Twins for n in (1, 2, 3, 4)] == [False, True, True, True] and CA.fight_class(CA.TWINS, 1, dict(_opt, lone_gargoyle=False)) is CA.Twins
+      and CA.fight_class('Titanite Demon', 4, _opt) is E.Fight)
+def gargoyles(n):
+    """Wounds that end the first boss fight of the campaign, as (Gargoyles felled, whether the characters kept their cubes, whether the second began at full health and unheated)."""
+    party = [Char(k, _r50c) for k in CORE4[:n]]; f = CA.fight_class(CA.TWINS, n, _opt)(party, _r50c, random.Random(3), boss='Gargoyle', policy=E.Policy(evade=0.0)); g = f.foes[0]; felled = 0; whole = True
+    for c in party: c.dmg, c.sta = 3, 2
+    while felled < 5:
+        g.hp = min(g.hp, g.card['heatup']); f.check_heat(g); g.hp = 0; f.check_heat(g); felled += 1
+        if g.hp <= 0: break
+        whole &= g.hp == g.max == E.BOSSES['Gargoyle']['hp'] and not g.heated and len(g.deck) == g.card['deck'] and not any(c['heatup'] for c in g.deck)
+    return felled, all((c.dmg, c.sta) == (3, 2) for c in party), whole
+check('campaign: the second Gargoyle comes with full health, a new deck and its own heat-up point, and the characters keep their cubes', [gargoyles(n) for n in (1, 2, 4)] == [(1, True, True), (2, True, True), (2, True, True)], [gargoyles(n) for n in (1, 2, 4)])
+_cg = [(n, CA.play(n, SETTLED_CORE, sd, Table(**_tk), dict(asc=1), _opt)) for n in (1, 2, 4) for sd in range(12)]
+check('campaign: every campaign ends, won after three sections or lost at a named place, and no party rests more often than its sparks allow',
+      all((x['win'] and x['done'] == 3 and x['lost_pos'] is None) or (not x['win'] and x['lost_pos'] is not None) for _, x in _cg) and all(x['rests'] <= _r50c.sparks(n) + 2 for n, x in _cg) and any(x['win'] for _, x in _cg),
+      (sum(x['win'] for _, x in _cg), len(_cg)))
+
 # ---------------------------------------------------------------- section 50, the open question of 10.1: swapping equipment during an encounter
 _fr, _sr = RU.make(dict(SETTLED_CORE, swap='free')), RU.make(dict(SETTLED_CORE, swap='start')); _fe = RU.make(dict(_SP['settled'][1], swap='free'))
 _kn = Char('Knight', _r50); _pp = [(_power(c_.profile(), _r50), _power(c_.profile(), _r50, part='atk') + _power(c_.profile(), _r50, part='dfn')) for c_ in (Char(k, _r50) for k in ALL10)]

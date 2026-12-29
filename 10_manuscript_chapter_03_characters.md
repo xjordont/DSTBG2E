@@ -30,7 +30,7 @@ Only the cards in the armour slot and the weapon slots are equipped.
 
 A character may also hold any number of treasure cards in their *inventory*, a stack of face-down cards beside the dashboard. Outside an encounter, a character may move cards freely between the inventory and the dashboard. Once an encounter has started, the inventory is closed until the encounter is over.
 
-Outside an encounter, two characters may trade cards between their inventories, one card for one card, if both players agree. Characters cannot exchange cards in any way during an encounter.
+Outside an encounter, two characters may trade cards between their inventories, one card for one card, if both players agree. Attached cards go along. Characters cannot exchange cards in any way during an encounter.
 
 ## 3.3 Stat Progression Track
 
@@ -49,7 +49,7 @@ The *endurance bar* tracks a character's *stamina* and damage. It has ten spaces
 - When a character recovers stamina, they remove that number of stamina cubes, starting with the one furthest to the right.
 - When a character is healed, they remove that number of damage cubes, starting with the one furthest to the left.
 
-A *hollow* character has two hollow cubes on the two rightmost spaces of the bar (see §7.2). This leaves eight spaces for stamina and damage. White cubes serve as hollow cubes, or any marker that is neither red nor black; the print-and-play play aid kept with this book has markers to cut out.
+A *hollow* character has two hollow cubes on the two rightmost spaces of the bar (see §7.2). This leaves eight spaces for stamina and damage. White cubes serve as hollow cubes, or any marker that is neither red nor black; the play aid kept with this book has markers to cut out.
 
 If a character must place a stamina cube and there is no free space, the cube is not placed and the character is *staggered* {{icon:ast-0066-stagger}} instead (see §8.5). A character may never choose to spend more stamina than the bar has room for.
 

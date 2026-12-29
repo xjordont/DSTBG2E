@@ -2,15 +2,13 @@
 
 ## 15.1 The Fog Gate
 
-Once the party has reached a boss encounter it must pass through the *fog gate*, which stands in the doorway of the boss tile. An *embered* character may call a *summon* at the fog gate before the party passes through (see §12.1).
+The *fog gate* stands in the doorway of the boss tile, and the party passes through it to fight the boss. Before it does, an *embered* character may call a *summon* (see §12.1).
 
-The first time the party passes through the fog gate, move the fog gate token from the doorway to the *bonfire* tile. From then on the party may go from the bonfire tile straight to the boss encounter, or travel the road again through its encounter tiles for *souls*.
-
-The token stays on the bonfire tile until the boss is defeated.
+The first time the party passes through, move the fog gate token from the doorway to the *bonfire* tile. It stays there until the boss is defeated, and until then the party may go from the bonfire tile straight to the boss encounter, or travel the road again through its encounter tiles for *souls*.
 
 ## 15.2 Overview
 
-A boss follows the rules for enemies except as chapters 15 to 17 state. It is a large model, or for a few bosses several (see §17). It has far more health and attack power than other enemies and a special ability of its own. There are three types of boss: *mini-boss*, *main-boss* and *mega-boss*.
+A boss follows the rules for enemies except as chapters 15 to 17 state.
 
 Each time a boss encounter begins:
 
@@ -34,7 +32,7 @@ A boss *data card* holds much the same information as an enemy data card, but it
 1. Name.
 2. *Threat* {{icon:ast-0026-threat-level}}.
 3. Starting health {{icon:ast-0029-starting-health}}.
-4. Boss type icon: mini {{icon:ast-0069-boss-icon-mini-boss-standard-skull}}, main {{icon:ast-0069-boss-icon-main-boss-advanced-crowned-skull}} or the mega-boss's own, as {{icon:ast-0070-mega-boss-icon-black-dragon-kalameet}} for Black Dragon Kalameet.
+4. Boss type icon: mini {{icon:ast-0069-boss-icon-mini-boss-standard-skull}}, main {{icon:ast-0069-boss-icon-main-boss-advanced-crowned-skull}} or the *mega-boss*'s own, as {{icon:ast-0070-mega-boss-icon-black-dragon-kalameet}} for Black Dragon Kalameet.
 5. Behaviour deck size {{icon:ast-0027-behaviour-deck-size}}.
 6. *Block* {{icon:ast-0028-block-resist-shield}}.
 7. *Resist*.
@@ -44,10 +42,6 @@ A boss *data card* holds much the same information as an enemy data card, but it
 
 - Threat, block and resist work as they do on an enemy data card (see §8.2).
 - A boss's health is tracked on its health dial in place of wound tokens.
-- The special ability gives the boss a theme and often a power of its own (see §17).
-- A boss data card may also print the levels of the encounters on the road to that boss; for the bosses of Tomb of Giants and Painted World of Ariamis, Appendix A gives them (see §6.5).
-
-A boss is never scaled (see §8.3).
 
 ## 15.5 Boss Behaviour Cards
 
@@ -57,11 +51,11 @@ Every boss *behaviour card* is laid out in the same way.
 2. Attack *range* {{icon:ast-0060-attack-range}}.
 3. *Dodge difficulty* {{icon:ast-0062-dodge}}.
 4. *Heat-up* symbol.
-5. Behaviour icons, for movement {{icon:ast-0033-enemy-movement-composite-symbol}} and for attacks {{icon:ast-0037-enemy-attack-composite-symbol}}.
+5. *Repeat* icon {{icon:ast-0061-repeat-behaviour-or-attack}}, on some cards.
+6. Behaviour icons, for movement {{icon:ast-0033-enemy-movement-composite-symbol}} and for attacks {{icon:ast-0037-enemy-attack-composite-symbol}}.
+7. *Arc* diagram, below an attack (see §16.3).
 
-A boss's behaviour is dictated entirely by the behaviour card revealed from the top of its behaviour deck on its turn. The behaviour icons are like those on an enemy *data card*, but they include a few new icons, take account of the way the boss faces and are generally more powerful. Each behaviour card sets the boss's attack range and dodge difficulty until the next card is drawn.
-
-A behaviour card that bears the heat-up symbol is a heat-up card. Heat-up cards are typically more powerful, and they are not in the behaviour deck at the start.
+Each behaviour card sets the boss's attack range and dodge difficulty until the next card is drawn. One that bears the heat-up symbol is a heat-up card.
 
 To build the behaviour deck:
 
@@ -76,7 +70,7 @@ A boss heats up when its health first falls to its heat-up point {{icon:ast-0030
 2. Add one heat-up card, taken at random.
 3. Shuffle these cards to form the new behaviour deck.
 
-Until that moment the last card resolved still shows the weak arcs (see §15.6). A deck changed by a rule of the boss's own waits in the same way. Some bosses have heat-up rules of their own, which may let them heat up more than once or replace these steps (see §17).
+Until that moment the last card resolved still shows the *weak arcs* (see §15.6). A deck changed by a rule of the boss's own waits in the same way. Some bosses have heat-up rules of their own, which may let them heat up more than once or replace these steps (see §17).
 
 ## 15.6 Arcs and Defence
 
@@ -88,12 +82,12 @@ A boss always faces an adjacent *node* directly: the centre of its front arc lin
 
 In a boss encounter characters move by these further rules.
 
-- A character sharing a node with a boss is placed on the base of the boss model, in one of the four arcs.
-- A character moving onto the boss's node stays in the arc of the node they leave. If that node is split between two arcs, the player chooses which of the two to move into.
-- A character on the boss's node may move to an adjacent arc of the base in place of moving off the node. A character who moves more than one node, as with a *run*, may do this more than once: from the front arc to a side arc, for instance, and then to the back arc.
-- A character moving off the boss's node stays in the same arc: a *walk* or a run takes them to an adjacent node within the arc they leave.
-- A character *pushed* off the boss's node moves to the adjacent node at the centre of the arc they are in. If the character cannot enter that node, the players choose any adjacent node.
-- A character who *dodges* a boss's attack need not stay in the same arc. The character moves to any adjacent node or, from the boss's node or a node adjacent to it, onto any arc of the boss's base.
+- **On the boss's node.** The character's model stands on the base of the boss model, in one of its four arcs.
+- **Moving onto it.** A character keeps the arc of the node they leave. If that node is split between two arcs, the player chooses either.
+- **Moving round.** A character on the boss's node may move to an adjacent arc of the base in place of moving off the node. With several nodes of movement, as in a *run*, they may do so more than once: from the front arc to a side arc, for instance, and then to the back arc.
+- **Moving off.** A *walk* or a run takes the character to an adjacent node within the arc they leave.
+- **Pushed off.** A character *pushed* off the boss's node moves to the adjacent node at the centre of their arc. If they cannot enter it, the players choose any adjacent node.
+- **Dodging.** A character who *dodges* a boss's attack need not keep their arc. They move to any adjacent node or, from the boss's node or a node adjacent to it, onto any arc of the boss's base.
 
 ### Attacking Bosses and Weak Arcs
 

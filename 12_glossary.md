@@ -26,11 +26,11 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Bonfire ascetic.** A purchase made once in a campaign, during a rest, that opens tier two treasure and strengthens the enemies (see §18.7).
 
-**Boss treasure.** A treasure card that belongs to one mini-boss, main-boss or mega-boss, marked with that boss's silhouette over an orange light (see §6.2).
+**Boss treasure.** A treasure card that belongs to one boss (see §6.2).
 
 **Calamity.** A Black Dragon Kalameet condition that weakens a model's block, resist and dodge rolls until the encounter ends (see §8.5).
 
-**Chest.** {{icon:ast-0009-treasure-chest}} A terrain piece that no model may enter, with a treasure card under it for clearing the encounter (see §5.5).
+**Chest.** {{icon:ast-0009-treasure-chest}} A terrain piece with a treasure card under it (see §5.5).
 
 **Class treasure.** A treasure card marked with a small white class emblem alone; every such card belongs to tier one (see §6.2).
 
@@ -68,15 +68,15 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Event card.** A card of the Events Expansion II, dealt beside an encounter card and revealed when the party enters its tile (see §7.5).
 
-**Failed.** Said of an encounter that the party has lost because two characters have died in it, or its last character has (see §7.5).
+**Failed.** Said of an encounter that the party has lost by its characters' deaths (see §7.5).
 
-**Fog gate.** The token at a boss tile's doorway, which in the standard game becomes a shortcut from the bonfire once the party has passed it (see §15.1).
+**Fog gate.** The token at a boss tile's doorway, which in the standard game becomes a shortcut from the bonfire once the party has passed through it (see §15.1).
 
 **Frostbite.** {{icon:ast-0064-frostbite}} A condition that stops a character recovering stamina and shortens an enemy's movements (see §8.5).
 
 **Gravestone.** {{icon:ast-0017-gravestone}} A terrain piece no model may enter, which lets the party inspect a face-down card once its encounter is cleared (see §5.5).
 
-**Heat-up.** {{icon:ast-0030-heat-up-point}} The change in a boss whose health first falls to its heat-up point or below: a heat-up card joins its behaviour deck before it next draws (see §15.5).
+**Heat-up.** {{icon:ast-0030-heat-up-point}} The change in a boss, most often to its behaviour deck, when its health falls to its heat-up point (see §15.5).
 
 **Heroic action.** The ability printed on a character's dashboard, used by flipping the heroic action token to its used side (see §3.5).
 
@@ -150,7 +150,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Spawn node.** {{icon:ast-0006-primary-spawn-node}} {{icon:ast-0010-secondary-spawn-node}} A node marked with a spawn symbol, where an enemy or boss is placed at the start of an encounter (see §5.1).
 
-**Spell.** An equipment or upgrade card with a scroll in its art: a pyromancy, a sorcery or a miracle (see §4.3).
+**Spell.** An equipment or upgrade card with a scroll in its art: a sorcery, a pyromancy or a miracle (see §4.3).
 
 **Stagger.** {{icon:ast-0066-stagger}} A condition that weakens a model's attack, block, resist and dodge (see §8.5).
 
@@ -172,7 +172,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Titanite.** An upgrade card with Titanite in its name, such as a Titanite Shard, fused into the weapon that holds it (see §4.2).
 
-**Transposed treasure.** A treasure card marked with a blue light and a white class emblem; every such card belongs to tier two (see §6.2).
+**Transposed treasure.** A tier two treasure card that bears a class emblem (see §6.2).
 
 **Transposition.** The campaign exchange, made during a rest, of a boss treasure card and souls for a legendary treasure card (see §18.8).
 

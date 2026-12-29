@@ -1,6 +1,6 @@
 # 2. Game Components
 
-Each entry names the set that supplies it. PWA is the Painted World of Ariamis set and ToG is the Tomb of Giants set. Of those two sets this game uses the characters, the enemies, the bosses and the treasure cards (see §6.2); their encounter cards and event cards are not used.
+Each entry names the set that supplies it. PWA is the Painted World of Ariamis set and ToG is the Tomb of Giants set. Of those two sets this game uses the characters, the enemies, the bosses and the treasure cards (see §6.2); their encounter tiles, *encounter cards* and *event cards* are not used.
 
 ## 2.1 Characters
 
@@ -169,7 +169,7 @@ An *encounter card* shows the level, enemies, terrain and *traps* of one encount
 | Level 3 | 12 | 19 |
 | Level 4 | 0 | 40 |
 
-In all, 133 encounter cards. Of each of Levels 1 to 3, Darkroot and Iron Keep hold six cards each, Explorers five and Executioner's Chariot two. Level 4 cards come only with the mega-bosses.
+In all, 133 encounter cards. Of each of Levels 1 to 3, Darkroot and Iron Keep hold six cards each, Explorers five and Executioner's Chariot two. Level 4 cards come only with the *mega-boss* expansions.
 
 - Events Expansion II, a community expansion printed at home: 49x *Event cards* in three levels, 8x Trap cards and 14x Treasure cards
 - Encounter decks, print-and-play modules of this book: 27x Encounter cards for ToG and 27x for PWA (nine of each level), each with a key card that names its enemy icons
@@ -212,13 +212,13 @@ Everything listed here is in the core set unless a set is named.
 - 4x *Chest* tokens {{icon:ast-0009-treasure-chest}}
 - 5x *Gravestone* tokens {{icon:ast-0017-gravestone}}
 - 8x *Barrel* tokens {{icon:ast-0013-barrel}}
-- 18x Terrain models (Explorers), which stand in place of the chest, gravestone and barrel tokens
+- 18x Terrain models (Explorers): one in place of each chest, gravestone and barrel token, and a *bonfire* to stand by the spark dial
 - 4x Pillar tokens (Asylum Demon)
 - 4x Identifier tokens (The Four Kings)
 - 20x *Trap* tokens
 - 1x *Spark* dial
 - 1x *Fog gate* token
-- 1x *Bonfire* tile
+- 1x Bonfire tile
 - 6x Encounter tiles, double-sided
 - 2x Boss tiles: the *mini-boss* tile, and a second tile that joins it to form the *main-boss* tile
 - 1x *Mega-boss* game board in each mega-boss expansion, double-sided: a Level 4 encounter side and a mega-boss side

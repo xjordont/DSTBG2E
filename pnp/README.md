@@ -24,7 +24,7 @@ Three modules and a play aid, printed at home. None of their cards is ever shuff
 
 ## Encounter decks
 
-- Rules: §6.5 of the rulebook (the choice of decks), §9.2 and §9.3 (leap and resurrect) and Appendix A (the enemies). The cards are in `encounters/*.json`.
+- Rules: §6.5 of the rulebook (the choice of decks) and §9.2 and §9.3 (leap and resurrect). The cards are in `encounters/*.json`.
 - The Tomb of Giants cards use the set's own enemy icons. The Painted World icons (`encounters/icons/`) are cut from a community sheet of 2017-style encounter cards.
 - `python3 tools/build_pnp.py encounters` rebuilds the PDFs. `python3 tools/sim/encounter_score.py core` and `... FILE.json` score encounters against the printed core set.
 

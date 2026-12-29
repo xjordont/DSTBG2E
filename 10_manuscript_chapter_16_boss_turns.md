@@ -18,13 +18,14 @@ The cards come round in the same order each time the deck is renewed. Players wh
 A boss moves by the rules for enemy movement (see §9.2), with these exceptions.
 
 - **Towards a target.** The boss first turns to line up the centre of its front *arc* with the adjacent *node* closest to the target character. It then moves forwards into that node. The boss does this again for each node of movement the *behaviour card* shows.
-- **Away from a target.** The boss first turns to line up the centre of its back arc with the adjacent node furthest from the target character. It then moves backwards into that node. The boss does this again for each node of movement the behaviour card shows.
-- **Towards a target on the boss's node.** The boss stays on its node and turns to bring the target into its front arc. The character model stays still while the boss model turns beneath it. If the movement is a *push-move*, the boss instead pushes every character off its node first (see §15.6) and then moves towards the target.
-- **Onto a character's node.** Unless a push-move pushes the character away (see §8.4), the character is placed on the boss's base in the arc the character was in when the boss's movement began. If the character was on a node split between two arcs, the player chooses either.
+- **Away from a target.** The boss first turns to line up the centre of its back arc with the adjacent node furthest from the target character. It then moves backwards into that node. The boss does this again for each node of movement the behaviour card shows, and stops once no adjacent node is further from the target.
+- **Towards a target on the boss's node.** The boss stays on its node and turns to bring the target into its front arc. If the movement is a *push-move*, the boss instead pushes every character off its node first (see §15.6) and then moves towards the target.
+- **Onto a character's node.** Unless a push-move pushes the character away (see §8.4), the character is placed on the boss's base in the arc the character was in before the boss turned or moved. If the character was on a node split between two arcs, the player chooses either.
 - **No target.** The boss moves the number of nodes shown in the direction shown, without turning.
 - **Leap.** A boss that *leaps* is placed directly on its target's node and keeps the facing it had. Each character on that node is *pushed* to any adjacent node of their player's choice, whatever the arc.
 - **Turn.** The turn icon turns the boss 90 degrees to the right {{icon:ast-0034-turn-90-right}} or to the left {{icon:ast-0035-turn-90-left}}, as the quarter-turn arrow shows.
 - **Rotate.** The rotate icon {{icon:ast-0036-turn-around}} turns the boss 180 degrees to face its rear.
+- **Characters on the base.** They stay still whenever the boss model turns beneath them.
 
 ## 16.3 Boss Attacks
 

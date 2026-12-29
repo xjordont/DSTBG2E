@@ -37,8 +37,8 @@ Where a rule of this chapter places a boss model on a node, the other models on 
 One *main-boss*, two models. Dragon Slayer Ornstein and Executioner Smough each have a *data card* and a health dial of their own.
 
 - Ornstein starts on the main-boss *spawn node* and Smough on the *mini-boss* spawn node.
-- Each boss turn draws one card. Ornstein resolves the behaviour printed for Ornstein, then Smough the one printed for Smough. The range, the *dodge difficulty*, the arcs and the *weak arcs* {{icon:ast-0041-weak-boss-arc}} printed with a behaviour apply to its model alone.
-- A character's attack is made against one model. A character on a model's node stands in that model's arcs.
+- Each boss turn draws one card. Ornstein resolves the behaviour printed for Ornstein, then Smough the one printed for Smough. The *range*, the *dodge difficulty*, the *arcs* and the *weak arcs* {{icon:ast-0041-weak-boss-arc}} printed with a behaviour apply to its model alone.
+- A character's attack is made against one model. A character on a model's *node* stands in that model's arcs.
 - The boss is defeated when both models have fallen.
 
 Neither data card shows a *heat-up* point {{icon:ast-0030-heat-up-point}}. When the first model falls:
@@ -50,13 +50,13 @@ Neither data card shows a *heat-up* point {{icon:ast-0030-heat-up-point}}. When 
 
 ### Twin Gargoyles
 
-Where a campaign *section* lists the Twin Gargoyles, two Gargoyles are fought one after the other as one mini-boss encounter. The one model and health dial serve for both.
+Where a campaign *section* lists the Twin Gargoyles, two Gargoyles are fought one after the other as one mini-boss encounter; a character adventuring alone fights only one. The one model and health dial serve for both.
 
-- When the first Gargoyle falls, return its model to the spawn node, set the dial to its starting health {{icon:ast-0029-starting-health}} and build a new behaviour deck. Play goes on in the same order.
+- When the first of two Gargoyles falls, return its model to the spawn node, set the dial to its starting health {{icon:ast-0029-starting-health}} and build a new behaviour deck. Play goes on in the same order.
 - A character on the spawn node is *pushed* off it (see §17.1); the others keep their nodes. All keep their cubes and tokens, and a dead character stays out.
 - Each Gargoyle heats up at its own heat-up point.
-- The rewards of a defeated boss are given once, when the second Gargoyle falls (see §16.5).
-- If the encounter is *failed* or ended by a card, both Gargoyles are fought again.
+- The rewards of a defeated boss are given once, when the last Gargoyle falls (see §16.5).
+- If the encounter is *failed* or ended by a card, every Gargoyle is fought again.
 
 ## 17.3 Asylum Demon and Stray Demon
 
@@ -114,15 +114,13 @@ The Old Dragonslayer is played with the Dragon Slayer Ornstein model of the core
 ### Pursuer
 
 - Each turn the Pursuer draws and resolves two *behaviour cards*, one after the other. If the deck is empty when either card is due, turn the discard pile over first. The *weak arcs* are those of the second card.
-- The Pursuer has no heat-up cards. When it heats up, shuffle its deck and discard pile alone (see §15.5). From then until the encounter ends, every attack on its behaviour cards has +1 to the attack value.
+- None of the Pursuer's cards bears the heat-up symbol. The five behaviour cards not dealt to its deck serve as its heat-up cards (see §15.5). From the moment it heats up until the encounter ends, every attack on its behaviour cards has +1 to the attack value.
 
 ## 17.7 Tomb of Giants
 
-The Black Knight and Gravelord Nito are played from their cards, special abilities included. Their encounter levels are in Appendix A.
-
 ### Gravelord Nito
 
-- Nito does not fight alone. Set up its encounter with two Skeleton Soldiers and one Giant Skeleton Soldier on the *mini-boss* *spawn node* of the main-boss tile. They are not scaled (see §8.3).
+- Nito does not fight alone. Set up its encounter with two Skeleton Soldiers and one Giant Skeleton Soldier on the *mini-boss* *spawn node* of the *main-boss* tile. They are not scaled (see §8.3).
 - Before each character's turn, every enemy model takes a turn in descending *threat* order: Nito, then its skeletons (see §7.5).
 - The Gravelord's Call: when Nito heats up, return each of those three enemies that has been killed to the mini-boss spawn node, at full health.
 - The encounter ends when Nito is defeated, whatever enemies remain.
@@ -183,9 +181,7 @@ From then on the skeletal horse is fought as any boss, against the block and res
 
 ## 17.10 Bosses of Other Expansions
 
-### Heavy Knight and Crossbreed Priscilla
-
-The Heavy Knight and Crossbreed Priscilla, of Painted World of Ariamis, are played from their cards, special abilities included. Their encounter levels are in Appendix A.
+### Crossbreed Priscilla
 
 Priscilla begins its encounter invisible, and becomes invisible again each time its discard pile is turned over to renew its behaviour deck. It becomes visible the moment an attack damages it. While it is invisible, Snowblind applies: no attack gains the extra die for a *weak arc*.
 
@@ -212,7 +208,7 @@ If no king is in play at the start of a boss turn and no Royal Summons is due, d
 ### Gaping Dragon
 
 - When the Gaping Dragon heats up, one of the three heat-up cards set out beside it joins the deck in the usual way (see §15.5).
-- Crawling Charge is never part of the behaviour deck. When the Crawl icon is resolved, the Gaping Dragon at once resolves every icon on Crawling Charge, from left to right, with the *range* and the *dodge difficulty* printed on that card. Its turn then ends: no further icon of the drawn behaviour card is resolved. The drawn card, and not Crawling Charge, still shows the *weak arcs*.
+- Crawling Charge is never part of the behaviour deck. When the Crawl icon is resolved, the Gaping Dragon at once resolves every icon on Crawling Charge, from left to right, with the *range* and the *dodge difficulty* printed on that card. Its turn then ends: no further icon of the drawn behaviour card is resolved. The drawn card, and not Crawling Charge, still shows the weak arcs.
 
 ### Guardian Dragon
 
@@ -260,9 +256,10 @@ When a Beam icon is resolved:
 
 ### Vordt of the Boreal Valley
 
-Vordt draws from two behaviour decks and heats up twice. Frostbreath, the movement deck and the attack deck lie in that order from left to right. The two decks and their discard piles are kept apart.
+Vordt has two behaviour decks, one for movement and one for attacks, and heats up twice. Lay out Frostbreath, the movement deck and the attack deck in that order from left to right.
 
-- Each turn Vordt draws and resolves two cards: the top card of the movement deck, then the top card of the attack deck. Each card goes to the discard pile of its own deck. When a deck is empty as its card is due, turn its own discard pile face down without shuffling. The attack card shows the weak arcs.
+- **Vordt's turn.** Draw and resolve the top card of the movement deck, then the top card of the attack deck. The attack card shows the weak arcs.
+- **Discards.** Each deck has a discard pile of its own. When a deck is empty as its card is due, turn its discard pile face down without shuffling.
 - **Icy Blows.** A character who *blocks* or *resists* one of Vordt's attacks and prevents four or more damage gains a *frostbite* token (see §8.5). The damage prevented is the attack value or the character's block or resist sum, whichever is lower. A character who dodges gains no token.
-- Vordt's data card shows two heat-up points {{icon:ast-0030-heat-up-point}}. At the higher, gather the attack deck and its discard pile, add one heat-up attack card taken at random, and shuffle them as the new attack deck. At the lower, do the same for the movement deck with one heat-up movement card.
-- After each heat-up Vordt resolves Frostbreath once, at the start of its next turn, before it draws its movement card. Frostbreath is then turned face down again and joins neither deck.
+- **Heat-up.** Vordt's data card shows two heat-up points {{icon:ast-0030-heat-up-point}}. At the higher, gather the attack deck and its discard pile, add one heat-up attack card taken at random, and shuffle them as the new attack deck. At the lower, do the same for the movement deck with one heat-up movement card.
+- **Frostbreath.** After each heat-up Vordt resolves Frostbreath once, at the start of its next turn, before it draws its movement card. Then turn Frostbreath face down again. It joins neither deck.

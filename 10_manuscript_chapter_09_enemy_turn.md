@@ -2,8 +2,6 @@
 
 ## 9.1 Overview
 
-Each round of an encounter begins with every enemy model taking a turn, highest *threat* first (see §7.5). The characters then take theirs.
-
 A non-boss enemy follows the behaviour icons on its *data card*. A boss follows the icons on its *behaviour card* instead.
 
 - Resolve the icons from left to right.
@@ -26,17 +24,21 @@ Movement follows these rules.
 - **Nearest character.** Find the nearest character at the start of the movement, not at each node. If several are tied, the target is the one with the aggro token. If none of them holds it, the target is the one with the highest *threat*.
 - **Choice of node.** An enemy takes the shortest way to its target through nodes it may enter (see §5.5), and does not move if there is none. When two nodes take it equally close to where it is going, the players choose which it enters.
 - **Already there.** An enemy does not move towards a character whose node it shares, unless the movement is a *push-move*: that one first clears the enemy's own node (see §8.4).
-- **As far as it can go.** An enemy does not move away from a character who is already at the greatest distance.
+- **Moving away.** Each node the enemy enters must be further from the character than the node it leaves. If there is none, it stays.
 
 ### Push-Move
 
 If the movement icon includes the *push* icon {{icon:ast-0058-push-affected-enemies}}, the movement is a push-move and pushes characters out of the enemy's way (see §8.4).
 
-If the push icon includes a number {{icon:ast-0031-push-with-damage-satellite-glyph}}, the push-move is also a physical attack with that number as its attack value. It attacks each character it pushes, whether from the enemy's own node or from a node the enemy enters. A character is attacked once for that push-move, however many nodes the movement covers. The character defends before being pushed, and a successful *dodge* avoids the push. If the enemy then enters the node of a character it has already attacked, that character is pushed without a second attack, even after a dodge.
+If the push icon includes a number {{icon:ast-0031-push-with-damage-satellite-glyph}}, the push-move is also a physical attack with that number as its attack value.
+
+- It attacks each character it pushes, whether from the enemy's own node or from a node the enemy enters.
+- The character defends before being pushed, and a successful *dodge* avoids the push.
+- It attacks each character once only, however many nodes the movement covers. If the enemy then enters the node of a character it has already attacked, that character is pushed without a second attack, even after a dodge.
 
 ### Leap
 
-Some enemies of Tomb of Giants and Painted World of Ariamis leap. An enemy whose movement icon shows the *leap* icon {{icon:ast-0033-leap}} in place of a number is placed on its target's *node*, however far away the target is. If the leap is also a push-move, it pushes and attacks the characters on that node only.
+Some enemies of Tomb of Giants and Painted World of Ariamis leap. An enemy whose movement icon shows the *leap* icon {{icon:ast-0033-leap}} in place of a number is placed on its target's node, however far away the target is. If the leap is also a push-move, it pushes and attacks the characters on that node only.
 
 ## 9.3 Enemy Attacks
 
@@ -47,9 +49,15 @@ The attack icon {{icon:ast-0037-enemy-attack-composite-symbol}} shows the attack
 - The *push* icon {{icon:ast-0058-push-affected-enemies}} makes a *push-attack* (see §8.4).
 - A *condition* icon {{icon:ast-0063-bleed}} {{icon:ast-0065-poison}} {{icon:ast-0064-frostbite}} {{icon:ast-0066-stagger}} marks each character hit with the matching condition token (see §8.5).
 
-A character attacked by an enemy must decide how to defend: *block* or *resist*, *dodge*, or *parry*. The enemy's attack value is fixed, so the character's dice decide the result. Only an attack that shows an attack value can be dodged or parried.
+A character attacked by an enemy must choose a defence: *block* or *resist*, *dodge*, or *parry*. Only an attack that shows an attack value can be dodged or parried.
 
-When a character is hit, place the damage, then resolve the push, then place the condition token. An attack on several characters is resolved for one character at a time. If the attacker dies, the rest of that attack and of its turn is not resolved. Wherever several things happen at once and no rule gives their order, the players choose it.
+When the character is hit, resolve the attack in this order.
+
+1. Place the damage.
+2. Resolve the push.
+3. Place the condition token.
+
+An attack on several characters is resolved for one character at a time. If the attacker dies, the rest of that attack and of its turn is not resolved. Wherever several things happen at once and no rule gives their order, the players choose it.
 
 *Example.* In a game with two characters, a Hollow Soldier stands one node from the Assassin and two from the Warrior. Its card has a range of 0 and shows a movement of 1 towards the nearest character, then a physical attack of 4 on the nearest character. The Hollow Soldier moves onto the Assassin's node. It then attacks the Assassin for 5: the 4 on the card and 1 for a party of two (see §8.3). Had the Assassin also been two nodes away, the Hollow Soldier would have moved one node, found nobody within range and skipped the attack.
 
@@ -69,7 +77,7 @@ The Necromancer of Tomb of Giants shows the Resurrect icon, a skeletal hand. At 
 
 - A *dodge* costs one *stamina*.
 - Roll the dodge dice {{icon:ast-0062-dodge}} shown on the character's *equipped* cards against the attacker's *dodge difficulty*.
-- Before rolling, the character may spend two more stamina to add one die. A dodge is never rolled with more than four dice.
+- Before rolling, the character may spend two more stamina to add one die, even if their cards show none. A dodge is never rolled with more than four dice.
 - Against a dodge difficulty of zero the dodge succeeds without a roll and needs no dodge dice.
 
 The dodge result is the number of dodge icons rolled. If it equals or exceeds the dodge difficulty, the attack does not hit.
@@ -77,7 +85,7 @@ The dodge result is the number of dodge icons rolled. If it equals or exceeds th
 - No damage is taken.
 - No *condition* is applied.
 - No *push* is applied.
-- The character must move to an adjacent *node* of the player's choice.
+- The character must move to an adjacent *node* of the player's choice. A *heroic action* that answers a dodge may be used before this step.
 
 If the dodge result is less than the dodge difficulty, the attack hits.
 

@@ -74,7 +74,7 @@ Everything here is decided. Where the author's chapter differs, write this. Wher
 - Stat scaling: a weapon's attacks gain +1 to the attack value while the character's stat for that weapon's highest stat requirement is ten or more above the requirement. Where two requirements tie for highest, either stat qualifies. (Phase 13) A weapon with no stat requirement is never scaled.
 - Two-handed attacks (section 27 of 41_rules_workshop.md): an attack with a two-handed weapon may reroll any single die after the roll, and a one-handed weapon equipped with nothing in the other weapon slot gains the same reroll. Nothing else: no extra die, and a two-handed weapon leaves the other weapon slot empty unless a card's text says otherwise.
 - (Phase 13) A shift before the dice is used before the target is named and must end with an enemy within range. An attack option that shows no dice makes no attack roll (Aid, §10.3).
-- (Phase 13) A stored spell is used only by a character who meets its stat requirements. The colour of its magic effect alone gives a spell's kind.
+- (Phase 13) A stored spell is used only by a character who meets its stat requirements. The list in §4.3 alone gives a spell's kind (the author's ruling).
 - Luck: flip the token to reroll any or all dice of one attack or defence roll, chosen at once; the new results stand.
 - Heroic actions are printed on the dashboards and are not listed in the book. A heroic action is a minor action unless its text gives another moment.
 
@@ -181,53 +181,53 @@ The author's chapter, with these:
 
 ## 4. Section map, owners and budgets
 
-Use these headings exactly. A chapter owns the rules named after its sections. The budgets are those of `tools/word_budget.py`; they may move between chapters, but their sum stays 28,905.
+Use these headings exactly. A chapter owns the rules named after its sections. The budgets are those of `tools/word_budget.py`; they follow the text and may move between chapters, but their sum never passes 28,905.
 
-**00 Front matter** (`10_manuscript_chapter_00_front_matter.md`; 260 words): title, colophon, foreword. Keep the v2 file's structure; bring the foreword into line with this brief (no optional rules, no mention of anything this brief removes).
+**00 Front matter** (`10_manuscript_chapter_00_front_matter.md`; 265 words): title, colophon, foreword. Keep the v2 file's structure; bring the foreword into line with this brief (no optional rules, no mention of anything this brief removes).
 
 **§1 Introduction** (260 words; no sections).
 
-**§2 Game Components** (1,460 words): 2.1 Characters · 2.2 Enemies · 2.3 Bosses · 2.4 Phantoms · 2.5 Treasure Cards · 2.6 Encounter, Event and Ambush Cards · 2.7 Dice · 2.8 Tokens and Terrain Elements. A packing list: names and counts by set, as the author laid it out, with the v2 file's corrected names and its expansion entries folded into the lists. Says what a component is in a clause at most, never how it is used. Owns: the die faces (2.7, a small table).
+**§2 Game Components** (1,475 words): 2.1 Characters · 2.2 Enemies · 2.3 Bosses · 2.4 Phantoms · 2.5 Treasure Cards · 2.6 Encounter, Event and Ambush Cards · 2.7 Dice · 2.8 Tokens and Terrain Elements. A packing list: names and counts by set, as the author laid it out, with the v2 file's corrected names and its expansion entries folded into the lists. Says what a component is in a clause at most, never how it is used. Owns: the die faces (2.7, a small table).
 
-**§3 Characters** (915 words): 3.1 Character Dashboards · 3.2 Equipment Slots · 3.3 Stat Progression Track · 3.4 Endurance Bar · 3.5 Character Tokens (### Heroic Action, Luck, Estus Flask, Ember). Owns: slots, inventory and trading, the endurance bar (ten and eight), what kills a character's bar and staggers it, luck. Does not say how tokens are restored (§11.2) or what embering does (§7.3). Example: one for the endurance bar.
+**§3 Characters** (920 words): 3.1 Character Dashboards · 3.2 Equipment Slots · 3.3 Stat Progression Track · 3.4 Endurance Bar · 3.5 Character Tokens (### Heroic Action, Luck, Estus Flask, Ember). Owns: slots, inventory and trading, the endurance bar (ten and eight), what kills a character's bar and staggers it, luck. Does not say how tokens are restored (§11.2) or what embering does (§7.3). Example: one for the endurance bar.
 
-**§4 Equipment** (1,110 words): 4.1 Equipment Cards · 4.2 Upgrades · 4.3 Spells · 4.4 Embers · 4.5 Reading Printed Cards. Owns: reading an equipment card, upgrade slots and the Titanite rule, spells (one a turn; never scaled, two-handed or riposted), ember cards, how the words of printed cards are read (4.5; no other section restates them).
+**§4 Equipment** (1,270 words): 4.1 Equipment Cards · 4.2 Upgrades · 4.3 Spells · 4.4 Embers · 4.5 Reading Printed Cards. Owns: reading an equipment card, upgrade slots and the Titanite rule, spells (one a turn; never scaled, two-handed or riposted), ember cards, how the words of printed cards are read (4.5; no other section restates them).
 
-**§5 Tiles and Nodes** (1,050 words): 5.1 Tiles and Nodes · 5.2 Movement · 5.3 Node Model Limits · 5.4 Range · 5.5 Terrain (### Gravestones, Barrels, Chests, Traps, Trap Cards). Owns: nodes, adjacency, what blocks movement, model limits, range, each terrain piece, trap placement and resolution. One example: range counted around a blocked node, if the author had one; otherwise none.
+**§5 Tiles and Nodes** (1,025 words): 5.1 Tiles and Nodes · 5.2 Movement · 5.3 Node Model Limits · 5.4 Range · 5.5 Terrain (### Gravestones, Barrels, Chests, Traps, Trap Cards). Owns: nodes, adjacency, what blocks movement, model limits, range, each terrain piece, trap placement and resolution. One example: range counted around a blocked node, if the author had one; otherwise none.
 
-**§6 Setup** (2,005 words): 6.1 Character Setup · 6.2 Treasure Deck Setup · 6.3 Shop Setup · 6.4 Bonfire Setup · 6.5 Encounter Setup · 6.6 Setup After the Mini-Boss · 6.7 Setup After the Main-Boss. Owns: section 3.9 of this brief in full, shop stocking, the layout, dealing encounter, treasure, event and ambush cards and invader tokens, the two later setups. Opens with the order in which the sections are carried out. Numbered steps, as the author wrote them.
+**§6 Setup** (1,965 words): 6.1 Character Setup · 6.2 Treasure Deck Setup · 6.3 Shop Setup · 6.4 Bonfire Setup · 6.5 Encounter Setup · 6.6 Setup After the Mini-Boss · 6.7 Setup After the Main-Boss. Owns: section 3.9 of this brief in full, shop stocking, the layout, dealing encounter, treasure, event and ambush cards and invader tokens, the two later setups. Opens with the order in which the sections are carried out. Numbered steps, as the author wrote them.
 
-**§7 Gameplay** (1,930 words): 7.1 Objective and Loss Conditions · 7.2 Death and Hollowing · 7.3 Embering · 7.4 Sparks · 7.5 Encounters (### Encounter Start, Encounter Turn Order, Encounter Resolution, Encounter Recovery, Skipping an Encounter, Event Cards) · 7.6 Souls (with the soul reward table) · 7.7 Treasure Rewards. Owns: sections 3.2 (ordinary encounter), 3.6 and 3.7 of this brief except what §5, §6, §11 and §15 own; the event card rules; skipping a reset encounter; an encounter ended by a card; dropped souls.
+**§7 Gameplay** (2,030 words): 7.1 Objective and Loss Conditions · 7.2 Death and Hollowing · 7.3 Embering · 7.4 Sparks · 7.5 Encounters (### Encounter Start, Encounter Turn Order, Encounter Resolution, Encounter Recovery, Skipping an Encounter, Event Cards) · 7.6 Souls (with the soul reward table) · 7.7 Treasure Rewards. Owns: sections 3.2 (ordinary encounter), 3.6 and 3.7 of this brief except what §5, §6, §11 and §15 own; the event card rules; skipping a reset encounter; an encounter ended by a card; dropped souls.
 
-**§8 Combat Basics** (1,235 words): 8.1 Target versus Hit · 8.2 Enemy Data Cards · 8.3 Scaling · 8.4 Pushing (### Push-Attacks, Push-Moves) · 8.5 Conditions (### Bleed, Poison, Frostbite, Stagger, Calamity, Corrosion). Owns: the whole table of 3.1 (8.3), pushes, conditions. Examples: one for push direction, one for scaling.
+**§8 Combat Basics** (1,205 words): 8.1 Target versus Hit · 8.2 Enemy Data Cards · 8.3 Scaling · 8.4 Pushing (### Push-Attacks, Push-Moves) · 8.5 Conditions (### Bleed, Poison, Frostbite, Stagger, Calamity, Corrosion). Owns: the whole table of 3.1 (8.3), pushes, conditions. Examples: one for push direction, one for scaling.
 
-**§9 Enemy Turn** (1,640 words): 9.1 Overview · 9.2 Enemy Movement · 9.3 Enemy Attacks · 9.4 Block and Resist · 9.5 Dodge · 9.6 Parry and Riposte. Owns: enemy movement and targeting, the push-move with a damage value, section 3.4 of this brief. The order of an attack's effects is one sentence: place the damage, then the push, then the condition. Examples: one enemy turn, one dodge, one parry.
+**§9 Enemy Turn** (1,630 words): 9.1 Overview · 9.2 Enemy Movement · 9.3 Enemy Attacks · 9.4 Block and Resist · 9.5 Dodge · 9.6 Parry and Riposte. Owns: enemy movement and targeting, the push-move with a damage value, section 3.4 of this brief. The order of an attack's effects is a numbered list: the damage, the push, the condition. Examples: one enemy turn, one dodge, one parry.
 
-**§10 Character Turn** (1,040 words): 10.1 Turn Order · 10.2 Character Movement · 10.3 Character Attacks (### Range, Shift, Area-of-Effect, Shaft, Repeat, Aid) · 10.4 Two-Handed Attacks · 10.5 Stat Scaling. Owns: section 3.3 of this brief. Examples: one attack, one stat scaling.
+**§10 Character Turn** (1,030 words): 10.1 Turn Order · 10.2 Character Movement · 10.3 Character Attacks (### Range, Shift, Area-of-Effect, Shaft, Repeat, Aid) · 10.4 Two-Handed Attacks · 10.5 Stat Scaling. Owns: section 3.3 of this brief. Examples: one attack, one stat scaling.
 
-**§11 Returning to the Bonfire** (815 words): 11.1 The Bonfire · 11.2 Resting · 11.3 The Firekeeper · 11.4 Blacksmith Andre · 11.5 Resuming Exploration. Owns: section 3.8 of this brief; 11.5 says only that encounters are reset and how the tiles are reset, and points to §7.5 and §15.1.
+**§11 Returning to the Bonfire** (760 words): 11.1 The Bonfire · 11.2 Resting · 11.3 The Firekeeper · 11.4 Blacksmith Andre · 11.5 Resuming Exploration. Owns: section 3.8 of this brief; 11.5 says only that encounters are reset and how the tiles are reset, and points to §7.5 and §15.1.
 
 **§12 Phantoms** (910 words): 12.1 Summons · 12.2 Invaders.
 
-**§13 Mimics** (575 words; no numbered sections). **§14 Crystal Lizards** (230 words; no numbered sections).
+**§13 Mimics** (565 words; no numbered sections). **§14 Crystal Lizards** (230 words; no numbered sections).
 
-**§15 Boss Encounters** (1,345 words): 15.1 The Fog Gate · 15.2 Overview · 15.3 Boss Tiles · 15.4 Boss Data Cards · 15.5 Boss Behaviour Cards · 15.6 Arcs and Defence. Owns: the fog gate, how a boss encounter is set up (four sentences, in 15.2), boss cards, heat-up, arcs. Example: one for arcs.
+**§15 Boss Encounters** (1,145 words): 15.1 The Fog Gate · 15.2 Overview · 15.3 Boss Tiles · 15.4 Boss Data Cards · 15.5 Boss Behaviour Cards · 15.6 Arcs and Defence. Owns: the fog gate, how a boss encounter is set up (four sentences, in 15.2), boss cards, heat-up, arcs. Example: one for arcs.
 
-**§16 Boss Turns** (895 words): 16.1 Overview · 16.2 Boss Movement and Symbols · 16.3 Boss Attacks · 16.4 Boss Aggro · 16.5 Boss Death. Owns: the boss's turn before each character's turn, boss movement symbols, boss aggro (two sentences), section 3.10 of this brief. Example: one boss turn. Characters defend against a boss as against an enemy (§9); do not restate §9.
+**§16 Boss Turns** (900 words): 16.1 Overview · 16.2 Boss Movement and Symbols · 16.3 Boss Attacks · 16.4 Boss Aggro · 16.5 Boss Death. Owns: the boss's turn before each character's turn, boss movement symbols, boss aggro (two sentences), section 3.10 of this brief. Example: one boss turn. Characters defend against a boss as against an enemy (§9); do not restate §9.
 
-**§17 Boss Special Rules** (3,625 words): 17.1 Rules Common to Several Bosses · 17.2 Core Set · 17.3 Asylum Demon and Stray Demon · 17.4 Darkroot · 17.5 Iron Keep · 17.6 Explorers · 17.7 Tomb of Giants · 17.8 Black Dragon Kalameet · 17.9 Executioner's Chariot · 17.10 Bosses of Other Expansions. See the special instructions in your assignment.
+**§17 Boss Special Rules** (3,615 words): 17.1 Rules Common to Several Bosses · 17.2 Core Set · 17.3 Asylum Demon and Stray Demon · 17.4 Darkroot · 17.5 Iron Keep · 17.6 Explorers · 17.7 Tomb of Giants · 17.8 Black Dragon Kalameet · 17.9 Executioner's Chariot · 17.10 Bosses of Other Expansions. See the special instructions in your assignment.
 
-**§18 Campaign Play** (1,290 words): 18.1 Setup · 18.2 The Fog Gate · 18.3 Sparks · 18.4 Adding and Dropping Players · 18.5 Encounter Rewards · 18.6 The Bonfire · 18.7 Bonfire Ascetic · 18.8 Transposition. Owns: section 3.13 of this brief.
+**§18 Campaign Play** (1,270 words): 18.1 Setup · 18.2 The Fog Gate · 18.3 Sparks · 18.4 Adding and Dropping Players · 18.5 Encounter Rewards · 18.6 The Bonfire · 18.7 Bonfire Ascetic · 18.8 Transposition. Owns: section 3.13 of this brief.
 
 **§19 Campaigns** (2,100 words): 19.1 The First Journey · 19.2 The Coiled Sword · 19.3 Ambush Lies Ahead · 19.4 The Gauntlet · 19.5 Facing the Abyss · 19.6 Demon Hunting · 19.7 Call of the Abyss · 19.8 A Hollow Pursuit · 19.9 The Undead Colosseum · 19.10 Into the Depths · 19.11 Playing with Fire · 19.12 Big Game Hunting · 19.13 Go Beyond Death · 19.14 Footsteps of Giants · 19.15 Treasures of the Ice Cave · 19.16 Demons and Dragons. One compact table per campaign.
 
 **§20 Player versus Player** (535 words; no numbered sections needed, or at most 20.1 Setup · 20.2 The Fight · 20.3 Victory).
 
-**§21 Glossary** (`12_glossary.md`; 2,065 words): one line per term with its section number.
+**§21 Glossary** (`12_glossary.md`; 2,020 words): one line per term with its section number.
 
 There is no §22: the F.A.Q. was dropped.
 
-**Appendix A. Cards of Tomb of Giants and Painted World of Ariamis · Appendix B. Changes from the Printed Rules · Appendix C. Quick Reference** (`10_manuscript_chapter_23_appendices.md`; 1,615 words). A owns the list of the 36 new treasure cards, the table of the 12 enemies and the table of the four bosses with their encounter levels. B and C are summaries: every line follows the section it names.
+**Appendix A. New Treasure Cards and Boss Encounter Levels · Appendix B. Changes from the Printed Rules · Appendix C. Quick Reference** (`10_manuscript_chapter_23_appendices.md`; 1,315 words). A owns the list of the 36 new treasure cards of Tomb of Giants and Painted World of Ariamis and the encounter levels of their four bosses. B and C are summaries: every line follows the section it names.
 
 ## 5. Before you finish
 
