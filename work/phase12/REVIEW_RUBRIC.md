@@ -1,6 +1,6 @@
 # Review rubric for the final consolidation pass
 
-Assembled on 2026-11-24 from two community Claude skills for rulebook work, read as reference and not installed: the "rulebook writing" skill of the fil512/upship project (three rules) and the "rulebook editor" skill listed on agensi.io (seven failure modes). The house rules on voice and form are in section 2 of `REWRITE_BRIEF.md` and come first.
+Assembled on 2026-11-24 from two community skills for rulebook work, read as reference and not installed: the "rulebook writing" skill of the fil512/upship project (three rules) and the "rulebook editor" skill listed on agensi.io (seven failure modes). The house rules on voice and form are in section 2 of `REWRITE_BRIEF.md` and come first.
 
 ## Three rules
 

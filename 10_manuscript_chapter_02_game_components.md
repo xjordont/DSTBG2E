@@ -23,24 +23,24 @@ The Characters expansion also holds 10x Armour set models, which represent armou
 
 Each enemy has a *data card* and the number of models listed. An icon beside a name is the one the encounter cards show for that enemy.
 
-- 3x Alonne Bow Knight (Iron Keep)
-- 3x Alonne Knight Captain (Iron Keep)
-- 3x Alonne Sword Knight (Iron Keep)
-- 2x Black Hollow Mage (Executioner's Chariot)
+- 3x Alonne Bow Knight {{icon:ast-0067-enemy-icon-ironkeep-alonne-bow-knight}} (Iron Keep)
+- 3x Alonne Knight Captain {{icon:ast-0067-enemy-icon-ironkeep-alonne-knight-captain}} (Iron Keep)
+- 3x Alonne Sword Knight {{icon:ast-0067-enemy-icon-ironkeep-alonne-sword-knight}} (Iron Keep)
+- 2x Black Hollow Mage {{icon:ast-0067-enemy-icon-chariot-black-hollow-mage}} (Executioner's Chariot)
 - 2x Bonewheel Skeleton {{icon:ast-0067-enemy-icon-pwa-bonewheel-skeleton}} (PWA)
 - 3x Crossbow Hollow {{icon:ast-0067-enemy-icon-core-crossbow-hollow}} (Core)
 - 2x Crow Demon {{icon:ast-0067-enemy-icon-pwa-crow-demon}} (PWA)
-- 2x Crystal Lizard (Iron Keep)
+- 2x Crystal Lizard {{icon:ast-0067-enemy-icon-ironkeep-crystal-lizard}} (Iron Keep)
 - 2x Demonic Foliage {{icon:ast-0067-enemy-icon-darkroot-demonic-foliage}} (Darkroot)
 - 2x Engorged Zombie {{icon:ast-0067-enemy-icon-pwa-engorged-zombie}} (PWA)
-- 4x Falchion Skeleton (Executioner's Chariot)
-- 3x Firebomb Hollow (Explorers)
+- 4x Falchion Skeleton {{icon:ast-0067-enemy-icon-chariot-falchion-skeleton}} (Executioner's Chariot)
+- 3x Firebomb Hollow {{icon:ast-0067-enemy-icon-explorers-firebomb-hollow}} (Explorers)
 - 2x Giant Skeleton Archer {{icon:ast-0019-giant-skeleton-archer}} (ToG)
 - 2x Giant Skeleton Soldier {{icon:ast-0016-giant-skeleton-soldier}} (ToG)
 - 3x Hollow Soldier {{icon:ast-0067-enemy-icon-core-hollow-soldier}} (Core)
-- 3x Ironclad Soldier (Iron Keep)
+- 3x Ironclad Soldier {{icon:ast-0067-enemy-icon-ironkeep-ironclad-soldier}} (Iron Keep)
 - 2x Large Hollow Soldier {{icon:ast-0067-enemy-icon-core-large-hollow-soldier}} (Core)
-- 2x Mimic (Explorers), with the Hungry Mimic and Voracious Mimic data cards, 14x Mimic *behaviour cards* and 1x Mimic health dial
+- 2x Mimic {{icon:ast-0067-enemy-icon-explorers-mimic}} (Explorers), with the Hungry Mimic and Voracious Mimic data cards, 14x Mimic *behaviour cards* and 1x Mimic health dial
 - 1x Mushroom Child {{icon:ast-0067-enemy-icon-darkroot-mushroom-child}} (Darkroot)
 - 1x Mushroom Parent {{icon:ast-0067-enemy-icon-darkroot-mushroom-parent}} (Darkroot)
 - 2x Necromancer {{icon:ast-0024-necromancer}} (ToG)
@@ -49,7 +49,7 @@ Each enemy has a *data card* and the number of models listed. An icon beside a n
 - 2x Sentinel {{icon:ast-0067-enemy-icon-core-sentinel}} (Core)
 - 3x Shears Scarecrow {{icon:ast-0067-enemy-icon-darkroot-shears-scarecrow}} (Darkroot)
 - 3x Silver Knight Greatbowman {{icon:ast-0067-enemy-icon-core-silver-knight-greatbowman}} (Core)
-- 3x Silver Knight Spearman (Explorers)
+- 3x Silver Knight Spearman {{icon:ast-0067-enemy-icon-explorers-silver-knight-spearman}} (Explorers)
 - 3x Silver Knight Swordsman {{icon:ast-0067-enemy-icon-core-silver-knight-swordsman}} (Core)
 - 3x Skeleton Archer {{icon:ast-0012-skeleton-archer}} (ToG)
 - 1x Skeleton Beast {{icon:ast-0022-skeleton-beast}} (ToG)
@@ -87,20 +87,16 @@ Each *mini-boss*, *main-boss* and *mega-boss* has a model, a health dial, a *dat
 
 ### Mega-Bosses
 
-Each mega-boss comes in the expansion of the same name, with one model, one health dial, 4x Level 4 encounter cards and 2x Mega-boss treasure cards, except as noted.
-
-- Black Dragon Kalameet, with 8x Strafe cards
-- Executioner's Chariot: two models sharing one health dial, with 4x Track behaviour cards and 1x Mega-boss setup card
-- The Four Kings: four models and four health dials
+- Black Dragon Kalameet
+- Executioner's Chariot
+- The Four Kings
 - Gaping Dragon
-- Guardian Dragon, with 4x Fiery Breath cards
+- Guardian Dragon
 - The Last Giant
 - Manus, Father of the Abyss
-- Old Iron King, with 6x Beam cards
+- Old Iron King
 - Stray Demon (Asylum Demon)
 - Vordt of the Boreal Valley
-
-The Asylum Demon expansion holds one model for both of its demons. For the Asylum Demon it adds a data card, nine behaviour cards and two boss treasure cards.
 
 ## 2.4 Phantoms
 
@@ -175,6 +171,8 @@ In all, 133 encounter cards. Of each of Levels 1 to 3, Darkroot and Iron Keep ho
 - Encounter decks, print-and-play modules of this book: 27x Encounter cards for ToG and 27x for PWA (nine of each level), each with a key card that names its enemy icons
 - 5x *Ambush cards* (Explorers), each showing Treasure or Mimic
 
+The print-and-play files come with this book in the folder pnp, each for A4 and for Letter paper: events_expansion (events), tomb_of_giants and painted_world (encounters), and play_aid, which holds a scaling card and markers to cut out.
+
 ## 2.7 Dice
 
 All dice are in the core set.
@@ -186,12 +184,14 @@ All dice are in the core set.
 
 If a roll needs more dice of a colour than there are, roll some of them a second time and count both results.
 
-| Die | Faces |
-|---|---|
-| Black | 0, 1, 1, 1, 2, 2 |
-| Blue | 1, 1, 2, 2, 2, 3 |
-| Orange | 1, 2, 2, 3, 3, 4 |
-| Green | blank, blank, blank, *dodge* {{icon:ast-0062-dodge}}, dodge, dodge |
+| Die | Faces | Average |
+|---|---|---|
+| Black | 0, 1, 1, 1, 2, 2 | 1.17 |
+| Blue | 1, 1, 2, 2, 2, 3 | 1.83 |
+| Orange | 1, 2, 2, 3, 3, 4 | 2.50 |
+| Green (*dodge*) | 0, 0, 0, 1, 1, 1 | 0.50 |
+
+On a green die a blank face counts as 0 and a face with the dodge icon {{icon:ast-0062-dodge}} as 1.
 
 ## 2.8 Tokens and Terrain Elements
 
@@ -208,7 +208,7 @@ Everything listed here is in the core set unless a set is named.
 - 4x *Heroic action* tokens
 - 4x *Estus flask* tokens
 - 4x *Ember* tokens
-- 28x *Condition* tokens: 5x each of *bleed* {{icon:ast-0063-bleed}}, *poison* {{icon:ast-0065-poison}}, *frostbite* {{icon:ast-0064-frostbite}} and *stagger* {{icon:ast-0066-stagger}}; 4x *calamity* (Black Dragon Kalameet); 4x *corrosion* (Gaping Dragon)
+- 28x *Condition* tokens: 5x each of *bleed* {{icon:ast-0063-bleed}}, *poison* {{icon:ast-0065-poison}}, *frostbite* {{icon:ast-0064-frostbite}} and *stagger* {{icon:ast-0066-stagger}}; 4x *calamity* {{icon:ast-0196-calamity}} (Black Dragon Kalameet); 4x *corrosion* {{icon:ast-0197-corrosion}} (Gaping Dragon)
 - 4x *Chest* tokens {{icon:ast-0009-treasure-chest}}
 - 5x *Gravestone* tokens {{icon:ast-0017-gravestone}}
 - 8x *Barrel* tokens {{icon:ast-0013-barrel}}

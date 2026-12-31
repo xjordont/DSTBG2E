@@ -30,7 +30,8 @@ for _k, _v in CARDS.items():
     if _b in AMEND['cards']:
         for _f, _x in AMEND['cards'][_b].items(): _v[_f + '_ms'] = _x
     if _b in AMEND['traits']: _v['traits_ms'] = tuple(AMEND['traits'][_b])
-for _k, _v in Y22.items(): _v['added_ms'] = _base(_k) in AMEND['added'] or _base(_k).replace('Armour', 'Armor') in AMEND['added']
+# a reprint is never one of the new cards, though it may share its name with one (the Black Knight Shield of the Deprived)
+for _k, _v in Y22.items(): _v['added_ms'] = _v['conf'] != 'reprint' and (_base(_k) in AMEND['added'] or _base(_k).replace('Armour', 'Armor') in AMEND['added'])
 
 
 def revised(r): return bool(getattr(r, 'revised', False))
@@ -47,19 +48,19 @@ def beside(char, R, L, r):
     if mode == 'str15': return char.value(0, char.tier[0]) >= req_of(R, r)[0] + 15
     return False
 # The kind of every spell card, upgrade spells included: the list of the book, 4.3, which test_sim.py reads from the manuscript and
-# compares with this one. The 'school' of a spell in the gear files is only what its stat requirements suggest (Intelligence, Faith
-# or both) and is wrong for eleven spells; the rulesets measured before section 50 keep to it.
+# compares with this one. The 'school' of a spell in the gear files says the same; until the scans were read it was only what the
+# spell's stat requirements suggest, and wrong for eleven spells, and the rulesets before section 50 were measured with that.
 SPELL_KIND = {name: kind for kind, names in {
-    'sorcery': ('Aural Decoy', 'Crystal Hail', 'Crystal Magic Weapon', 'Faron Flashsword', 'Great Magic Weapon', 'Homing Crystal Soulmass', 'Pursuers',
+    'sorcery': ('Aural Decoy', 'Crystal Hail', 'Crystal Magic Weapon', 'Faron Flashsword', 'Great Magic Weapon', 'Homing Crystal Soulmass', 'Magic Shield', 'Pursuers',
                 'Soul Arrow', 'Soul Greatsword', 'Soul Spear', 'Soulstream'),
     'pyromancy': ('Carthus Flame Arc', 'Fire Surge', 'Fire Whip', 'Fireball', 'Great Chaos Fireball', 'Great Combustion', 'Poison Mist', 'Rapport'),
-    'miracle': ('Atonement', 'Blinding Bolt', 'Bountiful Light', 'Bountiful Sunlight', 'Force', 'Great Heal', 'Heal', 'Heal Aid', 'Magic Barrier',
+    'miracle': ('Atonement', 'Blinding Bolt', 'Bountiful Light', 'Bountiful Sunlight', 'Force', 'Gravelord Sword Dance', 'Great Heal', 'Great Heal Excerpt', 'Heal', 'Heal Aid', 'Magic Barrier',
                 'Med Heal', 'Replenishment', 'Sacred Oath', 'Soothing Sunlight')}.items() for name in names}
 def spell_name(it):
-    """The name of a spell card as the book spells it (the gear file of the 2017 sets has one letter of one name missing)."""
-    return _base(it['name']).replace('Cathus', 'Carthus')
+    """The name of a spell card as the book spells it, without the mark of its set."""
+    return _base(it['name'])
 def school_of(it, r):
-    """Whether a spell is a sorcery, a miracle or a pyromancy: by the list of 4.3 where the ruleset says so, else by its requirements."""
+    """Whether a spell is a sorcery, a miracle or a pyromancy: by the list of 4.3 where the ruleset says so, else as the gear file has it."""
     return SPELL_KIND[spell_name(it)] if getattr(r, 'spell_kind', None) == 'list' else it.get('school')
 def book_decks(r): return getattr(r, 'decks', None) == 'book' and r.treasure == 'author'
 def joins(it, r):
@@ -95,10 +96,11 @@ TRAITS = {
     'You cannot dodge or walk': ('no_dodge', 'no_walk'),
     'You cannot dodge or run': ('no_dodge', 'no_run'),
     'You can dodge without spending stamina': ('dodge_free',),
+    'Increase your dodge value by 1': ('dodge_up',),
     'Dodging costs you 2 Stamina (instead of 1)': ('dodge_dear',),
     'You can dodge attacks from Alonne Knights without spending Stamina': ('alonne',),
     'You gain +1 dodge against Hollows': ('vs_hollow',),
-    'You gain 1 dodge against boss arc attacks': ('vs_boss',),
+    'You gain +1 dodge against arc attacks': ('vs_boss',),
     'You gain 2 dodge if the attacker is 2 or more nodes away': ('vs_far',),
     'When you dodge, you may move 2 nodes (instead of 1)': ('dodge2',),
     'When you walk, you may move 2 nodes (instead of 1)': ('walk2',),
@@ -121,6 +123,7 @@ TRAITS = {
     'You can place a cube here instead of on your endurance bar (remove the cube when an encounter ends)': ('life',),
     'After you suffer damage from an enemy attack, gain 1 stamina': ('tearstone',),
     'Characters in your node gain 3 stamina at the start of their activations (instead of 2)': ('chloranthy',),
+    'This character and other characters on the same node as this character gain 4 stamina at the start of their turns': ('chloranthy4',),      # the printing of 2022, whose turn gives three
     'At the start of your activation, you may gain 1 stamina and 1 health (instead of 2 stamina)': ('tinybeing',),
     'When you end your activation, gain 1 health': ('sunprincess',),
     'When you end your activation, gain 1 health for each enemy on your node': ('lothric',),
@@ -138,7 +141,7 @@ TRAITS = {
     'When you use your heroic ability, you may remove one condition token from a character': ('hero_cleanse',),
     'Encounters reward the party with 1 additional soul': ('serpent',),
     'If the party defeats an encounter and does not open a chest, add 1 card from the treasure deck to the inventory': ('serpent2',),
-    'You may roll your dodge dice before you decide whether to dodge of block/resist': ('wolf',),
+    'You may roll your dodge dice before you decide whether to dodge or block/resist': ('wolf',),
     "Once per spark, the party may take their first activation before the enemies' first activation": ('mon',),
     'When you use the Spell Fury heroic ability, your attack deals +1 damage': ('dragoncrest',),
     'When you use the Explosive Crit heroic ability, instead of gaining a black die, you gain a blue die': ('swamp',),
@@ -161,27 +164,28 @@ TRAITS = {
     'After you attack with this weapon, you suffer Bleed': ('w_selfbleed',),
     'All of your attacks gain +1 damage while you have four or more damage cubes on your endurance bar': ('redtear',),
     'During your activation, you may permanently discard this card to remove all damage and conditions from your character': ('blessing',),
-    'This armor gains 1 physical BLK and 1 magical BLK if it has an equipped ring': ('steel',),
+    'This armour gains 1 black die block and 1 black die magic resist if it has an equipped armour upgrade': ('steel',),
     'When one of your equipment cards allows a character to gain health, they gain +1 health': ('mender',),
     "When you attack an enemy's weak arc, instead of gaining an additional 1 BLK, gain an additional 1 BLU": ('weak_blue',),
     'When you make a magical attack, reduce the stamina cost by 1': ('xanthous',),
-    'You may gain 3 stamina at the start of your activation (instead of 2)': ('mask',),
+    'You gain 3 stamina at the start of your activation (instead of 2)': ('mask',),
 }
 NOT_PLAYED = {
     'You gain +1 dodge against traps': 'traps are not played',
     'At the start of each trapped encounter, you may look at 2 trap tokens': 'traps are not played',
     'You can use one-handed magic attacks in your backup slot as if they were equipped': 'the backup slot is not played (the manuscript has catalysts instead)',
-    'Tier 3 for each of your stats is 40 while you have this equipped': "a mega boss's treasure: never dealt in a standard game",
+    'Tier 3 for each of your stats is 40 while you have this card equipped': "a mega boss's treasure: never dealt in a standard game",
     'You may place this character on any entry node (not just entry nodes aligned with the tile you moved from)': "a mega boss's treasure; tile entry is not played",
     'You may look at face-down encounter cards': "a mega boss's treasure; the players do not scout",
     'During your activation, you may discard this card to end an encounter and return to the Bonfire tile': "a mega boss's treasure: never dealt in a standard game",
-    'You may discard this card to replace an encounter card with a random encounter card of the same level': "a mega boss's treasure: never dealt in a standard game",
+    'You may discard this card to replace an encounter card with a random encounter of the same level': "a mega boss's treasure: never dealt in a standard game",
     'Immediately gain an Ember token and discard this card': 'embers are handled by the ruleset, not as a treasure card',
-    'Once during each of your activation, you may look at one trap token in this encounter and return it face down': 'traps are not played',
+    'Once during each of your activations, you may look at one trap token in this encounter and return it face down': 'traps are not played',
     'When a character in your node would suffer damage, you can suffer the damage instead': 'a choice between characters that the simulated players do not make',
+    'This character can reroll their defence roll. They must accept the result of the second roll': "the Wolf Ring of 2022: a second roll of a whole defence is not played",
 }
 # What a trait the dice do not show is worth, in the units of `power` (a judgement; varied in the robustness runs)
-TRAIT_VALUE = dict(sunprincess=0.8, sanctus=0.8, lothric=0.4, tinybeing=0.5, tearstone=0.4, chloranthy=0.6, favour=0.3, pontiff=0.4,
+TRAIT_VALUE = dict(sunprincess=0.8, sanctus=0.8, lothric=0.4, tinybeing=0.5, tearstone=0.4, chloranthy=0.6, chloranthy4=0.7, favour=0.3, pontiff=0.4,
                    knightslayer=0.3, blades=0.5, leo=0.4, thorns=0.4, sunset=0.1, faraam=0.2, hero_hp=0.15, hero_sta=0.15, hero_cleanse=0.1,
                    serpent=0.6, serpent2=0.8, wolf=0.5, mon=0.4, life=0.6, im_bleed=0.15, im_poison=0.15, im_frost=0.1, im_push=0.1,
                    dodge2=0.1, walk2=0.3, run2=-0.2, no_walk=-0.5, no_run=-0.3, vs_hollow=0.15, vs_boss=0.2, vs_far=0.2, alonne=0.05,
@@ -206,7 +210,8 @@ def up_of(it, r):
 
 
 for _i in CARDS.values():
-    if _i['type'] == 'upgrade': _i['up'] = text_traits(_i) or None      # None: carried in the decks but never fitted
+    # None: carried in the decks but never fitted. A resist die printed on the upgrade itself (the Magic Stoneplate Ring) is the trait 'res_' and its colour
+    if _i['type'] == 'upgrade': _i['up'] = text_traits(_i) + tuple('res_' + _d for _d in _i.get('resist', '')) or None
 SPELLS = {k for k, v in CARDS.items() if v.get('spell')}               # sorceries, miracles, pyromancies: never scaled, never two-handed
 REF_FOES = ((1, 1, 1), (1, 1, 5), (2, 1, 5), (2, 1, 10))            # (block, resist, health) of reference targets
 REF_HITS = ((4, False, 1), (5, False, 1), (5, False, 2), (6, False, 1), (6, False, 2), (4, True, 1), (5, True, 2))   # (damage, magic, dodge difficulty)
@@ -222,7 +227,8 @@ class Char:
         k = CLASSES[cls]
         self.name, self.r, self.base, self.taunt = cls, rules, k['stats'], k['taunt']
         self.tier = [0, 0, 0, 0]
-        kit = [CARDS[x] for x in k['start']] + ([CARDS['Talisman']] if cls == 'Herald' else [])
+        # a card of which the class has two (the Sellsword Twinblade) is two cards, one for each hand
+        kit = [dict(CARDS[x]) if j else CARDS[x] for x in k['start'] for j in range(CARDS[x].get('copies', 1))] + ([CARDS['Talisman']] if cls == 'Herald' else [])
         self.start = {x['name'] for x in kit}         # starting equipment: it cannot be sold
         self.bag = []; self.plus = {}                 # spare cards; card name -> the traits its fitted upgrades give
         self.up_cards = {}                            # card name -> the upgrade cards fitted to it
@@ -291,9 +297,11 @@ class Char:
         p['arm_blk'] = A.get('block', '') if A else ''; p['arm_res'] = A.get('resist', '') if A else ''
         p['blk_pen'] = cal - sum(x.get('block_mod', 0) for x in worn); p['res_pen'] = cal - sum(x.get('resist_mod', 0) for x in worn)
         p['arm_blk_pen'] = cal - (A.get('block_mod', 0) if A else 0); p['arm_res_pen'] = cal - (A.get('resist_mod', 0) if A else 0)   # the armour's own, for a failed dodge
-        if A and 'steel' in traits and plus.get(A['name']):               # an armour that is stronger with a ring fitted
+        if A and 'steel' in traits and plus.get(A['name']):               # an armour that is stronger with an upgrade fitted
             for k in ('blk', 'res', 'arm_blk', 'arm_res'): p[k] += 'b'
-        p['parry_n'] = sum(x.get('dodge', 0) for x in worn)               # a parry rolls the dodge dice printed on the cards, whatever forbids a dodge
+        stone = ''.join(t[4:] for t in (plus.get(A['name'], ()) if A else ()) if t.startswith('res_'))      # resist dice printed on an upgrade fitted to the armour
+        p['res'] += stone; p['arm_res'] += stone
+        p['parry_n'] = sum(x.get('dodge', 0) for x in worn) + ('dodge_up' in traits)      # a parry rolls the dodge dice printed on the cards, whatever forbids a dodge
         p['dodge'] = 0 if 'no_dodge' in traits else p['parry_n']
         p['dodge_pen'] = cal
         p['two'] = bool(R and R['hands'] == 2 and not (L is not None and 'offhand' not in text_traits(L, r)))      # a two-handed weapon swung in one hand leaves the other free
@@ -543,7 +551,7 @@ class Char:
 
 
 LOOT = {'Ornstein & Smough': ('Dragonslayer Ornstein', 'Executioner Smough')}      # whose treasure cards a boss's are filed under
-SPELL_UPS = {'Crystal Magic Weapon', 'Carthus Flame Arc', 'Cathus Flame Arc', 'Faron Flashsword'}      # upgrade cards that are spells (6.3)
+SPELL_UPS = {'Crystal Magic Weapon', 'Carthus Flame Arc', 'Faron Flashsword'}      # upgrade cards that are spells (6.3)
 
 
 def sup_worth(o, n=2):
@@ -576,7 +584,7 @@ class _View:
 
 
 # the traits that count while the enemies act, or as a turn starts or ends: the rest count in the character's own turn
-DFN_TRAITS = {'sunprincess', 'sanctus', 'lothric', 'tinybeing', 'tearstone', 'chloranthy', 'favour', 'pontiff', 'thorns', 'sunset', 'faraam', 'wolf',
+DFN_TRAITS = {'sunprincess', 'sanctus', 'lothric', 'tinybeing', 'tearstone', 'chloranthy', 'chloranthy4', 'favour', 'pontiff', 'thorns', 'sunset', 'faraam', 'wolf',
               'mon', 'life', 'im_bleed', 'im_poison', 'im_frost', 'im_push', 'vs_hollow', 'vs_boss', 'vs_far', 'alonne', 'dodge2', 'blades', 'mask',
               'blessing', 'serpent', 'serpent2', 'milk', 'chlor_ms', 'tiny_ms', 'wolf_ms', 'hero_hp', 'hero_sta', 'hero_cleanse'}
 
@@ -668,7 +676,9 @@ class Economy:
             # and does not add their reprints of older cards a second time; as printed, every card joins
             cards += [i for i in Y22.values() if deck_of(i, rules) != 'boss' and joins(i, rules)]
         if revised(rules): cards = [dict(i, deck=deck_of(i, rules)) if 'deck_ms' in i else i for i in cards]
-        common = [i for i in cards if i['deck'] == 'common']
+        # the marks of the invaders and of the crystal lizard: the superseded and the official rulesets were measured with those cards among the common ones
+        usual = ('common',) if book_decks(rules) else ('common', 'invader', 'crystal lizard')
+        common = [i for i in cards if i['deck'] in usual]
         legend = rng.sample([i for i in cards if i['deck'] == 'legendary'], 5)
         if rules.treasure == 'author':
             # the manuscript: every common, class and transposed card, split at a requirement of 25; legendaries join tier two
@@ -684,7 +694,7 @@ class Economy:
             elif split == 'mid':
                 # between the two: common cards split at a requirement of 25; class cards tier one and transposed cards
                 # tier two whatever they ask for
-                two = lambda i: i['deck'] == 'transposed' or (i['deck'] == 'common' and max(req_of(i, rules)) >= 25)
+                two = lambda i: i['deck'] == 'transposed' or (i['deck'] in usual and max(req_of(i, rules)) >= 25)
             self.t1 = [i for i in pool if not two(i)]; self.t2 = [i for i in pool if two(i)]
             # where a sold card goes: the bottom of the treasure deck of its tier (legendaries are tier two, except
             # where one deck holds everything but the transposed cards)

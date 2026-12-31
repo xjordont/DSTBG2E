@@ -1,6 +1,6 @@
 # 2022 core-set enemies, original encounter line-ups, and three treasure cards: web research
 
-Raw downloads (untrusted, never executed): `/tmp/claude-0/-home-user-DSTBG2E/ff710c3a-8948-5673-b38b-8c94b4dc4aee/scratchpad/web2022b/` (`img/` enemy data cards, `enc/` encounter JSON, `encimg/` encounter card images, `pdf/` rulebook and FAQ text, `misc/` DSBG-Shuffle source). Method as in `enemy_cards_web.md`; deliverables `enemies_2022_web.json`, `encounters_2022_web.json`.
+Raw downloads (untrusted, never executed): `scratchpad/ (not kept) web2022b/` (`img/` enemy data cards, `enc/` encounter JSON, `encimg/` encounter card images, `pdf/` rulebook and FAQ text, `misc/` DSBG-Shuffle source). Method as in `enemy_cards_web.md`; deliverables `enemies_2022_web.json`, `encounters_2022_web.json`.
 
 ## Sources
 - S3 DSBG-Shuffle, `https://raw.githubusercontent.com/DanDuhon/DSBG-Shuffle/master/lib/`: `dsbg_shuffle_images/enemies/<Enemy> - data.jpg`, `dsbg_shuffle_encounters/<Name><1-4>.json`, `dsbg_shuffle_images/encounters/<Name>.jpg`, `dsbg_shuffle_variants.py`, plus the earlier local `dsbg_shuffle_behaviors.py`, `dsbg_shuffle_enemies.py`, `dsbg_shuffle_treasure.py`.

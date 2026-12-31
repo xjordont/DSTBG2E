@@ -1,5 +1,5 @@
 {
- "note": "Card amendments of the author's manuscript (10_manuscript_chapter_23_appendices.md), applied where a ruleset says revised=True. req: Appendix A, the stat requirements that replace those printed on the listed weapons. added: Appendix B, Additional Treasure, the cards of the 2022 sets that are added to the treasure in play (the 2022 reprints of older cards are not added a second time). traits: Appendix B, Revised Treasure, the cards whose rules text is replaced, as the trait the simulator plays for the new text. cards: other amended fields of a card. Not played: Titanite Chunk and Titanite Slab (the simulator has no such cards), the requirement rows of Four-Pronged Plough and Manikin Claws and the added Crescent Axe (not in its card lists), and the added boss treasure of the 2022 bosses, which it does not play.",
+ "note": "Card amendments of the author's manuscript (10_manuscript_chapter_23_appendices.md), applied where a ruleset says revised=True. req: Appendix A, the stat requirements that replace those printed on the listed weapons. added: Appendix B, Additional Treasure, the cards of the 2022 sets that are added to the treasure in play (the 2022 reprints of older cards are not added a second time). traits: Appendix B, Revised Treasure, the cards whose rules text is replaced, as the trait the simulator plays for the new text. cards: other amended fields of a card. Not played: Titanite Chunk and Titanite Slab (the simulator has no such cards) and the added boss treasure of the 2022 bosses, which it does not play.",
  "req": {
   "Avelyn": [
    23,
@@ -109,7 +109,7 @@
    0,
    0
   ],
-  "Four-Pronged Plough": [
+  "Four-Pronged Plow": [
    23,
    18,
    0,
@@ -175,7 +175,7 @@
    0,
    0
   ],
-  "Manikin Claws": [
+  "Mannikin Claws": [
    24,
    24,
    0,
@@ -199,7 +199,7 @@
    0,
    0
   ],
-  "Painting Guardian Curved Sword": [
+  "Painting Guardian's Curved Sword": [
    18,
    26,
    0,

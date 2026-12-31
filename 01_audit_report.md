@@ -1,6 +1,6 @@
 # 01 — Audit Report (Phase 1, Gate 1)
 
-Project: Dark Souls: The Board Game — Second Edition (homebrew) editorial, completion and production pipeline. Branch `claude/lucid-ptolemy-l5w2fk`. Built 2026-11-10 by `tools/build_audit_report.py` from `02_audit_table.csv` (485 findings), `work/audit/E_rows.csv` (23 completions) and `03_coverage_tracker.md`. Agent reports: `work/audit/A_report.md`, `B_report.md`, `C_report.md` (+ `C_glossary_candidates.md`), `D_report.md` (+ `D_delta_table.md`), `E_completion_backlog.md` (= `04_completion_backlog.md`), `F_report.md`.
+Project: Dark Souls: The Board Game — Second Edition (homebrew) editorial, completion and production pipeline. Built 2026-11-10 by `tools/build_audit_report.py` from `02_audit_table.csv` (485 findings), `work/audit/E_rows.csv` (23 completions) and `03_coverage_tracker.md`. Agent reports: `work/audit/A_report.md`, `B_report.md`, `C_report.md` (+ `C_glossary_candidates.md`), `D_report.md` (+ `D_delta_table.md`), `E_completion_backlog.md` (= `04_completion_backlog.md`), `F_report.md`.
 
 ## 1. Executive summary
 

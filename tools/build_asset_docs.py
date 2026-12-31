@@ -22,6 +22,9 @@ P2B=json.load(open(P2B_FILE)) if os.path.exists(P2B_FILE) else []
 P3_FILE='work/extraction_records_phase3.json'
 P3=json.load(open(P3_FILE)) if os.path.exists(P3_FILE) else []
 P3IDS={r['id'] for r in P3}
+P4_FILE='work/extraction_records_v12.json'      # pictures found for version 12: cards, miniatures, icons, two paintings
+P4=json.load(open(P4_FILE)) if os.path.exists(P4_FILE) else []
+P4IDS={r['id'] for r in P4}
 CLEARED='provenance confirmed by the author, 2026-11-11'
 P3_WHY='cleared for use on 2026-11-11 and offered to the designer in layout/art_candidates.json; not yet placed'
 PAL=json.load(open('work/palette.json'))
@@ -180,6 +183,11 @@ for i,f in enumerate(make_diagrams.table()):
          method='drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)',file=f['file'],
          placement=f"beside the rule it shows, §{f['section']}",notes=f"Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: {f['alt']}",
          lic='drawn for this book; the icons and photographs in it are '+AUTH,status='drawn',designated=True))
+# ---- G12 pictures found for version 12 (work/extraction_records_v12.json; appended last so that no existing Asset ID moves)
+for name,typ in [('Calamity icon and token','icon'),('Corrosion icon and token','icon'),('Distract icon','icon'),('Special icons of the boss behaviour cards','icon'),('Discard icon of the event cards','icon'),
+ ('Boss data cards of chapter 17','frame'),('Boss miniatures of chapter 17','photography'),('Concept painting of a mimic','art'),('Concept painting of a crystal lizard','art'),('Spark dial, assembled','photography'),
+ ('Herald dashboard, larger scan','photography'),('Card scans, larger than the pictures of the rulebooks','frame')]:
+    todo(name,typ,'see the sub-entries','—','—','beside the rule it shows','')
 # ---- renumber & rename
 n=0
 for e in entries:
@@ -226,7 +234,7 @@ for r in P2B+P3:
 for e in entries:                          # the record named the card of the same page; the picture is the tile plate
     if e['id']=='AST-0098': e['name']='The boss tiles: main-boss tile and mini-boss tile (2022 core p.28)'; e['notes']='Tile plate 1682×840 px within the crop; not a behaviour card.'
 for e in entries: e['sub']=[]; e['review']=[]; e['p2b']=None
-for r in sorted(P2B+P3,key=lambda r:(r['parent'],_subkey(r))):
+for r in sorted(P2B+P3+P4,key=lambda r:(r['parent'],_subkey(r))):
     e=byid[r['parent']]
     if r.get('file'):
         assert os.path.exists(r['file']), r['file']
@@ -241,6 +249,8 @@ for e in entries:
     n3=sum(1 for r in sub if r['id'] in P3IDS)   # files added in Phase 3
     PH='Phase 3' if n3==len(sub) else 'Phase 2B and Phase 3' if n3 else 'Phase 2B'
     TOOL='tools/extract_phase3.py' if n3==len(sub) else 'tools/extract_phase2b.py, tools/extract_phase3.py' if n3 else 'tools/extract_phase2b.py'
+    if sub and all(r['id'] in P4IDS for r in sub): PH='Version 12'; TOOL='cut by hand from the sources named'
+    elif any(r['id'] in P4IDS for r in sub): PH+=' and version 12'
     if len(sub)==1 and sub[0]['id']==e['id']:
         r=sub[0]; e.update(file=r['file'],dims=r['dims'],format=r['format'],method=r['method'],status='extracted')
         e['p0_region']=e.get('region')
@@ -294,7 +304,7 @@ WHY_NOT={'logo':'the wordmark is used nominatively only and the title is set in 
 # files that a drawn figure (tools/make_diagrams.py) holds: they are in the book as a part of that figure only
 EMBEDDED={'assets/photography/ast-0132-token-terrain-bonfire-render.png':'AST-0167','assets/frames/ast-0087-encounter-card-the-forgotten-2017.png':'AST-0168',
  'assets/photography/ast-0132-token-array-souls-wounds-conditions-terrain.png':'AST-0177','assets/diagrams/ast-0098-boss-behaviour-card-anatomy-2022.png':'AST-0181',
- 'assets/frames/ast-0088-enemy-card-skeleton-soldier.png':'AST-0184','assets/frames/ast-0088-boss-card-dancer-of-the-boreal-valley-2017.png':'AST-0185','assets/photography/ast-0135-character-board-2017-herald.png':'AST-0189','assets/frames/ast-0088-behaviour-card-blade-dance-2017.png':'AST-0186',
+ 'assets/frames/ast-0088-enemy-card-skeleton-soldier.png':'AST-0184','assets/frames/ast-0088-boss-card-dancer-of-the-boreal-valley-2017.png':'AST-0185','assets/photography/ast-0206-dashboard-2017-herald.png':'AST-0189','assets/frames/ast-0088-behaviour-card-blade-dance-2017.png':'AST-0186',
  'assets/frames/ast-0088-enemy-card-hollow-soldier-2017.png':'AST-0193','assets/frames/ast-0088-behaviour-card-overhead-cleave.png':'AST-0194'}
 # files left out for a reason of their own
 _ENC='the Level 4 encounter side of a board; beside the boss it would show the side the boss is not fought on, and one such side is shown in §6.7'

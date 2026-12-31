@@ -63,7 +63,7 @@ An attack on several characters is resolved for one character at a time. If the 
 
 ### Resurrect
 
-The Necromancer of Tomb of Giants shows the Resurrect icon, a skeletal hand. At the end of each of its turns, place a Skeleton Soldier on the enemy *spawn node* closest to the Necromancer; the players choose between nodes equally close. If all three Skeleton Soldier models are on the tile, nothing is placed. A Skeleton Soldier placed this way must be killed like any other before the encounter is *cleared*. A card of Gravelord Nito shows the same icon (see §17.7). The Black Hollow Mage's Raise Skeleton icon is explained with its boss (see §17.9).
+The Necromancer of Tomb of Giants shows the Resurrect icon {{icon:ast-0199-raise-skeleton}}. At the end of each of its turns, place a Skeleton Soldier on the enemy *spawn node* closest to the Necromancer; the players choose between nodes equally close. If all three Skeleton Soldier models are on the tile, nothing is placed. A Skeleton Soldier placed this way must be killed like any other before the encounter is *cleared*. A card of Gravelord Nito shows the same icon (see §17.9). The Black Hollow Mage's Raise Skeleton icon is explained with its boss (see §17.12).
 
 ## 9.4 Block and Resist
 

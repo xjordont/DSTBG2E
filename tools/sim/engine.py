@@ -216,13 +216,12 @@ class Fight:
                 f.deck = std[:b['deck']]; f.discard = []; f.heat_cards = [c for c in b['cards'] if c['heatup']]
                 if self.special == 'pursuer' and getattr(r, 'undealt', False): f.heat_cards = std[b['deck']:]      # the book, 17.6: he has no heat-up card of his own
                 self.foes = [f]; f.veil = boss in VEILED and getattr(r, 'veil', True)
-                # the escort is of ordinary enemies, scaled for the party. Test levers: escort=False or a list of names,
-                # escort_scaled=False, escort_round='once' (the escort acts before the round's first character only),
+                # the escort is of ordinary enemies, scaled for the party; the book scales it once and never doubles it (8.3:
+                # escort_add). Test levers: escort=False or a list of names, escort_scaled=False (not scaled at all), escort_round='once' (the escort acts before the round's first character only),
                 # escort_call=False (the dead do not return at the heat-up)
-                esc = getattr(r, 'escort', True); scaled = getattr(r, 'escort_scaled', True)
+                esc = getattr(r, 'escort', True)
                 for name in (ESCORT.get(boss, ()) if esc is True else (esc or ()) if boss in ESCORT else ()):
-                    card = ENEMIES[name]; e = Foe(name, card, r.hp(card['hp'], self.n) if scaled else card['hp'], IDX[(0, 0)])
-                    e.atk_bonus = r.atk(self.n) if scaled else 0; self.scale_more(e); self.foes.append(e); self.escort.append(e)
+                    card = ENEMIES[name]; e = self.guard(name, card); self.scale_more(e); self.foes.append(e); self.escort.append(e)
         else:
             sp = rng.sample(SPAWN, 2); self.foes = []; self.spawn = sp
             for i, name in enumerate(enemies):
@@ -235,6 +234,16 @@ class Fight:
     # -------------------------------------------------------------- helpers
     def live(self): return [c for c in self.party if c.alive]
     def foes_alive(self): return [f for f in self.foes if f.hp > 0]
+
+    def guard(self, name, card):
+        """An enemy set up or raised with a boss, on the mini-boss spawn node: scaled by the single additions of the table
+        (escort_add: health and damage by party size), by those in force (escort_scaled=True), or not at all."""
+        r = self.r; n = min(4, self.n); once = getattr(r, 'escort_add', None)
+        if once: hp, up = card['hp'] + once[0][n], once[1][n]
+        elif getattr(r, 'escort_scaled', True): hp, up = r.hp(card['hp'], self.n), r.atk(self.n)
+        else: hp, up = card['hp'], 0
+        e = Foe(name, card, hp, IDX[(0, 0)]); e.atk_bonus = up
+        return e
 
     def scale_more(self, f):
         """Test levers for party size: an ordinary enemy's dodge difficulty (dodge_up) and its block and resist (armor_up)."""
@@ -665,11 +674,11 @@ class Fight:
             f.weak = rng.random() < (self.WEAK_KNOWN if known else self.WEAK)
             self.resolve(f, card, known)
         # the book, 17.7: a card of Nito's with the Resurrect icon places a Skeleton Soldier on the mini-boss spawn node
-        # at the end of his turn, not scaled, unless all three models are on the tile
+        # at the end of his turn, unless all three models are on the tile
         if card.get('resurrect') and getattr(r, 'nito_hand', False) and f.hp > 0 and self.live() and not self.failed():
             back = ENEMIES['Necromancer']['resurrect']
             if sum(1 for x in self.foes_alive() if x.name == back['name']) < back['models']:
-                raised = ENEMIES[back['name']]; self.foes.append(Foe(back['name'], raised, raised['hp'], IDX[(0, 0)]))
+                self.foes.append(self.guard(back['name'], ENEMIES[back['name']]))
         self.end_activation(f)
 
     def pair_turn(self, f):
@@ -1013,8 +1022,13 @@ class Fight:
         barred = c.frost and r.frost == 'author'
         if not barred:
             regen = r.regen; literal = getattr(r, 'recovery_cards', 'step') == 'literal'
-            more = 'mask' in tr or any('chloranthy' in x.traits for x in self.live() if x.node == c.node)
-            if more:
+            near = [x.traits for x in self.live() if x.node == c.node]
+            more = 'mask' in tr or any('chloranthy' in t for t in near)
+            if any('chloranthy4' in t for t in near):
+                # the Chloranthy Ring of 2022: "gain 4 stamina", which like any such amount replaces the turn's own and is not added
+                # to it (4.1); where the turn's recovery is neither printing's, one more than the turn's before section 50
+                regen = max(regen, 4) if (r.regen >= 2 or literal) else regen + 1
+            elif more:
                 # "3 stamina (instead of 2)": the printed amount stands in place of the turn's own, so two such cards give
                 # three and not four. Where the turn's recovery is not the printed two, section 50 plays the printed amount
                 # all the same (recovery_cards='literal'); before it such a card gave one more than the turn's

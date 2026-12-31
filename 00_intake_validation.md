@@ -1,7 +1,7 @@
 # 00 — Intake Validation (Phase 0)
 
 Project: Dark Souls: The Board Game — Second Edition (homebrew) editorial, completion and production pipeline.
-Working directory: `/home/user/DSTBG2E` (branch `claude/lucid-ptolemy-l5w2fk`). Date: 2026-11-09.
+Working directory: `/home/user/DSTBG2E`. Date: 2026-11-09.
 
 ## 1. Input inventory
 

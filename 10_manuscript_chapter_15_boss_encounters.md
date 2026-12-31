@@ -17,7 +17,7 @@ Each time a boss encounter begins:
 3. Set the boss's health dial to its starting health {{icon:ast-0029-starting-health}}.
 4. Place the *aggro* token as in any encounter (see §7.5).
 
-The boss's behaviour deck lies face down beside the tile. It is built when the boss is set up on its tile, and built afresh each time its encounter is *failed* or ended by a card (see §7.5, §15.5). Some bosses are set up differently (see §17.1).
+The boss's behaviour deck lies face down beside the tile. It is built when the boss is set up on its tile, and built afresh each time its encounter is *failed* or ended by a card (see §7.5, §15.5). Some bosses are set up differently (see §17).
 
 ## 15.3 Boss Tiles
 

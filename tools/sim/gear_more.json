@@ -543,7 +543,7 @@
 "cls": null,
 "conf": "sheet",
 "copies": 1,
-"deck": "common",
+"deck": "invader",
 "dodge": 0,
 "name": "Armour of Thorns",
 "req": [
@@ -629,7 +629,7 @@
 "mod": 0,
 "node": true,
 "push": true,
-"range": 0,
+"range": 1,
 "repeat": 1,
 "shaft": false
 }
@@ -752,7 +752,7 @@
 ],
 "set": "Four Kings",
 "slots": 0,
-"text": "Tier 3 for each of your stats is 40 while you have this equipped",
+"text": "Tier 3 for each of your stats is 40 while you have this card equipped",
 "type": "upgrade"
 },
 "Bewitched Alonne Sword": {
@@ -912,7 +912,7 @@
 "copies": 1,
 "deck": "common",
 "dodge": 1,
-"hands": 1,
+"hands": 2,
 "name": "Black Bow of Pharis",
 "req": [
 0,
@@ -1253,7 +1253,7 @@
 "repeat": 5,
 "same": "node",
 "shaft": false,
-"text": "All 5 attacks must target enemies on the same node"
+"text": "All 5 attacks must target enemies in the same node"
 }
 ],
 "block": "",
@@ -1447,7 +1447,7 @@
 "cls": null,
 "conf": "sheet",
 "copies": 1,
-"deck": "common",
+"deck": "invader",
 "dodge": 0,
 "hands": 1,
 "name": "Butcher Knife",
@@ -1510,6 +1510,28 @@
 "set": "Black Dragon Kalameet",
 "slots": 0,
 "text": "You suffer -1 success on each Block, Resist, and Dodge roll, but gain +1 success on each Attack roll",
+"type": "upgrade"
+},
+"Carthus Flame Arc": {
+"attacks": [],
+"boss": null,
+"boss_kind": null,
+"cls": "Pyromancer",
+"conf": "sheet",
+"copies": 1,
+"deck": "transposed",
+"hands": 0,
+"name": "Carthus Flame Arc",
+"on": "weapon",
+"req": [
+0,
+0,
+30,
+0
+],
+"set": "Characters",
+"slots": 0,
+"text": "This weapon's attacks gain +1 damage and magic",
 "type": "upgrade"
 },
 "Carthus Milkring": {
@@ -1582,28 +1604,6 @@
 "text": "When you run, it costs 2 stamina per node (instead of 1)",
 "type": "armour"
 },
-"Cathus Flame Arc": {
-"attacks": [],
-"boss": null,
-"boss_kind": null,
-"cls": "Pyromancer",
-"conf": "sheet",
-"copies": 1,
-"deck": "transposed",
-"hands": 0,
-"name": "Cathus Flame Arc",
-"on": "weapon",
-"req": [
-0,
-0,
-30,
-0
-],
-"set": "Characters",
-"slots": 0,
-"text": "This weapon's attacks gain +1 damage and magic",
-"type": "upgrade"
-},
 "Chariot Lance": {
 "attacks": [
 {
@@ -1669,7 +1669,7 @@
 "cls": null,
 "conf": "sheet",
 "copies": 1,
-"deck": "common",
+"deck": "invader",
 "dodge": 1,
 "name": "Chester's Set",
 "req": [
@@ -1743,7 +1743,7 @@
 "cls": null,
 "conf": "sheet",
 "copies": 1,
-"deck": "common",
+"deck": "invader",
 "hands": 0,
 "name": "Clear Bluestone Ring",
 "on": "armour",
@@ -1906,6 +1906,28 @@
 "slots": 2,
 "type": "armour"
 },
+"Covetous Gold Serpent Ring": {
+"attacks": [],
+"boss": null,
+"boss_kind": null,
+"cls": "Thief",
+"conf": "sheet",
+"copies": 1,
+"deck": "transposed",
+"hands": 0,
+"name": "Covetous Gold Serpent Ring",
+"on": "armour",
+"req": [
+0,
+30,
+25,
+0
+],
+"set": "Characters",
+"slots": 0,
+"text": "If the party defeats an encounter and does not open a chest, add 1 card from the treasure deck to the inventory",
+"type": "upgrade"
+},
 "Covetous Silver Serpent Ring": {
 "attacks": [],
 "boss": null,
@@ -1926,28 +1948,6 @@
 "set": "Characters",
 "slots": 0,
 "text": "Encounters reward the party with 1 additional soul",
-"type": "upgrade"
-},
-"Covetous Silver Serpent Ring (Thief)": {
-"attacks": [],
-"boss": null,
-"boss_kind": null,
-"cls": "Thief",
-"conf": "sheet",
-"copies": 1,
-"deck": "transposed",
-"hands": 0,
-"name": "Covetous Silver Serpent Ring (Thief)",
-"on": "armour",
-"req": [
-0,
-30,
-25,
-0
-],
-"set": "Characters",
-"slots": 0,
-"text": "If the party defeats an encounter and does not open a chest, add 1 card from the treasure deck to the inventory",
 "type": "upgrade"
 },
 "Crescent Moon Sword": {
@@ -3175,7 +3175,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "sorcery",
+"school": "pyromancy",
 "set": "Characters",
 "shield": false,
 "slots": 0,
@@ -3277,7 +3277,7 @@
 "copies": 1,
 "deck": "common",
 "dodge": 1,
-"hands": 1,
+"hands": 2,
 "name": "Flamberge",
 "req": [
 0,
@@ -3339,57 +3339,6 @@
 "resist": "b",
 "resist_mod": 0,
 "set": "Four Kings",
-"shield": false,
-"slots": 1,
-"type": "hand"
-},
-"Four-Pronged Plough": {
-"attacks": [
-{
-"cost": 1,
-"dice": "u",
-"heal": 0,
-"ignore": false,
-"magic": false,
-"mod": 0,
-"node": false,
-"range": 1,
-"repeat": 1,
-"shaft": true
-},
-{
-"cost": 3,
-"dice": "uu",
-"heal": 0,
-"ignore": false,
-"magic": false,
-"mod": 0,
-"node": false,
-"range": 1,
-"repeat": 1,
-"shaft": true
-}
-],
-"block": "b",
-"block_mod": 0,
-"boss": null,
-"boss_kind": null,
-"cls": null,
-"conf": "community",
-"copies": 1,
-"deck": "common",
-"dodge": 0,
-"hands": 2,
-"name": "Four-Pronged Plough",
-"req": [
-23,
-0,
-0,
-23
-],
-"resist": "b",
-"resist_mod": 0,
-"set": "Darkroot",
 "shield": false,
 "slots": 1,
 "type": "hand"
@@ -4429,10 +4378,10 @@
 "hands": 1,
 "name": "Hawkwood's Shield",
 "req": [
+23,
 33,
 0,
-23,
-0
+23
 ],
 "resist": "u",
 "resist_mod": 0,
@@ -4496,7 +4445,7 @@
 "magic": true,
 "mod": 0,
 "node": false,
-"range": 0,
+"range": 3,
 "repeat": 5,
 "same": "enemy",
 "shaft": false,
@@ -4550,7 +4499,7 @@
 "resist_mod": 0,
 "set": "Darkroot",
 "slots": 1,
-"text": "You gain 1 dodge against boss arc attacks",
+"text": "You gain +1 dodge against arc attacks",
 "type": "armour"
 },
 "Immolation Tinder": {
@@ -4956,7 +4905,7 @@
 "copies": 1,
 "deck": "common",
 "dodge": 0,
-"hands": 1,
+"hands": 2,
 "name": "Longbow",
 "req": [
 0,
@@ -4997,7 +4946,7 @@
 "range": 0,
 "repeat": 1,
 "shaft": false,
-"text": "You my move the Aggro token to another character after this attack"
+"text": "You may move the Aggro token to another character after this attack"
 }
 ],
 "block": "",
@@ -5064,7 +5013,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "pyromancy",
+"school": "miracle",
 "set": "Characters",
 "shield": false,
 "slots": 0,
@@ -5092,9 +5041,11 @@
 ],
 "resist": "o",
 "resist_mod": 0,
+"school": "sorcery",
 "set": "Characters",
-"shield": true,
+"shield": false,
 "slots": 0,
+"spell": true,
 "type": "hand"
 },
 "Magic Stoneplate Ring": {
@@ -5114,6 +5065,7 @@
 0,
 32
 ],
+"resist": "b",
 "set": "Characters",
 "slots": 0,
 "text": "",
@@ -5218,59 +5170,6 @@
 "resist": "",
 "resist_mod": 0,
 "set": "Characters",
-"shield": false,
-"slots": 1,
-"type": "hand"
-},
-"Manikin Claws": {
-"attacks": [
-{
-"cost": 2,
-"dice": "bb",
-"heal": 0,
-"ignore": false,
-"magic": false,
-"mod": 0,
-"node": false,
-"range": 0,
-"repeat": 2,
-"shaft": false,
-"shift": 1
-},
-{
-"cost": 4,
-"dice": "uu",
-"heal": 0,
-"ignore": false,
-"magic": false,
-"mod": 0,
-"node": false,
-"range": 0,
-"repeat": 2,
-"shaft": false,
-"shift": 1
-}
-],
-"block": "",
-"block_mod": 0,
-"boss": null,
-"boss_kind": null,
-"cls": null,
-"conf": "community",
-"copies": 1,
-"deck": "common",
-"dodge": 0,
-"hands": 2,
-"name": "Manikin Claws",
-"req": [
-0,
-24,
-24,
-0
-],
-"resist": "",
-"resist_mod": 0,
-"set": "Darkroot",
 "shield": false,
 "slots": 1,
 "type": "hand"
@@ -5480,7 +5379,7 @@
 "cls": null,
 "conf": "sheet",
 "copies": 1,
-"deck": "common",
+"deck": "invader",
 "dodge": 0,
 "hands": 2,
 "name": "Melinda's Greataxe",
@@ -5504,7 +5403,7 @@
 "cls": null,
 "conf": "sheet",
 "copies": 1,
-"deck": "common",
+"deck": "invader",
 "hands": 0,
 "name": "Minotaur Helmet",
 "on": "armour",
@@ -5549,7 +5448,7 @@
 "cls": null,
 "conf": "sheet",
 "copies": 1,
-"deck": "common",
+"deck": "invader",
 "hands": 0,
 "name": "Mon Ring",
 "on": "armour",
@@ -5724,7 +5623,7 @@
 "cls": null,
 "conf": "sheet",
 "copies": 1,
-"deck": "common",
+"deck": "invader",
 "dodge": 0,
 "hands": 1,
 "name": "Notched Whip",
@@ -6170,7 +6069,7 @@
 "resist": "",
 "resist_mod": 0,
 "set": "Characters",
-"shield": false,
+"shield": true,
 "slots": 0,
 "type": "hand"
 },
@@ -6508,7 +6407,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "sorcery",
+"school": "pyromancy",
 "set": "Characters",
 "shield": false,
 "slots": 0,
@@ -6697,7 +6596,7 @@
 "cls": null,
 "conf": "sheet",
 "copies": 1,
-"deck": "common",
+"deck": "invader",
 "dodge": 0,
 "name": "Royal Swordsman Armour",
 "req": [
@@ -6817,7 +6716,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "pyromancy",
+"school": "miracle",
 "set": "Characters",
 "shield": false,
 "slots": 0,
@@ -6831,7 +6730,7 @@
 "cls": null,
 "conf": "sheet",
 "copies": 1,
-"deck": "common",
+"deck": "invader",
 "hands": 0,
 "name": "Sanctum Priestess Tiara",
 "on": "armour",
@@ -6855,7 +6754,7 @@
 "cls": null,
 "conf": "sheet",
 "copies": 1,
-"deck": "common",
+"deck": "invader",
 "dodge": 0,
 "hands": 1,
 "name": "Sanctus",
@@ -6929,7 +6828,7 @@
 "boss_kind": null,
 "cls": "Mercenary",
 "conf": "sheet",
-"copies": 1,
+"copies": 2,
 "deck": "starting",
 "dodge": 0,
 "hands": 1,
@@ -7387,7 +7286,7 @@
 ],
 "set": "The Last Giant",
 "slots": 0,
-"text": "You may discard this card to replace an encounter card with a random encounter card of the same level",
+"text": "You may discard this card to replace an encounter card with a random encounter of the same level",
 "type": "upgrade"
 },
 "Soothing Sunlight": {
@@ -7470,7 +7369,7 @@
 "magic": true,
 "mod": 0,
 "node": false,
-"range": 0,
+"range": 3,
 "repeat": 1,
 "shaft": false
 },
@@ -7482,7 +7381,7 @@
 "magic": true,
 "mod": 0,
 "node": false,
-"range": 0,
+"range": 3,
 "repeat": 1,
 "shaft": false
 }
@@ -7558,7 +7457,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "pyromancy",
+"school": "sorcery",
 "set": "Characters",
 "shield": false,
 "slots": 0,
@@ -7590,7 +7489,7 @@
 "cls": null,
 "conf": "sheet",
 "copies": 1,
-"deck": "common",
+"deck": "invader",
 "dodge": 0,
 "hands": 1,
 "name": "Spiked Shield",
@@ -7970,7 +7869,7 @@
 "dice": "uu",
 "heal": 0,
 "ignore": false,
-"magic": false,
+"magic": true,
 "mod": 0,
 "node": false,
 "range": 1,
@@ -8010,7 +7909,7 @@
 "cls": null,
 "conf": "sheet",
 "copies": 1,
-"deck": "common",
+"deck": "crystal lizard",
 "hands": 0,
 "name": "Titanite Scale",
 "on": "weapon",
@@ -8021,6 +7920,50 @@
 0
 ],
 "set": "Iron Keep",
+"slots": 0,
+"text": "This weapon's attacks gain +1 damage",
+"type": "upgrade"
+},
+"Titanite Shard (Darkroot)": {
+"attacks": [],
+"boss": null,
+"boss_kind": null,
+"cls": null,
+"conf": "printed",
+"copies": 1,
+"deck": "common",
+"hands": 0,
+"name": "Titanite Shard (Darkroot)",
+"on": "weapon",
+"req": [
+0,
+0,
+0,
+0
+],
+"set": "Darkroot",
+"slots": 0,
+"text": "This weapon's attacks gain +1 damage",
+"type": "upgrade"
+},
+"Titanite Shard (Explorers)": {
+"attacks": [],
+"boss": null,
+"boss_kind": null,
+"cls": null,
+"conf": "printed",
+"copies": 1,
+"deck": "common",
+"hands": 0,
+"name": "Titanite Shard (Explorers)",
+"on": "weapon",
+"req": [
+0,
+0,
+0,
+0
+],
+"set": "Explorers",
 "slots": 0,
 "text": "This weapon's attacks gain +1 damage",
 "type": "upgrade"
@@ -8466,7 +8409,7 @@
 ],
 "set": "Characters",
 "slots": 0,
-"text": "You may roll your dodge dice before you decide whether to dodge of block/resist",
+"text": "You may roll your dodge dice before you decide whether to dodge or block/resist",
 "type": "upgrade"
 },
 "Wooden Shield": {
@@ -8496,5 +8439,5 @@
 "type": "hand"
 }
 },
-"note": "Treasure cards of the 2017 sets beyond the core set's own deck (Characters, Darkroot, Explorers, Iron Keep, Phantoms), every boss's treasure, and the six classes of the Characters set with their starting equipment, taken from the author's tables. Same fields as gear.json, with 'set', and for boss treasure 'boss' and 'boss_kind'."
+"note": "Treasure cards of the 2017 sets beyond the core set's own deck (Characters, Darkroot, Explorers, Iron Keep, Phantoms), every boss's treasure, and the six classes of the Characters set with their starting equipment, taken from the author's tables. Same fields as gear.json, with 'set', and for boss treasure 'boss' and 'boss_kind'. Every card was compared with a scan of the printed card (Pursuers and the Chariot Lance with a rulebook picture) on 30 December 2026 and corrected where they differed, but for the Manus Catalyst and the Shield Crossbow, of which no scan was found. deck 'invader' and 'crystal lizard': the card carries that mark and is not of the treasure deck. An upgrade with block or resist dice prints them itself and gives them to the armour it is fitted to. conf 'printed': values read from the scan alone. The nine treasures of the Events Expansion II are not held."
 }

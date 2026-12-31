@@ -547,8 +547,10 @@ from characters import MORE, SPELLS, is_shield
 from collections import Counter
 from compare import ALL_REQ, ALL_KIND, ALL_MID
 kinds = Counter(v['deck'] for v in MORE.values())
-check('the other sets add 65 common, 30 class, 30 transposed and 10 legendary cards, and 56 boss treasure cards',
-      (kinds['common'], kinds['class'], kinds['transposed'], kinds['legendary'], kinds['boss']) == (65, 30, 30, 10, 56), dict(kinds))
+_cset = Counter(v['set'] for v in MORE.values() if v['deck'] == 'common')
+check('the other sets add 52 common cards (10, 14, 14 and 14; the Ember of three sets is not held), 12 with the mark of an invader and one with that of the crystal lizard, 30 class, 30 transposed and 10 legendary cards, and 56 boss treasure cards',
+      [kinds[k] for k in ('common', 'invader', 'crystal lizard', 'class', 'transposed', 'legendary', 'boss')] == [52, 12, 1, 30, 30, 10, 56]
+      and _cset == {'Characters': 10, 'Darkroot': 14, 'Explorers': 14, 'Iron Keep': 14}, (dict(kinds), dict(_cset)))
 _ra = RU.make(dict(ALL_REQ, sets='2017')); _ea = Economy([Char('Knight', _ra)], _ra, random.Random(2))
 check('no card of the other sets shares a name with a core card; the 22 starting cards of the six other classes are in no treasure deck',
       not set(MORE) & set(ITEMS) and kinds['starting'] == 22 and not any(i['deck'] == 'starting' for i in _ea.t1 + _ea.t2 + _ea.shop1))
@@ -633,11 +635,11 @@ check('settled: two characters fail when both are dead, a lone character when th
 _q3 = [Char(c, _r27) for c in ('Knight', 'Warrior', 'Herald')]; _g3 = E.Fight(_q3, _r27, random.Random(1), enemies=['Hollow Soldier'])
 _before = _g3.fatal(_q3[1]); _q3[0].alive = False; _after = _g3.fatal(_q3[1]); _g3.pol.count_dead = False; _blind = _g3.fatal(_q3[1])
 check('settled: a death is feared as the failing one once one character of three is dead, and by players who count the dead only', (not _before) and _after and not _blind, (_before, _after, _blind))
-# Gravelord Nito (17.7): two Skeleton Soldiers and a Giant Skeleton Soldier, not scaled (8.3); they return when he heats up; he alone decides the fight
+# Gravelord Nito (17.9): two Skeleton Soldiers and a Giant Skeleton Soldier, scaled once (8.3); they return when he heats up; he alone decides the fight
 _n3 = [Char(c, _r27) for c in ('Knight', 'Warrior', 'Herald')]; _fn = E.Fight(_n3, _r27, random.Random(1), boss='Gravelord Nito')
 _nito = _fn.foes[0]; _esc = _fn.escort
-check('Nito is set up with two Skeleton Soldiers and a Giant Skeleton Soldier; neither they nor he are scaled for the party (8.3: the enemies set up with a boss)',
-      [e.name for e in _esc] == ['Skeleton Soldier', 'Skeleton Soldier', 'Giant Skeleton Soldier'] and all(e.max == E.ENEMIES[e.name]['hp'] and e.atk_bonus == 0 for e in _esc)
+check('Nito is set up with two Skeleton Soldiers and a Giant Skeleton Soldier; they have +2 health and +1 damage for a party of three, and he is not scaled (8.3)',
+      [e.name for e in _esc] == ['Skeleton Soldier', 'Skeleton Soldier', 'Giant Skeleton Soldier'] and all(e.max == E.ENEMIES[e.name]['hp'] + 2 and e.atk_bonus == 1 for e in _esc)
       and _nito.max == E.BOSSES['Gravelord Nito']['hp'], ([e.name for e in _esc], [e.max for e in _esc], _nito.max))
 for e in _esc: e.hp = 0
 _dead = not _fn.won(); _nito.hp = _nito.card['heatup']; _fn.check_heat(_nito); _back = all(e.hp == e.max for e in _esc)
@@ -845,17 +847,25 @@ check('games with every class, boss, encounter and card of the 2017 sets run to 
 # ---------------------------------------------------------------- the 2022 sets' treasure
 from characters import Y22
 k22 = Counter((v['conf'], v['deck']) for v in Y22.values())
-check('the 2022 sets: 165 treasure cards, 126 of them reprints of cards the simulator already holds, 39 new', len(Y22) == 165
-      and sum(v for (c_, d_), v in k22.items() if c_ == 'reprint') == 126 and sum(v for (c_, d_), v in k22.items() if c_ == 'community') == 39, dict(k22))
-check('a reprint is played with the values of the card it reprints', all(v['req'] == CARDS[k.split(' [')[0]]['req'] for k, v in Y22.items()
-      if v['conf'] == 'reprint' and k.split(' [')[0] in CARDS and CARDS[k.split(' [')[0]].get('cls') in (None, v.get('cls'))))
+_by22 = lambda c_: sorted(k.split(' [')[0] for k, v in Y22.items() if v['conf'] == c_)
+check('the 2022 sets: 164 treasure cards, 122 of them reprints of cards the simulator already holds with the same values, 7 that share a name with an older card and print other values, 35 new',
+      len(Y22) == 164 and [len(_by22(c_)) for c_ in ('reprint', 'printed', 'community')] == [122, 7, 35]
+      and _by22('printed') == ['Black Hand Armour', 'Black Knight Shield', 'Black Leather Armour', 'Carthus Milkring', 'Chloranthy Ring', 'Eastern Armour', 'Wolf Ring'], (dict(k22), _by22('printed')))
+_face = ('req', 'hands', 'attacks', 'block', 'resist', 'dodge', 'slots', 'text', 'on', 'type', 'cls', 'spell', 'school', 'catalyst', 'block_mod', 'resist_mod')
+def _off_print(k, v):
+    """The fields in which a reprint differs from the 2017 card of its name (a missing field, an empty one and nought are the same)."""
+    was = next((CARDS[n] for n in (k.split(' [')[0], k.split(' [')[0] + ' (Legendary)') if n in CARDS), None)
+    norm = lambda x: [{a: b for a, b in o.items() if b} for o in x] if isinstance(x, list) and x and isinstance(x[0], dict) else (x or None)
+    return ['no such card'] if was is None else [f_ for f_ in _face if norm(v.get(f_)) != norm(was.get(f_))]
+_op = {k: _off_print(k, v) for k, v in Y22.items() if v['conf'] == 'reprint' and _off_print(k, v)}
+check('a reprint is played with the values of the card it reprints', not _op, _op)
 ry = RU.make(ALL_REQ); ey = Economy([Char('Knight', ry)], ry, random.Random(1)); r7 = RU.make(dict(ALL_REQ, sets='2017')); e7 = Economy([Char('Knight', r7)], r7, random.Random(1))
 n_all = len(ey.t1 + ey.shop1 + ey.t2); n_17 = len(e7.t1 + e7.shop1 + e7.t2)
-check('with every set in the decks the manuscript adds the 27 common, class and transposed cards that are new in the 2022 sets, and no reprint a second time',
-      n_all - n_17 == 27 and not any(i['name'] in Y22 and not Y22[i['name']]['added_ms'] for i in ey.t1 + ey.shop1 + ey.t2), (n_17, n_all))
+check('with every set in the decks the manuscript adds the 26 common, class and transposed cards that are new in the 2022 sets, and no reprint a second time, the Black Knight Shield of the Deprived included',
+      n_all - n_17 == 26 and not any(i['name'] in Y22 and not Y22[i['name']]['added_ms'] for i in ey.t1 + ey.shop1 + ey.t2), (n_17, n_all))
 rp = RU.make(dict(ALL_REQ, revised=False)); ep = Economy([Char('Knight', rp)], rp, random.Random(1)); rp7 = RU.make(dict(ALL_REQ, sets='2017', revised=False)); ep7 = Economy([Char('Knight', rp7)], rp7, random.Random(1))
-check('before section 50, with the cards played as printed, every 2022 card joined: 145 more than the 2017 sets alone',
-      len(ep.t1 + ep.shop1 + ep.t2) - len(ep7.t1 + ep7.shop1 + ep7.t2) == 145, (len(ep7.t1 + ep7.shop1 + ep7.t2), len(ep.t1 + ep.shop1 + ep.t2)))
+check('before section 50, with the cards played as printed, every 2022 card joined: 144 more than the 2017 sets alone',
+      len(ep.t1 + ep.shop1 + ep.t2) - len(ep7.t1 + ep7.shop1 + ep7.t2) == 144, (len(ep7.t1 + ep7.shop1 + ep7.t2), len(ep.t1 + ep.shop1 + ep.t2)))
 c = Char('Knight', RG); c.R = ITEMS['Halberd']; c.L = None; c.tier = [4, 4, 4, 4]; c.refresh(); eco = Economy([c], RG, random.Random(1))
 scale = next(v for v in Y22.values() if v.get('size') == 2); c.bag = [scale, ITEMS['Titanite Shard']]; eco.shop1 = []; eco.shop2 = []; eco.spend()
 check('an upgrade that occupies two slots leaves no room for another on a two-slot weapon', len(c.up_cards.get('Halberd', [])) == 1, [x['name'] for x in c.up_cards.get('Halberd', [])])
@@ -1285,9 +1295,9 @@ _all = lambda e: e.t1 + e.shop1 + e.t2 + e.shop2
 _eco = lambda r_, sd=1: Economy([Char('Knight', r_)], r_, random.Random(sd))
 _a50, _a17 = _all(_eco(_r50)), _all(_eco(RU.make(dict(_SP['settled'][1], sets='2017'))))
 _new = {i['name'] for i in _a50 if i['name'] in Y22}
-check('P1: with the cards as printed the decks still take only the 27 cards that are new in the 2022 sets, Demon Titanite and Dragon Scale among them, and one set of Titanite Shards',
-      len(_a50) - len(_a17) == 27 == len(_new) and all(Y22[n]['added_ms'] for n in _new) and {'Demon Titanite [PWA]', 'Dragon Scale [TOG]'} <= _new
-      and sum('Titanite Shard' in i['name'] for i in _a50) == 4, (len(_a17), len(_a50), sum('Titanite Shard' in i['name'] for i in _a50)))
+check('P1: with the cards as printed the decks still take only the 26 cards that are new in the 2022 sets, Demon Titanite and Dragon Scale among them, and the six Titanite Shards of the 2017 sets (four in the core set, one each in Darkroot and Explorers)',
+      len(_a50) - len(_a17) == 26 == len(_new) and all(Y22[n]['added_ms'] for n in _new) and {'Demon Titanite [PWA]', 'Dragon Scale [TOG]'} <= _new
+      and sum('Titanite Shard' in i['name'] for i in _a50) == 6, (len(_a17), len(_a50), sum('Titanite Shard' in i['name'] for i in _a50)))
 _off = Economy([Char('Knight', R17)], RU.make({'base': 'official2022', 'sets': 'all'}), random.Random(1))
 check('P1: the official rulesets still deal every 2022 card', all(joins(i, RU.make({'base': b, 'sets': 'all'})) for i in Y22.values() for b in ('official2017', 'official2022'))
       and any(not Y22[i['name']]['added_ms'] for i in _off.deck + _off.later if i['name'] in Y22))
@@ -1388,23 +1398,23 @@ def listed_kinds():
     names = [(x.strip(), k.lower()) for k, _, sp in rows[2:] for x in sp.split(',')]; cats = {w.strip(): k.lower() for k, c_, _ in rows[2:] for w in c_.split(' or ')}
     return dict(names), cats, [n for n, k in Counter(n for n, _ in names).items() if k > 1]
 _bk, _ct, _tw = listed_kinds(); _sc = {k: v for k, v in CARDS.items() if v.get('spell') or CH_base(k) in SPELL_UPS}
-check('spells by the list: the kinds the simulator holds are those of the table of 4.3 in the manuscript, spell for spell; every spell card of every set is in it, upgrade spells included, and it names no card that does not exist',
-      _bk == SPELL_KIND and not _tw and {spell_name(v) for v in _sc.values()} == set(_bk) and len(_bk) == 32,
+check('spells by the list: the kinds the simulator holds are those of the table of 4.3 in the manuscript, spell for spell; every spell card of every set is in it, upgrade spells included, and it names one card more, the Great Heal Excerpt of the Events Expansion II, whose treasure is not held',
+      _bk == SPELL_KIND and not _tw and {spell_name(v) for v in _sc.values()} == set(_bk) - {'Great Heal Excerpt'} and len(_bk) == 35,
       [(n, _bk.get(n), SPELL_KIND.get(n)) for n in sorted(set(_bk) | set(SPELL_KIND) | {spell_name(v) for v in _sc.values()}) if not _bk.get(n) == SPELL_KIND.get(n) or n not in {spell_name(v) for v in _sc.values()}])
 check('spells by the list: every catalyst card holds the kind the table gives to a catalyst of its name',
       all([k_ for w, k_ in _ct.items() if w in k.split(' [')[0]] == [v['catalyst']] for k, v in CARDS.items() if v.get('catalyst')) and {v['catalyst'] for v in CARDS.values() if v.get('catalyst')} == set(_ct.values()), _ct)
 _odd = {spell_name(v) for v in CARDS.values() if v.get('spell') and v['school'] != SPELL_KIND[spell_name(v)]}
-check('spells by the list: every spell card is of the listed kind under the settled rules, reprints and upgrade spells included, Force a miracle and Great Magic Weapon a sorcery; under a superseded or an official ruleset it keeps the kind its requirements suggest, which is another for eleven spells',
+check('spells by the list: every spell card is of the listed kind under the settled rules, reprints and upgrade spells included, Force a miracle and Great Magic Weapon a sorcery; the kind the gear files give, which the superseded and the official rulesets read, is the same for every one of them',
       all(school_of(v, _r50) == school_of(v, _r50c) == _bk[spell_name(v)] and school_of(v, _r42) == school_of(v, R17) == v.get('school') for v in _sc.values())
-      and [school_of(CARDS[k], _r50) for k in ('Force', 'Great Magic Weapon', 'Soul Spear [PWA]', 'Cathus Flame Arc', 'Faron Flashsword')] == ['miracle', 'sorcery', 'sorcery', 'pyromancy', 'sorcery']
-      and _odd == {'Bountiful Sunlight', 'Fire Surge', 'Fireball', 'Force', 'Great Magic Weapon', 'Magic Barrier', 'Poison Mist', 'Rapport', 'Sacred Oath', 'Soul Greatsword', 'Soul Spear'}, sorted(_odd))
+      and [school_of(CARDS[k], _r50) for k in ('Force', 'Great Magic Weapon', 'Soul Spear [PWA]', 'Carthus Flame Arc', 'Faron Flashsword')] == ['miracle', 'sorcery', 'sorcery', 'pyromancy', 'sorcery']
+      and not _odd, sorted(_odd))
 def stores(rules, cls, spell):
     """Whether this class can cast the spell from the catalyst it starts with, its stats as high as need be."""
     c = Char(cls, rules); c.tier = [3, 3, 3, 3]; c.spells = [CARDS[spell]]; cat = next(CARDS[n] for n in CLASSES[cls]['start'] if CARDS[n].get('catalyst')); c.R = cat; c.L = None
     p = c.profile(); return any(o['name'] == spell for h in 'RL' for o in p['options'][h] + p['support'][h])
 _st = [('Cleric', 'Magic Barrier'), ('Cleric', 'Sacred Oath'), ('Sorcerer', 'Soul Greatsword'), ('Pyromancer', 'Fireball'), ('Pyromancer', 'Fire Surge'), ('Sorcerer', 'Great Magic Weapon')]
-check('spells by the list: the Sacred Chime holds Magic Barrier and Sacred Oath, the Sorcerer\'s Catalyst Soul Greatsword and Great Magic Weapon, the Pyromancy Flame Fireball and Fire Surge; none did before, and the Flame no longer holds Great Magic Weapon',
-      not stores(_r50, 'Pyromancer', 'Great Magic Weapon') and stores(_r42, 'Pyromancer', 'Great Magic Weapon') and all(stores(_r50, *x) for x in _st) and not any(stores(_r42, *x) for x in _st), [(x, stores(_r50, *x), stores(_r42, *x)) for x in _st])
+check('spells by the list: the Sacred Chime holds Magic Barrier and Sacred Oath, the Sorcerer\'s Catalyst Soul Greatsword and Great Magic Weapon, the Pyromancy Flame Fireball and Fire Surge, and not Great Magic Weapon; the same under a superseded ruleset, now that the gear files give the kinds of the list',
+      not any(stores(r_, 'Pyromancer', 'Great Magic Weapon') for r_ in (_r50, _r42)) and all(stores(r_, *x) for r_ in (_r50, _r42) for x in _st), [(x, stores(_r50, *x), stores(_r42, *x)) for x in _st])
 
 # ---------------------------------------------------------------- section 50, the second review: four more places where the simulator had strayed from the book
 def weak_dice(rules, reach, weak=True, veil=False, ring=False):
@@ -1627,7 +1637,17 @@ check('swap start: one loadout is put on at the start of a turn, from cards the 
       all(ok_ for _, ok_, _x in _sl) and sum(k_ == 'defend' for k_, *_ in _sl) > 100 and sum(x_ for k_, _o, x_ in _sl) > 10 and all(c.sets is None and c.blk == c.profile()['blk'] for c in _made),
       (len(_sl), sum(x_ for *_, x_ in _sl)))
 
-# 17.7: the Resurrect icon on Nito's Death's Embrace, at the end of his turn, on the mini-boss spawn node, not scaled, three models at most
+# 8.3: the enemies set up with a boss are scaled, by the single additions even after the mini-boss has fallen
+for _late in (False, True):
+    _rl = _r50.but(**{'hp': (lambda h, n: h + [0, 0, 2, 4, 4][n]), 'atk': (lambda n: [0, 0, 2, 2, 2][n])}) if _late else _r50
+    _got = []
+    for _n in (1, 2, 3, 4):
+        _fe = E.Fight([Char(c, _rl) for c in ('Knight', 'Warrior', 'Herald', 'Assassin')[:_n]], _rl, random.Random(1), boss='Gravelord Nito')
+        _got.append([(e.max - E.ENEMIES[e.name]['hp'], e.atk_bonus) for e in _fe.escort] + [_fe.foes[0].max])
+    check('8.3: Nito\'s escort has +1 / +2 / +2 health and +1 damage with two / three / four characters, %s; Nito himself is not scaled' % ('after the mini-boss too' if _late else 'as any enemy'),
+          _got == [[(h, a)] * 3 + [E.BOSSES['Gravelord Nito']['hp']] for h, a in ((0, 0), (1, 1), (2, 1), (2, 1))], _got)
+
+# 17.7: the Resurrect icon on Nito's Death's Embrace, at the end of his turn, on the mini-boss spawn node, scaled once (8.3), three models at most
 _rh = _r50; _off = _r50.but(nito_hand=False); _count = []
 for _rr in (_rh, _off):
     _fh = E.Fight([Char(c, _rr) for c in ('Knight', 'Warrior', 'Herald')], _rr, random.Random(1), boss='Gravelord Nito'); _nh = _fh.foes[0]
@@ -1638,8 +1658,53 @@ for _rr in (_rh, _off):
         for _c in _fh.party: _c.dmg = 0; _c.alive = True
         _nh.deck = list(_hand); _fh.boss_turn(_nh); _seen.append(sum(1 for x in _fh.foes_alive() if x.name == 'Skeleton Soldier'))
     _count.append((len(_hand), _seen, [(x.max, x.atk_bonus, x.node) for x in _fh.foes if x.name == 'Skeleton Soldier' and x not in _fh.escort]))
-check("17.7: one card of Nito's raises a Skeleton Soldier, unscaled, on the mini-boss spawn node, and never a fourth; earlier rulesets leave the icon out",
-      _count[0] == (1, [3, 3], [(E.ENEMIES['Skeleton Soldier']['hp'], 0, E.IDX[(0, 0)])]) and _count[1][1] == [2, 2], _count)
+check("17.7: one card of Nito's raises a Skeleton Soldier, scaled once, on the mini-boss spawn node, and never a fourth; earlier rulesets leave the icon out",
+      _count[0] == (1, [3, 3], [(E.ENEMIES['Skeleton Soldier']['hp'] + 2, 1, E.IDX[(0, 0)])]) and _count[1][1] == [2, 2], _count)
+
+# ---------------------------------------------------------------- the printed cards, read from scans on 30 December 2026
+_gold = CARDS['Covetous Gold Serpent Ring']
+def serpents(ring, seeds=range(6)):
+    """Whole games of a pair in which one character wears this ring from the start: (treasure cards handed out, extra souls) at each cleared encounter, by whether it was a first clear."""
+    from game import play as _play
+    got = {}; g0 = Economy.give; i0 = Char.__init__
+    def give(self, cards):
+        got.setdefault(len(cards), 0); got[len(cards)] += 1; return g0(self, cards)
+    def init(self, cls, rules):
+        i0(self, cls, rules)
+        if ring and cls == 'Knight': self.plus = {self.A['name']: CARDS[ring]['up']}; self.up_cards = {self.A['name']: [CARDS[ring]]}; self.refresh()
+    try: Economy.give = give; Char.__init__ = init; [_play(2, _r50, sd, table=Table(skill=1.0, bank=6), classes=['Knight', 'Herald']) for sd in seeds]
+    finally: Economy.give = g0; Char.__init__ = i0
+    return got
+_sg, _sn = serpents('Covetous Gold Serpent Ring'), serpents(None)
+check('the Covetous Gold Serpent Ring: the Thief\'s transposed card, one more treasure card at a first clear (three for a pair, not two), and never a card at a later clear; it is not a second Silver ring',
+      (_gold['deck'], _gold['req'], _gold['up'], up_of(_gold, RG)) == ('transposed', [0, 30, 25, 0], ('serpent2',), ('serpent2',)) and CARDS['Covetous Silver Serpent Ring']['up'] == ('serpent',)
+      and set(_sn) == {2} and 3 in _sg and set(_sg) <= {2, 3}, (_gold['up'], _sg, _sn))
+_ms = CARDS['Magic Shield']; sc = Char('Sorcerer', _r50); sc.tier = [3, 3, 3, 3]; sc.R = CARDS["Sorcerer's Catalyst"]; sc.L = None; sc.spells = [_ms]; sc.refresh(); _st = (sc.blk, sc.res, [o['name'] for o in sc.options['R']])
+sc.spells = []; sc.L = _ms; sc.refresh(); _worn = (sc.blk, sc.res, sc.can_parry); _arm = (sc.A.get('block', ''), sc.A.get('resist', ''))
+check('Magic Shield is a sorcery with no attack: its black block die and orange resist die count while it is in a weapon slot, never from a catalyst; it is no shield and does not parry',
+      _ms['spell'] and school_of(_ms, _r50) == 'sorcery' and not is_shield(_ms) and not _ms['attacks'] and _st == (_arm[0], _arm[1], ["Sorcerer's Catalyst"] * 2)
+      and sorted(_worn[0]) == sorted(_arm[0] + 'b') and sorted(_worn[1]) == sorted(_arm[1] + 'o') and not _worn[2], (_st, _worn, _arm))
+kn = Char('Knight', _r50); _b4 = (kn.blk, kn.res, kn.arm_res, kn._power); kn.plus = {kn.A['name']: up_of(CARDS['Magic Stoneplate Ring'], _r50)}; kn.refresh()
+check('the Magic Stoneplate Ring gives the armour it is fitted to one black resist die, for a failed dodge as well, and nothing to block; the players see its worth',
+      (kn.blk, kn.res, kn.arm_res) == (_b4[0], _b4[1] + 'b', _b4[2] + 'b') and kn._power > _b4[3], (_b4, kn.res, kn.arm_res, kn._power))
+def beside_shield(weapon):
+    """What a Knight whose left hand holds a shield keeps there when it takes up this weapon in the right."""
+    c = Char('Knight', _r50); eco = Economy([c], _r50, random.Random(1)); c.tier = [3, 3, 3, 3]; c.R, c.L = CARDS['Long Sword'], CARDS['Kite Shield (Knight)']; c.refresh(); eco.equip(c, CARDS[weapon], c.tier, 'R'); return c.L and c.L['name'], c.two_handed
+_two = {w: beside_shield(w) for w in ('Longbow', 'Black Bow of Pharis', 'Flamberge', 'Lothric Knight Greatsword [PWA]', 'Falchion')}
+check('the Longbow, the Black Bow of Pharis, the Flamberge and the Lothric Knight Greatsword are two-handed and leave no hand for a shield; a one-handed weapon does',
+      all(v == (None, True) for k, v in _two.items() if k != 'Falchion') and _two['Falchion'] == ('Kite Shield (Knight)', False), _two)
+_mc = Char('Mercenary', _r50)
+check('the Mercenary starts with two Sellsword Twinblades, one-handed, and may hold one in each hand and attack with both',
+      sum(x['name'] == 'Sellsword Twinblade' for x in (_mc.R, _mc.L) + tuple(_mc.bag) if x) == 2 and len({id(x) for x in (_mc.R, _mc.L) + tuple(_mc.bag) if x}) == 3
+      and (lambda p: len(p['options']['R']) == len(p['options']['L']) == 2)(_mc.profile(R=CARDS['Sellsword Twinblade'], L=dict(CARDS['Sellsword Twinblade']))), [(x or {}).get('name') for x in (_mc.R, _mc.L)])
+_t2 = [recovered('chloranthy4', spec) for spec in (_SP['settled'][1], {'base': 'official2022'})] + [recovered('chloranthy', _SP['settled'][1])]
+check('the Chloranthy Ring in both printings: its three or four stamina replace what the turn recovers and are not added to it', _t2 == [(4, 0), (4, 0), (3, 0)]
+      and CARDS['Chloranthy Ring [TOG]']['up'] == ('chloranthy4',) and CARDS['Chloranthy Ring']['up'] == ('chloranthy',), _t2)
+_rg = {n: {a['range'] for a in CARDS[n]['attacks']} for n in ('Talisman', 'Replenishment', "Sorcerer's Catalyst", 'Homing Crystal Soulmass', 'Aural Decoy')}
+check('the printed ranges: Talisman two, Replenishment and Aural Decoy one, Sorcerer\'s Catalyst and Homing Crystal Soulmass three', _rg == {'Talisman': {2}, 'Replenishment': {1}, "Sorcerer's Catalyst": {3}, 'Homing Crystal Soulmass': {3}, 'Aural Decoy': {1}}, _rg)
+_nm = {k.split(' (')[0].split(' [')[0] for k in CARDS}
+check('no card stands twice under two spellings of its name', not _nm & {'Four-Pronged Plough', 'Manikin Claws', 'Cresent Axe', 'Cathus Flame Arc', 'Stone Parama', 'Painting Guardian Curved Sword', 'Onikiri And Ubadachi'}
+      and {'Four-Pronged Plow', 'Mannikin Claws', 'Crescent Axe', 'Carthus Flame Arc', 'Stone Parma', "Painting Guardian's Curved Sword", 'Onikiri and Ubadachi'} <= _nm)
 
 print()
 print('%d checks failed' % len(FAILS) if FAILS else 'all checks passed')

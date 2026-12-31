@@ -107,7 +107,7 @@ Needs the core set and the Darkroot, Explorers, Vordt of the Boreal Valley and E
 
 ## 19.10 Into the Depths
 
-Needs the core set and the Gaping Dragon expansion, and uses the Darkroot expansion if the party owns it. Without Darkroot, the Dancer of the Boreal Valley replaces Artorias and the Level 1 to 3 encounter decks use the core set alone.
+Needs the core set and the Gaping Dragon expansion, and uses the Darkroot expansion if the party owns it. Without Darkroot, the Dancer of the Boreal Valley replaces Artorias, Sewers of Lordran replaces Darkened Chamber, and the Level 1 to 3 encounter decks use the core set alone.
 
 | Section | Encounters | Boss |
 |---|---|---|
@@ -143,7 +143,7 @@ Needs the core set, the Asylum Demon expansion, The Last Giant expansion and the
 
 ## 19.13 Go Beyond Death
 
-Needs the core set and the Explorers, Iron Keep and Old Iron King expansions. The Level 1 to 3 encounter decks combine the core set, Explorers and Iron Keep.
+Needs the core set and the Explorers, Iron Keep and Old Iron King expansions. Fortress Gates and Blazing Furnace each show an *invader*, which a party without the Phantoms expansion leaves out. The Level 1 to 3 encounter decks combine the core set, Explorers and Iron Keep.
 
 | Section | Encounters | Boss |
 |---|---|---|

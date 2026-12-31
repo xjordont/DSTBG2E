@@ -65,7 +65,7 @@ The heroic action, luck and estus flask tokens each have a ready side and a used
 
 ### Heroic Action
 
-A character may flip their heroic action token to the used side to resolve the heroic action printed on their dashboard. It is a *minor action* unless its text gives another moment (see §10.1).
+A character may flip their heroic action token to the used side to resolve the heroic action printed on their dashboard. It is a *minor action* unless its text gives another moment (see §10.1). With Combat Versatility, in either printing, the Deprived exchanges any number of cards between their dashboard and their own *inventory* and may also fit *upgrades*; nothing is bought or sold.
 
 ### Luck
 

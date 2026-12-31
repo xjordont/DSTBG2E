@@ -81,8 +81,9 @@ When an encounter is cleared, carry out these steps in order. With the Explorers
 2. Each character gains the soul reward for the encounter's level, those who died in the encounter included.
 3. On a first clear, the party takes the treasure cards dealt to the tile. They lie there until the encounter is cleared for the first time. A later clear gives no treasure.
 4. The party takes the treasure card under each chest it opens (see §5.5).
-5. Mark the encounter card with a black cube.
-6. The characters recover.
+5. The party may look at one hidden card if the tile holds a *gravestone* (see §5.5).
+6. Mark the encounter card with a black cube.
+7. The characters recover.
 
 When an encounter is failed, resolve it as follows.
 
@@ -119,32 +120,6 @@ A reset encounter that has been cleared before carries a black cube on its encou
 - The party cannot skip while any character who is not lost has a full endurance bar.
 - A failed encounter cannot be skipped. Once reset, it must be fought.
 
-### Event Cards
-
-The Events Expansion II (see §2.6) is in play if the party owns it. Its cards are used as printed (see §4.5), but for five whose text is changed in the print-and-play file kept with this book: Fatal Gaffe, Propitious Cartographer, Reinforcements, Undead Settlement and Vitiated Boon.
-
-- Reveal the event card beside an encounter card each time the party enters that tile, and resolve it as its text says. Its effect lasts for that encounter unless the card gives another end.
-- Read a node diagram with the foot of the card towards the entry nodes. Enemies that a card adds without naming a node go on spawn nodes the players choose.
-- Discard and replace a card that calls for an invader or a *mimic* if the party lacks the Phantoms or the Explorers expansion.
-
-When the encounters are reset:
-
-1. Gather every revealed event card.
-2. Set aside each card with the discard icon until a boss is defeated.
-3. Shuffle the others back into the decks of their levels.
-4. Deal a new card face down to each encounter whose card was revealed and that has never been cleared. A cleared encounter has no event card.
-
-Some cards need a further rule.
-
-- **Travellers.** Rebirth, Maiden of the Sable Church, Loyal Swindler, Transposition, Draw Out True Strength and The Great Deceiver each bring a traveller to the bonfire. The card stays beside the bonfire tile for the rest of the game. A traveller is visited whenever the party may visit Blacksmith Andre.
-- **Yuria** (Maiden of the Sable Church) holds all six Purging Stones and sells no more than four for each boss. She gives the Irreverent Morion Blade as her card says.
-- **Patches** (The Great Deceiver) sells the Red Tearstone Ring, Divine Blessing, Great Heal Excerpt and the Horsehoof Ring, and the three Masks once his card allows.
-- **Treasure.** The expansion's treasure cards never enter a treasure deck or the *shop*. An inactive boss is one the party did not choose.
-- **Hollowing.** A Hollowing card leaves each character's endurance bar no more than the number of spaces it names. A hollow character already has only eight, so only Hollowing III takes one more. Only one applies at a time. A Purging Stone removes that limit, and every hollow cube, from the character who uses it.
-- **Reparations** is fought by the rules of player versus player (see §20.2). Dying in it carries no penalty: when it ends, put each character's cubes and tokens back as they stood before it. The encounter is then cleared.
-- **Wrong Turn.** Draw the mini-boss from those the party did not choose. It is fought as a boss beside the enemies left, but its fall is not the defeat of a boss (see §16.5). The encounter is cleared when it and every enemy have fallen, and the card then gives its reward.
-- **Hidden Wall.** Shuffle the spare *ambush card* with those still face down beside other tiles and deal one to each of the three chests. Afterwards shuffle them all and deal those tiles their cards again.
-
 ## 7.6 Souls
 
 - Each character tracks their own *souls* by placing soul tokens on their dashboard. A written tally serves as well, for souls held and souls dropped.
@@ -168,3 +143,32 @@ Some cards need a further rule.
 
 - The party decides which character takes each treasure card it gains. If it cannot agree, the character holding the *aggro* token decides. This holds for every choice the book gives to the party.
 - A treasure card goes into the *inventory* of the character who takes it.
+- Souls or treasure that a character's *equipped* card adds to a reward go to that character, and the treasure on a first clear only. The treasure deck it names is that of the current tier.
+
+## 7.8 Event Cards
+
+The Events Expansion II (see §2.6) is in play if the party owns it. Its cards are used as printed, but for five whose text is changed in the print-and-play file kept with this book: Fatal Gaffe, Propitious Cartographer, Reinforcements, Undead Settlement and Vitiated Boon.
+
+- Reveal the event card beside an encounter card each time the party enters that tile, and resolve it as its text says. Its effect lasts for that encounter unless the card gives another end.
+- Read a node diagram with the foot of the card towards the entry nodes. Enemies that a card adds without naming a node go on spawn nodes the players choose.
+- Discard and replace a card that calls for an invader or a *mimic* if the party lacks the Phantoms or the Explorers expansion.
+
+When the encounters are reset:
+
+1. Gather every revealed event card.
+2. Set aside each card with the discard icon {{icon:ast-0200-discard}} until a boss is defeated.
+3. Shuffle the others back into the decks of their levels.
+4. Deal a new card face down to each encounter whose card was revealed and that has never been cleared. A cleared encounter has no event card.
+
+Some cards need a further rule.
+
+- **Costs and rewards.** A card's cost in *souls* is paid by one character; its reward in souls goes to each. A party is defeated, or perishes, when it has *failed* the encounter.
+- **Any entry node** on a card is any *basic node* along a wall that has a doorway.
+- **Travellers.** Rebirth, Maiden of the Sable Church, Loyal Swindler, Transposition, Draw Out True Strength and The Great Deceiver each bring a traveller to the bonfire. The card stays beside the bonfire tile for the rest of the game. A traveller is visited whenever the party may visit Blacksmith Andre.
+- **Yuria** (Maiden of the Sable Church) holds all six Purging Stones and sells no more than four for each boss. She gives the Irreverent Morion Blade as her card says.
+- **Patches** (The Great Deceiver) sells the Red Tearstone Ring, Divine Blessing, Great Heal Excerpt and the Horsehoof Ring, and the three Masks once his card allows.
+- **Treasure.** The expansion's treasure cards never enter a treasure deck or the *shop*. An inactive boss is one the party did not choose.
+- **Hollowing.** A Hollowing card leaves each character's endurance bar no more than the number of spaces it names. A hollow character already has only eight, so only Hollowing III takes one more. Only one applies at a time. A Purging Stone removes that limit, and every hollow cube, from the character who uses it.
+- **Reparations** is fought by the rules of player versus player (see §20.2). Dying in it carries no penalty: when it ends, put each character's cubes and tokens back as they stood before it. The encounter is then cleared.
+- **Wrong Turn.** Draw the mini-boss from those the party did not choose. It is fought as a boss beside the enemies left, but its fall is not the defeat of a boss (see §16.5). The encounter is cleared when it and every enemy have fallen, and the card then gives its reward.
+- **Hidden Wall.** Shuffle the spare *ambush card* with those still face down beside other tiles and deal one to each of the three chests. Afterwards shuffle them all and deal those tiles their cards again.

@@ -620,7 +620,7 @@ class Chapter:
         self.give_air()
 
     def quick_reference(self, lead, secs, heads):
-        """The quick reference: one page of panels. The text is the manuscript's, word for word; the sections named in
+        """The quick reference: pages of panels (`break_after`: the rows of the first page). The text is the manuscript's, word for word; the sections named in
         a heading ("see ...") stand at the right of its bar. `quick_reference` in the tuning file gives the rows, the
         share of each panel, and the widths of table columns."""
         soup = self.soup; spec = TUNING['quick_reference']
@@ -647,8 +647,8 @@ class Chapter:
             body = soup.new_tag('div'); body['class'] = 'qbody'
             for n in group[1:]: body.append(n)
             p.append(body); panels[plain(title)] = p
-        for row in spec['rows']:
-            d = soup.new_tag('div'); d['class'] = 'qrow'
+        for k_, row in enumerate(spec['rows']):
+            d = soup.new_tag('div'); d['class'] = ['qrow'] + (['qpage'] if k_ and k_ == spec.get('break_after') else [])
             for name, share in row:
                 p = panels.pop(name); p['style'] = f'flex: {share} 1 0'; d.append(p)
                 cols = spec.get('columns', {}).get(name)
@@ -811,6 +811,7 @@ class Chapter:
                     cells = r.find_all(['td', 'th'])
                     if cells: cells[0]['style'] = 'width:46%'
             heads = [th.get_text(strip=True) for th in t.find_all('th')]
+            if heads == ['Kind', 'Catalyst', 'Spells']: t['class'] = ([t['class']] if isinstance(t.get('class'), str) else (t.get('class') or [])) + ['spells']      # room for the lists
             if heads == ['Section', 'Encounters', 'Boss']:       # the campaign tables share one grid
                 # `camp` where the encounters are numbers alone, `camp named` where some have a name: two grids, no more
                 lists = [r[1] for r in body if len(r) > 1]
@@ -826,6 +827,7 @@ class Chapter:
                         for part in re.split(r' (?=(?:and|with) )', it.replace('(Gallery of the Hidden', '(Gallery of the\nHidden')):
                             for part in part.split('\n'):
                                 if i or not first: c.append(' ')
+                                if i < len(items) - 1 and part.endswith(','): part = part[:-1]      # the line ends the entry
                                 sp = soup.new_tag('span'); sp['class'] = ['enc'] + ([] if first else ['more']); sp.string = part; c.append(sp); first = False
                 for c in t.find_all('td'):
                     if 'nw' in (c.get('class') or []): c['class'] = [k for k in c['class'] if k != 'nw']
@@ -1188,7 +1190,7 @@ def contents(chapters):
             if not {c.num, c.id} & set(TUNING.get('toc_no_sections', [])) else ''
         n = len(c.sections) + sum(map(len, c.entries.values()))
         rows.append(f'<div class="tc{" long" if subs and n > 14 else ""}">{head}{subs}</div>')      # a long chapter may run over into the next column
-    rows.append('<div class="tc"><a class="tch" href="#icon-reference">Icon Reference</a></div>')
+    rows.insert(-1, '<div class="tc"><a class="tch" href="#icon-reference">Icon Reference</a></div><div class="tc"><a class="tch" href="#enemy-icons">Enemy and Phantom Icons</a></div>')
     return f'<section class="front" id="contents"><h1 class="ft">Contents</h1>{rule}<div class="toc">{"".join(rows)}</div></section>'
 
 
@@ -1206,11 +1208,14 @@ ICON_NAMES = {
     'two-handed-weapon': 'Two-handed weapon', 'armour-upgrade': 'Armour upgrade', 'armour': 'Armour', 'block': 'Block', 'upgrade-slots': 'Upgrade slots',
     'resist': 'Resist', 'black-dice': 'Black die', 'blue-dice': 'Blue die', 'node-attack': 'Node attack and area-of-effect', 'orange-dice': 'Orange die',
     'shaft': 'Shaft', 'shift': 'Shift', 'push-affected-enemies': 'Push', 'attack-range': 'Range', 'repeat-behaviour-or-attack': 'Repeat', 'dodge': 'Dodge',
+    'ast-0196-calamity': 'Calamity', 'ast-0197-corrosion': 'Corrosion', 'ast-0198-distract': 'Distract', 'ast-0200-discard': 'Discard (event cards)',
+    'ast-0199-wind-up': 'Wind Up', 'ast-0199-raise-skeleton': 'Resurrect, Raise Skeleton', 'ast-0199-crawl': 'Crawl', 'ast-0199-inferno': 'Inferno',
+    'ast-0199-bonus-behaviour': 'Bonus Behaviour', 'ast-0199-beam': 'Beam', 'ast-0199-strafe': 'Strafe',
     'bleed': 'Bleed', 'frostbite': 'Frostbite', 'poison': 'Poison', 'stagger': 'Stagger'}
 
 
 # where an icon is explained, if not at its first use. One sign that is drawn in two ways is entered by its full file name
-ICON_HOME = {'attack-range': '5.4', 'treasure-chest': '5.5', 'barrel': '5.5', 'gravestone': '5.5', 'trapped-encounter-icon-2017': '5.5', 'bleed': '8.5', 'poison': '8.5', 'frostbite': '8.5', 'stagger': '8.5',
+ICON_HOME = {'attack-range': '5.4', 'treasure-chest': '5.5', 'barrel': '5.5', 'gravestone': '5.5', 'trapped-encounter-icon-2017': '5.5', 'bleed': '8.5', 'poison': '8.5', 'frostbite': '8.5', 'stagger': '8.5', 'ast-0196-calamity': '8.5', 'ast-0197-corrosion': '8.5',
              'dodge': '9.5', 'block': '9.4', 'resist': '9.4', 'enemy-movement-composite-symbol': '9.2', 'enemy-attack-composite-symbol': '9.3', 'heat-up-point': '15.4',
              'behaviour-deck-size': '15.4', 'weak-boss-arc': '15.6', 'encounter-level-1': '6.5', 'encounter-level-2': '6.5', 'encounter-level-3': '6.5',
              'boss-icon-mini-boss-standard-skull': '15.4', 'boss-icon-main-boss-advanced-crowned-skull': '15.4', 'push-affected-enemies': '8.4',
@@ -1519,7 +1524,7 @@ def _plan_whole(job):
     choices = front_choices(hdr, hdr.get('span') == 'full' or 'single' in flow_cls or 'ref' in flow_cls) if hdr else [None]
     max_blank, max_band = float(_SS.get('max_blank', 140)), float(_SS.get('max_band', 300))
     blank_for = lambda sid: float(_SS.get('max_blank_for', {}).get(sid, max_blank))      # some sections are worth a little more room
-    c_page, c_split = float(_SS.get('cost_page', 110)), float(_SS.get('cost_split', 100))
+    c_page, c_split = float(_SS.get('cost_page_for', {}).get(cid, _SS.get('cost_page', 110))), float(_SS.get('cost_split', 100))
     best, log = None, []
     mine = lambda d: {k: v for k, v in d.items() if k in order}
     # each shape is planned twice: moving every section that can be made whole, and moving only those that do
@@ -1686,8 +1691,10 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
         return m.group(0)
     fore = re.sub(r'§(\d+)(?:\.(\d+))?|Appendix ([A-Z])\b', _fore_ref, fore)
     intro = chapter_file('01')
-    tail = (icon_reference(chapters) + (back_cover(intro.read_text(encoding='utf-8'), next((p for p in re.split(r'\n\s*\n', chapter_file('00').read_text(encoding='utf-8')) if p.strip().startswith('Based on')), '')) if intro else '')) if not only else ''
-    body = cover + fore + (contents(chapters) if not only else '') + ''.join(str(c.soup) for c in chapters) + tail
+    tail = (icon_reference(chapters) + enemy_icons(chapters), (back_cover(intro.read_text(encoding='utf-8'), next((p for p in re.split(r'\n\s*\n', chapter_file('00').read_text(encoding='utf-8')) if p.strip().startswith('Based on')), '')) if intro else '')) if not only else ''
+    if not only:            # the icons come before the quick reference, whose two pages then face each other at the end of the book
+        icons, tail = tail
+    body = cover + fore + (contents(chapters) if not only else '') + ''.join((icons if not only and c is chapters[-1] else '') + str(c.soup) for c in chapters) + tail
     # "chapters 15 to 17": each number leads to its chapter
     body = re.sub(r'(?:(?<=[Cc]hapters )|(?<= chapter ))\d+(?:(?:, | to | and )(?:<span class="nb">)?\d+)*', lambda m: re.sub(r'\d+', lambda n: f'<a class="xref" href="#ch-{n.group(0)}">{n.group(0)}</a>' if f'ch-{n.group(0)}' in all_ids else n.group(0), m.group(0)), body)
     html = f'''<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>{TITLE}</title>
@@ -1853,7 +1860,7 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
     doc.metadata.description = SUBJECT; doc.metadata.keywords = ['board game', 'rulebook', 'Dark Souls', 'second edition']; doc.metadata.generator = 'WeasyPrint'
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'); doc.metadata.created = doc.metadata.modified = now
     wp_patch.LINK_NAMES.update(link_names(chapters))
-    # tagged: structure, reading order, language and the alternative texts (no claim of PDF/UA is made)
+    # tagged: structure, reading order, language and the alternative texts; the file says it is PDF/UA-1, which veraPDF confirms
     doc.write_pdf(str(out), pdf_tags=True, finisher=finish, **img_opts)
     report['overruns'] = overruns(doc)
     report.update(foot_galleries=sorted(FOOT), frontispieces={k: ('wide ' if v['wide'] else '') + str(v['h']) for k, v in FRONT.items()})
@@ -1869,14 +1876,28 @@ SUBJECT = 'The rules of Dark Souls: The Board Game, Second Edition'
 
 def finish(doc, pdf):
     """The file opens as a book, in spreads with the cover on the right, with its bookmarks beside it; and its title,
-    author, subject and dates are given a second time in XMP, where newer programs look for them."""
+    author, subject and dates are given a second time in XMP, where newer programs look for them. The columns of the
+    Contents are taken out of its tags: a table of contents may hold only its own entries (PDF/UA-1, clause 7.2)."""
+    by_ref = {o.reference if isinstance(o.reference, bytes) else o.reference.encode(): o for o in pdf.objects if isinstance(o, dict)}
+    for toc in [o for o in by_ref.values() if o.get('S') == '/TOC']:
+        flat = []
+        for r in toc['K']:
+            kid = by_ref.get(r if isinstance(r, bytes) else str(r).encode())
+            if kid is not None and kid.get('S') == '/NonStruct':
+                for g in kid['K']:
+                    by_ref[g if isinstance(g, bytes) else str(g).encode()]['P'] = toc.reference
+                    flat.append(g)
+                kid['K'] = type(toc['K'])([])
+            else:
+                flat.append(r)
+        toc['K'][:] = flat
     pdf.catalog['PageLayout'] = '/TwoPageRight'; pdf.catalog['PageMode'] = '/UseOutlines'
-    doc.metadata.include_in_pdf(pdf, None, None, None, True)
+    doc.metadata.include_in_pdf(pdf, 'ua', 1, None, True)
 
 
 def link_names(chapters):
     """What a link leads to, in words: the description a screen reader gives, in place of the anchor's raw name."""
-    names = {'icon-reference': 'Icon Reference', 'contents': 'Contents'}
+    names = {'icon-reference': 'Icon Reference', 'enemy-icons': 'Enemy and Phantom Icons', 'contents': 'Contents'}
     for c in chapters:
         names[c.id] = f'{c.kicker}, {c.title}' if c.kicker else c.title
         for sid, num, title in c.sections: names[sid] = f'Section {num}, {title}' if num else title
@@ -1917,6 +1938,34 @@ def lighter_images(html):
     if cov:
         html = html.replace('</head>', f"<style>.cover{{background-image:url('{cov}')}}</style></head>", 1)
     return html
+
+
+ENEMY_SETS = ['Core', 'Darkroot', 'Explorers', 'Iron Keep', "Executioner's Chariot", 'PWA', 'ToG']
+SET_NAMES = {'Core': 'Core Set', 'PWA': 'Painted World of Ariamis', 'ToG': 'Tomb of Giants'}
+
+
+def enemy_icons(chapters):
+    """The page that faces the Icon Reference: the icon of every enemy and phantom of chapter 2, sorted by set, for the
+    player who sees an icon on an encounter card and looks for its name. Names, icons and sets are read from the lists
+    of §2.2 and §2.4, so that the page cannot differ from them."""
+    two = next(c for c in chapters if c.num == '02').soup; sets = {k: [] for k in ENEMY_SETS}; groups = []
+
+    def cell(img, name, slot='span'):
+        return f'<div class="ek"><img src="{img["src"]}" alt="{name} icon"><span>{name}</span></div>'
+    for li in two.find(id='sec-2-2').find_parent('div', class_='sec').find_all('li'):
+        m = re.match(r'\d+x ([^(]+?) \(([^:;)]+)', ' '.join(li.get_text().split()).replace('\u00a0', ' ')); imgs = li.find_all('img')
+        if not m or not imgs: raise SystemExit(f'enemy_icons: not understood: {li.get_text()}')
+        name, box = m.groups()
+        box = next((k for k in ENEMY_SETS if box == k), None) or next(k for k in reversed(ENEMY_SETS) if f'({k})' in li.get_text())
+        sets[box].append(cell(imgs[0], name.replace("'", '\u2019')))
+        if len(imgs) > 1: sets[box].append(cell(imgs[1], 'Phalanx'))
+    for k in ENEMY_SETS: groups.append((SET_NAMES.get(k, k), sets[k]))
+    for h in two.find(id='sec-2-4').find_parent('div', class_='sec').find_all('h3'):
+        ul = h.find_next('ul'); groups.append((h.get_text(), [cell(li.find('img'), ' '.join(li.get_text().split())) for li in ul.find_all('li')]))
+    rule = '<div class="ftrule"><i></i></div>'
+    # the first entry goes with its heading
+    body = ''.join(f'<div class="ekk"><h2 class="ekh">{t}</h2>{c[0]}</div>{"".join(c[1:])}' for t, c in groups)
+    return f'<section class="front" id="enemy-icons"><h1 class="ft">Enemy and Phantom Icons</h1>{rule}<div class="ekgrid">{body}</div></section>'
 
 
 def pagemap(doc):

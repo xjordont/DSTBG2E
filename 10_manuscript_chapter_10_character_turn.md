@@ -37,7 +37,7 @@ All weapons do physical damage. An attack option marked with the magical damage 
 
 Some weapons have special abilities given in the text on their cards or by icons: the magical damage icon, the *push* icon {{icon:ast-0058-push-affected-enemies}} (see §8.4), the *condition* icons {{icon:ast-0063-bleed}} {{icon:ast-0065-poison}} {{icon:ast-0064-frostbite}} {{icon:ast-0066-stagger}} and the icons below.
 
-*Example.* In a game with two characters, the Warrior shares a *node* with a Hollow Soldier that has 2 health and a block of 1. The Warrior holds the Battle Axe, a one-handed weapon with a range of 0, and nothing in the other weapon slot. The Warrior chooses the attack option that costs no stamina and rolls its two black dice, which show 0 and 2. Wielding the axe *two-handed*, the Warrior rerolls the 0 and gets 2. The attack value is 4. Less the block of 1, the Hollow Soldier takes 3 wounds, more than its health, and dies.
+*Example.* In a game with two characters, the Warrior shares a *node* with a Hollow Soldier that has 2 health and a block of 1. The Warrior holds the Battle Axe, a one-handed weapon with a range of 0, and nothing in the other weapon slot. The Warrior chooses the attack option that costs no stamina and rolls its two black dice, which show 0 and 2. Wielding the axe *two-handed*, the Warrior rerolls the 0 and gets 2 (see §10.4). The attack value is 4. Less the block of 1, the Hollow Soldier takes 3 wounds, more than its health, and dies.
 
 ### Range
 
@@ -45,7 +45,7 @@ Some attack options show a range {{icon:ast-0060-attack-range}} that differs fro
 
 ### Shift
 
-An attack option with the *shift* icon {{icon:ast-0057-shift}} lets the character move up to the number of nodes shown. A shift icon before the dice icons is used before the target is named, and must end with an enemy within range. One after the dice icons is used after the roll. A shift costs no stamina and is separate from the character's *walk* and *run*.
+An attack option with the *shift* icon {{icon:ast-0057-shift}} lets the character move up to the number of nodes shown. A shift icon before the dice icons is used before the target is named, and must end with an enemy within range. One after the dice icons is used after the roll. An icon without a number allows one node. A shift costs no stamina and is separate from the character's *walk* and *run*.
 
 ### Area-of-Effect
 

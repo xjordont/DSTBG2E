@@ -93,7 +93,7 @@
 "mod": 0,
 "node": true,
 "push": true,
-"range": 0,
+"range": 1,
 "repeat": 1,
 "shaft": false
 }
@@ -220,27 +220,26 @@
 "type": "upgrade"
 },
 "Black Hand Armour [PWA]": {
-"block": "b",
+"block": "u",
 "block_mod": 0,
 "boss": null,
 "boss_kind": null,
 "cls": null,
-"conf": "reprint",
+"conf": "printed",
 "copies": 1,
 "deck": "common",
 "dodge": 1,
 "name": "Black Hand Armour [PWA]",
 "req": [
-20,
-20,
 0,
+20,
+20,
 0
 ],
 "resist": "b",
 "resist_mod": 0,
 "set": "Painted World of Ariamis",
 "slots": 2,
-"text": "When you dodge, you may move 2 nodes (instead of 1)",
 "type": "armour"
 },
 "Black Hand Armour [TOG]": {
@@ -441,53 +440,39 @@
 "attacks": [
 {
 "cost": 2,
-"dice": "u",
+"dice": "bu",
 "heal": 0,
 "ignore": false,
 "magic": false,
 "mod": 0,
 "node": false,
-"push": true,
-"range": 0,
-"repeat": 1,
-"shaft": false
-},
-{
-"cost": 4,
-"dice": "o",
-"heal": 0,
-"ignore": false,
-"magic": false,
-"mod": 0,
-"node": false,
-"push": true,
 "range": 0,
 "repeat": 1,
 "shaft": false
 }
 ],
-"block": "b",
+"block": "u",
 "block_mod": 0,
 "boss": "Black Knight",
 "boss_kind": null,
 "cls": null,
-"conf": "reprint",
+"conf": "printed",
 "copies": 1,
 "deck": "boss",
-"dodge": 1,
+"dodge": 0,
 "hands": 1,
 "name": "Black Knight Shield [TOG]",
 "req": [
-33,
+24,
 0,
 0,
 20
 ],
-"resist": "",
+"resist": "b",
 "resist_mod": 0,
 "set": "Tomb of Giants",
 "shield": true,
-"slots": 2,
+"slots": 1,
 "type": "hand"
 },
 "Black Knight Sword [TOG]": {
@@ -547,10 +532,10 @@
 "boss": null,
 "boss_kind": null,
 "cls": "Mercenary",
-"conf": "reprint",
+"conf": "printed",
 "copies": 1,
 "deck": "class",
-"dodge": 1,
+"dodge": 2,
 "name": "Black Leather Armour [PWA]",
 "req": [
 24,
@@ -562,7 +547,6 @@
 "resist_mod": 0,
 "set": "Painted World of Ariamis",
 "slots": 1,
-"text": "You can dodge without spending stamina",
 "type": "armour"
 },
 "Blessed Gem [TOG]": {
@@ -938,7 +922,7 @@
 "boss": null,
 "boss_kind": null,
 "cls": "Pyromancer",
-"conf": "community",
+"conf": "reprint",
 "copies": 1,
 "deck": "transposed",
 "hands": 0,
@@ -960,7 +944,7 @@
 "boss": null,
 "boss_kind": null,
 "cls": "Deprived",
-"conf": "reprint",
+"conf": "printed",
 "copies": 1,
 "deck": "transposed",
 "hands": 0,
@@ -974,7 +958,7 @@
 ],
 "set": "Painted World of Ariamis",
 "slots": 0,
-"text": "You can dodge without spending stamina",
+"text": "Increase your dodge value by 1",
 "type": "upgrade"
 },
 "Chloranthy Ring [TOG]": {
@@ -982,7 +966,7 @@
 "boss": null,
 "boss_kind": null,
 "cls": null,
-"conf": "reprint",
+"conf": "printed",
 "copies": 1,
 "deck": "common",
 "hands": 0,
@@ -996,7 +980,7 @@
 ],
 "set": "Tomb of Giants",
 "slots": 0,
-"text": "Characters in your node gain 3 stamina at the start of their activations (instead of 2)",
+"text": "This character and other characters on the same node as this character gain 4 stamina at the start of their turns",
 "type": "upgrade",
 "up": null
 },
@@ -1179,7 +1163,7 @@
 "boss": null,
 "boss_kind": null,
 "cls": "Thief",
-"conf": "community",
+"conf": "reprint",
 "copies": 1,
 "deck": "transposed",
 "hands": 0,
@@ -1256,57 +1240,6 @@
 "dodge": 0,
 "hands": 1,
 "name": "Crescent Axe [TOG]",
-"req": [
-22,
-17,
-0,
-15
-],
-"resist": "",
-"resist_mod": 0,
-"set": "Tomb of Giants",
-"shield": false,
-"slots": 2,
-"type": "hand"
-},
-"Cresent Axe [TOG]": {
-"attacks": [
-{
-"cost": 0,
-"dice": "u",
-"heal": 0,
-"ignore": false,
-"magic": false,
-"mod": 0,
-"node": false,
-"range": 1,
-"repeat": 1,
-"shaft": true
-},
-{
-"cost": 4,
-"dice": "uu",
-"heal": 0,
-"ignore": false,
-"magic": false,
-"mod": 1,
-"node": false,
-"range": 1,
-"repeat": 1,
-"shaft": true
-}
-],
-"block": "",
-"block_mod": 0,
-"boss": null,
-"boss_kind": null,
-"cls": null,
-"conf": "community",
-"copies": 1,
-"deck": "common",
-"dodge": 0,
-"hands": 1,
-"name": "Cresent Axe [TOG]",
 "req": [
 22,
 17,
@@ -2058,10 +1991,10 @@
 "boss": null,
 "boss_kind": null,
 "cls": "Mercenary",
-"conf": "reprint",
+"conf": "printed",
 "copies": 1,
 "deck": "transposed",
-"dodge": 2,
+"dodge": 1,
 "name": "Eastern Armour [PWA]",
 "req": [
 0,
@@ -2073,7 +2006,6 @@
 "resist_mod": 0,
 "set": "Painted World of Ariamis",
 "slots": 2,
-"text": "Dodging costs you 2 Stamina (instead of 1)",
 "type": "armour"
 },
 "Eastern Iron Shield [TOG]": {
@@ -2287,7 +2219,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "sorcery",
+"school": "pyromancy",
 "set": "Tomb of Giants",
 "shield": false,
 "slots": 0,
@@ -2393,7 +2325,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "sorcery",
+"school": "pyromancy",
 "set": "Tomb of Giants",
 "shield": false,
 "slots": 0,
@@ -2468,6 +2400,19 @@
 "Force [TOG]": {
 "attacks": [
 {
+"cost": 0,
+"dice": "",
+"heal": 0,
+"ignore": false,
+"magic": false,
+"mod": 0,
+"node": false,
+"push": 1,
+"range": 2,
+"repeat": 1,
+"shaft": false
+},
+{
 "cost": 2,
 "dice": "",
 "heal": 0,
@@ -2475,7 +2420,7 @@
 "magic": false,
 "mod": 0,
 "node": false,
-"push": true,
+"push": 2,
 "range": 2,
 "repeat": 1,
 "shaft": false
@@ -2500,7 +2445,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "sorcery",
+"school": "miracle",
 "set": "Tomb of Giants",
 "shield": false,
 "slots": 0,
@@ -2679,9 +2624,11 @@
 ],
 "resist": "",
 "resist_mod": 0,
+"school": "miracle",
 "set": "Tomb of Giants",
 "shield": false,
 "slots": 0,
+"spell": true,
 "type": "hand"
 },
 "Gravelord Sword [TOG]": {
@@ -3050,7 +2997,7 @@
 "range": 0,
 "repeat": 1,
 "shaft": false,
-"text": "Your attacks gain +1 and are magical this activation"
+"text": "Your attacks gain +1 damage and are magical this activation"
 }
 ],
 "block": "",
@@ -3072,7 +3019,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "pyromancy",
+"school": "sorcery",
 "set": "Painted World of Ariamis",
 "shield": false,
 "slots": 0,
@@ -3305,10 +3252,10 @@
 "hands": 1,
 "name": "Hawkwood's Shield [TOG]",
 "req": [
+23,
 33,
 0,
-23,
-0
+23
 ],
 "resist": "u",
 "resist_mod": 0,
@@ -3503,7 +3450,7 @@
 "magic": true,
 "mod": 0,
 "node": false,
-"range": 0,
+"range": 3,
 "repeat": 5,
 "same": "enemy",
 "shaft": false,
@@ -3798,7 +3745,7 @@
 "copies": 1,
 "deck": "common",
 "dodge": 0,
-"hands": 1,
+"hands": 2,
 "name": "Lothric Knight Greatsword [PWA]",
 "req": [
 20,
@@ -3853,7 +3800,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "pyromancy",
+"school": "miracle",
 "set": "Tomb of Giants",
 "shield": false,
 "slots": 0,
@@ -3881,9 +3828,11 @@
 ],
 "resist": "o",
 "resist_mod": 0,
+"school": "sorcery",
 "set": "Painted World of Ariamis",
-"shield": true,
+"shield": false,
 "slots": 0,
+"spell": true,
 "type": "hand"
 },
 "Magic Stoneplate Ring [TOG]": {
@@ -3903,6 +3852,7 @@
 0,
 32
 ],
+"resist": "b",
 "set": "Tomb of Giants",
 "slots": 0,
 "text": "",
@@ -3981,7 +3931,7 @@
 "resist_mod": 0,
 "set": "Tomb of Giants",
 "slots": 2,
-"text": "You may gain 3 stamina at the start of your activation (instead of 2)",
+"text": "You gain 3 stamina at the start of your activation (instead of 2)",
 "type": "armour"
 },
 "Master's Attire [TOG]": {
@@ -4347,7 +4297,7 @@
 "text": "You gain 2 dodge if the attacker is 2 or more nodes away",
 "type": "upgrade"
 },
-"Onikiri And Ubadachi [PWA]": {
+"Onikiri and Ubadachi [PWA]": {
 "attacks": [
 {
 "cost": 0,
@@ -4396,7 +4346,7 @@
 "deck": "transposed",
 "dodge": 1,
 "hands": 2,
-"name": "Onikiri And Ubadachi [PWA]",
+"name": "Onikiri and Ubadachi [PWA]",
 "req": [
 0,
 36,
@@ -4434,7 +4384,7 @@
 "text": "When you attack an enemy's weak arc, instead of gaining an additional 1 BLK, gain an additional 1 BLU",
 "type": "armour"
 },
-"Painting Guardian Curved Sword [PWA]": {
+"Painting Guardian's Curved Sword [PWA]": {
 "attacks": [
 {
 "cost": 0,
@@ -4474,12 +4424,12 @@
 "boss": null,
 "boss_kind": null,
 "cls": "Deprived",
-"conf": "community",
+"conf": "reprint",
 "copies": 1,
 "deck": "transposed",
 "dodge": 0,
 "hands": 1,
-"name": "Painting Guardian Curved Sword [PWA]",
+"name": "Painting Guardian's Curved Sword [PWA]",
 "req": [
 0,
 26,
@@ -4694,7 +4644,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "sorcery",
+"school": "pyromancy",
 "set": "Tomb of Giants",
 "shield": false,
 "slots": 0,
@@ -4846,7 +4796,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "sorcery",
+"school": "pyromancy",
 "set": "Tomb of Giants",
 "shield": false,
 "slots": 0,
@@ -5066,7 +5016,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "pyromancy",
+"school": "miracle",
 "set": "Tomb of Giants",
 "shield": false,
 "slots": 0,
@@ -5464,7 +5414,7 @@
 "set": "Tomb of Giants",
 "shield": false,
 "slots": 0,
-"text": "Once during each of your activation, you may look at one trap token in this encounter and return it face down",
+"text": "Once during each of your activations, you may look at one trap token in this encounter and return it face down",
 "type": "hand"
 },
 "Small Leather Shield [TOG]": {
@@ -5657,7 +5607,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "pyromancy",
+"school": "sorcery",
 "set": "Painted World of Ariamis",
 "shield": false,
 "slots": 0,
@@ -5716,7 +5666,7 @@
 ],
 "resist": "",
 "resist_mod": 0,
-"school": "pyromancy",
+"school": "sorcery",
 "set": "Painted World of Ariamis",
 "shield": false,
 "slots": 0,
@@ -5809,10 +5759,10 @@
 "resist_mod": 0,
 "set": "Painted World of Ariamis",
 "slots": 1,
-"text": "This armor gains 1 physical BLK and 1 magical BLK if it has an equipped ring",
+"text": "This armour gains 1 black die block and 1 black die magic resist if it has an equipped armour upgrade",
 "type": "armour"
 },
-"Stone Parama [TOG]": {
+"Stone Parma [TOG]": {
 "attacks": [
 {
 "cost": 3,
@@ -5837,7 +5787,7 @@
 "deck": "transposed",
 "dodge": 0,
 "hands": 1,
-"name": "Stone Parama [TOG]",
+"name": "Stone Parma [TOG]",
 "req": [
 15,
 0,
@@ -6632,7 +6582,7 @@
 "boss": null,
 "boss_kind": null,
 "cls": "Mercenary",
-"conf": "reprint",
+"conf": "printed",
 "copies": 1,
 "deck": "transposed",
 "hands": 0,
@@ -6646,7 +6596,7 @@
 ],
 "set": "Painted World of Ariamis",
 "slots": 0,
-"text": "You may roll your dodge dice before you decide whether to dodge of block/resist",
+"text": "This character can reroll their defence roll. They must accept the result of the second roll",
 "type": "upgrade"
 },
 "Worker Armour [PWA]": {
@@ -6750,5 +6700,5 @@
 "type": "hand"
 }
 },
-"note": "Treasure cards of the 2022 sets (Tomb of Giants, Painted World of Ariamis), as the author's list of owned cards names them. conf 'reprint': the card is also in a 2017 set and is played with that printing's values; 'community': a card new in 2022, its dice from a public community table of card values, not checked against the card."
+"note": "Treasure cards of the 2022 sets (Tomb of Giants, Painted World of Ariamis), as the author's list of owned cards names them. conf 'reprint': the card is also in a 2017 set, with the same values; 'community': a card new in 2022, its dice from a public community table of card values; 'printed': the card shares its name with a 2017 card and prints other values, read from its scan. Every card was compared with a scan of the printed card on 30 December 2026 and corrected where they differed. The movement icon of the Pike, the Throwing Knives and Priscilla's Dagger prints no number and is held as one node (10.3). Not held: the starting equipment that Painted World reprints (its Sellsword Twinblade is one two-handed card), and the Ember cards."
 }

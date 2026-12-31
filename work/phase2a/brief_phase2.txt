@@ -144,7 +144,7 @@ Begin Phase 0 now. Write 00_intake_validation.md, populate 03_coverage_tracker.m
 
 MASTER PROMPT — Dark Souls TBG 2E Full Editorial, Content-Completion & Production Pipeline
 
-Copy everything below the line into Claude Code as your project prompt. It is self-contained, disk-output-driven, and exploits Claude Code's tools (Read, Write, Edit, Bash, Grep, Glob, Task/sub-agents, git) rather than chat output.
+Copy everything below the line into the coding assistant as your project prompt. It is self-contained, disk-output-driven, and exploits its tools (Read, Write, Edit, Bash, Grep, Glob, Task/sub-agents, git) rather than chat output.
 
 ---
 
@@ -463,7 +463,7 @@ Begin Phase 0 now. Write 00_intake_validation.md, populate 03_coverage_tracker.m
 
 MASTER PROMPT — Dark Souls TBG 2E Full Editorial, Content-Completion & Production Pipeline
 
-Copy everything below the line into Claude Code as your project prompt. It is self-contained, disk-output-driven, and exploits Claude Code's tools (Read, Write, Edit, Bash, Grep, Glob, Task/sub-agents, git) rather than chat output.
+Copy everything below the line into the coding assistant as your project prompt. It is self-contained, disk-output-driven, and exploits its tools (Read, Write, Edit, Bash, Grep, Glob, Task/sub-agents, git) rather than chat output.
 
 ---
 
@@ -782,7 +782,7 @@ Begin Phase 0 now. Write 00_intake_validation.md, populate 03_coverage_tracker.m
 
 MASTER PROMPT — Dark Souls TBG 2E Full Editorial, Content-Completion & Production Pipeline
 
-Copy everything below the line into Claude Code as your project prompt. It is self-contained, disk-output-driven, and exploits Claude Code's tools (Read, Write, Edit, Bash, Grep, Glob, Task/sub-agents, git) rather than chat output.
+Copy everything below the line into the coding assistant as your project prompt. It is self-contained, disk-output-driven, and exploits its tools (Read, Write, Edit, Bash, Grep, Glob, Task/sub-agents, git) rather than chat output.
 
 ---
 

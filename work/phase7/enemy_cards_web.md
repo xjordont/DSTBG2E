@@ -1,6 +1,6 @@
 # Enemy data cards (2017 expansions) and 2022 treasure cards: web research
 
-Compiled by web research only. Raw downloads are in `/tmp/claude-0/-home-user-DSTBG2E/ff710c3a-8948-5673-b38b-8c94b4dc4aee/scratchpad/web2022/`. Companion JSON for Part A: `/home/user/DSTBG2E/work/phase7/enemy_cards_web.json` (extra keys beyond your shape: `push_dmg` and `effects` on move steps, `expansion`, `notes`).
+Compiled by web research only. Raw downloads are in `scratchpad/ (not kept) web2022/`. Companion JSON for Part A: `/home/user/DSTBG2E/work/phase7/enemy_cards_web.json` (extra keys beyond your shape: `push_dmg` and `effects` on move steps, `expansion`, `notes`).
 
 ## Sources and how far to trust them
 
@@ -135,7 +135,7 @@ A public machine-readable list exists in two independent places that agree on al
 
 Yes, one: the community Google Sheet "DSBG - Enemy & Equipment" (S4, `https://docs.google.com/spreadsheets/d/1q76mS5wAMcfct8izvUsggbTJbezmfTuf_uPG5CPLsSc/`), sheet **Equipment**. It has one row per item (378 rows; 95 flagged Painted World, 97 Tomb of Giants, 95 Sunless City, with overlap, plus Characters-expansion, Darkroot, Iron Keep, Explorers, Phantoms and boss items). The DSBG-Shuffle repository itself does not have it: its `dsbg_shuffle_treasure.py` holds only name, type, class, encounter levels, expansions and the four stat requirements, no dice (I read the whole file; the image folder `lib/dsbg_shuffle_images` has only custom_encounters, encounters, enemies, events and icons subfolders, so no treasure card images). A search for other repositories, Tabletop Simulator saves, campaign managers and BoardGameGeek files found no JSON/CSV elsewhere. The Fextralife wiki host is blocked in this session, so its card pages could not be checked. The Tabletop Simulator mods only carry card images, and I did not download any.
 
-Saved files (all in `/tmp/claude-0/-home-user-DSTBG2E/ff710c3a-8948-5673-b38b-8c94b4dc4aee/scratchpad/web2022/`):
+Saved files (all in `scratchpad/ (not kept) web2022/`):
 
 - `sheet/dsbg_enemy_equipment.xlsx`: the whole workbook exported as xlsx (untrusted, never executed; read with openpyxl in isolated mode, cached values only).
 - `out/equipment_dice.csv` and `out/equipment_dice.json`: my extraction of the Equipment sheet (header row 21, items rows 22 to 416) with the columns below renamed from the sheet's duplicate headers. Extraction script: `scripts/extract_eq.py` in the scratchpad.

@@ -34,7 +34,7 @@
    "asset": "AST-0091",
    "at": "in",
    "section": "sec-4-1",
-   "width": "142pt",
+   "width": "130pt",
    "caption": "<strong>An equipment card.</strong> The second attack option (7) costs three stamina and rolls two black dice. The sign beside its dice is the <em>shaft</em> icon (see §10.3).",
    "after_text": "Each equipment card shows the following",
    "alt": "An equipment card with eleven numbered parts: name, card type, equipment slot, set symbol, range, stat requirements, attack options, block dice, resist dice, dodge dice and upgrade slots.",
@@ -109,26 +109,26 @@
   },
   {
    "name": "equipment-kinds",
-   "asset": "AST-0086",
+   "asset": "AST-0207",
    "at": "in",
    "section": "sec-4-1",
-   "after_text": "A character may equip a card only if each stat",
+   "after_text": "Each equipment card shows the following",
    "row": [
     {
-     "file": "assets/frames/ast-0086-equipment-card-shortsword-2017.png",
-     "width": "70pt",
+     "file": "assets/frames/ast-0207-equipment-card-shortsword-2017-scan.png",
+     "width": "62pt",
      "label": "One-handed",
      "alt": "The Shortsword, an equipment card with the icon of a one-handed weapon."
     },
     {
-     "file": "assets/frames/ast-0086-equipment-card-greataxe-2017.png",
-     "width": "70pt",
+     "file": "assets/frames/ast-0207-equipment-card-greataxe-2017-scan.png",
+     "width": "62pt",
      "label": "Two-handed",
      "alt": "The Greataxe, an equipment card with the icon of a two-handed weapon."
     },
     {
-     "file": "assets/frames/ast-0086-equipment-card-sunless-armour-2017.png",
-     "width": "70pt",
+     "file": "assets/frames/ast-0207-equipment-card-sunless-armour-2017-scan.png",
+     "width": "62pt",
      "label": "Armour",
      "alt": "Sunless Armour, an equipment card with the armour icon."
     }
@@ -136,22 +136,49 @@
   },
   {
    "name": "upgrade-kinds",
-   "asset": "AST-0086",
+   "asset": "AST-0207",
    "at": "in",
    "section": "sec-4-2",
    "after_text": "Upgrade cards enhance equipment",
    "row": [
     {
-     "file": "assets/frames/ast-0086-equipment-card-titanite-shard-2017.png",
-     "width": "70pt",
+     "file": "assets/frames/ast-0207-equipment-card-titanite-shard-2017-scan.png",
+     "width": "62pt",
      "label": "Weapon upgrade",
      "alt": "Titanite Shard, an upgrade card marked with a sword."
     },
     {
-     "file": "assets/frames/ast-0086-equipment-card-obscuring-ring.png",
-     "width": "70pt",
+     "file": "assets/frames/ast-0207-equipment-card-obscuring-ring-scan.png",
+     "width": "62pt",
      "label": "Armour upgrade",
      "alt": "Obscuring Ring, an upgrade card marked with a suit of armour."
+    }
+   ]
+  },
+  {
+   "name": "spell-kinds",
+   "asset": "AST-0207",
+   "at": "in",
+   "section": "sec-4-3",
+   "after_text": "Every spell is a sorcery",
+   "row": [
+    {
+     "file": "assets/frames/ast-0207-spell-card-soul-arrow-scan.png",
+     "width": "62pt",
+     "label": "Sorcery",
+     "alt": "Soul Arrow, a spell card: a sheet of parchment glowing blue."
+    },
+    {
+     "file": "assets/frames/ast-0207-spell-card-fireball-scan.png",
+     "width": "62pt",
+     "label": "Pyromancy",
+     "alt": "Fireball, a spell card: a dark sheet with a ball of fire."
+    },
+    {
+     "file": "assets/frames/ast-0207-spell-card-heal-scan.png",
+     "width": "62pt",
+     "label": "Miracle",
+     "alt": "Heal, a spell card: a sheet of parchment glowing gold."
     }
    ]
   },
@@ -243,25 +270,25 @@
   },
   {
    "name": "encounter-levels",
-   "asset": "AST-0087",
+   "asset": "AST-0207",
    "at": "in",
    "section": "sec-6-5",
    "after_text": "Then set out the cards",
    "row": [
     {
-     "file": "assets/frames/ast-0087-encounter-card-ghostly-keep-2017.png",
+     "file": "assets/frames/ast-0207-encounter-card-ghostly-keep-2017-scan.png",
      "width": "56pt",
      "label": "Level 1",
      "alt": "The encounter card Ghostly Keep, with a pale disc at its lower left."
     },
     {
-     "file": "assets/frames/ast-0087-encounter-card-demon-ruins-2017.png",
+     "file": "assets/frames/ast-0207-encounter-card-demon-ruins-2017-scan.png",
      "width": "56pt",
      "label": "Level 2, trapped",
      "alt": "The encounter card Demon Ruins, with a blue disc at its lower left and two level spears, points inward, along its foot."
     },
     {
-     "file": "assets/frames/ast-0087-encounter-card-pit-of-the-dead-2017.png",
+     "file": "assets/frames/ast-0207-encounter-card-pit-of-the-dead-2017-scan.png",
      "width": "56pt",
      "label": "Level 3",
      "alt": "The encounter card Pit of the Dead, with a purple disc at its lower left."
@@ -538,7 +565,7 @@
    "asset": "AST-0184",
    "at": "in",
    "section": "sec-8-2",
-   "unit": 164,
+   "unit": 150,
    "row": [
     {
      "file": "assets/photography/ast-0131-miniature-skeleton-soldier.png",
@@ -728,15 +755,14 @@
    "alt": "A closed treasure chest model."
   },
   {
-   "file": "assets/photography/ast-0132-token-spark-dial.png",
-   "asset": "AST-0132",
+   "file": "assets/photography/ast-0205-token-spark-dial-assembled.png",
+   "asset": "AST-0205",
    "at": "in",
    "section": "sec-7-4",
-   "width": "64pt",
-   "rotate": 180,
+   "width": "78pt",
    "label": "Spark dial",
    "class": "float",
-   "alt": "The spark dial, a round black disc with the numbers 1 to 20 round its edge."
+   "alt": "The spark dial put together: a disc printed with a fire, turning on another. The window at its foot shows 5."
   },
   {
    "file": "assets/photography/ast-0132-token-row-soul-and-wound-tokens.png",
@@ -825,304 +851,12 @@
      "label": "A crystal lizard"
     },
     {
-     "file": "assets/frames/ast-0088-enemy-card-crystal-lizard.png",
+     "file": "assets/frames/ast-0207-enemy-card-crystal-lizard-scan.png",
      "alt": "The data card of the Crystal Lizard.",
      "width": "61pt",
      "label": "Its data card"
     }
    ]
-  },
-  {
-   "name": "unit-pursuer",
-   "asset": "AST-0138",
-   "at": "h3",
-   "section": "sec-17-6",
-   "heading": "Pursuer",
-   "boss": true,
-   "unit": 114,
-   "row": [
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-the-pursuer.png",
-     "alt": "The Pursuer, a knight in mid-leap above rubble, with a large shield and a broad sword.",
-     "tone": true
-    }
-   ],
-   "caption": "<strong>The Pursuer.</strong>"
-  },
-  {
-   "name": "unit-asylum-demon",
-   "asset": "AST-0163",
-   "at": "in",
-   "section": "sec-17-3",
-   "boss": true,
-   "unit": 114,
-   "row": [
-    {
-     "file": "assets/photography/ast-0163-asylum-demon-miniature.png",
-     "alt": "The Asylum Demon, fat and horned, with a huge hammer.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0163-asylum-demon-game-board-boss-side.png",
-     "alt": "The mega-boss side of the game board of the Asylum Demon: a tiled hall with pots and torches along its walls. The doorway is at the foot, the red spawn node near the top, and four pillar nodes stand to its sides."
-    }
-   ],
-   "caption": "<strong>The Asylum Demon and its board.</strong> The model starts on the red node. The four nodes with a dark sign are the pillar nodes. Its decks: see §17.1."
-  },
-  {
-   "name": "unit-chariot",
-   "asset": "AST-0138",
-   "at": "in",
-   "section": "sec-17-9",
-   "boss": true,
-   "unit": 114,
-   "row": [
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-executioners-chariot.png",
-     "alt": "The Executioner's Chariot: a maned skeletal horse drawing a two-wheeled chariot with its rider.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0117-mega-boss-board-executioners-chariot-arena.png",
-     "alt": "The game board of the Executioner's Chariot: a ring of stone paving, lit by torches, round a dark centre. A red spawn node stands in each corner, the Chariot's own at the upper right of the ring."
-    }
-   ],
-   "caption": "<strong>The Chariot and its board.</strong> The two models start on the red node at the upper right. The four red nodes in the corners are the enemy spawn nodes. The dark centre, with its crossed node, is the wall. Its decks: see §17.1."
-  },
-  {
-   "name": "unit-four-kings",
-   "asset": "AST-0156",
-   "at": "h3",
-   "section": "sec-17-10",
-   "boss": true,
-   "unit": 114,
-   "heading": "The Four Kings",
-   "row": [
-    {
-     "file": "assets/photography/ast-0156-four-kings-miniature.png",
-     "alt": "One of the Four Kings: a crowned figure in a cloak of ragged spines, a branching sword in one hand.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0156-four-kings-game-board-boss-side.png",
-     "alt": "The mega-boss side of the game board of the Four Kings: an empty blue-black deep, shown lighter than printed, with one red spawn node in its upper half.",
-     "lift": 0.55
-    }
-   ],
-   "caption": "<strong>One king and the board.</strong> Every king arrives on the red node. The board is shown lighter than it is printed. Its decks: see §17.1."
-  },
-  {
-   "name": "unit-gaping-dragon",
-   "asset": "AST-0157",
-   "at": "h3",
-   "section": "sec-17-10",
-   "boss": true,
-   "unit": 114,
-   "heading": "Gaping Dragon",
-   "row": [
-    {
-     "file": "assets/photography/ast-0157-gaping-dragon-miniature.png",
-     "alt": "The Gaping Dragon, crouched low with four ragged wings and a ribbed maw down its body.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0157-gaping-dragon-game-board-boss-side.png",
-     "alt": "The mega-boss side of the game board of the Gaping Dragon: a flooded brick chamber with fallen rubble, its red spawn node near the top."
-    }
-   ],
-   "caption": "<strong>The Gaping Dragon and its board.</strong> The model starts on the red node. Its decks: see §17.1."
-  },
-  {
-   "name": "unit-guardian-dragon",
-   "asset": "AST-0158",
-   "at": "h3",
-   "section": "sec-17-10",
-   "boss": true,
-   "unit": 114,
-   "heading": "Guardian Dragon",
-   "row": [
-    {
-     "file": "assets/photography/ast-0158-guardian-dragon-miniature.png",
-     "alt": "The Guardian Dragon, its long neck stretched forward and its jaws open.",
-     "tone": true,
-     "cut": true
-    },
-    {
-     "file": "assets/photography/ast-0158-guardian-dragon-game-board-boss-side.png",
-     "alt": "The mega-boss side of the game board of the Guardian Dragon: a round iron cage with torn hides on its floor, a red cage node in each corner and the red spawn node in the upper half."
-    }
-   ],
-   "caption": "<strong>The Guardian Dragon and its board.</strong> The model starts on the red node in the upper half. The red corner nodes are the cage nodes. Its decks: see §17.1."
-  },
-  {
-   "name": "unit-old-iron-king",
-   "asset": "AST-0161",
-   "at": "h3",
-   "section": "sec-17-10",
-   "boss": true,
-   "unit": 114,
-   "heading": "Old Iron King",
-   "row": [
-    {
-     "file": "assets/photography/ast-0161-old-iron-king-miniature.png",
-     "alt": "The Old Iron King, a horned demon rising from the ground with wide wings.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0161-old-iron-king-game-board-boss-side.png",
-     "alt": "The mega-boss side of the game board of the Old Iron King: a paved platform in a lake of lava, with three red Iron King nodes at its upper edge and at either side."
-    }
-   ],
-   "caption": "<strong>The Old Iron King and its board.</strong> The three red nodes are the Iron King nodes. The model starts on the upper one, opposite the doorway. Its decks: see §17.1."
-  },
-  {
-   "name": "unit-last-giant",
-   "asset": "AST-0159",
-   "at": "h3",
-   "section": "sec-17-10",
-   "boss": true,
-   "unit": 114,
-   "heading": "The Last Giant",
-   "row": [
-    {
-     "file": "assets/photography/ast-0159-last-giant-miniature.png",
-     "alt": "The Last Giant, tall and gaunt, pierced with swords and stakes.",
-     "tone": true
-    }
-   ],
-   "caption": "<strong>The Last Giant.</strong> Its decks: see §17.1."
-  },
-  {
-   "name": "unit-manus",
-   "asset": "AST-0160",
-   "at": "h3",
-   "section": "sec-17-10",
-   "boss": true,
-   "unit": 114,
-   "heading": "Manus, Father of the Abyss",
-   "row": [
-    {
-     "file": "assets/photography/ast-0160-manus-miniature.png",
-     "alt": "Manus, horned and hunched, a staff in one hand and the other a huge claw.",
-     "tone": true
-    }
-   ],
-   "caption": "<strong>Manus.</strong>"
-  },
-  {
-   "name": "unit-vordt",
-   "asset": "AST-0162",
-   "at": "h3",
-   "section": "sec-17-10",
-   "boss": true,
-   "unit": 114,
-   "heading": "Vordt of the Boreal Valley",
-   "row": [
-    {
-     "file": "assets/photography/ast-0162-vordt-miniature.png",
-     "alt": "Vordt, an armoured beast on all fours with a mace.",
-     "tone": true
-    }
-   ],
-   "caption": "<strong>Vordt.</strong> Its decks: see §17.1."
-  },
-  {
-   "name": "unit-sif",
-   "asset": "AST-0138",
-   "at": "h3",
-   "section": "sec-17-4",
-   "boss": true,
-   "unit": 156,
-   "heading": "Great Grey Wolf Sif",
-   "row": [
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-great-grey-wolf-sif.png",
-     "alt": "Sif, a great wolf on a rock with a greatsword in its jaws.",
-     "tone": true,
-     "cut": true
-    },
-    {
-     "file": "assets/frames/ast-0088-boss-card-great-grey-wolf-sif.png",
-     "alt": "The data card of Great Grey Wolf Sif."
-    }
-   ],
-   "caption": "<strong>Great Grey Wolf Sif</strong> and its data card. Its decks: see §17.1."
-  },
-  {
-   "name": "unit-artorias",
-   "asset": "AST-0138",
-   "at": "h3",
-   "section": "sec-17-4",
-   "boss": true,
-   "unit": 156,
-   "heading": "Artorias",
-   "row": [
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-artorias.png",
-     "alt": "Artorias, a knight in a striding pose with a greatsword held behind him.",
-     "tone": true,
-     "cut": true
-    },
-    {
-     "file": "assets/frames/ast-0088-boss-card-knight-artorias.png",
-     "alt": "The data card of Artorias."
-    }
-   ],
-   "caption": "<strong>Artorias</strong> and its data card."
-  },
-  {
-   "name": "unit-smelter-demon",
-   "asset": "AST-0138",
-   "at": "h3",
-   "section": "sec-17-5",
-   "boss": true,
-   "unit": 114,
-   "heading": "Smelter Demon",
-   "row": [
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-smelter-demon.png",
-     "alt": "The Smelter Demon, a horned and armoured giant with a great sword.",
-     "tone": true
-    }
-   ],
-   "caption": "<strong>The Smelter Demon.</strong>"
-  },
-  {
-   "name": "unit-kalameet",
-   "asset": "AST-0138",
-   "at": "in",
-   "section": "sec-17-8",
-   "boss": true,
-   "unit": 114,
-   "row": [
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-black-dragon-kalameet.png",
-     "alt": "Black Dragon Kalameet on all fours, wings raised, long horns swept back.",
-     "tone": true
-    }
-   ],
-   "caption": "<strong>Black Dragon Kalameet.</strong> Its decks: see §17.1."
-  },
-  {
-   "name": "unit-nito",
-   "asset": "AST-0131",
-   "at": "h3",
-   "section": "sec-17-7",
-   "heading": "Gravelord Nito",
-   "boss": true,
-   "unit": 114,
-   "row": [
-    {
-     "file": "assets/photography/ast-0131-miniature-gravelord-nito.png",
-     "alt": "Gravelord Nito, a great heap of bones in a ragged shroud, with a long curved blade.",
-     "tone": true
-    },
-    {
-     "file": "assets/frames/ast-0088-boss-card-gravelord-nito.png",
-     "alt": "The data card of Gravelord Nito."
-    }
-   ],
-   "caption": "<strong>Gravelord Nito</strong> and its data card."
   },
   {
    "file": "assets/diagrams/ast-0193-hollow-soldier-card-read.svg",
@@ -1164,8 +898,389 @@
    "after_text": "Return the used encounter cards",
    "width": "128pt",
    "class": "beside",
-   "caption": "<strong>A mega-boss’s game board</strong> with its Level 4 encounter side up: that of the Old Iron King. It has <em>spawn nodes</em> and <em>terrain nodes</em> like an encounter tile. For the boss, the board is turned over (see §17.10).",
+   "caption": "<strong>A mega-boss’s game board</strong> with its Level 4 encounter side up: that of the Old Iron King. It has <em>spawn nodes</em> and <em>terrain nodes</em> like an encounter tile. For the boss, the board is turned over (see §17.18).",
    "alt": "The Level 4 encounter side of the game board of the Old Iron King: a paved court with steps at the foot, lava at its sides, and red spawn nodes and purple terrain nodes."
+  },
+  {
+   "name": "unit-smough",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-1",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-executioner-smough.png",
+     "alt": "Executioner Smough, an immense round-bodied knight with a great hammer."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-executioner-smough.png",
+     "alt": "The data card of Executioner Smough."
+    }
+   ],
+   "after_text": "One main-boss, two models"
+  },
+  {
+   "name": "unit-ornstein",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-1",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-dragon-slayer-ornstein.png",
+     "alt": "Dragon Slayer Ornstein, a slender knight in a lion helm with a long plume, a spear held upright, one arm pointing."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-dragon-slayer-ornstein.png",
+     "alt": "The data card of Dragon Slayer Ornstein."
+    }
+   ]
+  },
+  {
+   "name": "unit-gargoyle",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-2",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-gargoyle.png",
+     "alt": "A Gargoyle, winged and horned, with an axe, a round shield and a tail that ends in an axe blade."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-gargoyle.png",
+     "alt": "The data card of the Gargoyle."
+    }
+   ]
+  },
+  {
+   "name": "unit-asylum-demon",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-3",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-asylum-demon.png",
+     "alt": "The Asylum Demon, fat and horned, with a huge hammer."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-asylum-demon.png",
+     "alt": "The data card of the Asylum Demon."
+    }
+   ]
+  },
+  {
+   "name": "unit-sif",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-4",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-great-grey-wolf-sif.png",
+     "alt": "Sif, a great wolf with a greatsword in its jaws."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-great-grey-wolf-sif.png",
+     "alt": "The data card of Great Grey Wolf Sif."
+    }
+   ]
+  },
+  {
+   "name": "unit-artorias",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-5",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-artorias.png",
+     "alt": "Artorias, a knight in a striding pose with a greatsword held behind him."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-artorias.png",
+     "alt": "The data card of Artorias."
+    }
+   ]
+  },
+  {
+   "name": "unit-smelter-demon",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-6",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-smelter-demon.png",
+     "alt": "The Smelter Demon, a heavy armoured giant with a long sword held out level."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-smelter-demon.png",
+     "alt": "The data card of the Smelter Demon."
+    }
+   ]
+  },
+  {
+   "name": "unit-old-dragonslayer",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-7",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-dragon-slayer-ornstein.png",
+     "alt": "The model of Dragon Slayer Ornstein, a slender knight in a lion helm with a long plume, a spear held upright."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-old-dragonslayer.png",
+     "alt": "The data card of the Old Dragonslayer."
+    }
+   ]
+  },
+  {
+   "name": "unit-pursuer",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-8",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-the-pursuer.png",
+     "alt": "The Pursuer, a knight in mid-leap above rubble, with a large shield and a broad sword."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-the-pursuer.png",
+     "alt": "The data card of the Pursuer."
+    }
+   ]
+  },
+  {
+   "name": "unit-nito",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-9",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-gravelord-nito.png",
+     "alt": "Gravelord Nito, a great heap of bones in a ragged shroud, with a long curved blade."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-gravelord-nito.png",
+     "alt": "The data card of Gravelord Nito."
+    }
+   ]
+  },
+  {
+   "name": "unit-priscilla",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-10",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-crossbreed-priscilla.png",
+     "alt": "Crossbreed Priscilla, tall in a long robe, leaning on a great scythe."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-crossbreed-priscilla.png",
+     "alt": "The data card of Crossbreed Priscilla."
+    }
+   ]
+  },
+  {
+   "name": "unit-kalameet",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-11",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-black-dragon-kalameet.png",
+     "alt": "Black Dragon Kalameet on all fours, wings raised, long horns swept back."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-black-dragon-kalameet.png",
+     "alt": "The data card of Black Dragon Kalameet."
+    }
+   ]
+  },
+  {
+   "name": "unit-chariot",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-12",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-executioners-chariot.png",
+     "alt": "The Executioner's Chariot: a maned skeletal horse drawing a two-wheeled chariot with its rider."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-executioners-chariot-a-before-heat-up.png",
+     "alt": "The data card of the Executioner's Chariot."
+    }
+   ]
+  },
+  {
+   "name": "unit-four-kings",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-13",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-four-kings.png",
+     "alt": "One of the Four Kings: a crowned figure in a cloak of ragged spines, a branching sword in one hand."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-four-kings.png",
+     "alt": "The data card of the Four Kings."
+    }
+   ]
+  },
+  {
+   "name": "unit-gaping-dragon",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-14",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-gaping-dragon.png",
+     "alt": "The Gaping Dragon, crouched low with four ragged wings and a ribbed maw down its body."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-gaping-dragon.png",
+     "alt": "The data card of the Gaping Dragon."
+    }
+   ]
+  },
+  {
+   "name": "unit-guardian-dragon",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-15",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-guardian-dragon.png",
+     "alt": "The Guardian Dragon, its long neck stretched forward and its jaws open."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-guardian-dragon.png",
+     "alt": "The data card of the Guardian Dragon."
+    }
+   ]
+  },
+  {
+   "name": "unit-last-giant",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-16",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-last-giant.png",
+     "alt": "The Last Giant, tall and gaunt, pierced with swords and stakes."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-last-giant.png",
+     "alt": "The data card of the Last Giant."
+    }
+   ]
+  },
+  {
+   "name": "unit-manus",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-17",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-manus.png",
+     "alt": "Manus, horned and hunched, a staff in one hand and the other a huge claw."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-manus.png",
+     "alt": "The data card of Manus, Father of the Abyss."
+    }
+   ]
+  },
+  {
+   "name": "unit-old-iron-king",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-18",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-old-iron-king.png",
+     "alt": "The Old Iron King, a horned demon rising from the ground with wide wings."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-old-iron-king.png",
+     "alt": "The data card of the Old Iron King."
+    }
+   ]
+  },
+  {
+   "name": "unit-vordt",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-19",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-vordt.png",
+     "alt": "Vordt, an armoured beast on all fours with a mace."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-vordt.png",
+     "alt": "The data card of Vordt of the Boreal Valley."
+    }
+   ]
+  },
+  {
+   "file": "assets/frames/ast-0201-boss-card-stray-demon.png",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-3",
+   "after_text": "The Asylum Demon is a",
+   "class": "float",
+   "width": "92pt",
+   "alt": "The data card of the Stray Demon."
+  },
+  {
+   "file": "assets/frames/ast-0201-boss-card-executioners-chariot-b-after-heat-up.png",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-12",
+   "after_text": "Chariot Crash",
+   "class": "float",
+   "width": "92pt",
+   "alt": "The other side of the data card of the Chariot: the Skeletal Horse."
   }
  ],
  "target_pages": 64,
@@ -1249,14 +1364,14 @@
   },
   "13": {
    "header": {
-    "file": "assets/art/ast-0129-env-sealed-door-of-light.jpg"
+    "file": "assets/art/ast-0203-concept-mimic.png"
    }
   },
   "14": {
    "header": {
-    "file": "assets/art/ast-0129-concept-flooded-cavern-light-shaft.jpg",
-    "max_h": 486,
-    "alone": true
+    "file": "assets/art/ast-0204-concept-crystal-lizard-on-dark.png",
+    "span": "full",
+    "max_h": 300
    }
   },
   "15": {
@@ -1276,7 +1391,10 @@
   },
   "17": {
    "header": {
-    "file": "assets/art/ast-0162-vordt-art-vordt-on-black.jpg"
+    "file": "assets/art/ast-0129-env-dancer-flaming-blade.png"
+   },
+   "end_art": {
+    "file": "assets/art/ast-0129-env-fortress-boulder-engine-2017.png"
    }
   },
   "18": {
@@ -2016,8 +2134,7 @@
   "max_blank": 140,
   "max_blank_for": {
    "sec-9-5": 170,
-   "sec-15-6": 170,
-   "sec-17-4": 150
+   "sec-15-6": 170
   },
   "max_band": 340,
   "cost_page": 110,
@@ -2025,10 +2142,23 @@
   "end_min": 240,
   "force": {
    "sec-7-5": "page",
-   "sec-17-6": "run",
    "sec-19-8": "column",
    "sec-19-13": "column",
-   "sec-15-2": "column"
+   "sec-15-2": "column",
+   "sec-6-1": "column",
+   "sec-17-2": "page",
+   "sec-17-3": "column",
+   "sec-17-4": "page",
+   "sec-17-6": "column",
+   "sec-17-8": "page",
+   "sec-17-10": "column",
+   "sec-17-12": "page",
+   "sec-17-13": "page",
+   "sec-17-14": "column",
+   "sec-17-15": "page",
+   "sec-17-16": "column",
+   "sec-17-18": "page",
+   "sec-17-19": "column"
   }
  },
  "frontispiece": {
@@ -2065,15 +2195,26 @@
  },
  "quick_reference": {
   "chapter": "app-c",
+  "break_after": 4,
   "rows": [
    [
     [
-     "A Round",
-     0.92
+     "Beginning an Encounter",
+     1.12
     ],
     [
+     "A Round",
+     0.88
+    ]
+   ],
+   [
+    [
      "A Character's Turn",
-     1.08
+     1
+    ],
+    [
+     "Attacking",
+     1
     ]
    ],
    [
@@ -2090,47 +2231,61 @@
    ],
    [
     [
-     "Bosses",
-     0.92
+     "Beginning a Boss Encounter",
+     1
     ],
     [
-     "Death",
-     1.08
+     "A Boss's Turn",
+     1
     ]
    ],
    [
     [
      "Party Size",
-     0.92
+     1
+    ],
+    [
+     "Dice",
+     1
+    ]
+   ],
+   [
+    [
+     "Death",
+     1
+    ],
+    [
+     "After a Cleared Encounter",
+     1
+    ]
+   ],
+   [
+    [
+     "A Rest at the Bonfire",
+     1
     ],
     [
      "Rewards and Prices",
-     1.08
+     1
     ]
    ]
   ],
   "columns": {
    "Defending": [
-    74,
-    140,
-    186,
-    null
+    88,
+    118,
+    null,
+    122
    ],
    "Conditions": [
-    64,
-    284,
-    null
+    92,
+    null,
+    172
    ]
   },
   "centred": [
    "Party Size"
-  ],
-  "icons": {
-   "Bleed": "ast-0063-bleed",
-   "Poison": "ast-0065-poison",
-   "Frostbite": "ast-0064-frostbite",
-   "Stagger": "ast-0066-stagger"
-  }
+  ]
  },
  "alts": {
   "concept-misty-ruins-panorama": "Ruined towers and leaning walls rise from grey mist.",
@@ -2192,42 +2347,24 @@
   "chariot-knight-by-bonfire": "A knight in plate sits by a bonfire, a sword standing in the flames; behind, a fortress on a cliff at night.",
   "concept-flooded-cavern-light-shaft": "A shaft of amber light falls into a dark cavern flooded with pale green water; a dead tree lies across it.",
   "backcover-darkroot-artorias": "Artorias crouches on a black ground, his greatsword over his shoulder, his blue cloak trailing in ribbons.",
-  "env-gate-tower-2017": "A path between low walls leads to the small arched door of a tall stone tower, drawn in brown."
+  "env-gate-tower-2017": "A path between low walls leads to the small arched door of a tall stone tower, drawn in brown.",
+  "concept-mimic": "A mimic: a tall, thin body on two legs with a treasure chest for its head, open on rows of teeth, a long tongue hanging out and one long arm raised over it.",
+  "concept-crystal-lizard-on-dark": "A crystal lizard: a squat creature of brown rock with a great pale crystal on its back and smaller ones along its tail and legs.",
+  "env-fortress-boulder-engine-2017": "A great stone ball stands in the mouth of a dark hall, between iron machines."
  },
- "keep_parts": [
-  "sec-17-2",
-  "sec-17-4",
-  "sec-17-5",
-  "sec-17-6"
- ],
- "part_pages": {
-  "sec-17-10": [
-   "Gaping Dragon",
-   "Manus, Father of the Abyss"
-  ]
- },
+ "keep_parts": [],
+ "part_pages": {},
  "toc_entries": [
-  "17",
   "sec-7-5"
  ],
  "rule_heads": [
-  "Setup",
-  "Marked-Node Attacks",
-  "Placing a Boss Model",
   "Pillars of Woe",
   "Wind Up"
  ],
  "set_apart": [
   "Some cards need a further rule."
  ],
- "no_rule": [
-  "Gravelord Nito"
- ],
- "air": {
-  "sec-7-5": "An encounter that a card ends"
- },
- "column_at": {
-  "sec-7-5": "Reveal the event card beside",
-  "sec-17-10": "The Four Kings"
- }
+ "no_rule": [],
+ "air": {},
+ "column_at": {}
 }

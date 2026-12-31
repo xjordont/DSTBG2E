@@ -953,10 +953,10 @@ def table_set_up():
 
 def dashboard_parts():
     """3.1: the printed dashboard with its eleven parts named round it, and the four slots of 3.2 named where they are."""
-    im = Image.open(PHOTO / 'ast-0135-character-board-2017-herald.png').convert('RGB'); w = 223; h = w * im.height / im.width; L, T = 96, 22; f = Fig(w + 2 * L, h + 2 * T); f.image(im, L, T, w, h); f.rect(L, T, w, h, 'none', WALL, .8); r = 5.7
+    im = Image.open(PHOTO / 'ast-0206-dashboard-2017-herald.png').convert('RGB'); w = 223; h = w * im.height / im.width; L, T = 96, 22; f = Fig(w + 2 * L, h + 2 * T); f.image(im, L, T, w, h); f.rect(L, T, w, h, 'none', WALL, .8); r = 5.7
     X = lambda a: L + w * a; Y = lambda b: T + h * b
-    parts = [(3, 'L', .13, (.0115, .13), 'Heroic action'), (4, 'L', .40, (.035, .40), 'Equipment slots'), (11, 'L', .855, (.055, .855), 'Ember token'), (8, 'T', .423, (.423, .075), 'Heroic action token'), (7, 'T', .538, (.538, .485), 'Threat'),
-             (2, 'R', .16, (.80, .24), 'Illustration'), (1, 'R', .36, (.80, .49), 'Name'), (9, 'R', .53, (.975, .525), 'Luck token'), (6, 'R', .73, (.985, .73), 'Stat track'), (5, 'R', .945, (.985, .945), 'Endurance bar'), (10, 'B', .423, (.423, .905), 'Estus flask token')]
+    parts = [(3, 'L', .13, (.0115, .13), 'Heroic action'), (4, 'L', .40, (.035, .40), 'Equipment slots'), (11, 'L', .855, (.055, .855), 'Ember token'), (8, 'T', .423, (.423, .075), 'Heroic action token'), (7, 'T', .538, (.538, .437), 'Threat'),
+             (2, 'R', .16, (.80, .24), 'Illustration'), (1, 'R', .34, (.80, .455), 'Name'), (9, 'R', .49, (.975, .474), 'Luck token'), (6, 'R', .73, (.985, .73), 'Stat track'), (5, 'R', .945, (.985, .945), 'Endurance bar'), (10, 'B', .423, (.423, .905), 'Estus flask token')]
     for n, side, at, (px, py), name in parts:
         x, y = {'L': (L - 13, Y(at)), 'R': (L + w + 13, Y(at)), 'T': (X(at), T - 10), 'B': (X(at), T + h + 10)}[side]; q = math.hypot(X(px) - x, Y(py) - y); x0, y0 = x + (X(px) - x) * r / q, y + (Y(py) - y) * r / q
         f.line(x0, y0, X(px), Y(py), IVORY, 2.2, cap='round'); f.line(x0, y0, X(px), Y(py), RUBRIC, .9, cap='round'); f.circle(X(px), Y(py), 1.5, RUBRIC, IVORY, .4); f.badge(x, y, n, r, case=None)

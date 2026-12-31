@@ -18,7 +18,7 @@ The summon takes a turn after each character's turn. Draw the top card of its be
 
 - An attack on a behaviour card is made as a character's attack, with the *range* and dice shown, and costs no *stamina* (see §10.3).
 - A *shift* icon {{icon:ast-0057-shift}} lets the summon move up to the number of *nodes* shown.
-- A distract icon makes the boss, and every enemy set up with it, treat the summon as the holder of the *aggro* token during the boss's next turn.
+- A distract icon {{icon:ast-0198-distract}} makes the boss, and every enemy set up with it, treat the summon as the holder of the *aggro* token during the boss's next turn.
 - The special ability on its data card applies as printed.
 
 ### Attacks on a Summon
@@ -54,6 +54,8 @@ When the party enters an encounter tile, flip its invader token face up before t
 2. Shuffle the invader's *behaviour cards* and deal as many as the deck size {{icon:ast-0027-behaviour-deck-size}} on its *data card* to form its behaviour deck. Set the other cards aside.
 3. Set the invader's health dial to the starting health {{icon:ast-0029-starting-health}} on its data card.
 4. When the encounter has been set up, place the invader's model on the most central *node* of the tile. If terrain blocks that node, the players place the model on an adjacent node of their choice.
+
+Some Level 4 *encounter cards* show the icon of an invader beside a *spawn node*. That invader starts on that node each time the encounter is fought. It needs no token and is otherwise set up and fought as any other.
 
 ### Invader Combat
 

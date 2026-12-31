@@ -1,6 +1,6 @@
 # 20. Player versus Player
 
-After each boss is defeated (*mini-boss*, *main-boss* and *mega-boss*), a player versus player (PvP) encounter is fought on the boss tile or game board if two or more characters can take part (see §16.5).
+After each boss is defeated (*mini-boss*, *main-boss* and *mega-boss*), a player versus player (PvP) encounter is fought on the boss tile or game board if two or more characters can take part (see §16.5). It is always fought, and the losers lose nothing (see §20.3).
 
 ## 20.1 Setup
 
@@ -22,13 +22,9 @@ After each boss is defeated (*mini-boss*, *main-boss* and *mega-boss*), a player
 - A dead character's model is removed from the tile.
 - The *dodge difficulty* depends on the *stamina* cost of the attack option used:
 
-| Stamina cost | Dodge difficulty |
-|---|---|
-| 0 | 4 |
-| 1 | 3 |
-| 2 | 2 |
-| 3 or 4 | 1 |
-| 5 or more | 0 |
+| Stamina cost | 0 | 1 | 2 | 3 or 4 | 5 or more |
+|---|---|---|---|---|---|
+| Dodge difficulty | 4 | 3 | 2 | 1 | 0 |
 
 ### Traps
 
@@ -47,4 +43,4 @@ After each character's turn, that character's player takes one *trap* token unse
 - The last character alive wins.
 - A win after any boss but the final boss gives the winner +1 to the attack value of every attack in later PvP encounters, and nowhere else.
 - The winner after the final boss is the champion of the game.
-- When the PvP encounter ends, return the *trap* tokens to the supply and restore each character as at its start. The steps that follow the boss's defeat then carry on.
+- When the PvP encounter ends, return the *trap* tokens to the supply and put each character's cubes and tokens back as they stood when the boss fell. The steps that follow the boss's defeat then carry on.

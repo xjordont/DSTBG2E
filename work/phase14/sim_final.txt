@@ -1,0 +1,44 @@
+Win rates of version 12, measured on 2026-12-31. Any class, standard game; the campaign is The First Journey, core box.
+v12: skill 1.0, 1,200 games a cell; v12-0.9: skill 0.9, 600 games. v12-p1200: the same cell with a probe of 1,200 games a policy.
+
+v12                    any   core  n=1 won  66% +/-3  turns 220  fights 10.3  dodge 23%  lost before/after mini 10/24  [94s]
+v12                    any   core  n=2 won  56% +/-3  turns 269  fights  9.7  dodge 32%  lost before/after mini 21/23  [127s]
+v12                    any   core  n=3 won  60% +/-3  turns 298  fights  9.4  dodge 31%  lost before/after mini 23/17  [134s]
+v12                    any   core  n=4 won  57% +/-3  turns 273  fights 12.5  dodge 33%  lost before/after mini 19/24  [187s]
+v12                    any   every n=1 won  55% +/-3  turns 231  fights 10.4  dodge 33%  lost before/after mini 12/33  [108s]
+v12                    any   every n=2 won  56% +/-3  turns 278  fights  9.8  dodge 45%  lost before/after mini 16/28  [172s]
+v12                    any   every n=3 won  64% +/-3  turns 326  fights  9.8  dodge 44%  lost before/after mini 14/21  [191s]
+v12                    any   every n=4 won  65% +/-3  turns 300  fights 12.7  dodge 45%  lost before/after mini 14/20  [191s]
+v12-p1200              any   every n=2 won  56% +/-3  turns 278  fights  9.8  dodge 45%  lost before/after mini 16/28  [272s]
+v12-0.9                any   core  n=1 won  57% +/-4  turns 215  fights 10.4  dodge 24%  lost before/after mini 12/31  [78s]
+v12-0.9                any   core  n=2 won  37% +/-4  turns 251  fights  9.3  dodge 33%  lost before/after mini 29/34  [97s]
+v12-0.9                any   core  n=3 won  40% +/-4  turns 272  fights  8.8  dodge 32%  lost before/after mini 35/25  [130s]
+v12-0.9                any   core  n=4 won  39% +/-4  turns 255  fights 11.8  dodge 33%  lost before/after mini 27/34  [98s]
+v12-0.9                any   every n=1 won  44% +/-4  turns 223  fights 10.3  dodge 34%  lost before/after mini 19/37  [56s]
+v12-0.9                any   every n=2 won  39% +/-4  turns 253  fights  9.5  dodge 46%  lost before/after mini 23/38  [78s]
+v12-0.9                any   every n=3 won  42% +/-4  turns 300  fights  9.3  dodge 45%  lost before/after mini 26/32  [93s]
+v12-0.9                any   every n=4 won  47% +/-4  turns 270  fights 11.9  dodge 46%  lost before/after mini 26/28  [99s]
+campaign v12 n=1 won 48.0% +/-4.0  turns 336  fights 13.8 (repeats 0.0)  rests 5.2  tiles rushed 13.4
+     policy: refight up to Level 0, reserve 1, ready -2.0/-0.5, ascetic from section index None (best probe score by ascetic plan {'None': 0.59, '0': 0.52, '1': 0.52, '2': 0.53}); burnt in 0% of games; 0.02 transpositions a game
+     section reached and won: One 82%  Two 75%  Three 48%
+     campaign ends at: One: T1 0% T2 0% T3 12% boss 6%; Two: T1 0% T2 0% T3 1% T4 1% boss 5%; Three: T1 0% T2 0% T3 2% T4 4% T5 6% boss 15%
+     boss fights lost: Gargoyle (17.2) 22% of 627, Titanite Demon 20% of 563, Ornstein & Smough 39% of 473
+     turns a section, campaigns won: 117 / 92 / 172
+campaign v12 n=2 won 45.8% +/-4.0  turns 531  fights 12.0 (repeats 0.0)  rests 3.7  tiles rushed 9.1
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.61, '0': 0.32, '1': 0.32, '2': 0.41}); burnt in 0% of games; 0.01 transpositions a game
+     section reached and won: One 62%  Two 58%  Three 46%
+     campaign ends at: One: T1 0% T2 0% T3 15% boss 23%; Two: T1 0% T2 0% T3 1% T4 1% boss 2%; Three: T1 0% T2 0% T3 1% T4 2% T5 2% boss 8%
+     boss fights lost: Twin Gargoyles 56% of 841, Titanite Demon 10% of 388, Ornstein & Smough 31% of 399
+     turns a section, campaigns won: 286 / 119 / 166
+campaign v12 n=3 won 53.8% +/-4.0  turns 566  fights 12.5 (repeats 0.0)  rests 2.8  tiles rushed 7.3
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.74, '0': 0.33, '1': 0.33, '2': 0.5}); burnt in 0% of games; 0.03 transpositions a game
+     section reached and won: One 68%  Two 66%  Three 54%
+     campaign ends at: One: T1 0% T2 0% T3 11% boss 21%; Two: T1 0% T2 0% T3 1% T4 1% boss 1%; Three: T1 0% T2 0% T3 0% T4 0% T5 0% boss 12%
+     boss fights lost: Twin Gargoyles 47% of 772, Titanite Demon 5% of 417, Ornstein & Smough 40% of 542
+     turns a section, campaigns won: 334 / 141 / 168
+campaign v12 n=4 won 61.7% +/-3.9  turns 601  fights 12.9 (repeats 0.0)  rests 0.9  tiles rushed 3.2
+     policy: refight up to Level 0, reserve 1, ready -9/-9, ascetic from section index None (best probe score by ascetic plan {'None': 0.76, '0': 0.37, '1': 0.37, '2': 0.56}); burnt in 0% of games; 0.03 transpositions a game
+     section reached and won: One 74%  Two 73%  Three 62%
+     campaign ends at: One: T1 0% T2 0% T3 5% boss 21%; Two: T1 0% T2 0% T3 0% T4 0% boss 1%; Three: T1 0% T2 0% T3 0% T4 0% T5 1% boss 11%
+     boss fights lost: Twin Gargoyles 41% of 751, Titanite Demon 6% of 468, Ornstein & Smough 41% of 622
+     turns a section, campaigns won: 350 / 167 / 169

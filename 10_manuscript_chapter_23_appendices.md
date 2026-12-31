@@ -12,7 +12,7 @@ The four bosses of the same sets print no encounter levels on their *data cards*
 
 # Appendix B. Changes from the Printed Rules
 
-This appendix is for players who know the rulebook printed with the 2017 core set. It is a summary and is not itself a rule. The published cards are unchanged (see §4.5).
+This appendix is for players who know the rulebook printed with the 2017 core set. It is a summary and is not itself a rule. The published cards are unchanged.
 
 ## The Round
 
@@ -60,6 +60,13 @@ This appendix is for players who know the rulebook printed with the 2017 core se
 
 A summary for use at the table. The sections named hold the rules.
 
+## Beginning an Encounter (see §7.5)
+
+1. Place the characters on the *entry nodes*, no more than three to a *node*.
+2. Flip the *invader* token, the *encounter card* and the *event card*, if the tile holds them.
+3. Place enemies and terrain on the nodes the card shows, *traps* on a trapped encounter, and a treasure card under each new *chest*.
+4. Give the *aggro* token to the character with the highest *threat*.
+
 ## A Round (see §7.5)
 
 1. Every enemy takes a turn, highest *threat* first.
@@ -73,6 +80,13 @@ A boss takes a turn before each character's turn; a *summon* and an *invader* ta
 2. *Minor actions*, any of them: *walk* one node, once; *run* one node for each stamina; *heroic action*.
 3. One *major action*: attack with one option from each weapon slot; *rest* (remove all stamina, no run this turn); *drink estus* (remove all damage); *ember*; cast an *upgrade* *spell*.
 4. *Poison* is resolved; *frostbite* and *stagger* tokens are removed.
+
+## Attacking (see §10.3 to §10.5)
+
+1. Pay the *stamina* and name an enemy within *range*.
+2. Roll the dice. *Luck* rerolls any or all of them, a weapon held in two hands one of them.
+3. Add any modifier and *stat scaling*, and one black die from a boss's *weak arc*.
+4. Subtract the enemy's *block*, or its *resist* against a magical attack. Take the *aggro* token if damage was dealt.
 
 ## Defending (see §9.4 to §9.6)
 
@@ -88,17 +102,27 @@ A dodge or parry succeeds if its result is at least the *dodge difficulty*. A pa
 
 | Condition | Effect | Removed |
 |---|---|---|
-| *Bleed* | the second token does three damage | then, or at the end of the encounter |
-| *Poison* | one damage for each token at the end of the turn | one token a turn |
-| *Frostbite* | character: recovers no stamina and cannot take the *rest* action; enemy: each movement one *node* shorter | end of the turn |
-| *Stagger* | -1 to attack, block, resist and dodge (an enemy: dodge difficulty) | end of the turn |
+| *Bleed* {{icon:ast-0063-bleed}} | the second token does three damage | then, or at the end of the encounter |
+| *Poison* {{icon:ast-0065-poison}} | one damage for each token at the end of the turn | one token a turn |
+| *Frostbite* {{icon:ast-0064-frostbite}} | character: recovers no stamina and cannot take the *rest* action; enemy: each movement one *node* shorter | end of the turn |
+| *Stagger* {{icon:ast-0066-stagger}} | -1 to attack, block, resist and dodge (an enemy: dodge difficulty) | end of the turn |
+| *Calamity* {{icon:ast-0196-calamity}} | -1 to block, resist and dodge | end of the encounter |
+| *Corrosion* {{icon:ast-0197-corrosion}} | -1 to block | when the character takes damage |
 
 A frostbite or stagger token placed during the model's own turn stays until the end of its next turn.
 
-## Bosses (see §15.5, §15.6, §17)
+## Beginning a Boss Encounter (see §15.2, §15.5)
 
-- An attack from a *weak arc* adds one black die.
-- At its *heat-up* point a boss shuffles one heat-up card into its deck and discard pile, just before it next draws.
+1. Shuffle the boss's behaviour cards and deal its deck size face down. The *heat-up* cards lie beside the tile.
+2. Place the characters on the *entry nodes* and the boss on its *spawn node*, facing them.
+3. Set its health dial and give out the *aggro* token.
+
+## A Boss's Turn (see §16.1, §17)
+
+1. If the behaviour deck is empty, turn the discard pile face down without shuffling.
+2. If the boss's health has reached its *heat-up* point, shuffle one heat-up card into the deck and discard pile, once.
+3. Draw the top card and resolve its icons from left to right.
+4. Its red arcs are the *weak arcs* until the next card.
 
 ## Party Size (see §8.3)
 
@@ -109,7 +133,16 @@ A frostbite or stagger token placed during the model's own turn stays until the 
 | 3 | 2 | +2 | +1 |
 | 4 | 1 | +2 | +1 |
 
-Once the *mini-boss* has fallen, both additions are doubled; in a campaign they are not, but the *bonfire ascetic* adds +1 damage (see §18.7). Bosses, the enemies set up with them, *mimics*, *invaders*, *summons* and *crystal lizards* are never scaled.
+Once the *mini-boss* has fallen, both additions are doubled; in a campaign they are not, but the *bonfire ascetic* adds +1 damage (see §18.7). Bosses, *mimics*, *invaders*, *summons* and *crystal lizards* are never scaled.
+
+## Dice (see §2.7)
+
+| Die | Faces | Average |
+|---|---|---|
+| Black | 0, 1, 1, 1, 2, 2 | 1.17 |
+| Blue | 1, 1, 2, 2, 2, 3 | 1.83 |
+| Orange | 1, 2, 2, 3, 3, 4 | 2.50 |
+| Green (*dodge*) | 0, 0, 0, 1, 1, 1 | 0.50 |
 
 ## Death (see §7.1, §7.2, §7.5)
 
@@ -117,13 +150,26 @@ Once the *mini-boss* has fallen, both additions are doubled; in a campaign they 
 - A hollow character who dies is *lost* until the next rest at the bonfire.
 - Two deaths, or the death of the last character: the encounter is *failed*. Drop all *souls*, spend a *spark* and rest at the bonfire. With no spark to spend, the players lose the game.
 
-## Rewards and Prices (see §7.5, §7.6, §11)
+## After a Cleared Encounter (see §7.5)
+
+1. Take back dropped *souls* and gain the reward.
+2. On a first clear, take the tile's treasure cards and open any *chest*. A *gravestone* shows one hidden card.
+3. Remove all *stamina* cubes and *condition* tokens. Damage stays.
+4. Visit Andre, then go on to the next tile, or *rest* at the *bonfire* for a *spark*.
+
+## A Rest at the Bonfire (see §11.2, §11.5)
+
+1. Return every character to play. Remove all damage, *stamina* and *hollow* cubes and *condition* tokens.
+2. Flip *luck*, *estus flask* and *heroic action* tokens to their ready sides.
+3. Pay for stats.
+4. *Reset* every encounter and set out again from the first tile, or through the *fog gate*. A *cleared* encounter may be skipped for one damage to each character.
+
+## Rewards and Prices (see §7.6, §11.3, §11.4)
 
 | | Level 1 | Level 2 | Level 3 | Level 4 or boss |
 |---|---|---|---|---|
 | Souls, first clear | 3 | 4 | 5 | 6 |
 | Souls, later clear | 1 | 2 | 3 | - |
 
-- First clear: the tile's treasure cards. Skipping a cleared encounter: one damage to each character.
 - Stat tiers: 2, 4, 8 and 12 souls, during a rest at the bonfire only.
 - *Shop*: *tier one* 2 souls, *tier two* 4 souls; any card but *starting equipment* sells for 1.

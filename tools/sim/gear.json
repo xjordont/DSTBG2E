@@ -1,5 +1,5 @@
 {
-"note": "Printed values of the 2017 core set's starting equipment and treasure cards (boss treasure left out), compiled from two independently maintained community card databases and checked against the card images in the official rulebooks where those are legible; see 41_rules_workshop.md, section 12, for the sources and the cards that rest on one source. req = strength, dexterity, intelligence, faith. Dice: b black, u blue, o orange. Conditions, text and support actions were added from the author's table of card values (fx: conditions an attack inflicts; push; shift: nodes of movement with the attack; sup: what a support action gives and to whom).",
+"note": "Printed values of the 2017 core set's starting equipment and treasure cards (boss treasure left out), compiled from two independently maintained community card databases and checked against the card images in the official rulebooks where those are legible; see 41_rules_workshop.md, section 12, for the sources and the cards that rest on one source. req = strength, dexterity, intelligence, faith. Dice: b black, u blue, o orange. Conditions, text and support actions were added from the author's table of card values (fx: conditions an attack inflicts; push: the number of push icons, or true for one; shift: nodes of movement with the attack; sup: what a support action gives and to whom). Every card was compared with a scan of the printed card on 30 December 2026 and corrected where they differed. An attack option that shows only pushes or only a movement is carried and not played (Force; the third line of the Carthus Curved Sword and of the Lucerne). The Ember card is not held: embers are handled by the ruleset.",
 "classes": {
 "Knight": {
 "stats": [
@@ -514,7 +514,7 @@
 "dice": "",
 "mod": 0,
 "magic": false,
-"range": 0,
+"range": 2,
 "repeat": 1,
 "node": false,
 "shaft": false,
@@ -532,7 +532,7 @@
 "dice": "",
 "mod": 0,
 "magic": false,
-"range": 0,
+"range": 2,
 "repeat": 1,
 "node": false,
 "shaft": false,
@@ -923,7 +923,7 @@
 "resist_mod": 0,
 "shield": false,
 "spell": true,
-"school": "pyromancy"
+"school": "miracle"
 },
 "Brigand Axe": {
 "name": "Brigand Axe",
@@ -1125,6 +1125,19 @@
 "heal": 0,
 "ignore": false,
 "shift": 1
+},
+{
+"cost": 0,
+"dice": "",
+"mod": 0,
+"magic": false,
+"range": 0,
+"repeat": 1,
+"node": false,
+"shaft": false,
+"heal": 0,
+"ignore": false,
+"shift": 2
 }
 ],
 "block": "",
@@ -1892,7 +1905,7 @@
 "resist_mod": 0,
 "shield": false,
 "spell": true,
-"school": "sorcery"
+"school": "pyromancy"
 },
 "Firebombs": {
 "name": "Firebombs",
@@ -1970,6 +1983,19 @@
 "hands": 1,
 "attacks": [
 {
+"cost": 0,
+"dice": "",
+"mod": 0,
+"magic": false,
+"range": 2,
+"repeat": 1,
+"node": false,
+"shaft": false,
+"heal": 0,
+"ignore": false,
+"push": 1
+},
+{
 "cost": 2,
 "dice": "",
 "mod": 0,
@@ -1980,7 +2006,7 @@
 "shaft": false,
 "heal": 0,
 "ignore": false,
-"push": true
+"push": 2
 }
 ],
 "block": "",
@@ -1990,7 +2016,7 @@
 "resist_mod": 0,
 "shield": false,
 "spell": true,
-"school": "sorcery"
+"school": "miracle"
 },
 "Fume Ultra Greatsword": {
 "name": "Fume Ultra Greatsword",
@@ -2402,7 +2428,7 @@
 "shaft": false,
 "heal": 0,
 "ignore": false,
-"text": "Your attacks gain +1 and are magical this activation",
+"text": "Your attacks gain +1 damage and are magical this activation",
 "buff": {
 "magic": true,
 "mod": 1
@@ -2416,7 +2442,7 @@
 "resist_mod": 0,
 "shield": false,
 "spell": true,
-"school": "pyromancy"
+"school": "sorcery"
 },
 "Great Wooden Hammer": {
 "name": "Great Wooden Hammer",
@@ -2875,6 +2901,19 @@
 "heal": 0,
 "ignore": false,
 "shift": 1
+},
+{
+"cost": 0,
+"dice": "",
+"mod": 0,
+"magic": false,
+"range": 0,
+"repeat": 1,
+"node": false,
+"shaft": false,
+"heal": 0,
+"ignore": false,
+"shift": 2
 }
 ],
 "block": "b",
@@ -3238,7 +3277,7 @@
 "resist_mod": 0,
 "shield": false,
 "spell": true,
-"school": "sorcery"
+"school": "pyromancy"
 },
 "Rapier": {
 "name": "Rapier",
@@ -3357,7 +3396,7 @@
 "dice": "",
 "mod": 0,
 "magic": false,
-"range": 0,
+"range": 1,
 "repeat": 1,
 "node": false,
 "shaft": false,
@@ -3375,7 +3414,7 @@
 "dice": "",
 "mod": 0,
 "magic": false,
-"range": 0,
+"range": 1,
 "repeat": 1,
 "node": false,
 "shaft": false,

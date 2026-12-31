@@ -18,7 +18,7 @@ The *bonfire* is a safe haven in an otherwise treacherous world. Two strangers w
   2. Remove all damage cubes and *stamina* cubes from every character.
   3. Remove all *condition* tokens.
   4. Remove all *hollow* cubes.
-  5. Flip *luck*, *estus flask* and *heroic action* tokens to their ready sides, and turn face up each treasure card that was turned face down when used (see §4.5).
+  5. Flip *luck*, *estus flask* and *heroic action* tokens to their ready sides, and turn face up each treasure card that was turned face down when used (see §4.1).
   6. The characters may pay the Firekeeper to raise their stats.
   7. *Reset* every *cleared* and failed encounter (see §11.5).
 
@@ -73,6 +73,6 @@ Before the party sets out after a *rest*, *reset* every *cleared* and *failed* e
 2. Set aside any enemy models left on the encounter tiles.
 3. Do not move terrain. Return each destroyed *barrel* to its *node* and turn each face-up *trap* token face down.
 4. Leave treasure cards and dropped *souls* on their tiles.
-5. With the Events Expansion II, gather the revealed *event cards* (see §7.5).
+5. With the Events Expansion II, gather the revealed *event cards* (see §7.8).
 
 The party then moves to the encounter tile closest to the *bonfire*, where the encounter begins (see §7.5). Once the *fog gate* token lies on the bonfire tile, the party may go straight to the boss instead (see §15.1).

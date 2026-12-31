@@ -1573,7 +1573,7 @@ The author's answers to section 17, and what was asked next:
 
 **A fault found on the way.** Three spells with no attack on them (Force, Great Magic Weapon, Poison Mist) were being counted as shields when the shop was stocked, so they could take one of its two shield places. Corrected. With this and the Halberd, the accepted rules (17.2) on the core cards now measure 51% / 50% / 49% / 53% for one to four characters, against 56% / 50% / 52% / 56% before; each figure is ±3 with the policy-pick noise of 15.8 on top.
 
-**What was added.** The treasure of the other 2017 sets and every boss's treasure, from the author's table (`tools/sim/gear_more.json`): 63 common cards (Darkroot, Explorers, Iron Keep, Phantoms, Characters), the 30 class and 30 transposed cards of the six other classes, 10 more legendary cards, and 56 boss treasure cards. The simulator now holds 305 cards. A ruleset with `sets='all'` puts them all in the decks whoever is playing; the treasure of the two bosses of the game joins tier two (18.2). Against the second workbook, 179 of the 189 added cards agree on requirements, eight are spelled differently there and could not be matched, and two disagree (Hawkwood's Shield, and the Thief's Covetous Silver Serpent Ring); the table with the dice was used for those.
+**What was added.** The treasure of the other 2017 sets and every boss's treasure, from the author's table (`tools/sim/gear_more.json`): 63 common cards (Darkroot, Explorers, Iron Keep, Phantoms, Characters), the 30 class and 30 transposed cards of the six other classes, 10 more legendary cards, and 56 boss treasure cards. The simulator now holds 305 cards. A ruleset with `sets='all'` puts them all in the decks whoever is playing; the treasure of the two bosses of the game joins tier two (18.2). Against the second workbook, 179 of the 189 added cards agree on requirements, eight are spelled differently there and could not be matched, and two disagree (Hawkwood's Shield, and the card recorded here as the Thief's Covetous Silver Serpent Ring, which is in truth a second card, the transposed Covetous Gold Serpent Ring: put right in section 52); the table with the dice was used for those.
 
 **What the simulator still does not hold.** Stated plainly, because every figure in this record carries these limits:
 
@@ -3390,7 +3390,7 @@ The Black Knight, the Heavy Knight and Priscilla sit among their 2017 peers. Nit
 
 ### 38.4 Skills searched for and what was taken from them
 
-The author asked for Claude skills useful to the task. A web search found community skills for rulebook writing, rulebook editing, board game design and technical writing; none is published by Anthropic. Their full instruction files sit in repositories outside this session's reach or behind a paywall, and third-party instruction files are not installed unread. What their public pages state was read as reference, and the sound parts were written down as `work/phase12/REVIEW_RUBRIC.md`: three rules (clarity over brevity, sequential disclosure, one term for one thing) and seven failure modes (terminology drift, forward reference without foundation, phantom condition, permission gap, buried exception, setup or teardown gap, written against meant), with this book's own rule that each rule has one owner. The final review of 38.5 was run to that rubric.
+The author asked for assistant skills useful to the task. A web search found community skills for rulebook writing, rulebook editing, board game design and technical writing; none comes from the maker of the tools in use. Their full instruction files sit in repositories outside this session's reach or behind a paywall, and third-party instruction files are not installed unread. What their public pages state was read as reference, and the sound parts were written down as `work/phase12/REVIEW_RUBRIC.md`: three rules (clarity over brevity, sequential disclosure, one term for one thing) and seven failure modes (terminology drift, forward reference without foundation, phantom condition, permission gap, buried exception, setup or teardown gap, written against meant), with this book's own rule that each rule has one owner. The final review of 38.5 was run to that rubric.
 
 ### 38.5 The manuscript consolidated
 
@@ -4364,3 +4364,32 @@ After the third mending a further checker compared every paragraph, figure, link
 - Manuscript: 28,620 words of 28,905. Style check clean; 132 cross-reference targets, none broken. The simulator passes its 313 checks.
 - **Version 11 of the book.** `31_final_dark_souls_the_board_game_second_edition_v11.pdf`, 64 pages, 14.5 MB. `tools/qa_pdf.py` passes: 1,566 links, none broken; 1,076 passages, none missing.
 - Version 10 is in the repository history.
+
+---
+
+## 52. The author's second list, and version 12 (2026-12-31)
+
+The author read version 11 and sent a list: rules, words, pictures, and a second review. This section overrides 50 and 51 where they differ.
+
+### 52.1 Rules and words
+
+| Asked | Done, and why |
+|---|---|
+| Should Nito's skeletons be scaled? | Yes, by the single additions of §8.3, never doubled. They are enemies, and nothing on a card exempts them. Fights lost, in per cent, with one, two, three and four characters: unscaled 77.0, 18.0, 7.4, 3.8; scaled and never doubled 77.0, 37.4, 25.0, 14.0; scaled and doubled 77.0, 53.8, 48.2, 29.0. Doubled, Nito is far harder than any other main-boss for three and four (the next is Ornstein and Smough, 14.2 and 13.2). |
+| | The enemies set up with the Executioner's Chariot stay unscaled. They must all be killed while the Chariot runs, and scaled once they would lose the party 77.5, 67.1 and 54.2 per cent of its fights at two, three and four, against 50.0, 21.7 and 12.1. |
+| Cut §17.1 | Done. The set-up entry of each boss stands with the boss, so chapter 17 has one entry for each. What the data card and the behaviour cards say already is not said again. |
+| §2.3 | The mega-bosses are named and no more. |
+| §2.7 | Dodge faces 0, 0, 0, 1, 1, 1, and the average of each die. |
+| §4.3 | Every spell card of every set, by kind. Magic Shield, Gravelord Sword Dance and Great Heal Excerpt were missing. |
+| Cut §4.5 | Done. What a card cannot say for itself went where it is needed: four lines to §4.1, one to §3.5, two to §7.7, two to the event cards, which are now §7.8. |
+| The two Covetous rings | They are two cards. The simulator held the Gold ring under the name of the Silver one; its rules were those of the Gold ring, and its name is put right. The book named neither. |
+| No box on a first game | Kept out. |
+| Quick reference | Two facing pages: how a boss encounter begins and the dice are new. |
+
+### 52.2 Pictures
+
+- **Icons.** Found and placed: nine enemies of the Iron Keep, the Explorers and the Executioner's Chariot, and the Mimic; calamity, corrosion, distract, discard, Wind Up, Raise Skeleton, Crawl, Inferno, Bonus Behaviour, Beam and Strafe. The icon reference lists the rules icons among them.
+- **Chapter 17** shows for each boss its miniature and its data card, and nothing else.
+- **Composites, which the author may wish to know of.** The booklets hold some cards too small to print. The data cards of the Asylum Demon, the Old Iron King and both sides of the Executioner's Chariot are put together from larger printings of the same pictures by the publisher; those of Artorias and Sif join the picture of the booklet to a scan of the printed text. No word or value was changed. The Gargoyle's card shows the plain skull of a mini-boss, as on page 5 of the core rulebook; the scan shows a crowned one. The end of Artorias's sword, which the booklet cuts off, is joined on from the picture on the box.
+- **Chapters 13 and 14** open with concept paintings of a mimic and of a crystal lizard.
+- **The spark dial** of §7.4 is a photograph of the assembled dial.

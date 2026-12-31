@@ -22,7 +22,7 @@ A boss moves by the rules for enemy movement (see §9.2), with these exceptions.
 - **Towards a target on the boss's node.** The boss stays on its node and turns to bring the target into its front arc. If the movement is a *push-move*, the boss instead pushes every character off its node first (see §15.6) and then moves towards the target.
 - **Onto a character's node.** Unless a push-move pushes the character away (see §8.4), the character is placed on the boss's base in the arc the character was in before the boss turned or moved. If the character was on a node split between two arcs, the player chooses either.
 - **No target.** The boss moves the number of nodes shown in the direction shown, without turning.
-- **Leap.** A boss that *leaps* is placed directly on its target's node and keeps the facing it had. Each character on that node is *pushed* to any adjacent node of their player's choice, whatever the arc.
+- **Leap.** A boss that *leaps* is placed directly on its target's node and keeps the facing it had. Each character on that node is *pushed* to any adjacent node of their player's choice, whatever the arc. Any rule that places a boss on a node does the same to the other models there.
 - **Turn.** The turn icon turns the boss 90 degrees to the right {{icon:ast-0034-turn-90-right}} or to the left {{icon:ast-0035-turn-90-left}}, as the quarter-turn arrow shows.
 - **Rotate.** The rotate icon {{icon:ast-0036-turn-around}} turns the boss 180 degrees to face its rear.
 - **Characters on the base.** They stay still whenever the boss model turns beneath them.
@@ -33,6 +33,8 @@ A boss attacks by the rules for enemy attacks (see §9.3), but its attacks may b
 
 - **Area.** The area icon {{icon:ast-0038-area-attack-icon}} shows that the boss attacks whole arcs and not one character. The boss does not change its facing when it attacks: it attacks every character within *range* who stands in one of its attack arcs, on a *node* or on the boss's base. A node that is split, with only half of it in an attack arc, is still attacked.
 - **Repeat.** With the *repeat* icon {{icon:ast-0061-repeat-behaviour-or-attack}} the boss resolves its whole behaviour card the number of times shown.
+
+- **Marked nodes.** Some bosses have marked-node attacks, which strike the nodes marked on a card in place of an arc and a range. Every character on a marked node is attacked. The cards that mark the nodes form a deck of their own: each attack reveals the top card and discards it once resolved. When that deck is empty, turn its discard pile face down without shuffling.
 
 An attack without the area icon targets one character within range, in whatever arc that character stands.
 

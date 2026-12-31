@@ -62,7 +62,7 @@ def _boss(job):
 
 def boss(games):
     cells = [('Gravelord Nito', 'alone', dict(escort=False)), ('Gravelord Nito', 'with his escort', {}),
-             ('Gravelord Nito', 'escort scaled (38)', dict(escort_scaled=True, hp_add=[0, 0, 2, 3, 3])),
+             ('Gravelord Nito', 'escort scaled (38)', dict(escort_add=None, escort_scaled=True, hp_add=[0, 0, 2, 3, 3])),
              ('Crossbreed Priscilla', 'always visible', dict(veil=False)), ('Crossbreed Priscilla', 'invisible as written', {})]
     jobs = [(b, n, extra, list(range(games))) for b, _, extra in cells for n in (1, 2, 3, 4)]
     with Pool(4) as pool: res = pool.map(_boss, jobs, chunksize=1)

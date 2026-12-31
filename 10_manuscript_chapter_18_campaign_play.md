@@ -106,7 +106,7 @@ In a campaign, defeating a boss does not open *tier two* treasure. The party ope
 - It costs 16 *souls* in all, paid by the characters in any combination.
 - The tier two *shop* is stocked at once. The *tier one* shop is not restocked; both are next restocked when the *section* ends.
 - From then on, treasure cards dealt to tiles and placed under *chests* come from the tier two deck.
-- From then on, enemies have +1 attack damage on top of the addition for party size. Enemies that are never scaled are not affected (see §8.3).
+- From then on, enemies have +1 attack damage on top of the addition for party size. Enemies set up with a boss, and those never scaled, are not affected (see §8.3).
 
 ## 18.8 Transposition
 

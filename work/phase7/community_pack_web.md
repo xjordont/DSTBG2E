@@ -1,7 +1,7 @@
 # Community Update Pack and heroic actions: web research (third pass)
 
 Status: NOTHING NEW FOUND for Part A. Part B: nothing new. No JSON written because no card values were found.
-Raw downloads (untrusted): /tmp/claude-0/-home-user-DSTBG2E/ff710c3a-8948-5673-b38b-8c94b4dc4aee/scratchpad/web3/a and web3/b
+Raw downloads (untrusted): scratchpad/ (not kept) web3/a and web3/b
 
 ## What was searched
 Web searches (generic phrasing): "Community Update Pack" + Tomb of Giants/Painted World/first edition; BGG update pack / print and play; "Titanite Chunk" "Titanite Slab" board game upgrade card; community conversion of ToG/PW enemy cards to original rules (github/drive/reddit); Deprived heroic action / Painted World dashboard; Pyromancer/Cleric/Thief/Deprived heroic action first edition.

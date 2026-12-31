@@ -236,6 +236,8 @@ td.nw { white-space: nowrap; }
 td:first-child, th:first-child { hyphens: manual; }
 /* the campaign tables, on two grids (252 pt less 21.5 pt of gaps, the same in both): numbers alone, and encounters that
    have names, each on a line of its own. The last column keeps clear of the edge */
+table.spells { table-layout: fixed; } table.spells td { white-space: normal; }
+table.spells th:nth-child(1) { width: 46pt; } table.spells th:nth-child(2) { width: 47pt; }
 table.camp { table-layout: fixed; }
 table.camp th, table.camp td { white-space: normal; padding: 3.7pt 0 3.7pt 4pt; }
 table.camp th { letter-spacing: 0.02em; padding-top: 2.6pt; padding-bottom: 2.1pt; }
@@ -361,6 +363,12 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .ik { break-inside: avoid; display: block; position: relative; padding: 3.3pt 0 3.3pt 34pt; min-height: 12pt; margin: 0 0 1.5pt 0; font-size: 9.4pt; line-height: 12pt; text-align: left; border-bottom: 0.4pt solid rgba(35,31,32,0.14); }
 .ik img { position: absolute; left: 2pt; top: 1.2pt; height: 16.4pt; width: 23pt; object-fit: contain; }
 .ik img.two { width: 16pt; }
+.ekgrid { columns: 3; column-gap: 18pt; margin: 8pt 0 0 0; }
+.ekk { break-inside: avoid; }
+.ekh { bookmark-level: none; font: 600 9.4pt/1.2 "Cinzel"; letter-spacing: 0.04em; color: #5a4416; margin: 9pt 0 3pt 0; padding-bottom: 2pt; border-bottom: 0.6pt solid #b9a36a; }
+.ekgrid > .ekk:first-child .ekh { margin-top: 0; }
+.ek { break-inside: avoid; position: relative; padding: 4.2pt 0 4.2pt 31pt; min-height: 12.4pt; font-size: 9pt; line-height: 12pt; text-align: left; }
+.ek img { position: absolute; left: 3pt; top: 0.6pt; height: 19.6pt; width: 23pt; object-fit: contain; }
 .ik span { display: block; text-align: left; }
 @page backcover { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-center { content: none; background: none } }
 .backcover { page: backcover; break-before: page; width: 8.5in; height: 11in; background: #0b0a09 url("../build/tex/back.jpg") center / cover no-repeat; position: relative; }
@@ -377,14 +385,15 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .backcover .bc2 { font: 600 9.2pt/13.6pt "Caslon Figures", "Cinzel"; letter-spacing: 0.08em; text-align: center; margin: 15pt auto 0 auto; max-width: 3.1in; hyphens: manual; }
 .backcover .bcfoot { position: absolute; left: 1.9in; right: 1.9in; bottom: 1.32in; font: 400 7pt/9.6pt "Libre Caslon Text"; text-align: center; color: #4a4037; hyphens: manual; }
 
-/* ---------- quick reference: one page of panels, made for the table ---------- */
-.quickref { font-size: 8.25pt; line-height: 10.45pt; }
+/* ---------- quick reference: two pages of panels, made for the table ---------- */
+.quickref { font-size: 9.5pt; line-height: 12.2pt; }
+.qpage { break-before: page; }
 .quickref .kicker { font: 600 7.4pt/9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.14em; padding-left: 0.14em; text-transform: uppercase; color: #5a4416; text-align: center; margin-top: -8pt; }
 .quickref h1 { font: 700 18pt/1.1 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; text-align: center; margin: 0 12pt; color: #231f20;
                string-set: chapter attr(data-running), section ""; bookmark-level: 1; bookmark-state: closed; bookmark-label: attr(data-bookmark); }
 .quickref .trow { margin-bottom: 3pt; }
 .qnote p { font: italic 7.6pt/10pt "Libre Caslon Text"; text-align: center; hyphens: manual; margin: 0 0 5pt 0; }
-.qrow { display: flex; margin-bottom: 6pt; column-gap: 6pt; }
+.qrow { display: flex; margin-bottom: 8pt; column-gap: 6pt; }
 .qrow:last-child { margin-bottom: 0; }
 .qpanel { box-sizing: border-box; border: 0.6pt solid #7a622b; background: rgba(251, 246, 232, 0.55); }
 .qbar { display: flex; justify-content: space-between; align-items: center; background: #e6d8ae; border-bottom: 0.6pt solid #7a622b; padding: 2.8pt 8pt 2.2pt 8pt; }
@@ -399,9 +408,9 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .qbody ul { padding-left: 11pt; margin-top: 3pt; }
 .qbody > ul:first-child { margin-top: 0; }
 .qbody li { margin: 0 0 1.9pt 0; }
-.quickref table { font-size: 8.25pt; line-height: 10.2pt; }
+.quickref table { font-size: 9.5pt; line-height: 12pt; }
 .quickref table.fixed { table-layout: fixed; }
-.quickref th, .quickref thead td.corner { background: none; color: #5a4416; border-top: none; border-bottom: 0.8pt solid #231f20; font-size: 7pt; padding: 1.8pt 4pt 1.5pt 0; }
+.quickref th, .quickref thead td.corner { background: none; color: #5a4416; border-top: none; border-bottom: 0.8pt solid #231f20; font-size: 7.6pt; padding: 1.8pt 4pt 1.5pt 0; }
 .quickref td { padding: 1.8pt 4pt 1.5pt 0; }
 .quickref tbody tr:nth-child(even) td { background: none; }
 .quickref tbody tr:last-child td { border-bottom: none; }

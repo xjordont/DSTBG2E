@@ -180,7 +180,8 @@ def play(n, spec, seed, t, plan, opt):
                 for c in party:                                 # a ring that adds a soul to an encounter's reward
                     if 'serpent' in c.traits and c.alive: c.souls += 1; break
                 late = sec == 1 if std else burnt is not None
-                if not clears[pos]: eco.give([eco.draw(2 if late else 1) for _ in range(2)])
+                gold = any('serpent2' in c.traits and c.alive for c in party)      # the Covetous Gold Serpent Ring: one more card, on a first clear only (no chest is played)
+                if not clears[pos]: eco.give([eco.draw(2 if late else 1) for _ in range(2 + gold)])
             for c in party:
                 if c.lost: continue
                 if not c.alive and c.hollow: c.lost = True; continue

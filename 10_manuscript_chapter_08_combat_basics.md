@@ -39,7 +39,8 @@ Enemies grow stronger with the number of characters in the game, and stronger ag
 - The *sparks* are those the party starts with (see §7.4).
 - Once the mini-boss has been defeated, both additions are doubled for the rest of the game. In a campaign they are never doubled; the *bonfire ascetic* adds to attack damage instead (see §18.7).
 - The damage is added to the attack value of every enemy attack, and of a *push-move* that shows one (see §9.2).
-- Bosses, the enemies set up with a boss, *mimics*, *invaders*, *summons* and *crystal lizards* are never scaled.
+- The skeletons of Gravelord Nito are scaled, but their additions are never doubled (see §17.9).
+- Bosses, the enemies set up with the Executioner's Chariot, *mimics*, *invaders*, *summons* and *crystal lizards* are never scaled.
 - Nothing else printed on a *data card* changes.
 
 The play aid kept with this book has a two-sided card with the party's line of this table, before and after the mini-boss falls.
@@ -104,12 +105,12 @@ A *frostbite* {{icon:ast-0064-frostbite}} or *stagger* {{icon:ast-0066-stagger}}
 
 With the Black Dragon Kalameet expansion:
 
-- *Calamity* reduces each of a model's block and resist sums and dodge results by one.
+- *Calamity* {{icon:ast-0196-calamity}} reduces each of a model's block and resist sums and dodge results by one.
 - A calamity token stays until the end of the encounter.
 
 ### Corrosion
 
 With the Gaping Dragon expansion:
 
-- *Corrosion* reduces each of a model's block sums by one.
+- *Corrosion* {{icon:ast-0197-corrosion}} reduces each of a model's block sums by one.
 - A corrosion token stays until the affected character takes damage.

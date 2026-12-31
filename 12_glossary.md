@@ -28,7 +28,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Boss treasure.** A treasure card that belongs to one boss (see §6.2).
 
-**Calamity.** A Black Dragon Kalameet condition that weakens a model's block, resist and dodge rolls until the encounter ends (see §8.5).
+**Calamity.** {{icon:ast-0196-calamity}} A Black Dragon Kalameet condition that weakens a model's block, resist and dodge rolls until the encounter ends (see §8.5).
 
 **Chest.** {{icon:ast-0009-treasure-chest}} A terrain piece with a treasure card under it (see §5.5).
 
@@ -40,7 +40,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Condition.** A lasting effect, most often of an attack, shown by a token on a character's dashboard or an enemy's base (see §8.5).
 
-**Corrosion.** A condition of the Gaping Dragon expansion that weakens a character's block rolls until that character next takes damage (see §8.5).
+**Corrosion.** {{icon:ast-0197-corrosion}} A condition of the Gaping Dragon expansion that weakens a character's block rolls until that character next takes damage (see §8.5).
 
 **Crystal lizard.** An Iron Keep enemy that never attacks, flees the characters and gives Titanite to the character who kills it (see §14).
 
@@ -66,7 +66,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Estus flask.** The character token that is flipped when the character drinks estus (see §3.5).
 
-**Event card.** A card of the Events Expansion II, dealt beside an encounter card and revealed when the party enters its tile (see §7.5).
+**Event card.** A card of the Events Expansion II, dealt beside an encounter card and revealed when the party enters its tile (see §7.8).
 
 **Failed.** Said of an encounter that the party has lost by its characters' deaths (see §7.5).
 
@@ -150,7 +150,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Spawn node.** {{icon:ast-0006-primary-spawn-node}} {{icon:ast-0010-secondary-spawn-node}} A node marked with a spawn symbol, where an enemy or boss is placed at the start of an encounter (see §5.1).
 
-**Spell.** An equipment or upgrade card with a scroll in its art: a sorcery, a pyromancy or a miracle (see §4.3).
+**Spell.** An equipment or upgrade card that pictures a scroll or parchment: a sorcery, a pyromancy or a miracle (see §4.3).
 
 **Stagger.** {{icon:ast-0066-stagger}} A condition that weakens a model's attack, block, resist and dodge (see §8.5).
 
