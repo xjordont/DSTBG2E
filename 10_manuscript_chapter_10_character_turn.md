@@ -37,7 +37,7 @@ All weapons do physical damage. An attack option marked with the magical damage 
 
 Some weapons have special abilities given in the text on their cards or by icons: the magical damage icon, the *push* icon {{icon:ast-0058-push-affected-enemies}} (see §8.4), the *condition* icons {{icon:ast-0063-bleed}} {{icon:ast-0065-poison}} {{icon:ast-0064-frostbite}} {{icon:ast-0066-stagger}} and the icons below.
 
-*Example.* In a game with two characters, the Warrior shares a *node* with a Hollow Soldier that has 2 health and a block of 1. The Warrior holds the Battle Axe, a one-handed weapon with a range of 0, and nothing in the other weapon slot. The Warrior chooses the attack option that costs no stamina and rolls its two black dice, which show 0 and 2. Wielding the axe *two-handed*, the Warrior rerolls the 0 and gets 2 (see §10.4). The attack value is 4. Less the block of 1, the Hollow Soldier takes 3 wounds, more than its health, and dies.
+*Example.* In a game with two characters, the Warrior shares a *node* with a Hollow Soldier that has 2 health and a block of 1. The Battle Axe, with nothing in the other weapon slot, is wielded *two-handed*. Its option that costs no stamina rolls two black dice, which show 0 and 2; the Warrior rerolls the 0 and gets 2 (see §10.4). The attack value of 4, less the block of 1, leaves 3 wounds, more than its health: the Hollow Soldier dies.
 
 ### Range
 
@@ -76,4 +76,4 @@ An attack with a *two-handed* weapon {{icon:ast-0045-two-handed-weapon}} may rer
 - Mark a scaled weapon with a red damage cube. Remove the cube when the weapon is no longer scaled.
 - Every attack option of a scaled weapon gains +1 to its attack value. There is no further bonus for a higher stat.
 
-*Example.* A weapon asks for 16 STR and 12 DEX. A character with 26 STR marks it with a red damage cube and adds 1 to the attack value of each of its attacks. The character's DEX plays no part.
+*Example.* A weapon asks for 16 STR and 12 DEX. A character with 26 STR marks it with a red damage cube and adds 1 to the attack value of each of its attacks.

@@ -54,7 +54,7 @@ Every boss *behaviour card* is laid out in the same way.
 4. *Heat-up* symbol.
 5. *Repeat* icon {{icon:ast-0061-repeat-behaviour-or-attack}}, on some cards.
 6. Behaviour icons, for movement {{icon:ast-0033-enemy-movement-composite-symbol}} and for attacks {{icon:ast-0037-enemy-attack-composite-symbol}}.
-7. *Arc* diagram, below an attack (see §16.3).
+7. *Arc* diagram, below an attack or a movement (see §16.3).
 
 Each behaviour card sets the boss's attack range and dodge difficulty until the next card is drawn. One that bears the heat-up symbol is a heat-up card.
 
@@ -75,7 +75,7 @@ Until that moment the last card resolved still shows the *weak arcs* (see §15.6
 
 ## 15.6 Arcs and Defence
 
-The base of a boss model is divided into four *arcs*: front, left, right and back. The arcs add a layer of tactics to fighting a boss.
+The base of a boss model is divided into four *arcs*: front, left, right and back.
 
 A boss always faces an adjacent *node* directly: the centre of its front arc lines up with the centre of that node. This splits the tile into four areas, one for each of the boss's arcs. Every node on the tile is in at least one of the four arcs. A node on the line between two arcs is in both.
 
@@ -96,4 +96,4 @@ When a character attacks a boss, the *behaviour card* the boss resolved most rec
 
 An attack gains one black die only, however many weak arcs the character is in.
 
-*Example.* The boss faces the node straight ahead of it, where the Herald stands in the front arc. The Knight stands on the node straight behind the boss, in the back arc. The Assassin's node lies on the line between the front arc and the left arc, so the Assassin is in both. The last behaviour card the boss resolved marks the left arc and the back arc as weak. The Knight and the Assassin each add one black die to an attack on the boss. The Herald adds none.
+*Example.* The Herald stands on the node the boss faces, the Knight straight behind the boss, in the back arc. The Assassin's node lies on the line between the front arc and the left arc, so the Assassin is in both. The last behaviour card marks the left and back arcs as weak. The Knight and the Assassin each add one black die to an attack on the boss. The Herald adds none.

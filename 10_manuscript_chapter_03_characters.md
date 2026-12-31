@@ -2,9 +2,7 @@
 
 ## 3.1 Character Dashboards
 
-Each character is represented by a model, with their information tracked on a dashboard of the same name.
-
-The dashboard shows everything specific to the character's class:
+Each character has a model and a dashboard of the same name, which shows:
 
 1. Name.
 2. Illustration.

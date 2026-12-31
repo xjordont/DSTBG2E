@@ -9,7 +9,7 @@ When the last enemy falls in an encounter that holds an unopened chest, the char
     - If it shows treasure, flip the chest to its open side. The party takes the treasure card under it, the encounter is cleared and the characters recover.
     - If it shows a mimic, the encounter goes on and the mimic is fought at once.
 
-A chest on a tile with no ambush card holds treasure. Where a tile holds several chests, the party decides for each in turn: the ambush card answers for the first chest opened, and the others hold treasure.
+A chest on a tile with no ambush card holds treasure. Where a tile holds several chests, the party decides for each in turn: the ambush card answers for the first chest opened, and the others hold treasure. The encounter is cleared once every chest is settled.
 
 ### Fighting the Mimic
 

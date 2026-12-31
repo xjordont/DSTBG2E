@@ -23,16 +23,16 @@ The last two sections are used later, when a boss has fallen and another waits (
 
 The class, transposed and common treasure cards of every set the party owns are all used, except some reprints. Appendix A lists the treasure cards that are new in Tomb of Giants and Painted World of Ariamis. Every other treasure card of those two sets is a reprint: use it only if the party owns no earlier printing of the card, and never use two printings of one card: choose one.
 
-Every treasure card is of one of six types. Sort them by the mark on the card.
+Every treasure card is of one of six types. Sort them by the mark at the card's upper right; one class and one boss are shown.
 
 | Type | Mark | Where it goes |
 |---|---|---|
-| *Starting equipment* | the character's icon | The dashboards (see §6.1); that of characters not being played returns to the box |
-| *Class treasure* | a small white class emblem, top right | *Tier one* deck |
-| *Transposed treasure* | a blue light and a small white class emblem, top right | *Tier two* deck |
-| *Common treasure* | a plain treasure chest, top right, with no light or emblem | Tier one deck if it asks for less than 25 in every stat, otherwise tier two deck |
-| *Legendary treasure* | an orange light under a treasure chest, top right | Shuffled and set aside |
-| *Boss treasure* | the boss's silhouette over an orange light, top right | Set aside for the bosses chosen (see §6.5); that of other bosses is not used |
+| *Starting equipment* | {{icon:ast-0195-mark-starting}} | The dashboards (see §6.1); that of characters not being played returns to the box |
+| *Class treasure* | {{icon:ast-0195-mark-class}} | *Tier one* deck |
+| *Transposed treasure* | {{icon:ast-0195-mark-transposed}} | *Tier two* deck |
+| *Common treasure* | {{icon:ast-0195-mark-common}} | Tier one deck if it asks for less than 25 in every stat, otherwise tier two deck |
+| *Legendary treasure* | {{icon:ast-0195-mark-legendary}} | Shuffled and set aside |
+| *Boss treasure* | {{icon:ast-0195-mark-boss}} | Set aside for the bosses chosen (see §6.5); that of other bosses is not used |
 
 - The class emblem shows the class that gains most from the card. It has no effect on play.
 - *Ember* cards, Titanite Scale cards and the treasure cards of *invaders* join neither deck.

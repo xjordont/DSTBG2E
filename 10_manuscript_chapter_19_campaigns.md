@@ -1,6 +1,6 @@
 # 19. Campaigns
 
-Every campaign needs the core set and the expansions named below. Each entry gives any rules of its own and a table of its *sections*, played in order (see §18.1). The numbers under Encounters are encounter levels, in order from the *bonfire*. A name in brackets after a level is the *encounter card* placed on that tile, or the *invader* that joins it where the campaign says so. The Twin Gargoyles have a rule of their own (see §17.2).
+Every campaign needs the core set and the expansions named below. Each entry gives any rules of its own and a table of its *sections*, played in order (see §18.1). The numbers under Encounters are encounter levels, in order from the *bonfire*. A name in brackets after a level is the *encounter card* placed on that tile, or the *invader* that joins it where the campaign says so. The Twin Gargoyles have a rule of their own (see §17.3).
 
 | Campaign | Sections | Expansions needed |
 |---|---|---|
@@ -94,7 +94,7 @@ Only Darkroot *encounter cards* are used.
 
 ## 19.8 A Hollow Pursuit
 
-The *chest* in Gallery of the Hidden Warrior is a Voracious Mimic: no *ambush card* is dealt to that tile, and the *mimic* is fought each time the party opens the chest (see §13). Section Two ends when the mimic is killed.
+The *chest* in Gallery of the Hidden Warrior is a Voracious Mimic: no *ambush card* is dealt to that tile, and the *mimic* is fought each time the party opens the chest (see §13). A party with no *spark* must open it. Section Two ends when the mimic is killed.
 
 | Section | Encounters | Boss |
 |---|---|---|
@@ -178,7 +178,7 @@ The Level 1 to 3 encounter decks combine the core set and Darkroot. Return to th
 The Level 1 to 3 encounter decks use the core set alone. No *invader* tokens are placed. Two encounters each have two invaders.
 
 - Both invaders join the encounter every time the party enters it, until both are killed in one visit.
-- An encounter *cleared* before both are killed is fought again, the Level 4 encounter included, and cannot be skipped.
+- An encounter *cleared* before both are killed, the Level 4 encounter included, cannot be skipped: the party must *rest* and fight it again, and loses if it has no *spark* to spend.
 - The second invader is placed on a *node* adjacent to the first, chosen by the players. Each has its own behaviour deck and takes a turn after each character's turn, in the order the players choose. A spare health dial records the second's health.
 - The *souls* and treasure cards of both are given when the second is killed.
 - The section ends when the encounter is cleared with both invaders killed.

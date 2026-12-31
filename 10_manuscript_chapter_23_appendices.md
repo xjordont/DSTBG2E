@@ -4,7 +4,42 @@
 
 Tomb of Giants and Painted World of Ariamis add the new treasure cards below (see §6.2).
 
-Black Knight Greataxe, Black Knight Halberd, Black Knight Shield (the Black Knight's *boss treasure*), Black Knight Sword, Bloodshield, Blue Titanite, Bonewheel Shield, Carthus Curved Greatsword, Cleric Armour, Crescent Axe, Demon Titanite, Divine Blessing, Dragon Scale, Exile Greatsword, Gravelord Sword, Gravelord Sword Dance, Greatsword, Hollow Soldier Shield, Lifehunt Scythe, Lothric Knight Greatsword, Mask of the Child, Painting Guardian Armour, Paladin Armour, Pike, Priscilla's Dagger, Red and White Round Shield, Red Tearstone Ring, Skull Lantern, Soul Spear, Steel Armour, Sunlight Shield, Thorolund Talisman, Throwing Knives, Tower Shield, Velka's Rapier, Xanthous Robes.
+- Black Knight Greataxe
+- Black Knight Halberd
+- Black Knight Shield (*boss treasure* of the Black Knight)
+- Black Knight Sword
+- Bloodshield
+- Blue Titanite
+- Bonewheel Shield
+- Carthus Curved Greatsword
+- Cleric Armour
+- Crescent Axe
+- Demon Titanite
+- Divine Blessing
+- Dragon Scale
+- Exile Greatsword
+- Gravelord Sword
+- Gravelord Sword Dance
+- Greatsword
+- Hollow Soldier Shield
+- Lifehunt Scythe
+- Lothric Knight Greatsword
+- Mask of the Child
+- Painting Guardian Armour
+- Paladin Armour
+- Pike
+- Priscilla's Dagger
+- Red and White Round Shield
+- Red Tearstone Ring
+- Skull Lantern
+- Soul Spear
+- Steel Armour
+- Sunlight Shield
+- Thorolund Talisman
+- Throwing Knives
+- Tower Shield
+- Velka's Rapier
+- Xanthous Robes
 
 ## Boss Encounter Levels
 
@@ -54,7 +89,7 @@ This appendix is for players who know the rulebook printed with the 2017 core se
 - The party starts with *sparks* equal to five less the number of characters and gains one for each boss (see §7.4).
 - A *cleared* encounter may be skipped at the cost of one damage to each character. Fought again, it pays fewer *souls* and no treasure (see §7.5, §7.6).
 - Once the party has passed through the *fog gate*, it may go straight from the *bonfire* to the boss (see §15.1).
-- After each boss, a party of two or more fights a player versus player encounter (see §20).
+- After each boss, two or more living characters fight a player versus player encounter (see §20).
 
 # Appendix E. Quick Reference
 
@@ -84,15 +119,22 @@ A boss takes a turn before each character's turn; a *summon* and an *invader* ta
 ## A Character's Turn (see §10.1)
 
 1. Recover one *stamina*, then rearrange *equipped* cards and back-up cards.
-2. *Minor actions*, any of them: *walk* one node, once; *run* one node for each stamina; *heroic action*.
+2. *Minor actions*, any of them: *walk* one node, once; *run* one node for each stamina; *heroic action*. On a boss's node a move may go round to the next arc.
 3. One *major action*: attack with one option from each weapon slot; *rest* (remove all stamina, no run this turn); *drink estus* (remove all damage); *ember*; cast an *upgrade* *spell*.
 4. *Poison* is resolved; *frostbite* and *stagger* tokens are removed.
+
+## On the Tile (see §5.3, §5.5, §8.4)
+
+- A *node* holds three models and one boss. A further model *pushes* one off it.
+- *Push*: directly away from the attacker; with no such node the model stays. From its own node, the players choose.
+- *Trap*: flip it when a character enters. Unless blank, it hits every model there; a character who *dodges* stays.
+- No model enters a *gravestone* or *chest*; a *barrel* only by a dodge or push.
 
 ## Attacking (see §10.3 to §10.5)
 
 1. Pay the *stamina* and name an enemy within *range*.
 2. Roll the dice, with one black die more from a boss's *weak arc*. *Luck* rerolls any or all of them, a weapon held in two hands one of them.
-3. Add any modifier and *stat scaling*.
+3. Add any modifier, and one for *stat scaling*: ten or more above the highest requirement.
 4. Subtract the enemy's *block*, or its *resist* against a magical attack. Take the *aggro* token if damage was dealt.
 
 ## Defending (see §9.4 to §9.6)
@@ -100,10 +142,10 @@ A boss takes a turn before each character's turn; a *summon* and an *invader* ta
 | Defence | Cost | Success | Failure |
 |---|---|---|---|
 | *Block* or *resist* | none | damage: attack value less the two highest dice and any modifier | - |
-| *Dodge* | 1 stamina; 2 more for an extra die | no hit; move one node | armour's dice only |
+| *Dodge* | 1 stamina; 2 more for one extra die; four dice at most | no hit; move one node | armour's dice only |
 | *Parry* | as a dodge | no hit; attacker *staggered*; *riposte* | full damage; staggered |
 
-A dodge or parry succeeds if its result is at least the *dodge difficulty*; a parry needs at least 1. Parry with a left-slot card, on the attacker's node, never a boss, push or node attack.
+A dodge or parry succeeds if its result is at least the *dodge difficulty*; a parry needs at least 1. Parry with a left-slot card not held in two hands, on the attacker's node, never a boss, push or node attack.
 
 ## Conditions (see §8.5)
 
@@ -113,7 +155,7 @@ A dodge or parry succeeds if its result is at least the *dodge difficulty*; a pa
 | *Poison* {{icon:ast-0065-poison}} | one damage for each token at the end of the turn | one token a turn |
 | *Frostbite* {{icon:ast-0064-frostbite}} | character: recovers no stamina and cannot take the *rest* action; enemy: each movement one *node* shorter | end of the turn |
 | *Stagger* {{icon:ast-0066-stagger}} | -1 to attack, block, resist and dodge (enemy: dodge difficulty) | end of the turn |
-| *Calamity* {{icon:ast-0196-calamity}} | -1 to block, resist and dodge | end of the encounter |
+| *Calamity* {{icon:ast-0196-calamity-token}} | -1 to block, resist and dodge | end of the encounter |
 | *Corrosion* {{icon:ast-0197-corrosion}} | -1 to block | when damage is taken |
 
 A frostbite or stagger token placed during the model's own turn stays until the end of its next turn.
@@ -140,12 +182,12 @@ A frostbite or stagger token placed during the model's own turn stays until the 
 | 3 | 2 | +2 | +1 |
 | 4 | 1 | +2 | +1 |
 
-Both additions double once the *mini-boss* has fallen, but not in a campaign (see §18.7). Bosses, *mimics*, *invaders*, *summons* and *crystal lizards* are never scaled.
+Both additions double once the *mini-boss* has fallen, but not in a campaign (see §18.7). Bosses, *mimics*, *invaders*, *summons*, *crystal lizards* and enemies set up with the Executioner's Chariot are never scaled; the additions of Nito's skeletons never double.
 
 ## A Boss Defeated (see §16.5)
 
 1. Take back dropped *souls* and gain six.
-2. A party of two or more fights a PvP encounter (see §20).
+2. If two or more characters are alive, they fight a PvP encounter (see §20).
 3. The final boss: the players win.
 4. Otherwise, gain a *spark*. All are now *embered*. *Rest* without spending a spark, then set up the next stage.
 
@@ -165,7 +207,7 @@ Both additions double once the *mini-boss* has fallen, but not in a campaign (se
 ## A Rest at the Bonfire (see §11.2, §11.5)
 
 1. Return every character to play. Remove all damage, *stamina* and *hollow* cubes and *condition* tokens.
-2. Flip *luck*, *estus flask* and *heroic action* tokens to their ready sides.
+2. Flip *luck*, *estus flask* and *heroic action* tokens to their ready sides, and turn used treasure cards face up.
 3. Pay for stats, then *reset* every encounter.
 4. Set out from the first tile, or through the *fog gate*. A *cleared* encounter may be skipped for one damage each.
 

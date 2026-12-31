@@ -407,9 +407,14 @@ def line_ends(doc):
     return new
 
 
+MARK_ALTS = {'starting': 'a black key', 'class': 'a treasure chest with a small white key at its lower left', 'transposed': 'a treasure chest with a small white key, and a blue light above',
+             'common': 'a plain treasure chest', 'legendary': 'a treasure chest over an orange light', 'boss': 'the head of a wolf over an orange light'}
+
+
 def icon_alt(slug):
     """What an icon shows, in words: its name in the Icon Reference, or the enemy, boss or phantom it stands for."""
     name = slug.split('-', 2)[2] if slug.count('-') >= 2 else slug
+    if name.startswith('mark-'): return MARK_ALTS[name[5:]]
     if slug in ICON_NAMES or name in ICON_NAMES:
         name = re.sub(r'\s*\([^)]*\)|,.*', '', ICON_NAMES.get(slug) or ICON_NAMES[name])
         name = name[0].lower() + name[1:]
@@ -422,6 +427,7 @@ def icon_tag(slug):
     p = ROOT / 'assets/icons' / f'{slug}.png'
     if not p.exists():
         MISSING_ICONS.add(slug); return ''
+    if '-mark-' in slug: return f'<img class="cmark" src="assets/icons/{slug}.png" alt="{icon_alt(slug)}">'
     # a broad icon (the chest) is set lower than a square one, so that all weigh the same; each is centred on the
     # small letters of its line
     from PIL import Image
@@ -1087,14 +1093,14 @@ def figures_for(soup, key, where):
             row = soup.new_tag('div'); row['class'] = 'urow'
             pan = soup.new_tag('div'); pan['class'] = ['upan'] + (['cut'] if cut else []); pan['style'] = f'width:{P:.1f}pt;height:{H:.1f}pt'
             im = soup.new_tag('img', src='build/fig/' + pathlib.Path(m['file']).name, alt=alt_for(m['file'], m)); h = w * mh / mw
-            im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt;margin-top:{H - h - 6 if h > 0.6 * H else (H - h) * .62:.1f}pt'; pan.append(im); row.append(pan)
+            im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt;margin-top:{H - h - 9:.1f}pt'; pan.append(im); row.append(pan)
             if b:
                 im = soup.new_tag('img', src='build/fig/' + pathlib.Path(b['file']).name, alt=alt_for(b['file'], b)); im['style'] = f'width:{B:.1f}pt;height:{H:.1f}pt'; row.append(im)
                 im['class'] = 'ubd' if not b['file'].endswith('.svg') else 'udr'
             if b: fig['class'] = cls + ['unit']; fig.append(row)
             else: cls += ['unit', 'beside', 'solo']; fig['class'] = cls; fig.append(pan.extract())
         elif f.get('row'):
-            row = soup.new_tag('div'); row['class'] = 'frow'; share = 252 / len(f['row']) - 4
+            row = soup.new_tag('div'); row['class'] = 'frow'; share = (520 if where == 'top' else 252) / len(f['row']) - 4
             tight = 'float' not in cls and any(len(r.get('label') or '') * 5.1 > share for r in f['row'])      # some names take two lines: all keep the room of two
             for r in f['row']:
                 cell = soup.new_tag('div'); cell['class'] = 'fc'
@@ -1128,7 +1134,9 @@ def figures_for(soup, key, where):
         elif where == 'h3':
             fig['data-heading'] = f.get('heading', ''); out.append(fig)
         else:
-            w = soup.new_tag('div'); w['class'] = 'topfig' if where == 'top' else 'endfig'; w.append(fig); out.append(w)
+            w = soup.new_tag('div'); w['class'] = 'topfig' if where == 'top' else 'endfig'
+            if f.get('title'): h = soup.new_tag('h3'); h['class'] = 'figtitle'; h['id'] = 'title-' + fig['id'][4:]; h.string = f['title']; w.append(h)
+            w.append(fig); out.append(w)
     return out
 
 
@@ -1188,6 +1196,23 @@ def front_matter(md):
     return cover, fore
 
 
+NUMBERS = ('One', 'Two', 'Three', 'Four', 'Five', 'Six')
+
+
+def part_page(i, part, chapters):
+    """The page that opens a part of the book: a picture on black, the name of the part and its chapters. It holds no rules."""
+    w = float(part.get('w', 612)); pw, ph = img_size(part['art']); alt = alt_for(part['art'], part)
+    rows = [(c.id, c.label, c.title) for c in chapters if c.num in part['chapters'] and c.num != '23'] + ([(a, b, c) for a, b, c in back_matter(chapters)] if '23' in part['chapters'] else [])
+    kids = ''.join(f'<li><a href="#{a}"><span class="tn">{b}</span>{c}</a></li>' for a, b, c in rows)
+    return (f'<section class="part" id="part-{i + 1}"><img class="pa" src="{part["art"]}" alt="{alt}" style="width:{w}pt;height:{w * ph / pw:.1f}pt;left:{(612 - w) / 2:.1f}pt;top:{part.get("top", 0)}pt">'
+            f'<div class="pshade" style="top:{part.get("shade", 430)}pt"></div><div class="pfoot"><p class="pk">Part {NUMBERS[i]}</p><h1 data-bookmark="Part {NUMBERS[i]}. {part["title"]}">{part["title"]}</h1><div class="crule"></div><ul class="plist{" two" if len(rows) > 5 else ""}">{kids}</ul></div></section>')
+
+
+def back_matter(chapters):
+    apps = [(c.id, c.label, c.title) for c in chapters if c.num == '23']
+    return apps[:-1] + [('icon-reference', 'C', 'Icon Reference'), ('enemy-icons', 'D', 'Enemy and Phantom Icons')] + apps[-1:]
+
+
 def contents(chapters):
     rule = '<div class="ftrule"><i></i></div>'
     rows = []
@@ -1198,6 +1223,8 @@ def contents(chapters):
                        + ''.join(f'<a class="tb" href="#{hid}">{name}</a>' for hid, name in c.entries.get(sid, [])) for sid, num, title in c.sections) \
             if not {c.num, c.id} & set(TUNING.get('toc_no_sections', [])) else ''
         n = len(c.sections) + sum(map(len, c.entries.values()))
+        for i, part in enumerate(TUNING.get('parts', [])):
+            if c.num == part['chapters'][0]: head = f'<a class="tpart" href="#part-{i + 1}">Part {NUMBERS[i]}: {part["title"]}</a>' + head
         rows.append(f'<div class="tc{" long" if subs and n > 14 else ""}">{head}{subs}</div>')      # a long chapter may run over into the next column
     rows.insert(-1, '<div class="tc"><a class="tch" href="#icon-reference"><span class="tn">C</span>Icon Reference</a></div><div class="tc"><a class="tch" href="#enemy-icons"><span class="tn">D</span>Enemy and Phantom Icons</a></div>')
     return f'<section class="front" id="contents"><h1 class="ft">Contents</h1>{rule}<div class="toc">{"".join(rows)}</div></section>'
@@ -1217,14 +1244,14 @@ ICON_NAMES = {
     'two-handed-weapon': 'Two-handed weapon', 'armour-upgrade': 'Armour upgrade', 'armour': 'Armour', 'block': 'Block', 'upgrade-slots': 'Upgrade slots',
     'resist': 'Resist', 'black-dice': 'Black die', 'blue-dice': 'Blue die', 'node-attack': 'Node attack and area-of-effect', 'orange-dice': 'Orange die',
     'shaft': 'Shaft', 'shift': 'Shift', 'push-affected-enemies': 'Push', 'attack-range': 'Range', 'repeat-behaviour-or-attack': 'Repeat', 'dodge': 'Dodge',
-    'ast-0196-calamity': 'Calamity', 'ast-0197-corrosion': 'Corrosion', 'ast-0198-distract': 'Distract', 'ast-0200-discard': 'Discard (event cards)',
+    'ast-0196-calamity-token': 'Calamity', 'ast-0197-corrosion': 'Corrosion', 'ast-0198-distract': 'Distract', 'ast-0200-discard': 'Discard (event cards)',
     'ast-0199-wind-up': 'Wind Up', 'ast-0199-raise-skeleton': 'Resurrect, Raise Skeleton', 'ast-0199-crawl': 'Crawl', 'ast-0199-inferno': 'Inferno',
     'ast-0199-bonus-behaviour': 'Bonus Behaviour', 'ast-0199-beam': 'Beam', 'ast-0199-strafe': 'Strafe',
     'bleed': 'Bleed', 'frostbite': 'Frostbite', 'poison': 'Poison', 'stagger': 'Stagger'}
 
 
 # where an icon is explained, if not at its first use. One sign that is drawn in two ways is entered by its full file name
-ICON_HOME = {'attack-range': '5.4', 'treasure-chest': '5.5', 'barrel': '5.5', 'gravestone': '5.5', 'trapped-encounter-icon-2017': '5.5', 'bleed': '8.5', 'poison': '8.5', 'frostbite': '8.5', 'stagger': '8.5', 'ast-0196-calamity': '8.5', 'ast-0197-corrosion': '8.5',
+ICON_HOME = {'attack-range': '5.4', 'treasure-chest': '5.5', 'barrel': '5.5', 'gravestone': '5.5', 'trapped-encounter-icon-2017': '5.5', 'bleed': '8.5', 'poison': '8.5', 'frostbite': '8.5', 'stagger': '8.5', 'ast-0196-calamity-token': '8.5', 'ast-0197-corrosion': '8.5',
              'dodge': '9.5', 'block': '9.4', 'resist': '9.4', 'enemy-movement-composite-symbol': '9.2', 'enemy-attack-composite-symbol': '9.3', 'heat-up-point': '15.4',
              'behaviour-deck-size': '15.4', 'weak-boss-arc': '15.6', 'encounter-level-1': '6.5', 'encounter-level-2': '6.5', 'encounter-level-3': '6.5',
              'boss-icon-mini-boss-standard-skull': '15.4', 'boss-icon-main-boss-advanced-crowned-skull': '15.4', 'push-affected-enemies': '8.4',
@@ -1288,16 +1315,16 @@ def back_cover(intro_md, legal=''):
     art = TUNING['back_cover_art']; ornaments = ''.join(f'<i class="cn c{k}"></i>' for k in '1234')
     foot = f'<div class="bcfoot">{close(strip(legal))}</div>' if legal else ''
     return (f'<section class="backcover"><div class="fr bcart"><img src="{art}" alt="{alt_for(art)}">{ornaments}</div>'
-            f'<p class="bc2">{close(strip(paras[-1]))}</p>{foot}</section>')
+            f'<p class="bc2">{close(strip(paras[-1]))}</p><p class="bc3">{TUNING["back_cover_text"]}</p>{foot}</section>')
 
 
 # The book is set on the leaves of a tome (tools/make_layout_assets.py cuts them): a left-hand and a right-hand
 # ground, the page edges on the outer side.
 # One edition serves the screen and the printer: pictures at up to 300 ppi at their placed size.
 IMAGE_PPI = 300
-LEAVES = ("<style>@page :left{background:#14110f url('build/tex/leaf_left.jpg') -46pt -52pt/612pt 792pt no-repeat}"
-          "@page :right{background:#14110f url('build/tex/leaf_right.jpg') -46pt -52pt/612pt 792pt no-repeat}"
-          "@page cover{background:none}@page backcover{background:none}</style>")      # placed from the text block's corner
+LEAVES = ("<style>@page :left{background:url('build/tex/leaf_left.jpg') -46pt -52pt/612pt 792pt no-repeat}"
+          "@page :right{background:url('build/tex/leaf_right.jpg') -46pt -52pt/612pt 792pt no-repeat}"
+          "@page cover{background:none}@page backcover{background:none}@page part{background:#0b0b0b}</style>")      # placed from the text block's corner
 
 
 def corners(soup, box):
@@ -1721,7 +1748,8 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
     tail = (icon_reference(chapters) + enemy_icons(chapters), (back_cover(intro.read_text(encoding='utf-8'), next((p for p in re.split(r'\n\s*\n', chapter_file('00').read_text(encoding='utf-8')) if p.strip().startswith('Based on')), '')) if intro else '')) if not only else ''
     if not only:            # the icons come before the quick reference, whose two pages then face each other at the end of the book
         icons, tail = tail
-    body = cover + fore + (contents(chapters) if not only else '') + ''.join((icons if not only and c is chapters[-1] else '') + str(c.soup) for c in chapters) + tail
+    opens = {part['chapters'][0]: part_page(i, part, chapters) for i, part in enumerate(TUNING.get('parts', []))} if not only or os.environ.get('PARTS') else {}
+    body = cover + fore + (contents(chapters) if not only else '') + ''.join((icons if not only and c is chapters[-1] else '') + opens.pop(c.num, '') + str(c.soup) for c in chapters) + tail
     # "chapters 15 to 17": each number leads to its chapter
     body = re.sub(r'(?:(?<=[Cc]hapters )|(?<= chapter ))\d+(?:(?:, | to | and )(?:<span class="nb">)?\d+)*', lambda m: re.sub(r'\d+', lambda n: f'<a class="xref" href="#ch-{n.group(0)}">{n.group(0)}</a>' if f'ch-{n.group(0)}' in all_ids else n.group(0), m.group(0)), body)
     html = f'''<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>{TITLE}</title>
@@ -1901,6 +1929,10 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
 SUBJECT = 'The rules of Dark Souls: The Board Game, Second Edition'
 
 
+def LEAF_SIZES():
+    return {img_size(f'build/tex/leaf_{side}.jpg') for side in ('left', 'right')}
+
+
 def finish(doc, pdf):
     """The file opens as a book, in spreads with the cover on the right, with its bookmarks beside it; and its title,
     author, subject and dates are given a second time in XMP, where newer programs look for them. The columns of the
@@ -1926,6 +1958,12 @@ def finish(doc, pdf):
                 link = by_ref[r if isinstance(r, bytes) else str(r).encode()]
                 item = pydyf.Dictionary({'Type': '/StructElem', 'S': '/TOCI', 'K': pydyf.Array([link.reference]), 'P': sub.reference}); pdf.add_object(item); link['P'] = item.reference; sub['K'].append(item.reference)
             entry['K'][1:] = [sub.reference]
+    # the painted ground of the leaves lies on a layer that a reader can hide, to read or print on white
+    leaves = [o for o in pdf.objects if hasattr(o, 'extra') and o.extra.get('Subtype') == '/Image' and (o.extra.get('Width'), o.extra.get('Height')) in LEAF_SIZES()]
+    if leaves:
+        layer = pydyf.Dictionary({'Type': '/OCG', 'Name': pydyf.String('Parchment')}); pdf.add_object(layer)
+        for o in leaves: o.extra['OC'] = layer.reference
+        pdf.catalog['OCProperties'] = pydyf.Dictionary({'OCGs': pydyf.Array([layer.reference]), 'D': pydyf.Dictionary({'Name': pydyf.String('Layers'), 'Order': pydyf.Array([layer.reference]), 'ON': pydyf.Array([layer.reference])})})
     pdf.catalog['PageLayout'] = '/TwoPageRight'; pdf.catalog['PageMode'] = '/UseOutlines'
     doc.metadata.include_in_pdf(pdf, 'ua', 1, None, True)
 

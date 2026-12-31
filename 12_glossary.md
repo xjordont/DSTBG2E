@@ -8,6 +8,8 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Arc.** One of the four quarters of a boss's base, front, left, right or back, and of the tile around it (see §15.6).
 
+**Area attack.** A boss's attack on every character within range in its attack arcs (see §16.3).
+
 **Area-of-effect.** {{icon:ast-0054-node-attack}} An icon that makes an attack target every model on one node: every enemy for a character's attack, every character for an enemy's node attack (see §9.3, §10.3).
 
 **Back-up slot.** The dashboard slot for treasure cards that are kept at hand during an encounter but are not equipped (see §3.2).
@@ -28,7 +30,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Boss treasure.** A treasure card that belongs to one boss (see §6.2).
 
-**Calamity.** {{icon:ast-0196-calamity}} A Black Dragon Kalameet condition that weakens a model's block, resist and dodge rolls until the encounter ends (see §8.5).
+**Calamity.** {{icon:ast-0196-calamity-token}} A Black Dragon Kalameet condition that weakens a model's block, resist and dodge rolls until the encounter ends (see §8.5).
 
 **Chest.** {{icon:ast-0009-treasure-chest}} A terrain piece with a treasure card under it (see §5.5).
 

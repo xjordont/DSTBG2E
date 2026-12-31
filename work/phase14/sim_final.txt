@@ -42,3 +42,7 @@ campaign v12 n=4 won 61.7% +/-3.9  turns 601  fights 12.9 (repeats 0.0)  rests 0
      campaign ends at: One: T1 0% T2 0% T3 5% boss 21%; Two: T1 0% T2 0% T3 0% T4 0% boss 1%; Three: T1 0% T2 0% T3 0% T4 0% T5 1% boss 11%
      boss fights lost: Twin Gargoyles 41% of 751, Titanite Demon 6% of 468, Ornstein & Smough 41% of 622
      turns a section, campaigns won: 350 / 167 / 169
+v12-with-2022          any   every n=1 won  54% +/-3  turns 228  fights 10.3  dodge 33%  lost before/after mini 12/34  [54s]
+v12-with-2022          any   every n=2 won  59% +/-3  turns 273  fights  9.9  dodge 44%  lost before/after mini 15/26  [72s]
+v12-with-2022          any   every n=3 won  54% +/-3  turns 317  fights  9.4  dodge 43%  lost before/after mini 20/27  [86s]
+v12-with-2022          any   every n=4 won  58% +/-3  turns 364  fights 11.2  dodge 44%  lost before/after mini 29/13  [110s]

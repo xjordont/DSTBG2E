@@ -21,7 +21,7 @@ The movement icon {{icon:ast-0033-enemy-movement-composite-symbol}} shows how an
 
 Movement follows these rules.
 
-- **Nearest character.** Find the nearest character at the start of the movement, not at each node. If several are tied, the target is the one with the aggro token. If none of them holds it, the target is the one with the highest *threat*.
+- **Nearest character.** Find the nearest character, counted as *range* is (see §5.4), at the start of the movement, not at each node. If several are tied, the target is the one with the aggro token. If none of them holds it, the target is the one with the highest *threat*.
 - **Choice of node.** An enemy takes the shortest way to its target through nodes it may enter (see §5.5), and does not move if there is none. When two nodes take it equally close to where it is going, the players choose which it enters.
 - **Already there.** An enemy does not move towards a character whose node it shares, unless the movement is a *push-move*: that one first clears the enemy's own node (see §8.4).
 - **Moving away.** Each node the enemy enters must be further from the character than the node it leaves. If there is none, it stays.
@@ -63,7 +63,7 @@ An attack on several characters is resolved for one character at a time. If the 
 
 ### Resurrect
 
-The Necromancer of Tomb of Giants shows the Resurrect icon {{icon:ast-0199-raise-skeleton}}. At the end of each of its turns, place a Skeleton Soldier on the enemy *spawn node* closest to the Necromancer; the players choose between nodes equally close. If all three Skeleton Soldier models are on the tile, nothing is placed. A Skeleton Soldier placed this way must be killed like any other before the encounter is *cleared*. A card of Gravelord Nito shows the same icon (see §17.9). The Black Hollow Mage's Raise Skeleton icon is explained with its boss (see §17.13).
+The Necromancer of Tomb of Giants shows the Resurrect icon {{icon:ast-0199-raise-skeleton}}. At the end of each of its turns, place a Skeleton Soldier on the enemy *spawn node* closest to the Necromancer; the players choose between nodes equally close. If all three Skeleton Soldier models are on the tile, nothing is placed. A Skeleton Soldier placed this way must be killed like any other before the encounter is *cleared*. A card of Gravelord Nito shows the same icon (see §17.10). The Black Hollow Mage's Raise Skeleton icon is explained with its boss (see §17.14).
 
 ## 9.4 Block and Resist
 
@@ -92,7 +92,7 @@ If the dodge result is less than the dodge difficulty, the attack hits.
 - The character rolls only the *block* {{icon:ast-0048-block}} or *resist* {{icon:ast-0050-resist}} dice of the armour card and its *upgrades*. The dice of weapons, shields and *spells* are left out.
 - Keep the two highest results and work out the damage as for a block or resist (see §9.4).
 
-*Example.* In a game with two characters, a Hollow Soldier with a dodge difficulty of 1 attacks the Assassin for 5. The Assassin's armour shows one dodge die and one block die, and the Target Shield shows another dodge die. The Assassin places one stamina cube and rolls a result of 1 on the two dodge dice: the attack does not hit, and the Assassin steps to an adjacent node. On a result of 0 the Assassin rolls the armour's one block die and suffers 5 damage less the result.
+*Example.* In a game with two characters, a Hollow Soldier with a dodge difficulty of 1 attacks the Assassin for 5. The Assassin's armour shows one dodge die and one block die, the Target Shield another dodge die. The Assassin places one stamina cube and rolls 1 on the two dodge dice: the attack does not hit, and the Assassin steps to an adjacent node. On a 0 the Assassin rolls the armour's block die and suffers 5 damage less the result.
 
 ## 9.6 Parry and Riposte
 
@@ -117,4 +117,4 @@ Otherwise the parry fails.
 - The character suffers the full attack value as damage. No dice are rolled.
 - Place a stagger token on the character's dashboard.
 
-*Example.* In a game with two characters, a Hollow Soldier with a dodge difficulty of 1 attacks the Warrior for 5 from the Warrior's own node. The Warrior carries the Round Shield in the left weapon slot and the Battle Axe in the right, and wears armour that shows one dodge die. The Warrior places one stamina cube and rolls a dodge result of 1: the attack is parried and the Hollow Soldier is staggered. The Warrior then ripostes with the Battle Axe's attack option that costs no stamina. On a result of 0 the Warrior suffers 5 damage and is staggered.
+*Example.* The same Hollow Soldier attacks the Warrior for 5 from the Warrior's own node. The Warrior has the Round Shield in the left weapon slot, the Battle Axe in the right and one dodge die on the armour. The Warrior places one stamina cube and rolls 1: the attack is parried and the Hollow Soldier staggered. The Warrior ripostes with the Battle Axe's option that costs no stamina. On a 0 the Warrior suffers 5 damage and is staggered.

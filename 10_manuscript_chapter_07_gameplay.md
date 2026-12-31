@@ -4,8 +4,8 @@
 
 - The players win when the final boss is defeated. The victory is shared.
 - The final boss is the *main-boss*, or the *mega-boss* if the party chose one at setup.
-- With two or more characters, a player versus player (PvP) encounter is fought after every boss (see §20).
-- The players lose if an encounter is *failed* and the party has no *spark* to spend on the *rest*.
+- A player versus player (PvP) encounter is fought after every boss if two or more characters can take part (see §20).
+- The players lose if the party must *rest*, because an encounter is *failed* or every character is *lost* (see §7.2), and it has no *spark* to spend.
 
 ## 7.2 Death and Hollowing
 
@@ -19,7 +19,7 @@
 - A hollow character who dies is *lost*: out of play until the party next rests at the bonfire.
   - A lost character still gains the souls of every reward.
   - A lost character suffers no damage when an encounter is skipped.
-  - If every character is lost, the party must rest at once. If it has no *spark* to spend, the players lose the game.
+  - If every character is lost, the party must rest at once.
 
 ## 7.3 Embering
 
@@ -75,7 +75,7 @@ An encounter ends the moment it is cleared or failed: no further action or turn 
 - It is cleared when every enemy model has been killed.
 - It is failed when two characters have died in it, or when its last character dies. If the last enemy dies at the same moment, it is cleared instead.
 
-When an encounter is cleared, carry out these steps in order. With the Explorers expansion, an unopened chest is settled first (see §13).
+**Cleared.** Carry out these steps in order. With the Explorers expansion, an unopened chest is settled first (see §13).
 
 1. Each character takes back their dropped *souls* (see §7.6).
 2. Each character gains the soul reward for the encounter's level, those who died in the encounter included.
@@ -85,14 +85,14 @@ When an encounter is cleared, carry out these steps in order. With the Explorers
 6. Mark the encounter card with a black cube.
 7. The characters recover.
 
-When an encounter is failed, resolve it as follows.
+**Failed.** Carry out these steps in order.
 
 1. Place every character's souls on the tile (see §7.6).
 2. The party gains no souls and no treasure.
-3. Flip the encounter card face down and remove its black cube, if it has one.
+3. Flip the encounter card face down and remove its black cube, if it has one. After a first clear, every clear is a later one.
 4. The party must spend a *spark* and *rest* at the bonfire.
 
-An encounter that a card ends, as Homeward Bone does, is neither cleared nor failed. Nothing is gained, no souls are dropped and no spark is spent. The characters recover and return to the bonfire tile without resting. The encounter is *reset* (see §11.5), and a boss is set up afresh. The party goes straight back to it when it sets out again.
+**Ended by a card.** An encounter that a card ends, as Homeward Bone does, is neither cleared nor failed. Nothing is gained, no souls are dropped and no spark is spent. The characters recover and return to the bonfire tile without resting. The encounter is *reset* (see §11.5), and a boss is set up afresh. The party goes straight back to it when it sets out again.
 
 ### Encounter Recovery
 

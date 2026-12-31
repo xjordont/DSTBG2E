@@ -4,20 +4,22 @@ Each entry names the set that supplies it. PWA is the Painted World of Ariamis s
 
 ## 2.1 Characters
 
-Each character has a model, a character dashboard, three or four *starting equipment* cards and ten class-specific treasure cards: five *class treasure* and five *transposed treasure*.
+Each character has a model, a character dashboard, the *starting equipment* named here and ten class-specific treasure cards: five *class treasure* and five *transposed treasure*.
 
-- Herald (Core)
-- Warrior (Core)
-- Knight (Core)
-- Assassin (Core)
-- Sorcerer (Characters or PWA)
-- Deprived (Characters or PWA)
-- Mercenary (Characters or PWA)
-- Cleric (Characters or ToG)
-- Pyromancer (Characters or ToG)
-- Thief (Characters or ToG)
+| Character | Starting equipment |
+|---|---|
+| Assassin | Estoc, Target Shield, Assassin Armour |
+| Herald | Spear, Kite Shield, Talisman, Herald Armour |
+| Knight | Long Sword, Kite Shield, Knight Armour |
+| Warrior | Battle Axe, Round Shield, Northern Armour |
+| Deprived | Club, Plank Shield, Loincloth |
+| Mercenary | 2x Sellsword Twinblade, Wooden Shield, Sellsword Armour |
+| Sorcerer | Mail Breaker, Sorcerer's Catalyst, Leather Shield, Sorcerer Robes |
+| Cleric | Mace, Sacred Chime, Blue Wooden Shield, Cleric Robes |
+| Pyromancer | Hand Axe, Pyromancy Flame, Caduceus Round Shield, Pyromancer Garb |
+| Thief | Bandit Knife, Shortbow, Iron Round Shield, Deserter Armour |
 
-The Characters expansion also holds 10x Armour set models, which represent armour treasure cards and have no effect on play.
+The first four are in the core set. The Characters expansion holds the other six, with 10x Armour set models that have no effect on play. PWA holds the Deprived, Mercenary and Sorcerer, and ToG the Cleric, Pyromancer and Thief.
 
 ## 2.2 Enemies
 
@@ -204,7 +206,7 @@ Everything listed here is in the core set unless a set is named.
 - 4x *Heroic action* tokens
 - 4x *Estus flask* tokens
 - 4x *Ember* tokens
-- 28x *Condition* tokens: 5x each of *bleed* {{icon:ast-0063-bleed}}, *poison* {{icon:ast-0065-poison}}, *frostbite* {{icon:ast-0064-frostbite}} and *stagger* {{icon:ast-0066-stagger}}; 4x *calamity* {{icon:ast-0196-calamity}} (Black Dragon Kalameet); 4x *corrosion* {{icon:ast-0197-corrosion}} (Gaping Dragon)
+- 28x *Condition* tokens: 5x each of *bleed* {{icon:ast-0063-bleed}}, *poison* {{icon:ast-0065-poison}}, *frostbite* {{icon:ast-0064-frostbite}} and *stagger* {{icon:ast-0066-stagger}}; 4x *calamity* {{icon:ast-0196-calamity-token}} (Black Dragon Kalameet); 4x *corrosion* {{icon:ast-0197-corrosion}} (Gaping Dragon)
 - 4x *Chest* tokens {{icon:ast-0009-treasure-chest}}
 - 5x *Gravestone* tokens {{icon:ast-0017-gravestone}}
 - 8x *Barrel* tokens {{icon:ast-0013-barrel}}

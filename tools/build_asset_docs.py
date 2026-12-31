@@ -174,17 +174,18 @@ for boss,src in [('The Four Kings','DS-Four-Kings-Rules-web.pdf'),('Gaping Drago
          'Boss Encounters, Boss Turns, Boss Special Rules and Campaigns chapters','Booklet supplied by the author on 2026-11-11, after the reconnaissance pass; catalogued in Phase 3, which took the essentials only. Not extracted: the cover with its baked-in logo, the back cover, the other interior paintings, and the card faces and special-rule plates (these exist only as a texture, an art layer and live text, so they need page-region crops).')
 # ---- G11 figures drawn for this book (tools/make_diagrams.py; appended last so that no existing Asset ID moves)
 import make_diagrams
-NAMELESS={'AST-0184':'The parts of an enemy data card','AST-0185':'The parts of a boss data card','AST-0186':'The parts of a behaviour card','AST-0211':'The tokens and terrain elements of the core set'}
+NAMELESS={'AST-0172':'A boss round played out','AST-0191':'A round played out','AST-0184':'The parts of an enemy data card','AST-0185':'The parts of a boss data card','AST-0186':'The parts of a behaviour card','AST-0211':'The tokens and terrain elements of the core set'}
 def drawn(f):
     assert f['ast']==f'AST-{len(entries)+1:04d}', (f['ast'],len(entries)+1)
-    entries.append(dict(id=f['ast'],name=f"Drawn figure {f['figure']}: {f['caption'].split('**')[1].rstrip('.,') if f['caption'] else NAMELESS[f['ast']]}",type='drawn figure',
+    entries.append(dict(id=f['ast'],name=f"Drawn figure {f['figure']}: {f['caption'].split('**')[1].rstrip('.,') if '**' in f['caption'] else NAMELESS[f['ast']]}",type='drawn figure',
          src='drawn for this book by tools/make_diagrams.py',page='—',region='—',dims=f"{f['width'][:-2]}×{f['height'][:-2]} pt (vector)",format='svg',
          method='drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)',file=f['file'],
          placement=f"beside the rule it shows, §{f['section']}",notes=f"Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: {f['alt']}",
          lic='drawn for this book; the icons and photographs in it are '+AUTH,status='drawn',designated=True))
-_late=('AST-0210','AST-0211')   # drawn after the pictures of G12 were found
+_late=('AST-0210','AST-0211','AST-0212')   # drawn after the pictures of G12 were found
 for f in make_diagrams.table():
     if f['ast'] not in _late: drawn(f)
+todo('Marks of the treasure cards','icon','see the sub-entries','—','—','the table of §6.2','')      # a drawn figure in version 11
 # ---- G12 pictures found for version 12 (work/extraction_records_v12.json; appended last so that no existing Asset ID moves)
 for name,typ in [('Calamity icon and token','icon'),('Corrosion icon and token','icon'),('Distract icon','icon'),('Special icons of the boss behaviour cards','icon'),('Discard icon of the event cards','icon'),
  ('Boss data cards of chapter 17','frame'),('Boss miniatures of chapter 17','photography'),('Concept painting of a mimic','art'),('Concept painting of a crystal lizard','art'),('Spark dial, assembled','photography'),

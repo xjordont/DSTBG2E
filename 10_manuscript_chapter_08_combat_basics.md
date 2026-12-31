@@ -39,7 +39,7 @@ Enemies grow stronger with the number of characters in the game, and stronger ag
 - The *sparks* are those the party starts with (see §7.4).
 - Once the mini-boss has been defeated, both additions are doubled for the rest of the game. In a campaign they are never doubled; the *bonfire ascetic* adds to attack damage instead (see §18.7).
 - The damage is added to the attack value of every enemy attack, and of a *push-move* that shows one (see §9.2).
-- The skeletons of Gravelord Nito are scaled, but their additions are never doubled (see §17.9).
+- The skeletons of Gravelord Nito are scaled, but their additions are never doubled (see §17.10).
 - Bosses, the enemies set up with the Executioner's Chariot, *mimics*, *invaders*, *summons* and *crystal lizards* are never scaled.
 - Nothing else printed on a *data card* changes.
 
@@ -60,8 +60,6 @@ Push each model hit to the adjacent node most directly opposite the attacker, on
 - That node must be further from the attacker than the model's own. If several are equally opposite, the players choose one.
 - If the attacker is on the model's own node, the players choose any adjacent node it can enter.
 - The model stays where it is if there is no such node, as against a wall or in a corner, if it cannot enter the node, or if the node already holds three models.
-
-*Example.* An enemy hits the Knight with a push-attack from the node to the Knight's left. The Knight is pushed to the node on the right. Where no node lies directly to the right and the two nodes diagonally to the right are equally opposite the enemy, the players choose between them.
 
 ### Push-Moves
 
@@ -105,7 +103,7 @@ A *frostbite* {{icon:ast-0064-frostbite}} or *stagger* {{icon:ast-0066-stagger}}
 
 With the Black Dragon Kalameet expansion:
 
-- *Calamity* {{icon:ast-0196-calamity}} reduces each of a model's block and resist sums and dodge results by one.
+- *Calamity* {{icon:ast-0196-calamity-token}} reduces each of a model's block and resist sums and dodge results by one.
 - A calamity token stays until the end of the encounter.
 
 ### Corrosion
@@ -113,4 +111,4 @@ With the Black Dragon Kalameet expansion:
 With the Gaping Dragon expansion:
 
 - *Corrosion* {{icon:ast-0197-corrosion}} reduces each of a model's block sums by one.
-- A corrosion token stays until the affected character takes damage.
+- A corrosion token stays until the model takes damage.

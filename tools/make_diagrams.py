@@ -574,25 +574,6 @@ def attack_value(f, cx, cy, h, value):
     loops, w, H = swords(); k = h / H; f.shape(loops, cx - w * k / 2, cy - h / 2, k); f.glyph(cx, cy + h * .025, str(value), h * .19, IVORY, 400, 'Libre Caslon Text')
 
 
-def boss_turn():
-    f = Fig(252, 124); b, q, k, first = (2, 4), (2, 2), (2, 0), (1, 3); d = ranges(k)
-    need(min(adjacent(b), key=lambda n: (d[n], abs(n[0] - 2))) == q and first in adjacent(b), 'F9, 16.2 Towards a target')
-    need(arcs(b, first, (3, 5)) == {'back'}, 'F9, the Assassin in the back arc')
-    t = Tile(f, 1, 1, S2, held={b: None, k: 7.4}); B, Q, K = t.at(b), t.at(q), t.at(k)
-    f.arrow(B, Q, 15.5, 6.4); f.boss(*B, 12.6, bearing(b, first)); x, y = B[0] + 12.4, B[1] + 6.4; f.circle(x, y, 8.2, IVORY); f.character(x, y, 7.2, 'A')
-    f.text(B[0] + 40.5, B[1] + 14.8, 'Assassin'); f.character(*K, 7.4, 'K', 'Knight', 'above'); f.aggro(K[0] - 15, K[1], 10.5, TILE)
-    f.turn(*B, 21.8, -39, -8); f.badge(B[0] - 28.6, B[1] - 6.4, 1); f.badge(Q[0] + 9.4, (B[1] + Q[1]) / 2 - 2.4, 2)
-    struck = [n for n in NODES if ranges(q)[n] == 1 and arcs(q, k, n) & {'front', 'left'}]; need(sorted(struck) == [(0, 2), (1, 1), (1, 3), (2, 0), (3, 1)] and b not in struck, 'F9, 16.3 Area')
-
-    def under(t):
-        for side in ('left', 'front'): hatch(f, wedge(t, side))
-    t = Tile(f, 129, 1, S2, held={q: 13, k: 9.6, b: 7.4, **{n: 5 for n in struck if n != k}}, under=under); x, y = t.at(q); t.dividers(0)
-    for n in struck:
-        if n != k: t.struck(n)
-    f.boss(x, y, 13, 0); K = t.at(k); f.circle(*K, 9.6, IVORY, GREEN, 2); f.character(*K, 7.4, 'K'); f.character(*t.at(b), 7.4, 'A'); f.aggro(K[0] - 18, K[1], 10.5, IVORY)
-    f.badge(x - 34, y - 20.5, 3); return f
-
-
 def boss_arcs():
     b, face_ = (2, 2), (2, 0); who = {'H': (2, 0), 'K': (2, 4), 'A': (1, 1)}
     need(arcs(b, face_, who['H']) == {'front'} and arcs(b, face_, who['K']) == {'back'} and arcs(b, face_, who['A']) == {'front', 'left'}, 'F10, 15.6')
@@ -660,6 +641,14 @@ def dodge():
     f.circle(238, m, 5.6, PAPER, GOLD, 1.5); f.character(204, m, 7.6, 'A'); f.arrow((204, m), (238, m), 10, 8.5); f.text(220, 42.5, 'No hit: move'); return f
 
 
+def parry():
+    """9.6: the twin of the dodge. One stamina, the dodge die of the Warrior's armour, the attacker staggered, the riposte."""
+    f = Fig(252, 47); m = 16.5; sign = redrawn('ast-0062-dodge'); cube(f, 27, m, 14, 'S'); f.text(27, 42.5, 'One stamina'); hex_die(f, 88, m, 25, GREEN); k = 13.5 / sign.width; f.image(tint(sign, IVORY), 88 - 6.75, m - 1 - sign.height * k / 2, 13.5, sign.height * k, 600)
+    f.text(88, 42.5, 'Dodge die'); f.add(f'<path d="M107.5,{m - 5.4} L116.5,{m - 1.6} L107.5,{m + 2.2} M107.5,{m + 5.4} H116.5" fill="none" stroke="{INK}" stroke-width="1.4"/>')
+    f.circle(137, m, 11, IVORY, INK, 1); f.glyph(137, m, '1', 11, INK, 400, 'Libre Caslon Text'); f.text(137, 42.5, 'Difficulty'); f.arrow((152, m), (171, m), case=None, head=5, w=1.4)
+    f.enemy(184, m, 9); condition(f, 'Stagger', 199, m + 6, 13); f.text(190, 42.5, 'Stagger'); loops, w, H = swords(); k = 27 / H; f.shape(loops, 233 - w * k / 2, m - 13.5, k); f.text(233, 42.5, 'Riposte'); return f
+
+
 def hex_die(f, x, y, h, fill):
     """A die as the die signs of the text show it: a cube seen on its corner, three edges marked. h: its height."""
     f.poly([(x + a * h, y + b * h) for a, b in ((0, -.5), (.48, -.335), (.48, .235), (0, .5), (-.48, .235), (-.48, -.335))], fill)
@@ -688,17 +677,17 @@ def round_played_out():
     need(d[assassin] <= card_move, 'F28: the Soldier reaches the Assassin'); need(aside in adjacent(assassin) and sum(dodges) >= hard, 'F28, 9.5')
     need(way in adjacent(warrior) and assassin in adjacent(way) and ranges(warrior)[assassin] == 2 and way != aside, 'F28, 10.1: one node walked, one run')
     need(wounds == 3 and wounds >= health, 'F28, 10.3'); need((health, value) == (2, 5), 'F28, 8.3')
-    W, gap, S, r, top = 122.5, 10, 93, 6.8, 13; f = Fig(4 * W + 3 * gap, 160.2); num = 'Libre Caslon Text'
+    W, gap, S, r, top = 122.5, 10, 112, 7.4, 14; f = Fig(4 * W + 3 * gap, 188); num = 'Libre Caslon Text'
     heads = ('The start', 'The enemy\u2019s turn', 'The Warrior moves', 'The Warrior attacks')
     words = (f'A Hollow Soldier stands one node from the Assassin, two from the Warrior. It has {health} health.',
              f'It moves one node and attacks for {value}. The Assassin pays a stamina, dodges and steps away.',
              'The Warrior walks one node and runs one more for a stamina.',
-             f'The Battle Axe rolls {sum(roll)} after its reroll. The Soldier dies and the encounter is cleared at once.')
+             f'The Battle Axe, in two hands, rolls {sum(roll)} after a reroll. The Soldier dies: the encounter is cleared.')
     held = ({soldier: r, assassin: r, warrior: r}, {soldier: 0, assassin: 0, warrior: r, aside: r}, {assassin: 0, warrior: 0, way: 0, aside: r}, {assassin: 0, aside: r}); T = []
     for i in range(4):
-        x = i * (W + gap); f.badge(x + 5.4, 5.6, i + 1, 5.2, None); f.text(x + 14, 8.4, heads[i], 7.6, RUBRIC, 700, 'start')
+        x = i * (W + gap); f.badge(x + 5.4, 5.6, i + 1, 5.2, None); f.text(x + 14, 8.4, heads[i], 8, RUBRIC, 700, 'start')
         T.append(Tile(f, x + (W - S) / 2, top, S, held=held[i]))
-        for k, l in enumerate(lines(words[i], W + 4, 7.4)): f.text(x + W / 2, 139 + k * 9.6, l, 7.4, INK, 400, 'middle', num, 0)
+        for k, l in enumerate(lines(words[i], W + 6, 7.8)): f.text(x + W / 2, 162 + k * 10, l, 7.8, INK, 400, 'middle', num, 0)
         if i < 3: f.arrow((x + W - 4, top + S / 2), (x + W + gap + 4, top + S / 2), case=None, head=4.6, w=1.4)
     m = top + S + 14
 
@@ -731,6 +720,52 @@ def round_played_out():
     return f
 
 
+def boss_round_played_out():
+    """16.3: one boss turn, that of Artorias's Overhead Cleave, and the character's turn after it, in a party of two."""
+    start, mid, knight, assassin = (2, 4), (2, 2), (2, 0), (0, 2); d = ranges(start)
+    need(d[knight] == d[assassin] == 2, 'F9: both are two nodes away'); need(min(adjacent(start), key=lambda n: ranges(knight)[n]) == mid, 'F9, 16.2 Towards a target')
+    need(arcs(mid, knight, knight) == {'front'} and arcs(mid, knight, assassin) == {'left'} and assassin in adjacent(mid) and knight in adjacent(mid), 'F9, 15.6')
+    struck = [n for n in NODES if ranges(mid)[n] == 1 and 'front' in arcs(mid, knight, n)]; need(sorted(struck) == [(1, 1), (2, 0), (3, 1)], 'F9, 16.3 Area attack')
+    health, heat, block_, value, roll, mod = 16, 15, 3, 6, (2, 2, 1), -1; total = sum(roll) + mod; wounds = total - block_; need((total, wounds, health - wounds) == (4, 1, heat), 'F9, 10.3, 15.5')       # cards.json Artorias; gear.json Estoc, bb-1, and the black die of a weak arc
+    W, gap, S, r, top, R = 122.5, 10, 112, 7.4, 14, 13; f = Fig(4 * W + 3 * gap, 208); num = 'Libre Caslon Text'; face_ = bearing(mid, knight)
+    heads = ('The start', 'The boss moves', 'The boss attacks', 'The Assassin\u2019s turn')
+    words = ('The Knight and the Assassin are both two nodes away. The Knight holds the aggro token and so is the target.', 'Artorias turns to face the adjacent node nearest the Knight and moves into it.',
+             'The front arc is struck, to a range of 1. The Knight defends against 6; if hit, the Knight is staggered. The Assassin stands in the left arc and is not attacked.',
+             f'The left arc is weak. The Assassin walks onto the boss\u2019s node in that arc and adds a black die. The Estoc rolls {sum(roll)}, less 1: one wound. Artorias is at its heat-up point.')
+    held = ({start: R, knight: r, assassin: r}, {start: 0, mid: R, knight: r, assassin: r}, {mid: R, knight: 9.4, assassin: r, **{n: 5 for n in struck if n != knight}}, {mid: R, knight: r, assassin: 0}); T = []
+
+    def under(t): hatch(f, wedge(t, 'front')); dots(f, wedge(t, 'left'))
+    for i in range(4):
+        x = i * (W + gap); f.badge(x + 5.4, 5.6, i + 1, 5.2, None); f.text(x + 14, 8.4, heads[i], 8, RUBRIC, 700, 'start')
+        T.append(Tile(f, x + (W - S) / 2, top, S, held=held[i], **({'under': under} if i > 1 else {})))
+        for k, l in enumerate(lines(words[i], W - 2, 7.6)): f.text(x + W / 2, 161 + k * 9.6, l, 7.6, INK, 400, 'middle', num, 0)
+        if i < 3: f.arrow((x + W - 4, top + S / 2), (x + W + gap + 4, top + S / 2), case=None, head=4.6, w=1.4)
+    m = top + S + 14
+
+    def two(t, aggro='K'):
+        for n, c in ((knight, 'K'), (assassin, 'A')):
+            if c == 'A' and aggro == 'A': continue
+            f.character(*t.at(n), r, c)
+        if aggro == 'K': K = t.at(knight); f.aggro(K[0] - 16, K[1], 10, TILE)
+    t = T[0]; f.boss(*t.at(start), R, 270, crown=True); two(t)
+    for x, c, name in ((14, 'K', 'Knight'), (70, 'A', 'Assassin')): f.character(x, m, 6.4, c); f.text(x + 10, m + 2.5, name, anchor='start')
+    t = T[1]; B, Q = t.at(start), t.at(mid); f.circle(*B, R, 'none', INK, .7, ' stroke-dasharray="1.8 1.5"'); f.arrow(B, Q, R + .6, R + 9, w=1.4, head=5); f.boss(*Q, R, face_, crown=True); two(t); f.turn(*B, R + 4.6, -82, -14, w=1.2, head=4.4)
+    f.text(W + gap + W / 2, m + 2.5, 'Overhead Cleave')
+    t = T[2]; t.dividers(0)
+    for n in struck:
+        if n != knight: t.struck(n)
+    f.boss(*t.at(mid), R, face_, crown=True); K = t.at(knight); f.circle(*K, 9.4, IVORY, GREEN, 2); two(t); x = 2 * (W + gap); attack_value(f, x + 44, m, 23, value); condition(f, 'Stagger', x + 78, m, 18)
+    t = T[3]; t.dividers(0); X, Y = t.at(mid); f.boss(X, Y, R, face_, crown=True); f.character(*t.at(knight), r, 'K'); f.circle(X - R - 1, Y, r + .8, IVORY); f.character(X - R - 1, Y, r, 'A')
+    t.node(assassin); f.arrow(t.at(assassin), (X - R - 1, Y), 4.6, r + 1, w=1.4, head=4.4); f.aggro(X - R - 1, Y + 15, 10, TILE); x = 3 * (W + gap) - 1
+
+    def die(x, n, s=16): hex_die(f, x, m, s, INK); f.glyph(x, m - .7, str(n), 7, IVORY, 400, num)
+    for dx, n in zip((8, 24, 40), roll): die(x + dx, n)
+    f.rect(x + 50, m - .6, 4.2, 1.2, INK); f.glyph(x + 58, m, '1', 7.2, INK, 400, num); f.rect(x + 64, m - .6, 4.2, 1.2, INK); f.glyph(x + 72.4, m, str(block_), 7.2, INK, 400, num); f.text(x + 72.4, m + 12, 'Block', 5.6)
+    for yy in (-1.7, 1.7): f.rect(x + 80, m + yy - .6, 4.6, 1.2, INK)
+    f.glyph(x + 90, m, str(wounds), 7.2, RED, 700, num); f.text(x + 94.6, m + 2.5, 'Wound', fill=RED, anchor='start')
+    return f
+
+
 def redrawn(slug):
     """An icon redrawn as the inline icon is: without the sample number, the disc and the ring of the card it was cut from."""
     import make_layout_assets as M
@@ -760,17 +795,21 @@ def character_tokens():
     return f
 
 
-def condition_tokens():
-    """Black six-sided tokens with the sign of the condition, as the photograph AST-0132.6 shows them. There they lie
+def condition(f, name, x, y, w=28):
+    """A black six-sided token with the sign of the condition, as the photograph AST-0132.6 shows them. There they lie
     one over another and only bleed is whole, so they are drawn, with the signs of the icons AST-0063 to AST-0066."""
-    f = Fig(252, 47); w, h = 28, 28 * 2 / math.sqrt(3)
-    for i, (name, slug, k) in enumerate((('Bleed', 'ast-0063-bleed', .60), ('Poison', 'ast-0065-poison', .66), ('Frostbite', 'ast-0064-frostbite', .70), ('Stagger', 'ast-0066-stagger', .42))):
-        x, y = 33 + i * 62, h / 2 + .6; hexa = lambda s: [(x + s * dx * w / 2, y + s * dy * h / 2) for dx, dy in ((0, -1), (1, -.5), (1, .5), (0, 1), (-1, .5), (-1, -.5))]
-        f.poly(hexa(1), '#14110f', INK, .6); f.poly(hexa(.93), 'none', '#4a4038', .4); im = icon(slug)
-        if name == 'Stagger':                          # grey on the token, dark on the page: the grey of the token
-            a = np.asarray(im).astype(float); g = a[..., :3].mean(axis=2); on = a[..., 3] > 200; g = np.clip(128 + (g - g[on].mean()) * .8, 70, 190)
-            im = Image.fromarray(np.dstack([g * .98, g, g * .99, a[..., 3]]).round().astype('uint8'), 'RGBA')
-        ih = h * k; iw = ih * im.width / im.height; f.image(im, x - iw / 2, y - ih / 2, iw, ih); f.text(x, 45, name)
+    slug, k = {'Bleed': ('ast-0063-bleed', .60), 'Poison': ('ast-0065-poison', .66), 'Frostbite': ('ast-0064-frostbite', .70), 'Stagger': ('ast-0066-stagger', .42)}[name]; h = w * 2 / math.sqrt(3)
+    hexa = lambda s: [(x + s * dx * w / 2, y + s * dy * h / 2) for dx, dy in ((0, -1), (1, -.5), (1, .5), (0, 1), (-1, .5), (-1, -.5))]
+    f.poly(hexa(1), '#14110f', INK, .6); f.poly(hexa(.93), 'none', '#4a4038', .4); im = icon(slug)
+    if name == 'Stagger':                          # grey on the token, dark on the page: the grey of the token
+        a = np.asarray(im).astype(float); g = a[..., :3].mean(axis=2); on = a[..., 3] > 200; g = np.clip(128 + (g - g[on].mean()) * .8, 70, 190)
+        im = Image.fromarray(np.dstack([g * .98, g, g * .99, a[..., 3]]).round().astype('uint8'), 'RGBA')
+    ih = h * k; iw = ih * im.width / im.height; f.image(im, x - iw / 2, y - ih / 2, iw, ih)
+
+
+def condition_tokens():
+    f = Fig(252, 47)
+    for i, name in enumerate(('Bleed', 'Poison', 'Frostbite', 'Stagger')): condition(f, name, 33 + i * 62, 28 / math.sqrt(3) + .6); f.text(33 + i * 62, 45, name)
     return f
 
 
@@ -829,24 +868,35 @@ def card_mark(name, cx, cy, r):
     return [L for L in loops if size(L) > 30]              # without the specks of the print
 
 
-def treasure_marks():
-    """6.2: the marks at the upper right of the treasure cards, one of each type in the order of the table. The printed cards at hand are too
-    small to be shown at this size, so the discs are drawn after them, the key and the wolf traced."""
-    f = Fig(252, 43); r = 13.2; y = 18.4; key = card_mark('ast-0086-equipment-card-shortbow.png', .834, .160, .092); wolf = card_mark('ast-0086-equipment-card-greatsword-of-artorias.png', .838, .160, .092)
-    chest_ = 'M-9.4,-5.6 L9.4,-5.6 L10.6,-1.2 H1.9 V-2.6 H-1.9 V-1.2 H-10.6 Z M-10.6,-.5 H-1.9 V2 H1.9 V-.5 H10.6 L10.2,6 H-10.2 Z'
-    for i, (name, what) in enumerate((('Starting', 'k'), ('Class', 'ce'), ('Transposed', 'ceb'), ('Common', 'c'), ('Legendary', 'co'), ('Boss', 'wo'))):
-        x = 21 + i * 42; f.circle(x, y, r, IVORY, GOLD, 1.2)
-        if 'k' in what: f.shape(key, x - r, y - r, 2 * r / 240)
-        if 'w' in what: f.shape(wolf, x - r, y - r, 2 * r / 240)
-        if 'c' in what: f.add(f'<path transform="translate({n2(x)},{n2(y)})" d="{chest_}" fill="{INK}"/>')
-        if 'e' in what:                                # the small white class emblem at the lower left
-            k = .062; d = ''.join('M' + ' '.join(f'{n2(x - 15.2 + p * k)},{n2(y - .6 + q * k)}' for p, q in L) + 'Z' for L in key)
-            f.add(f'<path d="{d}" fill="{INK}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/><path d="{d}" fill="{IVORY}" stroke="{IVORY}" stroke-width=".3"/>')
-        for on, dy, cols in (('b', -r + .8, ('#2f86c4', '#5fb8ee', '#d9f1ff')), ('o', r - 2.4, ('#d9501c', '#f07a2a', '#ffd9a0'))):
-            if on in what:
-                for R, o, c in ((5.4, .28, cols[0]), (4, .6, cols[0]), (2.7, 1, cols[1]), (1.2, 1, cols[2])): f.circle(x, y + dy, R, c, more=f' fill-opacity="{o}"')
-        f.text(x, 41, name, 7.4, weight=400, fam='Libre Caslon Text', ls=0)
+MARKS = ('starting', 'class', 'transposed', 'common', 'legendary', 'boss')
+
+
+def treasure_mark(name):
+    """6.2: the mark at the upper right of a treasure card, a disc set in the table beside its type. The printed cards at hand are
+    too small to be shown at this size, so the discs are drawn after them, the key and the wolf traced."""
+    r = 13.2; f = Fig(34, 34); x = y = 17; what = dict(zip(MARKS, ('k', 'ce', 'ceb', 'c', 'co', 'wo')))[name]; key = card_mark('ast-0086-equipment-card-shortbow.png', .834, .160, .092); wolf = card_mark('ast-0086-equipment-card-greatsword-of-artorias.png', .838, .160, .092)
+    chest_ = 'M-9.4,-5.6 L9.4,-5.6 L10.6,-1.2 H1.9 V-2.6 H-1.9 V-1.2 H-10.6 Z M-10.6,-.5 H-1.9 V2 H1.9 V-.5 H10.6 L10.2,6 H-10.2 Z'; f.circle(x, y, r, IVORY, GOLD, 1.2)
+    if 'k' in what: f.shape(key, x - r, y - r, 2 * r / 240)
+    if 'w' in what: f.shape(wolf, x - r, y - r, 2 * r / 240)
+    if 'c' in what: f.add(f'<path transform="translate({n2(x)},{n2(y)})" d="{chest_}" fill="{INK}"/>')
+    if 'e' in what:                                # the small white class emblem at the lower left
+        k = .062; d = ''.join('M' + ' '.join(f'{n2(x - 15.2 + p * k)},{n2(y - .6 + q * k)}' for p, q in L) + 'Z' for L in key)
+        f.add(f'<path d="{d}" fill="{INK}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/><path d="{d}" fill="{IVORY}" stroke="{IVORY}" stroke-width=".3"/>')
+    for on, dy, cols in (('b', -r + .8, ('#2f86c4', '#5fb8ee', '#d9f1ff')), ('o', r - 2.4, ('#d9501c', '#f07a2a', '#ffd9a0'))):
+        if on in what:
+            for R, o, c in ((5.4, .28, cols[0]), (4, .6, cols[0]), (2.7, 1, cols[1]), (1.2, 1, cols[2])): f.circle(x, y + dy, R, c, more=f' fill-opacity="{o}"')
     return f
+
+
+def draw_marks():
+    """The marks as pictures for the table (assets/icons/ast-0195-mark-*.png), drawn at 600 dpi."""
+    import subprocess, tempfile
+    from weasyprint import HTML
+    for name in MARKS:
+        with tempfile.TemporaryDirectory() as tmp:
+            svg = pathlib.Path(tmp) / 'm.svg'; svg.write_text(treasure_mark(name).svg(name), encoding='utf-8')
+            HTML(string=f'<style>@page{{size:34pt 34pt;margin:0}}body{{margin:0}}img{{display:block}}</style><img src="{svg.as_uri()}" style="width:34pt">').write_pdf(f'{tmp}/m.pdf')
+            subprocess.run(['pdftocairo', '-png', '-transp', '-singlefile', '-r', '600', f'{tmp}/m.pdf', str(ROOT / f'assets/icons/ast-0195-mark-{name}')], check=True)
 
 
 def tile_nodes():
@@ -966,19 +1016,43 @@ def boss_steps():
 
 
 def token_plate():
-    """2.8: the tokens of the core set by which play is marked, whole, at the size of the token or a little less. The round
-    ones are cut from the photograph of AST-0132.6, the rest from the component page of the 2017 rulebook (AST-0208)."""
-    A = Image.open(PHOTO / 'ast-0132-token-array-souls-wounds-conditions-terrain.png').convert('RGBA'); f = Fig(252, 107)
+    """2.8: the pieces of the core set by which play is marked, over the full measure: tokens and cubes, then dial and tiles.
+    The round tokens are cut from the photograph of AST-0132.6, three more from the component page of the 2017 rulebook
+    (AST-0208); the dial, the tiles and the mega-boss board are AST-0205, 0133, 0209, 0098 and 0157."""
+    A = Image.open(PHOTO / 'ast-0132-token-array-souls-wounds-conditions-terrain.png').convert('RGBA'); f = Fig(520, 358)
     pic = lambda n: Image.open(PHOTO / f'ast-0208-token-{n}-2017.png').convert('RGB')
 
-    def disc(im, r):
-        im = im.convert('RGBA'); k = 4; m = Image.new('L', (im.width * k, im.height * k)); c = im.width * k / 2; ImageDraw.Draw(m).ellipse((c - r * k, c - r * k, c + r * k, c + r * k), fill=255); im.putalpha(m.resize(im.size, Image.LANCZOS)); return im
-    y = 18
-    for x, cx, r, D in ((16, 244, 74, 15), (37, 696, 99, 20), (64.5, 1198, 124, 25)): f.image(coin(A, cx, 124, r), x - D / 2, y - D / 2 + 1, D, D)
-    f.text(41, 45, 'Wounds: 1, 3 and 5'); f.image(coin(A, 1980, 676, 106), 118 - 14, y - 13, 28, 28); f.text(118, 45, 'Aggro'); f.image(disc(pic('first-activation'), 29), 200 - 14.5, y - 13.5, 29, 29); f.text(200, 45, 'First activation')
-    y = 74; im = pic('chest'); w = 36; f.image(im, 21 - 18 + 1, y - 13, w, w * im.height / im.width); f.rect(4, y - 13, w, w * im.height / im.width, 'none', INK, .6); f.text(22, 100, 'Chest')
-    for x, cx, n, D in ((71, 673, 'Gravestone', 26), (121, 1104, 'Barrel', 26), (163, 2827, 'Trap', 22)): f.image(coin(A, cx, 1223, 122), x - D / 2, y - D / 2, D, D); f.text(x, 100, n)
-    im = pic('fog-gate'); w = 58; f.image(im, 219 - w / 2, y - 10, w, w * im.height / im.width); f.rect(219 - w / 2, y - 10, w, w * im.height / im.width, 'none', INK, .6); f.text(219, 100, 'Fog gate'); return f
+    def disc(im):
+        im = im.convert('RGBA'); k = 4; m = Image.new('L', (im.width * k, im.height * k)); c = im.width * k / 2; r = 29 * im.width / 60; ImageDraw.Draw(m).ellipse((c - r * k, c - r * k, c + r * k, c + r * k), fill=255); im.putalpha(m.resize(im.size, Image.LANCZOS)); return im
+
+    def tok(x, y, cx, cy, r, D): f.image(coin(A, cx, cy, r), x - D / 2, y - D / 2, D, D)
+    y = 14; low = 38
+    for x, cx, r, D in ((9, 244, 74, 15), (29, 696, 99, 20), (54, 1198, 124, 25), (90, 1676, 74, 15), (110, 2130, 99, 20), (135, 2632, 124, 25), (163, 3160, 124, 25)): tok(x, y, cx, 124, r, D)
+    f.text(32, low, 'Wounds: 1, 3, 5'); f.text(128, low, 'Souls: 1, 3, 5, 8')
+    tok(204, y, 1980, 676, 106, 27); f.text(204, low, 'Aggro')
+    for x, cx, n in ((259, 599, 'Heroic action'), (310, 112, 'Luck'), (356, 1083, 'Estus flask'), (402, 1580, 'Ember')): tok(x, y, cx, 661 if n != 'Ember' else 676, 109.5 if n != 'Ember' else 123, 27); f.text(x, low, n)
+    for x, k in ((451, 'S'), (469, 'D')): cube(f, x, y, 13, k)
+    f.rect(487 - 6.5, y - 6.5, 13, 13, IVORY, INK, .8, 1); f.text(469, low, 'Stamina, damage, stat'); y = 65; low = 89
+    im = pic('chest'); w = 36; h = w * im.height / im.width; f.image(im, 0, y - h / 2, w, h); f.rect(0, y - h / 2, w, h, 'none', INK, .6); f.text(18, low, 'Chest')
+    for x, cx, n in ((68, 673, 'Gravestone'), (116, 1104, 'Barrel'), (158, 2827, 'Trap')): tok(x, y, cx, 1223, 122, 26); f.text(x, low, n)
+    im = pic('fog-gate'); w = 58; h = w * im.height / im.width; f.image(im, 219 - w / 2, y - h / 2, w, h); f.rect(219 - w / 2, y - h / 2, w, h, 'none', INK, .6); f.text(219, low, 'Fog gate')
+    for x, n in ((286, 'Bleed'), (330, 'Poison'), (377, 'Frostbite'), (425, 'Stagger')): condition(f, n, x, y, 25); f.text(x, low, n)
+    f.image(disc(pic('first-activation')), 486 - 13.5, y - 13.5, 27, 27); f.text(486, low, 'First activation')
+    top, H = 104, 98; low = 213; x = 0
+    im = Image.open(PHOTO / 'ast-0205-token-spark-dial-assembled.png').convert('RGBA'); D = 80; f.image(im, x, top + (H - D) / 2, D, D * im.height / im.width); f.text(x + D / 2, low, 'Spark dial')
+    boss = Image.open(OUT / 'ast-0098-boss-behaviour-card-anatomy-2022.png').convert('RGB'); W, h = boss.size; boss = boss.crop((round(W * .091), round(h * .139), round(W * .910), round(h * .891)))
+    boss = boss.crop((boss.width // 2, 0, boss.width, boss.height)).rotate(-90, expand=True)
+    things = [(Image.open(PHOTO / 'ast-0133-game-tile-bonfire-2017.png').convert('RGB'), 'Bonfire tile'), (Image.open(PHOTO / 'ast-0209-game-tile-2017-encounter-set-up.png').convert('RGB'), 'Encounter tile'), (boss, 'Mini-boss tile'),
+              (Image.open(PHOTO / 'ast-0117-mega-boss-board-kalameet-forest.png').convert('RGB'), 'Mega-boss board')]
+    gap = (520 - 80 - 4 * H) / 4; x = 80 + gap
+    for im, n in things: w = H * im.width / im.height; f.image(im, x, top, w, H); f.rect(x, top, w, H, 'none', WALL, .8); f.text(x + w / 2, low, n); x += H + gap
+    # the kinds of card
+    top, H, low = 230, 116, 357; F = ROOT / 'assets/frames'
+    cards = [(rounded(Image.open(F / n).convert('RGBA')), t) for n, t in (('ast-0207-encounter-card-demon-ruins-2017-scan.png', 'Encounter card'), ('ast-0207-equipment-card-shortsword-2017-scan.png', 'Treasure card'), ('ast-0088-enemy-card-skeleton-soldier.png', 'Enemy data card'),
+             ('ast-0201-boss-card-dancer-of-the-boreal-valley.png', 'Boss data card'), ('ast-0088-behaviour-card-blade-dance-2017.png', 'Behaviour card'))]
+    ws = [H * im.width / im.height for im, _ in cards]; gap = (520 - sum(ws)) / 5; x = gap / 2
+    for (im, n), w in zip(cards, ws): f.image(im, x, top, w, H); f.text(x + w / 2, low, n); x += w + gap
+    return f
 
 
 def dashboard_parts():
@@ -1078,8 +1152,8 @@ FIGURES = [
      'A tile. 1: the Assassin is pushed off the enemy\'s node to the node below. 2: the enemy moves right onto the node of the Knight, who holds the aggro token. 3: the Knight is pushed to the next node on the right.'),
     ('F8', 171, 'attack-icon-anatomy', '9.3', 'A *condition* icon', 'beside', attack_icon, '**An attack icon.** 1 Target. 2 Attack value, on crossed swords for a physical attack. 3 Node attack. 4 Push.',
      'An attack icon: a black shield with the value 4 on crossed swords, and round it a ring for the nearest character, the node attack icon and the push icon, numbered 1 to 4.'),
-    ('F9', 172, 'boss-turn', '16.3', 'Each character attacked defends', '', boss_turn, '**A boss turn.** 1 The boss turns to face the adjacent node nearest its target, the Knight. 2 It moves; the Assassin stays on the node it leaves. 3 Its attack has a range of 1 and strikes the ringed nodes in its green arcs: the Knight is attacked, the Assassin is not.',
-     'Two tiles. Left: a boss at the bottom, with the Assassin on the back of its base, turns towards the Knight at the top and moves to the middle node. Right: the boss in the middle, its front and left arcs hatched green; the five nodes next to it in those arcs are ringed, the Knight\'s among them; the Assassin stands behind it.'),
+    ('F9', 172, 'boss-turn', '16', '', 'end', boss_round_played_out, 'The health of Artorias stood at 16. The Assassin now holds the *aggro* token. The deck changes when the next card is due (see §17.6).',
+     'Four pictures of one tile. 1 Artorias stands at the foot, facing left. The Knight, at the top, holds the aggro token; the Assassin stands at the left wall. 2 Artorias turns to face up and moves to the middle node. 3 Its front arc is hatched green, its left arc dotted red; the three nodes one away in the front arc are ringed, the Knight on one of them. The attack is physical, of value 6, and staggers. 4 The Assassin has walked onto the left arc of the boss\'s node and holds the aggro token. Three black dice show 2, 2 and 1; less 1, and less the block of 3, that is one wound.'),
     ('F10', 173, 'boss-arcs', '15.6', 'A boss always faces an adjacent', 'beside', boss_arcs, '**Boss arcs.** The boss faces along a column of nodes. The left and back arcs are weak, as in the example. The Assassin stands in two arcs, front and left.',
      'A tile with a boss in the middle facing up and lines that run to the corners and divide the nodes into front, right, back and left arcs. The Herald stands in front, the Knight behind, the Assassin on the line between front and left; left and back are dotted red as weak.'),
     ('F11', 174, 'round-the-boss', '15.6', '**Dodging.** A character who', 'beside', round_the_boss, '**Round the boss.** Three nodes of movement. 1 The Knight steps onto the boss\'s node and keeps the back arc. 2 The Knight moves round to the left arc. 3 The Knight steps off to a node within the left arc.',
@@ -1116,7 +1190,9 @@ FIGURES = [
      'The dashboard of the Herald with eleven numbered parts, named round it: name, illustration, heroic action, equipment slots, endurance bar, stat progression track, threat, and the slots of the heroic action, luck, estus flask and ember tokens. The equipment slots are named on the board: a weapon slot at the left and at the right, between them the back-up slot at the top and the armour slot below it.'),
     ('F27', 190, 'dodge', '9.5', 'Keep the two highest results and work', '', dodge, '**A dodge.** Two green dice against a dodge difficulty of 1: one dodge icon is enough.',
      'One stamina cube is spent. Of two green dodge dice one shows the dodge icon and one is blank. The result, one, equals the dodge difficulty of 1: the attack does not hit and the Assassin moves to an adjacent node.'),
-    ('F28', 191, 'a-round-played-out', '10', '', 'end', round_played_out, '**A round played out.** The enemy is dead before the Assassin\'s turn comes, so that turn is not taken.',
+    ('F35', 212, 'parry', '9.6', 'Otherwise the parry fails', '', parry, '**A parry.** The Warrior meets the attack, staggers the Hollow Soldier and strikes back.',
+     'One stamina cube is spent. One green dodge die shows the dodge icon and equals the dodge difficulty of 1. The Hollow Soldier receives a stagger token, and crossed swords stand for the riposte.'),
+    ('F28', 191, 'a-round-played-out', '10', '', 'end', round_played_out, 'The enemy is dead before the Assassin\'s turn comes, so that turn is not taken.',
      'Four pictures of one tile. 1 A Hollow Soldier stands one node from the Assassin and two from the Warrior; with two characters it has 2 health and attacks for 5. 2 The Soldier moves onto the Assassin\'s node and attacks; the Assassin spends one stamina, rolls one dodge icon against a dodge difficulty of 1 and steps to an adjacent node. 3 The Warrior walks one node and runs one more for one stamina, onto the Soldier\'s node. 4 The Warrior rolls 2 and 2 on two black dice; less the block of 1 that is 3 wounds. The Soldier is struck out.'),
     ('F29', 192, 'boss-arcs-turned', '15.6', 'A boss always faces an adjacent', 'beside', boss_arcs_turned, '**The arcs turn with the boss.** Here it faces along a diagonal.',
      'The same tile with the boss facing the upper right corner. The lines between the arcs run along its row and its column, and the front arc lies at the upper right.'),
@@ -1124,12 +1200,10 @@ FIGURES = [
      'The data card of the Hollow Soldier: threat 5, health 1, block 1, resist 1. Four of its parts are numbered: the movement icon with a 1 in its upper arrow and a ring, the attack icon with a 4 on crossed swords and a ring, the range of 0 and the dodge difficulty of 1.'),
     ('F31', 194, 'overhead-cleave-card-read', '16.3', 'An attack without the area icon', 'beside', boss_card_read, '**A behaviour card read out.** 1 A push-move, one node towards the nearest character. 2 An area attack: physical, value 6. 3 It strikes the front arc, in green; the left arc, in red, is weak. 4 A character hit is staggered. 5 Range 1. 6 Dodge difficulty 1.',
      'The boss behaviour card Overhead Cleave of Artorias. Six of its parts are numbered: the movement icon with a push icon, a 1 and a ring; the attack icon with a 6 on crossed swords and the area icon; the arc diagram, its front arc green, its left arc red and the other two black; the stagger icon; the range of 1 and the dodge difficulty of 1.'),
-    ('F32', 195, 'treasure-marks', '6.2', '', '', treasure_marks, '**The marks.** The class emblem and the boss are examples.',
-     'Six round marks. Starting: a black key. Class: a treasure chest with a small white key at its lower left. Transposed: the same with a blue light above. Common: a plain treasure chest. Legendary: a chest over an orange light. Boss: the head of a wolf over an orange light.'),
     ('F33', 210, 'boss-movement', '16.2', '**Onto a character', '', boss_steps, '**A boss moves.** The small skull is the *aggro* token. 1 Away: with its back arc turned to one of the ringed nodes, all equally far from the Knight, it steps backwards. 2 Towards: the Knight stands in its left arc before it turns. 3 So the Knight is placed on the left of its base.',
      'Three tiles. 1: the boss faces the Knight at the left wall; the five nodes on its other sides are ringed, and an arrow leads backwards to the one at the right wall. 2: the boss at the foot faces right, the Knight on the node above it; a turning arrow and a straight one lead up to the Knight. 3: the boss stands on that node facing up, with the Knight on the left side of its base.'),
-    ('F34', 211, 'tokens-of-the-core-set', '2.8', '', '', token_plate, '',
-     'Tokens of the core set. Wound tokens: small black discs with one, three and five skulls. Aggro: a glowing skull in a red ring. First activation: a golden disc. Chest: a wooden chest. Gravestone and barrel: round tokens that show each. Trap: two yellow spears in a ring. Fog gate: a long white strip.'),
+    ('F34', 211, 'tokens-of-the-core-set', '2.8', '', 'end', token_plate, '**Tokens, tiles and cards.** All are of the core set but the *mega-boss* board and the enemy data card.',
+     'Four rows of pieces. First: wound tokens, small black discs with one, three and five skulls; soul tokens, black discs with a white flame and the numbers 1, 3, 5 and 8; aggro, a glowing skull in a red ring; the four round tokens of a character, heroic action, luck, estus flask and ember; a black, a red and a white cube. Second: chest; gravestone and barrel, round tokens that show each; trap, two yellow spears in a ring; fog gate, a long white strip; bleed, poison, frostbite and stagger, black six-sided tokens; first activation, a golden disc. Third: the spark dial, a bonfire with a number in its window; the bonfire tile; an encounter tile with tokens on it; the mini-boss tile; and the forest board of Black Dragon Kalameet. Fourth: the encounter card Demon Ruins, the treasure card Shortsword, the data cards of the Skeleton Soldier and the Dancer of the Boreal Valley, and the behaviour card Blade Dance.'),
 ]
 
 
@@ -1146,5 +1220,6 @@ if __name__ == '__main__':
         print(json.dumps(table(), ensure_ascii=False, indent=1))
     else:
         for no, ast, slug, sec, after, cls, draw, caption, alt in FIGURES:
-            f = draw(); p = OUT / f'ast-{ast:04d}-{slug}.svg'; p.write_text(f.svg(caption.split('**')[1].rstrip('.,') if caption else slug.replace('-', ' ').capitalize()), encoding='utf-8')
+            f = draw(); p = OUT / f'ast-{ast:04d}-{slug}.svg'; p.write_text(f.svg(caption.split('**')[1].rstrip('.,') if '**' in caption else slug.replace('-', ' ').capitalize()), encoding='utf-8')
             print(f'{no:4} {p.relative_to(ROOT)}  {n2(f.w)} x {n2(f.h)} pt  {p.stat().st_size // 1024} KB')
+        draw_marks()

@@ -396,16 +396,6 @@
    "alt": "The Dragonslayer Spear, a treasure card with three attack options. Each shows its stamina cost, its dice and the shaft icon; the third also shows a range of 4."
   },
   {
-   "file": "assets/diagrams/ast-0172-boss-turn.svg",
-   "asset": "AST-0172",
-   "at": "in",
-   "section": "sec-16-3",
-   "after_text": "Each character attacked defends",
-   "width": "252pt",
-   "caption": "<strong>A boss turn:</strong> that of the example, not of the card above. The small skull is the aggro token. 1 The boss turns to face the adjacent node nearest its target, the Knight. 2 It moves; the Assassin stays on the node it leaves. 3 Its attack has a range of 1 and strikes the ringed nodes in its green arcs: the Knight is attacked, the Assassin is not.",
-   "alt": "Two tiles. Left: a boss at the bottom, with the Assassin on the back of its base, turns towards the Knight at the top and moves to the middle node. Right: the boss in the middle, its front and left arcs hatched green; the five nodes next to it in those arcs are ringed, the Knight's among them; the Assassin stands behind it."
-  },
-  {
    "file": "assets/diagrams/ast-0192-boss-arcs-turned.svg",
    "asset": "AST-0192",
    "at": "in",
@@ -474,8 +464,9 @@
    "at": "end",
    "chapter": "10",
    "width": "520pt",
-   "caption": "<strong>A round played out.</strong> The enemy is dead before the Assassin’s turn comes, so that turn is not taken.",
-   "alt": "Four pictures of one tile. 1 A Hollow Soldier stands one node from the Assassin and two from the Warrior; with two characters it has 2 health and attacks for 5. 2 The Soldier moves onto the Assassin's node and attacks; the Assassin spends one stamina, rolls one dodge icon against a dodge difficulty of 1 and steps to an adjacent node. 3 The Warrior walks one node and runs one more for one stamina, onto the Soldier's node. 4 The Warrior rolls 2 and 2 on two black dice; less the block of 1 that is 3 wounds. The Soldier is struck out."
+   "caption": "The enemy is dead before the Assassin’s turn comes, so that turn is not taken.",
+   "alt": "Four pictures of one tile. 1 A Hollow Soldier stands one node from the Assassin and two from the Warrior; with two characters it has 2 health and attacks for 5. 2 The Soldier moves onto the Assassin's node and attacks; the Assassin spends one stamina, rolls one dodge icon against a dodge difficulty of 1 and steps to an adjacent node. 3 The Warrior walks one node and runs one more for one stamina, onto the Soldier's node. 4 The Warrior rolls 2 and 2 on two black dice; less the block of 1 that is 3 wounds. The Soldier is struck out.",
+   "title": "A round played out"
   },
   {
    "file": "assets/diagrams/ast-0177-character-tokens.svg",
@@ -826,23 +817,16 @@
   },
   {
    "name": "crystal-lizard",
-   "asset": "AST-0138",
+   "asset": "AST-0207",
    "at": "in",
    "section": "ch-14",
    "after_text": "Crystal lizards take their turns",
    "row": [
     {
-     "file": "assets/photography/ast-0138-expansion-miniature-crystal-lizard.png",
-     "alt": "A crystal lizard, low on its four legs, with crystals along its back.",
-     "tone": true,
-     "width": "96pt",
-     "label": "A crystal lizard"
-    },
-    {
      "file": "assets/frames/ast-0207-enemy-card-crystal-lizard-scan.png",
-     "alt": "The data card of the Crystal Lizard.",
-     "width": "110pt",
-     "label": "Its data card"
+     "alt": "The data card of the Crystal Lizard, a creature of rock with a great pale crystal on its back.",
+     "width": "140pt",
+     "label": "The data card"
     }
    ]
   },
@@ -869,16 +853,6 @@
    "alt": "The boss behaviour card Overhead Cleave of Artorias. Six of its parts are numbered: the movement icon with a push icon, a 1 and a ring; the attack icon with a 6 on crossed swords and the area icon; the arc diagram, its front arc green, its left arc red and the other two black; the stagger icon; the range of 1 and the dodge difficulty of 1."
   },
   {
-   "file": "assets/diagrams/ast-0195-treasure-marks.svg",
-   "asset": "AST-0195",
-   "at": "in",
-   "section": "sec-6-2",
-   "after_text": "Type Mark Where it goes",
-   "width": "252pt",
-   "caption": "<strong>The marks.</strong> The class emblem and the boss are examples.",
-   "alt": "Six round marks. Starting: a black key. Class: a treasure chest with a small white key at its lower left. Transposed: the same with a blue light above. Common: a plain treasure chest. Legendary: a chest over an orange light. Boss: the head of a wolf over an orange light."
-  },
-  {
    "file": "assets/photography/ast-0161-old-iron-king-game-board-encounter-side.png",
    "asset": "AST-0161",
    "at": "in",
@@ -886,14 +860,32 @@
    "after_text": "Return the used encounter cards",
    "width": "128pt",
    "class": "beside",
-   "caption": "<strong>A mega-boss’s game board</strong> with its Level 4 encounter side up: that of the Old Iron King. It has <em>spawn nodes</em> and <em>terrain nodes</em> like an encounter tile. For the boss, the board is turned over (see §17.17).",
+   "caption": "<strong>A mega-boss’s game board</strong> with its Level 4 encounter side up: that of the Old Iron King. It has <em>spawn nodes</em> and <em>terrain nodes</em> like an encounter tile. For the boss, the board is turned over (see §17.18).",
    "alt": "The Level 4 encounter side of the game board of the Old Iron King: a paved court with steps at the foot, lava at its sides, and red spawn nodes and purple terrain nodes."
+  },
+  {
+   "name": "unit-dancer",
+   "asset": "AST-0201",
+   "at": "in",
+   "section": "sec-17-1",
+   "boss": true,
+   "unit": 150,
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-dancer-of-the-boreal-valley.png",
+     "alt": "The Dancer of the Boreal Valley, tall and stooped in a veil and a barred helm, a curved sword in each hand."
+    },
+    {
+     "file": "assets/frames/ast-0201-boss-card-dancer-of-the-boreal-valley.png",
+     "alt": "The data card of the Dancer of the Boreal Valley: threat 10, health 34, block 2, resist 2, behaviour deck of 5, heat-up point 18."
+    }
+   ]
   },
   {
    "name": "unit-smough",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-1",
+   "section": "sec-17-2",
    "boss": true,
    "unit": 150,
    "row": [
@@ -912,7 +904,7 @@
    "name": "unit-ornstein",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-1",
+   "section": "sec-17-2",
    "boss": true,
    "unit": 150,
    "row": [
@@ -930,7 +922,7 @@
    "name": "unit-gargoyle",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-2",
+   "section": "sec-17-3",
    "boss": true,
    "unit": 150,
    "row": [
@@ -948,7 +940,7 @@
    "name": "unit-asylum-demon",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-4",
+   "section": "sec-17-5",
    "boss": true,
    "unit": 150,
    "row": [
@@ -966,7 +958,7 @@
    "name": "unit-sif",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-3",
+   "section": "sec-17-4",
    "boss": true,
    "unit": 150,
    "row": [
@@ -984,7 +976,7 @@
    "name": "unit-artorias",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-5",
+   "section": "sec-17-6",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1002,7 +994,7 @@
    "name": "unit-smelter-demon",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-6",
+   "section": "sec-17-7",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1020,7 +1012,7 @@
    "name": "unit-old-dragonslayer",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-7",
+   "section": "sec-17-8",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1038,7 +1030,7 @@
    "name": "unit-pursuer",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-8",
+   "section": "sec-17-9",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1056,7 +1048,7 @@
    "name": "unit-nito",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-9",
+   "section": "sec-17-10",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1074,7 +1066,7 @@
    "name": "unit-priscilla",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-12",
+   "section": "sec-17-13",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1092,7 +1084,7 @@
    "name": "unit-kalameet",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-11",
+   "section": "sec-17-12",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1110,7 +1102,7 @@
    "name": "unit-chariot",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-13",
+   "section": "sec-17-14",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1128,7 +1120,7 @@
    "name": "unit-four-kings",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-14",
+   "section": "sec-17-15",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1146,7 +1138,7 @@
    "name": "unit-gaping-dragon",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-18",
+   "section": "sec-17-19",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1164,7 +1156,7 @@
    "name": "unit-guardian-dragon",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-16",
+   "section": "sec-17-17",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1182,7 +1174,7 @@
    "name": "unit-last-giant",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-10",
+   "section": "sec-17-11",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1200,7 +1192,7 @@
    "name": "unit-manus",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-19",
+   "section": "sec-17-20",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1218,7 +1210,7 @@
    "name": "unit-old-iron-king",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-17",
+   "section": "sec-17-18",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1236,7 +1228,7 @@
    "name": "unit-vordt",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-15",
+   "section": "sec-17-16",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1254,7 +1246,7 @@
    "file": "assets/frames/ast-0201-boss-card-stray-demon.png",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-4",
+   "section": "sec-17-5",
    "after_text": "The Asylum Demon is a",
    "class": "float",
    "width": "92pt",
@@ -1264,7 +1256,7 @@
    "file": "assets/frames/ast-0201-boss-card-executioners-chariot-b-after-heat-up.png",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-13",
+   "section": "sec-17-14",
    "after_text": "Chariot Crash",
    "class": "float",
    "width": "92pt",
@@ -1283,11 +1275,11 @@
   {
    "file": "assets/diagrams/ast-0211-tokens-of-the-core-set.svg",
    "asset": "AST-0211",
-   "at": "in",
-   "section": "sec-2-8",
-   "after_text": "6x Wound tokens",
-   "width": "252pt",
-   "alt": "Tokens of the core set. Wound tokens: small black discs with one, three and five skulls. Aggro: a glowing skull in a red ring. First activation: a golden disc. Chest: a wooden chest. Gravestone and barrel: round tokens that show each. Trap: two yellow spears in a ring. Fog gate: a long white strip."
+   "at": "end",
+   "width": "520pt",
+   "alt": "Four rows of pieces. First: wound tokens, small black discs with one, three and five skulls; soul tokens, black discs with a white flame and the numbers 1, 3, 5 and 8; aggro, a glowing skull in a red ring; the four round tokens of a character, heroic action, luck, estus flask and ember; a black, a red and a white cube. Second: chest; gravestone and barrel, round tokens that show each; trap, two yellow spears in a ring; fog gate, a long white strip; bleed, poison, frostbite and stagger, black six-sided tokens; first activation, a golden disc. Third: the spark dial, a bonfire with a number in its window; the bonfire tile; an encounter tile with tokens on it; the mini-boss tile; and the forest board of Black Dragon Kalameet. Fourth: the encounter card Demon Ruins, the treasure card Shortsword, the data cards of the Skeleton Soldier and the Dancer of the Boreal Valley, and the behaviour card Blade Dance.",
+   "chapter": "02",
+   "caption": "<strong>Tokens, tiles and cards.</strong> All are of the core set but the mega-boss board and the enemy data card."
   },
   {
    "file": "assets/photography/ast-0209-game-tile-2017-encounter-set-up.png",
@@ -1295,13 +1287,212 @@
    "at": "in",
    "section": "ch-6",
    "after_text": "The last two sections",
-   "width": "100pt",
+   "width": "102pt",
    "class": "beside",
    "caption": "<strong>An encounter tile</strong> of the core set, set up. The characters stand on entry nodes at the foot, enemies on two spawn nodes; the four spear tokens are traps.",
-   "alt": "A printed encounter tile seen from above: a paved court with a flight of steps, doorways at the foot and at the right. Four character tokens stand on two nodes of the bottom wall, two enemies at the upper left, one at the lower right, a barrel at the lower left and four trap tokens between them."
+   "alt": "A printed encounter tile seen from above: a paved court with a flight of steps, doorways at the foot and at the right. Four character tokens stand on two nodes of the bottom wall, two enemies at the upper left, one at the lower right, a barrel at the lower left and four trap tokens between them.",
+   "lift": 0.62
+  },
+  {
+   "file": "assets/diagrams/ast-0172-boss-turn.svg",
+   "asset": "AST-0172",
+   "at": "end",
+   "chapter": "16",
+   "width": "520pt",
+   "title": "A boss round played out",
+   "caption": "The health of Artorias stood at 16. The Assassin now holds the aggro token. The deck changes when the next card is due (see §17.6).",
+   "alt": "Four pictures of one tile. 1 Artorias stands at the foot, facing left. The Knight, at the top, holds the aggro token; the Assassin stands at the left wall. 2 Artorias turns to face up and moves to the middle node. 3 Its front arc is hatched green, its left arc dotted red; the three nodes one away in the front arc are ringed, the Knight on one of them. The attack is physical, of value 6, and staggers. 4 The Assassin has walked onto the left arc of the boss's node and holds the aggro token. Three black dice show 2, 2 and 1; less 1, and less the block of 3, that is one wound."
+  },
+  {
+   "file": "assets/diagrams/ast-0212-parry.svg",
+   "asset": "AST-0212",
+   "at": "in",
+   "section": "sec-9-6",
+   "after_text": "Otherwise the parry fails",
+   "width": "252pt",
+   "caption": "<strong>A parry.</strong> The Warrior meets the attack, staggers the Hollow Soldier and strikes back.",
+   "alt": "One stamina cube is spent. One green dodge die shows the dodge icon and equals the dodge difficulty of 1. The Hollow Soldier receives a stagger token, and crossed swords stand for the riposte."
+  },
+  {
+   "name": "character-models",
+   "asset": "AST-0138",
+   "at": "top",
+   "chapter": "02",
+   "row": [
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-character-cleric.png",
+     "width": "62pt",
+     "label": "Cleric",
+     "alt": "A woman in a hood with a mace and a kite shield."
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-character-deprived.png",
+     "width": "54pt",
+     "label": "Deprived",
+     "alt": "A man in a loincloth with a club and a shield of planks."
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-character-mercenary.png",
+     "width": "62pt",
+     "label": "Mercenary",
+     "alt": "A man in a headscarf, a curved sword raised."
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-character-pyromancer.png",
+     "width": "42pt",
+     "label": "Pyromancer",
+     "alt": "A woman in furs, an axe raised, a round shield low."
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-character-sorcerer.png",
+     "width": "58pt",
+     "label": "Sorcerer",
+     "alt": "A man in a long hooded robe, a round shield at his back."
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-character-thief.png",
+     "width": "64pt",
+     "label": "Thief",
+     "alt": "A hooded man, crouched, with a curved knife and a round shield."
+    }
+   ]
+  },
+  {
+   "name": "enemy-models",
+   "asset": "AST-0138",
+   "at": "top",
+   "chapter": "02",
+   "row": [
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-black-hollow-mage.png",
+     "width": "50pt",
+     "label": "Black Hollow Mage",
+     "alt": "A robed figure in a wide, tall headdress.",
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-falchion-skeleton.png",
+     "width": "54pt",
+     "label": "Falchion Skeleton",
+     "alt": "A skeleton with a curved sword in each hand.",
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-ironclad-soldier.png",
+     "width": "38pt",
+     "label": "Ironclad Soldier",
+     "alt": "A hulk in heavy armour, a great hammer on the shoulder.",
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-mushroom-parent.png",
+     "width": "54pt",
+     "label": "Mushroom Parent",
+     "alt": "A great mushroom with arms and legs.",
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-shears-scarecrow.png",
+     "width": "34pt",
+     "label": "Shears Scarecrow",
+     "alt": "A gaunt figure with a pair of shears held high.",
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-silver-knight-spearman.png",
+     "width": "37pt",
+     "label": "Silver Knight",
+     "alt": "A horned knight behind a tall shield, a long spear upright.",
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-stone-knight.png",
+     "width": "62pt",
+     "label": "Stone Knight",
+     "alt": "A knight of stone with a sword and a long shield.",
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0131-miniature-necromancer.png",
+     "width": "42pt",
+     "label": "Necromancer",
+     "alt": "An old man in rags who carries heads by their hair.",
+     "tone": true
+    }
+   ]
+  },
+  {
+   "name": "treasure-kinds",
+   "asset": "AST-0207",
+   "at": "in",
+   "section": "sec-2-5",
+   "after_text": "In all, 519 treasure cards",
+   "row": [
+    {
+     "file": "assets/frames/ast-0207-equipment-card-greataxe-2017-scan.png",
+     "width": "56pt",
+     "label": "Weapon",
+     "alt": "The treasure card Greataxe."
+    },
+    {
+     "file": "assets/frames/ast-0207-equipment-card-sunless-armour-2017-scan.png",
+     "width": "56pt",
+     "label": "Armour",
+     "alt": "The treasure card Sunless Armour."
+    },
+    {
+     "file": "assets/frames/ast-0207-spell-card-heal-scan.png",
+     "width": "56pt",
+     "label": "Spell",
+     "alt": "The spell card Heal."
+    },
+    {
+     "file": "assets/frames/ast-0207-equipment-card-titanite-shard-2017-scan.png",
+     "width": "56pt",
+     "label": "Upgrade",
+     "alt": "The treasure card Titanite Shard."
+    }
+   ]
+  },
+  {
+   "name": "boss-models",
+   "asset": "AST-0202",
+   "at": "in",
+   "section": "sec-2-3",
+   "after_text": "Each mini-boss",
+   "row": [
+    {
+     "file": "assets/photography/ast-0202-boss-model-titanite-demon.png",
+     "width": "58pt",
+     "label": "Titanite Demon",
+     "alt": "A headless demon of stone with a long polearm.",
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0202-boss-model-great-grey-wolf-sif.png",
+     "width": "62pt",
+     "label": "Sif",
+     "alt": "A great wolf with a sword in its jaws.",
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0202-boss-model-smelter-demon.png",
+     "width": "50pt",
+     "label": "Smelter Demon",
+     "alt": "A horned demon in armour with a great sword.",
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0202-boss-model-the-pursuer.png",
+     "width": "54pt",
+     "label": "Pursuer",
+     "alt": "A huge knight with a great sword and a broad shield.",
+     "tone": true
+    }
+   ]
   }
  ],
- "target_pages": 64,
+ "target_pages": 72,
  "heroes": {
   "01": {
    "header": {
@@ -1309,11 +1500,7 @@
     "span": "full"
    }
   },
-  "02": {
-   "header": {
-    "file": "assets/art/ast-0130-phantoms-ruined-castle-on-cliff.jpg"
-   }
-  },
+  "02": {},
   "03": {},
   "04": {
    "header": {
@@ -1356,7 +1543,7 @@
   },
   "10": {
    "header": {
-    "file": "assets/art/ast-0130-chariot-warrior-against-skeletons.png"
+    "file": "assets/art/ast-0130-phantoms-ruined-castle-on-cliff.jpg"
    }
   },
   "11": {
@@ -1365,7 +1552,7 @@
     "assets/photography/ast-0132-token-terrain-bonfire-render.png"
    ],
    "header": {
-    "file": "assets/art/ast-0130-chariot-knight-by-bonfire.jpg"
+    "file": "assets/art/ast-0121-knight-resting-at-bonfire-wide-2017.jpg"
    },
    "max_row": 218
   },
@@ -1388,33 +1575,25 @@
   },
   "14": {
    "header": {
-    "file": "assets/art/ast-0204-concept-crystal-lizard.png",
-    "unframed": true,
+    "file": "assets/art/ast-0204-concept-crystal-lizard-on-dark.png",
     "span": "full",
-    "max_h": 250
+    "max_h": 240
    }
   },
   "15": {
    "header": {
-    "file": "assets/art/ast-0130-kalameet-over-lone-knight.jpg"
+    "file": "assets/art/ast-0130-kalameet-over-lone-knight.jpg",
+    "max_h": 250
    }
   },
   "16": {
    "header": {
-    "file": "assets/art/ast-0129-env-artorias-crouched.png"
-   },
-   "end_art": {
-    "file": "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png",
-    "w": 252,
-    "column": true
+    "file": "assets/art/ast-0157-gaping-dragon-cover-art-only.jpg"
    }
   },
   "17": {
-   "header": {
-    "file": "assets/art/ast-0156-four-kings-cover-art-only.jpg"
-   },
    "end_art": {
-    "file": "assets/art/ast-0130-phantoms-procession-sketch.jpg",
+    "file": "assets/art/ast-0130-phantoms-procession-graded.jpg",
     "w": 520
    }
   },
@@ -1444,8 +1623,7 @@
    "end_art": {
     "file": "assets/art/ast-0122-ruined-keep-over-graveyard-portrait.jpg",
     "w": 252,
-    "column": true,
-    "next": true
+    "column": true
    }
   },
   "app-b": {
@@ -2164,21 +2342,20 @@
   "end_min": 240,
   "force": {
    "sec-7-5": "page",
-   "sec-15-2": "column",
    "sec-6-1": "column",
-   "sec-17-2": "page",
-   "sec-17-4": "column",
-   "sec-17-5": "page",
-   "sec-17-7": "column",
-   "sec-17-9": "page",
-   "sec-17-11": "column",
-   "sec-17-13": "page",
+   "sec-17-3": "page",
+   "sec-17-5": "column",
+   "sec-17-6": "page",
+   "sec-17-8": "column",
+   "sec-17-10": "page",
+   "sec-17-12": "column",
    "sec-17-14": "page",
-   "sec-17-15": "column",
-   "sec-17-16": "page",
-   "sec-17-17": "column",
-   "sec-17-18": "page",
-   "sec-17-19": "column"
+   "sec-17-15": "page",
+   "sec-17-16": "column",
+   "sec-17-17": "page",
+   "sec-17-18": "column",
+   "sec-17-19": "page",
+   "sec-17-20": "column"
   }
  },
  "frontispiece": {
@@ -2208,23 +2385,24 @@
  "gallery_rotate": {},
  "no_endmark": [
   "ch-10",
-  "ch-13"
+  "ch-13",
+  "ch-16"
  ],
  "title_breaks": {
   "app-a": "New Treasure Cards"
  },
  "quick_reference": {
   "chapter": "app-e",
-  "break_after": 4,
+  "break_after": 5,
   "rows": [
    [
     [
      "Beginning an Encounter",
-     1.12
+     1.2
     ],
     [
      "A Round",
-     0.88
+     0.8
     ]
    ],
    [
@@ -2240,16 +2418,22 @@
    [
     [
      "A Character's Turn",
-     1
+     1.05
     ],
     [
      "Attacking",
-     1
+     0.95
     ]
    ],
    [
     [
      "Defending",
+     1
+    ]
+   ],
+   [
+    [
+     "On the Tile",
      1
     ]
    ],
@@ -2298,10 +2482,10 @@
   ],
   "columns": {
    "Defending": [
-    82,
+    76,
     158,
     null,
-    108
+    100
    ],
    "Conditions": [
     76,
@@ -2323,8 +2507,8 @@
   "black-knight-in-flames": "A black knight with a horned helm holds a sword level while flames curl behind him.",
   "env-burning-town-below-castle": "An armoured figure by a fire at the foot of a statue, below the towers of a castle; a second figure waits in the shadow.",
   "knight-kneeling-in-dark-forest": "A knight kneels in a dark forest over a cold white light, a sword held upright.",
-  "knight-resting-at-bonfire-wide-2017": "A knight sits with his back to us beside a bonfire among broken walls at night.",
-  "knight-resting-at-bonfire": "A knight sits with his back to us beside a bonfire among broken walls at night.",
+  "knight-resting-at-bonfire-wide-2017": "A knight sits with a back turned to us beside a bonfire among broken walls at night.",
+  "knight-resting-at-bonfire": "A knight sits with a back turned to us beside a bonfire among broken walls at night.",
   "phantoms-shanty-town-in-the-murk": "A shanty town of timber platforms and dim lights in a brown murk.",
   "env-sealed-door-of-light": "A tall stone door at the end of a walled path, a line of white light between its leaves.",
   "iron-keep-throne-in-fire-clouds": "An empty stone throne among red clouds of smoke.",
@@ -2379,7 +2563,9 @@
   "env-fortress-boulder-engine-2017": "A great stone ball stands in the mouth of a dark hall, between iron machines.",
   "four-kings-cover-art-only": "One of the Four Kings: a helmed figure with a narrow horned crown and a sword, its robe torn into dark leaf-like strips that spread to both sides.",
   "env-artorias-crouched": "A knight in a blue cloak and a helm with a long dark plume crouches in a ruined hall, a greatsword across his knee.",
-  "concept-crystal-lizard": "A crystal lizard: a squat creature with a rough stone hide and a cluster of great pale crystals growing from its back."
+  "concept-crystal-lizard": "A crystal lizard: a squat creature with a rough stone hide and a cluster of great pale crystals growing from its back.",
+  "phantoms-procession-graded": "A robed giant with a sword stands in a ruined hall in the rain as a band of figures passes below.",
+  "gaping-dragon-cover-art-only": "The Gaping Dragon bears down, a crown of teeth and horns against a pale sky."
  },
  "keep_parts": [],
  "part_pages": {},
@@ -2396,10 +2582,79 @@
  "shared_models": {
   "ast-0202-boss-model-dragon-slayer-ornstein.png": {
    "sections": [
-    "sec-17-1",
-    "sec-17-7"
+    "sec-17-2",
+    "sec-17-8"
    ],
    "why": "the Old Dragonslayer is played with the Dragon Slayer Ornstein model (§2.3)"
   }
- }
+ },
+ "parts": [
+  {
+   "title": "Preparations",
+   "chapters": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06"
+   ],
+   "art": "assets/art/ast-0130-cover-characters-art-only.jpg",
+   "shade": 430,
+   "alt": "A hooded traveller in fur and leather, a round shield on the back."
+  },
+  {
+   "title": "The Adventure",
+   "chapters": [
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "art": "assets/art/ast-0130-cover-darkroot-art-only.jpg",
+   "shade": 420,
+   "alt": "A lone knight walks into a dark wood over still water."
+  },
+  {
+   "title": "Bosses",
+   "chapters": [
+    "15",
+    "16",
+    "17"
+   ],
+   "art": "assets/art/ast-0130-backcover-darkroot-artorias.jpg",
+   "top": -50,
+   "shade": 640,
+   "alt": "Artorias seen from behind, a torn blue cloak about him, his great sword over the shoulder."
+  },
+  {
+   "title": "Campaigns and Duels",
+   "chapters": [
+    "18",
+    "19",
+    "20"
+   ],
+   "art": "assets/art/ast-0130-backcover-phantoms-red-invader.jpg",
+   "w": 430,
+   "top": -30,
+   "shade": 640,
+   "alt": "A knight in armour with a drawn sword, all in the red of an invader."
+  },
+  {
+   "title": "Reference",
+   "chapters": [
+    "21",
+    "23"
+   ],
+   "art": "assets/art/ast-0130-backcover-characters-armour.jpg",
+   "top": -30,
+   "shade": 640,
+   "alt": "A suit of plate armour with a plumed helm, alone in the dark."
+  }
+ ],
+ "back_cover_text": "One book for the core set and every expansion: the rules, the special rules of every boss, sixteen campaigns and duels between the players, with a glossary and a quick reference for the table."
 }

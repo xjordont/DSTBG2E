@@ -266,12 +266,24 @@ _subs = [
     ("        'P': parent.reference,\n    })\n    pdf.add_object(element)\n", "        'P': parent.reference,\n    })\n    pdf.add_object(element)\n    if box.element is not None:\n        _OWNER[id(element)] = box.element; _KEEP.append(element)\n"),
     ("            'BBox': pydyf.Array((x1, y1, x2, y2)),\n", "            'BBox': pydyf.Array((round(x1 * .75, 2), round(PAGE_HEIGHT - y2 * .75, 2), round(x2 * .75, 2), round(PAGE_HEIGHT - y1 * .75, 2))),\n"),
     ("        element['A'] = pydyf.Dictionary({'O': '/Table'})\n", "        element['A'] = pydyf.Dictionary({'O': '/Table'})\n        if tag == 'TH':\n            element['A']['Scope'] = '/Row' if box.element is not None and box.element.get('scope') == 'row' else '/Column'\n"),
+    # the running heads and folios are drawn as artifacts (below), so that nothing of them is left to tag
+    ("        for child in box.children:\n            tuple(_build_box_tree(\n                child, parent, pdf, page_number, nums, annotations, tags))\n        return\n", "        return\n"),
 ]
 if all(a in _src for a, _ in _subs):
     for a, b in _subs: _src = _src.replace(a, b)
     wtags.__dict__.update(PAGE_HEIGHT=PAGE_HEIGHT, _OWNER={}, _KEEP=[], _ONCE=('H1', 'H2', 'H3', 'H4', 'Link', 'Caption', 'P', 'TOC', 'TOCI', 'Div', 'Figure'))
     exec(compile(_src, wtags.__file__, 'exec'), wtags.__dict__)
     wpdf.add_tags = wtags.add_tags
+    import weasyprint.document as _wdoc, weasyprint.pdf.stream as _wstream
+    _draw_page, _marked_flow = _wdoc.draw_page, _wstream.Stream.marked
+
+    def _draw_page_marked(page, stream):
+        for box in page.children:
+            if isinstance(box, wboxes.MarginBox):
+                for b in box.descendants(): b.in_margin = True
+        _draw_page(page, stream)
+    _wdoc.draw_page = _draw_page_marked
+    _wstream.Stream.marked = lambda self, box, tag: self.artifact() if getattr(box, 'in_margin', False) else _marked_flow(self, box, tag)
 else:
     print('wp_patch: WeasyPrint source differs from the tested version; tag patch NOT applied'); PATCH_APPLIED = False
 
