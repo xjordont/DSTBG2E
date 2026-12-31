@@ -24,7 +24,7 @@ Pages: 72 · size 612 x 792 pt · links 1726 · passages 1073
 | PASS | No picture is shown twice | 193 pictures; repeated {}; one model for two bosses [('ast-0202-boss-model-dragon-slayer-ornstein.png', 'the Old Dragonslayer is played with the Dragon Slayer Ornstein model (§2.3)')] |
 | PASS | No table row alone at the head or foot of a column | 32 tables, 0 broken across columns; lone rows [] |
 | PASS | Every asset marked placed in the manifest is present in the book | 366 placed (332 files); absent [] |
-| PASS | Every extracted file that is not placed states why, and none held for provenance is used | 346 files not placed; without a reason []; used but not marked []; held but used [] |
+| PASS | Every extracted file that is not placed states why, and none held for provenance is used | 349 files not placed; without a reason []; used but not marked []; held but used [] |
 | INFO | Measured line length (full body lines) | median 55 characters, mean 54.8, n=397 |
 
 **QA PASSED**

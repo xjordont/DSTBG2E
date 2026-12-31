@@ -325,7 +325,7 @@ _ENC='the Level 4 encounter side of a board; beside the boss it would show the s
 _ART='a closing painting weighed for the book; another of the same scene or a stronger one was taken, and no more than seven close a chapter'
 _SRC='the source of the picture that is placed, which is retouched'
 LEFT_OUT={'assets/photography/ast-0209-game-tile-2017-encounter-set-up.png':'the picture before the pieces were painted out; the bare tile is used in §2.8 and chapter 6',**{f'assets/photography/ast-{b}-game-board-encounter-side.png':'another Level 4 encounter side; one such side is shown large enough to read in §6.7' for b in ('0157-gaping-dragon','0158-guardian-dragon','0159-last-giant','0160-manus','0162-vordt','0163-asylum-demon')},
- **{f'assets/art/{n}.jpg':_SRC for n in ('ast-0129-concept-ruined-gate-with-roots-wide','ast-0130-cover-characters-art-only','ast-0130-cover-phantoms-art-only','ast-0130-kalameet-over-lone-knight')},
+ **{f'assets/art/{n}.jpg':_SRC for n in ('ast-0129-concept-ruined-gate-with-roots-wide','ast-0130-cover-characters-art-only','ast-0130-cover-phantoms-art-only','ast-0130-kalameet-over-lone-knight','ast-0127-knight-kneeling-in-dark-forest','ast-0130-phantoms-shanty-town-in-the-murk','ast-0129-concept-stone-bridge-and-city')},
  'assets/art/ast-0130-backcover-characters-armour.jpg':'the invader in the feathered hat opens Part Five: a clearer figure',
  **{f'assets/photography/ast-{b}-game-board-boss-side.png':_ENC for b in ('0159-last-giant','0160-manus','0162-vordt')},
  'assets/photography/ast-0117-mega-boss-board-kalameet-forest.png':_ENC,

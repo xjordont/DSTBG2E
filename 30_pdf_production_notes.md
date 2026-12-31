@@ -6,7 +6,7 @@ How the book in `31_final_dark_souls_the_board_game_second_edition_v12.pdf` is m
 
 | File | Ground | Images | Size | Use |
 |---|---|---|---|---|
-| `31_final_dark_souls_the_board_game_second_edition_v12.pdf` | the leaves of a tome (parchment pages cut from AST-0141 and AST-0140), full colour | 300 ppi at most at placed size; pictures as JPEG, drawn figures as vectors | 23 MB | reading on screen and printing |
+| `31_final_dark_souls_the_board_game_second_edition_v12.pdf` | the leaves of a tome (parchment pages cut from AST-0141 and AST-0140), full colour | 300 ppi at most at placed size; pictures as JPEG, drawn figures as vectors | 25 MB | reading on screen and printing |
 
 There is one edition, for screen and for print: 72 pages, US Letter (612 x 792 pt), two columns of 252 pt, in full colour on the parchment ground. Internal links (contents, cross-references, glossary keywords, icon reference) and PDF bookmarks are live. Versions 1 to 7 also came as a second file on a white ground for printing; the author retired it on 2026-12-14 (section 46 of `41_rules_workshop.md`), and the file of version 7 was rebuilt as the single edition, with the same text and pagination and its pictures at up to 300 ppi.
 
@@ -15,14 +15,15 @@ Version 12 (2026-12-31) answers the author's list on version 11; section 52 of `
 - **Chapter 17** shows each boss as one unit, its miniature beside its data card (`unit` in a figure of `layout/tuning.json` is the height of both), and `section_starts.force` gives every boss a page or a column of its own. A longer text for the Pursuer, Gravelord Nito, Kalameet or Manus would run over: their columns are full.
 - **The back of the book** is two pairs of facing pages: the Icon Reference and the Enemy and Phantom Icons (`enemy_icons` in `tools/build_pdf.py`, which reads names, sets and icons from §2.2 and §2.4), then the Quick Reference on two pages (`break_after` in `quick_reference`). They face each other only while the number of pages before them is odd.
 - **Parts.** `parts` in `layout/tuning.json` names the five part pages, their art and the chapters each holds. `part_page()` sets them, `contents()` puts their headings into the Contents, and `PARTS=1` adds them to a trial build. The Contents fits its page with a few lines to spare; if it runs over, every page after it moves and the facing pairs at the back come apart.
-- **Parchment.** The painted ground of the pages is on a layer of that name (`finish()`), so that a reader can hide it and print on white.
+- **Parchment.** The painted ground of the pages is on a layer of that name (`finish()`), so that a reader can hide it and print on white. It has no automatic print state: PDF/UA-1 (clause 7.10) forbids the entry that would set one.
 - **Running heads and folios** are drawn as artifacts, outside the reading order (`tools/wp_patch.py`).
 - **Heads across the page.** A section with no text of its own (§10.6, §16.6: the rounds played out) has its head across both columns, over the figure that closes the chapter. A section named in `wide_sections` (§17.2) has its head and a row of its figures across, and its text in two columns below. Both of the first kind fill their page to the foot: a longer text before them sends them to a page of their own.
 - **A figure may carry a title** (`title` in `figures`), as the cards at the end of chapter 8 do.
 - **An opening that holds rules** (chapters 2, 19 and 20) is set in roman, not in the italic of the other openings.
 - **A figure may stand across the foot of a page** (`at: "foot"` with `section`): it closes the page before a section that `section_starts.force` sends to a new one. None does at present: the four special boards of §15.7 are the figure that ends chapter 15.
 - **Cards** are given the rounded corners of the printed ones by `cut_round()` when they are placed; the pictures in `assets/frames/` are not changed.
-- **Campaign tables** (chapter 19) have two fixed grids, one for tables that name an encounter and one for those that do not. The levels run on in one line, and a level with a name is kept whole where it can be.
+- **Campaign tables** (chapter 19) each have widths of their own, found by `camp_widths()`: those that give the fewest lines. The levels run on in one line, which may break only after a name in brackets.
+- **The list of entries** that opens chapter 17 is made by `entry_index()` from the heads of the chapter.
 - **Rulings box.** `cardrules across` sets the rulings on cards across the page in two inner columns at the end of chapter 7.
 - **Bookmarks** are nested: parts, chapters, sections, sub-heads.
 - **`shared_models`** in `layout/tuning.json` names the one picture that may be shown twice: the Dragon Slayer Ornstein model, with which the Old Dragonslayer is also played. QA fails on any other repeat.
@@ -127,7 +128,7 @@ Fonts are cut from the variable OFL files by `tools/make_fonts.py`, which also r
 | No overflow boxes | no text outside the side margins; all fonts embedded; no fallback typeface | pass |
 | No orphan headings | no heading within 34 pt of a column foot | pass |
 | No widow rows in tables | no body row alone at the head or foot of a column where a table breaks (32 tables, none broken) | pass |
-| All cross-references resolve | 1,705 internal links, none dangling; `tools/xref_check.py` reports 0 broken references in the manuscript | pass |
+| All cross-references resolve | 1,726 internal links, none dangling; `tools/xref_check.py` reports 0 broken references in the manuscript | pass |
 | Page count within 10% of target | 72 pages against a target of 72 (the target follows the text: it was 130 for the 77,500 words of version 2) | pass |
 | Style report at zero | `13_style_enforcement_report.md`: 0 violations | pass |
 | No external citation | no rulebook, edition, publisher, or page citation in the PDF text (the colophon's nominative statement is the one permitted mention; Appendix B names "the 2017 rulebook" once, to say whom it is for, and cites no page of it) | pass |
@@ -136,9 +137,9 @@ Fonts are cut from the variable OFL files by `tools/make_fonts.py`, which also r
 | (added) privacy | no purchaser watermark, name, or e-mail address in the PDF text | pass |
 | (added) no repeats | no painting, miniature, board, or card is shown twice | pass |
 
-**Deviation on "every extracted asset is present".** 677 asset files are extracted or drawn. 332 are placed in the book. 345 are not, and each carries a reason in the manifest's placement column: earlier-edition and unused icons, images of components these rules do not use, alternates and details of a picture that is placed, card faces and paintings for which the layout had no room, source diagrams that carry source text, reference frames, type specimens, spare ornaments and textures. QA checks both directions: everything marked `placed` is in the book, and everything extracted but not placed says why.
+**Deviation on "every extracted asset is present".** 681 asset files are extracted or drawn. 332 are placed in the book. 349 are not, and each carries a reason in the manifest's placement column: earlier-edition and unused icons, images of components these rules do not use, alternates and details of a picture that is placed, card faces and paintings for which the layout had no room, source diagrams that carry source text, reference frames, type specimens, spare ornaments and textures. QA checks both directions: everything marked `placed` is in the book, and everything extracted but not placed says why.
 
-Informational results (not failures): 33 columns end more than 60 pt short in mid-chapter (several of them only by the test's own tolerance, where a painting runs to the foot), where a table, an example box, a kept list, or a kept heading would not fit, or where a section starts the next column and the room was too small for a picture; measured line length is 55 characters (median).
+Informational results (not failures): 28 columns end more than 60 pt short in mid-chapter (several of them only by the test's own tolerance, where a painting runs to the foot), where a table, an example box, a kept list, or a kept heading would not fit, or where a section starts the next column and the room was too small for a picture; measured line length is 55 characters (median).
 
 An independent page-by-page review followed the automated QA of the first version 3 build. It found the body typesetting sound (no text clipped, overlapping or outside the margins; the contents accurate; running heads and folios consistent) and reported two errors and a number of layout faults: the numbered lists beside the enemy and boss data cards no longer matched the call-outs on the cards, one chapter opening was nearly empty, five pictures appeared twice in different crops or files, and several chapter ends were bare. Each was mended and the book rebuilt; the findings and what was done about each are in section 39.4 of `41_rules_workshop.md`. (The reviews of version 2 are `work/phase3/pdf_review_v2.md` and `work/phase3/pdf_review_v2_final.md`; that of version 1 is `work/phase2c/pdf_review.md`.)
 

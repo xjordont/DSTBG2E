@@ -1711,7 +1711,7 @@
   },
   "08": {
    "header": {
-    "file": "assets/art/ast-0127-knight-kneeling-in-dark-forest.jpg"
+    "file": "assets/art/ast-0127-knight-kneeling-in-dark-forest-lifted.jpg"
    },
    "end_art": {
     "file": "assets/art/ast-0130-cover-explorers-art-only.jpg",
@@ -1746,7 +1746,7 @@
     "assets/photography/ast-0138-expansion-miniature-invader-maldron-the-assassin.png"
    ],
    "header": {
-    "file": "assets/art/ast-0130-phantoms-shanty-town-in-the-murk.jpg"
+    "file": "assets/art/ast-0130-phantoms-shanty-town-in-the-murk-lifted.jpg"
    },
    "max_row": 150,
    "rows": 1
@@ -1776,7 +1776,7 @@
   },
   "18": {
    "header": {
-    "file": "assets/art/ast-0129-concept-stone-bridge-and-city.jpg"
+    "file": "assets/art/ast-0129-concept-stone-bridge-and-city-lifted.jpg"
    }
   },
   "19": {
@@ -1990,7 +1990,7 @@
   "enemy-card-crystal-lizard": "Its data card",
   "backcover-explorers-stone-arch": "",
   "characters-pilgrim-before-golden-city": "",
-  "phantoms-shanty-town-in-the-murk": "",
+  "phantoms-shanty-town-in-the-murk-lifted": "",
   "behaviour-card-deaths-embrace": "Gravelord Nito",
   "behaviour-card-overhead-cleave": "Artorias",
   "behaviour-card-sword-slam": "Great Grey Wolf Sif"
@@ -2692,17 +2692,17 @@
   "ashen-one-key-art": "A knight in burnt armour kneels on a sword, embers glowing in the cracks, against a yellow sky.",
   "black-knight-in-flames": "A black knight with a horned helm holds a sword level while flames curl behind him.",
   "env-burning-town-below-castle": "An armoured figure by a fire at the foot of a statue, below the towers of a castle; a second figure waits in the shadow.",
-  "knight-kneeling-in-dark-forest": "A knight kneels in a dark forest over a cold white light, a sword held upright.",
+  "knight-kneeling-in-dark-forest-lifted": "A knight kneels in a dark forest over a cold white light, a sword held upright.",
   "knight-resting-at-bonfire-wide-2017": "A knight sits with a back turned to us beside a bonfire among broken walls at night.",
   "knight-resting-at-bonfire": "A knight sits with a back turned to us beside a bonfire among broken walls at night.",
-  "phantoms-shanty-town-in-the-murk": "A shanty town of timber platforms and dim lights in a brown murk.",
+  "phantoms-shanty-town-in-the-murk-lifted": "A shanty town of timber platforms and dim lights in a brown murk.",
   "env-sealed-door-of-light": "A tall stone door at the end of a walled path, a line of white light between its leaves.",
   "iron-keep-throne-in-fire-clouds": "An empty stone throne among red clouds of smoke.",
   "kalameet-over-lone-knight": "A black dragon hangs in a yellow sky above a lone knight on a hill.",
   "tomb-colossus-and-lone-knight": "Many long arms with blades rise from a great wheeled throne above a lone knight in the water.",
   "vordt-on-dim-ground": "Vordt, an armoured beast white with frost, crouches over his mace on black.",
   "vordt-art-vordt-on-black": "Vordt, an armoured beast white with frost, crouches over his mace in the dark.",
-  "concept-stone-bridge-and-city": "The dark arch of a stone bridge over water, a city in the haze beyond.",
+  "concept-stone-bridge-and-city-lifted": "The dark arch of a stone bridge over water, a city in the haze beyond.",
   "anor-londo-spires-at-sunset": "The spires, buttresses and arches of Anor Londo in the red light of sunset.",
   "phantoms-knight-among-blue-spirits": "A knight in silhouette, seen from behind, among glowing blue spirits.",
   "ruined-cathedral-interior": "The inside of a ruined cathedral, light falling through its broken dome.",

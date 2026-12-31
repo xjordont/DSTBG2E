@@ -4459,3 +4459,22 @@ The last of the three rounds, by fresh reviewers on a build of 72 pages. Designe
 The boss movements of §16.2 are drawn, one panel for each; so are the four game boards with nodes of their own (§15.4) and the three sides of a trap token (§5.5). The models of chapter 2 are those of the core set. Campaign tables give a named encounter a line of its own.
 
 Reviewers asked in each round for a "your first game" box. The author has ruled it out, and it is not in the book.
+
+### 52.8 The later designer looks, and where the score stands
+
+Five more designers, each fresh, looked at five later builds. None found a blocker or a major fault.
+
+| Look | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|
+| Score | 8.5 | 8.5 | 8.5 | 8.5 | 8.25 |
+
+What was done between them: a new front cover and back-cover picture; five part pages of one form; event and trap cards shown; the boards with nodes of their own in a section of their own (§15.7); a round and a boss round played out as sections (§10.6, §16.6); Ornstein and Smough across the page; boss levels in a table; the picture of the table set up made of the game's own pieces, for two characters (chapter 6); a list of the entries at the head of chapter 17; campaign tables with widths that suit their words; mimic, Vordt and crystal lizard on plain black. After the eighth look the pictures that open chapters 8, 12, 15 and 18 were lightened and the setup picture was given more air. No designer has seen those two changes.
+
+**The aim of 9 was not reached.** The scores have stood still while the faults named grew smaller, so the rounds end here. What the designers say holds the book back:
+
+- Art by many hands: paintings, screenshots, concept sketches and renders of models. Only commissioned art would mend it.
+- Columns that stop short of the foot, because sections and tables are kept whole. Pages 52, 58, 25, 9 and 22 are the plainest.
+- Some pictures and cards are soft in their only known source (pages 6, 9, 23, 31), and the front cover is retouched.
+- One recipe for most chapter openings; type a little small on paper; no subject index.
+
+Suggestions not taken: a "your first game" box (ruled out by the author); an automatic print state for the Parchment layer, which was tried and removed because PDF/UA-1 forbids it; one grid for all campaign tables, which the seventh designer had asked us to give up; models of the Assassin and the Warrior in chapter 9, which stand in chapter 2 already.

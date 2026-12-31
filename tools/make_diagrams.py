@@ -1071,13 +1071,13 @@ def table_set_up():
             shield(x + w / 2, y + 21, 1.15)
         f.text(x + (w + (n - 1) * 3.6) / 2, y + 50, f'{name}', 7, ls=0)
     y = 150; f.text(2, y, 'The treasure decks', 7.8, weight=700, anchor='start')
-    for x, t in ((3, 'Tier one'), (54, 'Tier two')):
+    for x, t in ((3, 'Tier one'), (47, 'Tier two')):
         for i in range(4, -1, -1): h = lay(tre, x + i * 1.5, y + 13 - i * 1.5, 30)
         f.text(x + 18, y + 13 + h + 10, t, 7)
-    dial = Image.open(PHOTO / 'ast-0205-token-spark-dial-assembled.png'); f.image(dial, 98, y + 14, 38, 38 * dial.height / dial.width); need(5 - 2 == 3, '7.4: the sparks of a party of two'); f.rect(113, y + 40.4, 6.6, 8.6, '#17120f', None, 0, 1); f.glyph(116.2, y + 44.7, '3', 6.4, IVORY, 700, 'Libre Caslon Text'); f.text(117, y + 13 + h + 10, 'Spark dial', 7)
+    dial = Image.open(PHOTO / 'ast-0205-token-spark-dial-assembled.png'); f.image(dial, 91, y + 15, 36, 36 * dial.height / dial.width); need(5 - 2 == 3, '7.4: the sparks of a party of two'); f.rect(105.2, y + 40, 6.6, 8.6, '#17120f', None, 0, 1); f.glyph(108.4, y + 44.3, '3', 6.4, IVORY, 700, 'Libre Caslon Text'); f.text(109, y + 13 + h + 10, 'Spark dial', 7)
     # set aside: the main-boss (step 1) and the legendary treasure cards (step 3); beside the last tile, the mini-boss's cards
     ax = pos[1][0] + S + 53; f.rect(ax, 12, W - ax - 1, 97, 'none', GOLD, .6, 2, ' stroke-dasharray="3 2"'); f.text((ax + W) / 2, 9, 'Set aside', 7.8, weight=700)
-    m = cut(Image.open(PHOTO / 'ast-0202-boss-model-dancer-of-the-boreal-valley.png')); h = 50; w = h * m.width / m.height; q = (W - ax - 1) / 3; c1, c2, c3 = (ax + 3 * q * k for k in (.165, .49, .80)); f.image(m, c1 - w / 2 + 3, 82 - h, w, h); f.text(c1, 94, 'Main-', 7); f.text(c1, 102.4, 'boss', 7)
+    m = cut(Image.open(PHOTO / 'ast-0202-boss-model-dancer-of-the-boreal-valley.png')); h = 45; w = h * m.width / m.height; q = (W - ax - 1) / 3; c1, c2, c3 = (ax + 3 * q * k for k in (.165, .49, .80)); f.image(m, c1 - w / 2 + 3, 82 - h, w, h); f.text(c1, 94, 'Main-', 7); f.text(c1, 102.4, 'boss', 7)
     bt = back('boss-treasure')
     for cx, im, word in ((c2, bt, 'Boss'), (c3, tre, 'Legendary')):
         for i in range(2, -1, -1): lay(im, cx - 14 + i * 1.4, 40 - i * 1.4, 27)
@@ -1106,7 +1106,7 @@ def table_set_up():
     yy = y + 13 + 84 - 3; f.rect(x + 6.2, yy - 3.4, 6.8, 6.8, '#fbf9f2', INK, .6, .6); f.text(x + 25, yy + 2.6, 'Stat cubes, base tier', 7, anchor='start', ls=0)
     # names, and the steps of the list
     f.text(mid['bonfire'][0], Y0 - 3.4, 'Bonfire tile', 7.4); f.text(mid[1][0], Y0 - 3.4, 'Encounter tile', 7.4); yb = pos['mini-boss'][1] + S + 9.4; f.text(mid['mini-boss'][0], yb, 'Mini-boss tile', 7.4); f.text(pos['mini-boss'][0] - 12, yb, 'Fog gate', 7.4, anchor='end')
-    for x, y, n in ((ax, 13, 1), (9, dy, 2), (W - dw + 8, dy, 2), (93, 8, 3), (99, 147.4, 3), (W - 9, 13, 3), (pos['bonfire'][0], Y0 + 9, 4), (135, 168, 4), (pos[1][0] + S, Y0 + 9, 5), (ax - 43, by_ + 3, 5)): f.badge(x, y, n, 7.4, None)
+    for x, y, n in ((ax, 13, 1), (1 + dw - 10, dy, 2), (W - 11, dy, 2), (93, 8, 3), (99, 147.4, 3), (W - 9, 13, 3), (pos['bonfire'][0], Y0 + 9, 4), (125.5, 169, 4), (pos[1][0] + S, Y0 + 9, 5), (ax - 43, by_ + 3, 5)): f.badge(x, y, n, 7.4, None)
     return f
 
 
