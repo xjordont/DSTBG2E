@@ -29,23 +29,17 @@
  "assets/art/ast-0129-concept-stone-bridge-and-city.jpg": [
   "frontispiece, chapter 18"
  ],
+ "assets/art/ast-0129-env-artorias-crouched.png": [
+  "frontispiece, chapter 16"
+ ],
  "assets/art/ast-0129-env-burning-town-below-castle.png": [
   "frontispiece, chapter 9"
- ],
- "assets/art/ast-0129-env-dancer-flaming-blade.png": [
-  "frontispiece, chapter 17"
  ],
  "assets/art/ast-0129-env-frost-knight.png": [
   "frontispiece, chapter 4"
  ],
- "assets/art/ast-0129-env-kalameet-breath-and-knight.png": [
-  "frontispiece, chapter 19"
- ],
  "assets/art/ast-0129-env-white-city-spires-2017.png": [
   "frontispiece, chapter 5"
- ],
- "assets/art/ast-0130-backcover-darkroot-artorias.jpg": [
-  "frontispiece, chapter 16"
  ],
  "assets/art/ast-0130-characters-pilgrim-before-golden-city.jpg": [
   "back cover"
@@ -68,8 +62,14 @@
  "assets/art/ast-0130-kalameet-over-lone-knight.jpg": [
   "frontispiece, chapter 15"
  ],
+ "assets/art/ast-0130-kalameet-overgrown-forest-gate.jpg": [
+  "closing painting, chapter 4"
+ ],
  "assets/art/ast-0130-phantoms-knight-among-blue-spirits.jpg": [
   "frontispiece, chapter 20"
+ ],
+ "assets/art/ast-0130-phantoms-procession-sketch.jpg": [
+  "closing painting, chapter 17"
  ],
  "assets/art/ast-0130-phantoms-ruined-castle-on-cliff.jpg": [
   "frontispiece, chapter 2"
@@ -77,10 +77,13 @@
  "assets/art/ast-0130-phantoms-shanty-town-in-the-murk.jpg": [
   "frontispiece, chapter 12"
  ],
+ "assets/art/ast-0156-four-kings-cover-art-only.jpg": [
+  "frontispiece, chapter 17"
+ ],
  "assets/art/ast-0203-concept-mimic.png": [
   "frontispiece, chapter 13"
  ],
- "assets/art/ast-0204-concept-crystal-lizard-on-dark.png": [
+ "assets/art/ast-0204-concept-crystal-lizard.png": [
   "frontispiece, chapter 14"
  ],
  "assets/diagrams/ast-0091-equipment-card-anatomy-2022.png": [
@@ -185,6 +188,12 @@
  "assets/diagrams/ast-0195-treasure-marks.svg": [
   "figure, §6.2"
  ],
+ "assets/diagrams/ast-0210-boss-movement.svg": [
+  "figure, §16.2"
+ ],
+ "assets/diagrams/ast-0211-tokens-of-the-core-set.svg": [
+  "figure, §2.8"
+ ],
  "assets/frames/ast-0086-equipment-card-dragonslayer-spear-2017.png": [
   "figure, §10.3"
  ],
@@ -198,13 +207,13 @@
   "figure, §17.5"
  ],
  "assets/frames/ast-0201-boss-card-asylum-demon.png": [
-  "figure, §17.3"
+  "figure, §17.4"
  ],
  "assets/frames/ast-0201-boss-card-black-dragon-kalameet.png": [
   "figure, §17.11"
  ],
  "assets/frames/ast-0201-boss-card-crossbreed-priscilla.png": [
-  "figure, §17.10"
+  "figure, §17.12"
  ],
  "assets/frames/ast-0201-boss-card-dragon-slayer-ornstein.png": [
   "figure, §17.1"
@@ -213,16 +222,16 @@
   "figure, §17.1"
  ],
  "assets/frames/ast-0201-boss-card-executioners-chariot-a-before-heat-up.png": [
-  "figure, §17.12"
- ],
- "assets/frames/ast-0201-boss-card-executioners-chariot-b-after-heat-up.png": [
-  "figure, §17.12"
- ],
- "assets/frames/ast-0201-boss-card-four-kings.png": [
   "figure, §17.13"
  ],
- "assets/frames/ast-0201-boss-card-gaping-dragon.png": [
+ "assets/frames/ast-0201-boss-card-executioners-chariot-b-after-heat-up.png": [
+  "figure, §17.13"
+ ],
+ "assets/frames/ast-0201-boss-card-four-kings.png": [
   "figure, §17.14"
+ ],
+ "assets/frames/ast-0201-boss-card-gaping-dragon.png": [
+  "figure, §17.18"
  ],
  "assets/frames/ast-0201-boss-card-gargoyle.png": [
   "figure, §17.2"
@@ -231,34 +240,34 @@
   "figure, §17.9"
  ],
  "assets/frames/ast-0201-boss-card-great-grey-wolf-sif.png": [
-  "figure, §17.4"
+  "figure, §17.3"
  ],
  "assets/frames/ast-0201-boss-card-guardian-dragon.png": [
-  "figure, §17.15"
- ],
- "assets/frames/ast-0201-boss-card-last-giant.png": [
   "figure, §17.16"
  ],
+ "assets/frames/ast-0201-boss-card-last-giant.png": [
+  "figure, §17.10"
+ ],
  "assets/frames/ast-0201-boss-card-manus.png": [
-  "figure, §17.17"
+  "figure, §17.19"
  ],
  "assets/frames/ast-0201-boss-card-old-dragonslayer.png": [
   "figure, §17.7"
  ],
  "assets/frames/ast-0201-boss-card-old-iron-king.png": [
-  "figure, §17.18"
+  "figure, §17.17"
  ],
  "assets/frames/ast-0201-boss-card-smelter-demon.png": [
   "figure, §17.6"
  ],
  "assets/frames/ast-0201-boss-card-stray-demon.png": [
-  "figure, §17.3"
+  "figure, §17.4"
  ],
  "assets/frames/ast-0201-boss-card-the-pursuer.png": [
   "figure, §17.8"
  ],
  "assets/frames/ast-0201-boss-card-vordt.png": [
-  "figure, §17.19"
+  "figure, §17.15"
  ],
  "assets/frames/ast-0207-encounter-card-demon-ruins-2017-scan.png": [
   "figure, §6.5"
@@ -297,13 +306,13 @@
   "figure, §4.3"
  ],
  "assets/icons/ast-0006-primary-spawn-node.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §5.1",
   "inline icon, §7.5",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0007-encounter-level-1.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.6",
   "inline icon, §6.5"
  ],
@@ -313,19 +322,19 @@
   "inline icon, §8.2"
  ],
  "assets/icons/ast-0009-treasure-chest.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.8",
   "inline icon, §5.5",
   "inline icon, §7.5",
   "and 3 more sections"
  ],
  "assets/icons/ast-0010-secondary-spawn-node.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §5.1",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0011-encounter-level-2.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.6",
   "inline icon, §6.5"
  ],
@@ -334,20 +343,20 @@
   "inline icon, §2.2"
  ],
  "assets/icons/ast-0013-barrel.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.8",
   "inline icon, §5.5",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0014-primary-terrain-node.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §5.1",
   "inline icon, §7.5",
   "inline icon, chapter 14",
   "and 1 more sections"
  ],
  "assets/icons/ast-0015-encounter-level-3.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.6",
   "inline icon, §6.5"
  ],
@@ -356,13 +365,13 @@
   "inline icon, §2.2"
  ],
  "assets/icons/ast-0017-gravestone.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.8",
   "inline icon, §5.5",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0018-secondary-terrain-node.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §5.1",
   "inline icon, chapter 21"
  ],
@@ -379,250 +388,254 @@
   "inline icon, §2.2"
  ],
  "assets/icons/ast-0026-threat-level.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §8.2",
   "inline icon, §15.4",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0027-behaviour-deck-size.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §12.2",
   "inline icon, chapter 13",
   "inline icon, §15.4",
   "and 1 more sections"
  ],
  "assets/icons/ast-0028-block-resist-shield.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §8.2",
   "inline icon, §12.2",
   "inline icon, §15.4"
  ],
  "assets/icons/ast-0029-starting-health.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §8.2",
   "inline icon, §12.1",
   "inline icon, §12.2",
   "and 5 more sections"
  ],
  "assets/icons/ast-0030-heat-up-point.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §12.2",
   "inline icon, §15.4",
   "inline icon, §15.5",
   "and 8 more sections"
  ],
  "assets/icons/ast-0031-push-with-damage-satellite-glyph.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §9.2"
  ],
  "assets/icons/ast-0032-target-nearest-character.png": [
-  "icon reference page",
-  "inline icon, §9.2"
+  "icon-reference",
+  "inline icon, §9.2",
+  "inline icon, Appendix E"
  ],
  "assets/icons/ast-0033-aggro-target-skull.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §9.2",
-  "inline icon, chapter 21"
+  "inline icon, chapter 21",
+  "inline icon, Appendix E"
  ],
  "assets/icons/ast-0033-enemy-movement-composite-symbol.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §8.2",
   "inline icon, §9.2",
-  "inline icon, §15.5"
+  "inline icon, §15.5",
+  "and 1 more sections"
  ],
  "assets/icons/ast-0033-leap.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §9.2",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0034-turn-90-right.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §16.2"
  ],
  "assets/icons/ast-0035-turn-90-left.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §16.2"
  ],
  "assets/icons/ast-0036-turn-around.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §16.2"
  ],
  "assets/icons/ast-0037-enemy-attack-composite-symbol.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §8.2",
   "inline icon, §9.3",
-  "inline icon, §15.5"
+  "inline icon, §15.5",
+  "and 1 more sections"
  ],
  "assets/icons/ast-0038-area-attack-icon.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §16.3",
-  "inline icon, §17.3"
+  "inline icon, §17.4"
  ],
  "assets/icons/ast-0039-neutral-boss-arc.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §16.3"
  ],
  "assets/icons/ast-0040-attack-boss-arc.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §16.3"
  ],
  "assets/icons/ast-0041-weak-boss-arc.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §15.6",
   "inline icon, §16.3",
   "inline icon, §17.1",
   "and 1 more sections"
  ],
  "assets/icons/ast-0042-deal-magical-damage.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §9.3",
   "inline icon, §17.11",
-  "inline icon, §17.15",
+  "inline icon, §17.16",
   "and 1 more sections"
  ],
  "assets/icons/ast-0043-one-handed-weapon.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §3.2",
   "inline icon, §4.1",
   "inline icon, §10.4"
  ],
  "assets/icons/ast-0044-weapon-upgrade.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §4.2",
   "inline icon, §11.4",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0045-two-handed-weapon.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §3.2",
   "inline icon, §4.1",
   "inline icon, §10.4",
   "and 1 more sections"
  ],
  "assets/icons/ast-0046-armour-upgrade.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §4.2",
   "inline icon, §11.4",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0047-armour.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §3.2",
   "inline icon, §4.1"
  ],
  "assets/icons/ast-0048-block.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §4.1",
   "inline icon, §9.4",
   "inline icon, §9.5",
   "and 1 more sections"
  ],
  "assets/icons/ast-0049-upgrade-slots.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §4.1"
  ],
  "assets/icons/ast-0050-resist.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §4.1",
   "inline icon, §9.4",
   "inline icon, §9.5",
   "and 1 more sections"
  ],
  "assets/icons/ast-0051-black-dice.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.7",
   "inline icon, §4.1",
   "inline icon, §15.6"
  ],
  "assets/icons/ast-0052-deal-magical-damage.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §10.3"
  ],
  "assets/icons/ast-0053-blue-dice.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.7",
   "inline icon, §4.1"
  ],
  "assets/icons/ast-0054-node-attack.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §9.3",
   "inline icon, §10.3",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0055-orange-dice.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.7",
   "inline icon, §4.1"
  ],
  "assets/icons/ast-0056-shaft.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §10.3",
-  "inline icon, §17.17",
+  "inline icon, §17.19",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0057-shift.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §10.3",
   "inline icon, §12.1",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0058-push-affected-enemies.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §8.4",
   "inline icon, §9.2",
   "inline icon, §9.3",
   "and 2 more sections"
  ],
  "assets/icons/ast-0059-taunt.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §3.1",
   "inline icon, §7.5",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0060-attack-range.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §4.1",
   "inline icon, §8.2",
   "inline icon, §10.3",
   "and 2 more sections"
  ],
  "assets/icons/ast-0061-repeat-behaviour-or-attack.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §9.1",
   "inline icon, §10.3",
   "inline icon, §15.5",
   "and 2 more sections"
  ],
  "assets/icons/ast-0062-dodge.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.7",
   "inline icon, §4.1",
   "inline icon, §8.2",
   "and 4 more sections"
  ],
  "assets/icons/ast-0063-bleed.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.8",
   "inline icon, §8.5",
   "inline icon, §9.3",
   "and 3 more sections"
  ],
  "assets/icons/ast-0064-frostbite.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.8",
   "inline icon, §8.5",
   "inline icon, §9.3",
   "and 4 more sections"
  ],
  "assets/icons/ast-0065-poison.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.8",
   "inline icon, §8.5",
   "inline icon, §9.3",
   "and 3 more sections"
  ],
  "assets/icons/ast-0066-stagger.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.8",
   "inline icon, §3.4",
   "inline icon, §8.5",
@@ -746,19 +759,19 @@
   "inline icon, §2.2"
  ],
  "assets/icons/ast-0068-trapped-encounter-icon-2017.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.6",
   "inline icon, §5.5",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0069-boss-icon-main-boss-advanced-crowned-skull.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.3",
   "inline icon, §15.4",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0069-boss-icon-mini-boss-standard-skull.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.3",
   "inline icon, §15.4",
   "inline icon, chapter 21"
@@ -855,60 +868,60 @@
   "inline icon, §2.4"
  ],
  "assets/icons/ast-0136-green-dice.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.7",
   "inline icon, §4.1"
  ],
  "assets/icons/ast-0196-calamity.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.8",
   "inline icon, §8.5",
   "inline icon, chapter 21",
   "and 1 more sections"
  ],
  "assets/icons/ast-0197-corrosion.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §2.8",
   "inline icon, §8.5",
-  "inline icon, §17.14",
+  "inline icon, §17.18",
   "and 2 more sections"
  ],
  "assets/icons/ast-0198-distract.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §12.1"
  ],
  "assets/icons/ast-0199-beam.png": [
-  "icon reference page",
-  "inline icon, §17.18"
+  "icon-reference",
+  "inline icon, §17.17"
  ],
  "assets/icons/ast-0199-bonus-behaviour.png": [
-  "icon reference page",
-  "inline icon, §17.15"
+  "icon-reference",
+  "inline icon, §17.16"
  ],
  "assets/icons/ast-0199-crawl.png": [
-  "icon reference page",
-  "inline icon, §17.14"
+  "icon-reference",
+  "inline icon, §17.18"
  ],
  "assets/icons/ast-0199-inferno.png": [
-  "icon reference page",
-  "inline icon, §17.15"
+  "icon-reference",
+  "inline icon, §17.16"
  ],
  "assets/icons/ast-0199-raise-skeleton.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §9.3",
   "inline icon, §17.9",
-  "inline icon, §17.12"
+  "inline icon, §17.13"
  ],
  "assets/icons/ast-0199-strafe.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §17.11"
  ],
  "assets/icons/ast-0199-wind-up.png": [
-  "icon reference page",
-  "inline icon, §17.3"
+  "icon-reference",
+  "inline icon, §17.4"
  ],
  "assets/icons/ast-0200-discard.png": [
-  "icon reference page",
+  "icon-reference",
   "inline icon, §7.8"
  ],
  "assets/ornaments/ast-0075-knot-square.png": [
@@ -986,9 +999,6 @@
  "assets/photography/ast-0138-expansion-miniature-mimic.png": [
   "figure, chapter 13"
  ],
- "assets/photography/ast-0138-expansion-miniature-silver-knight-spearman.png": [
-  "figure, §9.3"
- ],
  "assets/photography/ast-0138-expansion-miniature-summon-eygon-of-carim.png": [
   "figure, §12.1"
  ],
@@ -1017,13 +1027,13 @@
   "figure, §17.5"
  ],
  "assets/photography/ast-0202-boss-model-asylum-demon.png": [
-  "figure, §17.3"
+  "figure, §17.4"
  ],
  "assets/photography/ast-0202-boss-model-black-dragon-kalameet.png": [
   "figure, §17.11"
  ],
  "assets/photography/ast-0202-boss-model-crossbreed-priscilla.png": [
-  "figure, §17.10"
+  "figure, §17.12"
  ],
  "assets/photography/ast-0202-boss-model-dragon-slayer-ornstein.png": [
   "figure, §17.1",
@@ -1033,13 +1043,13 @@
   "figure, §17.1"
  ],
  "assets/photography/ast-0202-boss-model-executioners-chariot.png": [
-  "figure, §17.12"
- ],
- "assets/photography/ast-0202-boss-model-four-kings.png": [
   "figure, §17.13"
  ],
- "assets/photography/ast-0202-boss-model-gaping-dragon.png": [
+ "assets/photography/ast-0202-boss-model-four-kings.png": [
   "figure, §17.14"
+ ],
+ "assets/photography/ast-0202-boss-model-gaping-dragon.png": [
+  "figure, §17.18"
  ],
  "assets/photography/ast-0202-boss-model-gargoyle.png": [
   "figure, §17.2"
@@ -1048,19 +1058,19 @@
   "figure, §17.9"
  ],
  "assets/photography/ast-0202-boss-model-great-grey-wolf-sif.png": [
-  "figure, §17.4"
+  "figure, §17.3"
  ],
  "assets/photography/ast-0202-boss-model-guardian-dragon.png": [
-  "figure, §17.15"
- ],
- "assets/photography/ast-0202-boss-model-last-giant.png": [
   "figure, §17.16"
  ],
+ "assets/photography/ast-0202-boss-model-last-giant.png": [
+  "figure, §17.10"
+ ],
  "assets/photography/ast-0202-boss-model-manus.png": [
-  "figure, §17.17"
+  "figure, §17.19"
  ],
  "assets/photography/ast-0202-boss-model-old-iron-king.png": [
-  "figure, §17.18"
+  "figure, §17.17"
  ],
  "assets/photography/ast-0202-boss-model-smelter-demon.png": [
   "figure, §17.6"
@@ -1069,10 +1079,13 @@
   "figure, §17.8"
  ],
  "assets/photography/ast-0202-boss-model-vordt.png": [
-  "figure, §17.19"
+  "figure, §17.15"
  ],
  "assets/photography/ast-0205-token-spark-dial-assembled.png": [
   "figure, §7.4"
+ ],
+ "assets/photography/ast-0209-game-tile-2017-encounter-set-up.png": [
+  "figure, chapter 6"
  ],
  "assets/textures/ast-0140-parchment-right-page-bg.png": [
   "page ground (the leaf redrawn with a narrower edge)"
@@ -1082,8 +1095,5 @@
  ],
  "assets/textures/ast-0142-lava-scale-cover-texture.png": [
   "cover field and chapter banner ground (logo-free crop)"
- ],
- "assets/textures/ast-0143-back-cover-dark-stone-bg.png": [
-  "back cover ground (its panel warmed to the parchment)"
  ]
 }

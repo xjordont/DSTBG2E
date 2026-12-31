@@ -43,7 +43,7 @@ Target extent: 64 pages (QA tolerance 10%).
 | Table | Libre Caslon Text | 8.1 / 10.6 pt | header Cinzel SemiBold 6.5 pt capitals on a gold tint, between a heavy and a light rule |
 | Caption | Libre Caslon Text Italic | 8 / 10.3 pt | flush left, bold lead-in; beside the figure where the figure is narrower than the column |
 | Glossary | Libre Caslon Text | 8.5 / 11.6 pt | bold headword |
-| Quick reference (Appendix C) | Libre Caslon Text | 8.25 / 10.45 pt | one page of framed panels across the measure; panel heads Cinzel Bold 9.6 pt on a gold bar, with their sections at the right |
+| Quick reference (Appendix E) | Libre Caslon Text | 8.25 / 10.45 pt | one page of framed panels across the measure; panel heads Cinzel Bold 9.6 pt on a gold bar, with their sections at the right |
 | Running head | Cinzel SemiBold | 7.5 pt | the sections of the page at the outer edge (in the glossary its first and last term), the chapter at the fold; omitted on chapter openers |
 | Folio | Cinzel SemiBold | 8 pt | centred on a rule across the measure, knotted (AST-0075) at the outer end of the leaf |
 | Notes to tables | Libre Caslon Text | 8.9 pt | the book has no footnotes: a note is a sentence after its table |
@@ -113,14 +113,14 @@ The icon set is the 2022 symbol key extracted in Phase 0 (154 icons, `assets/ico
 | AST-0029 | `ast-0029-starting-health` | Starting Health | 8 | 08, 12, 13, 15, 17 |
 | AST-0030 | `ast-0030-heat-up-point` | Heat Up Point | 10 | 12, 15, 17 |
 | AST-0031 | `ast-0031-push-with-damage-satellite-glyph` | Push-with-damage satellite glyph (push crest with value) | 1 | 09 |
-| AST-0032 | `ast-0032-target-nearest-character` | Target: nearest character (ring glyph) | 1 | 09 |
-| AST-0033 | `ast-0033-aggro-target-skull` | Enemy Movement composite symbol (Move icon with push, aggro and leap s | 1 | 09 |
-| AST-0033 | `ast-0033-enemy-movement-composite-symbol` | Enemy Movement composite symbol (Move icon with push, aggro and leap s | 3 | 08, 09, 15 |
+| AST-0032 | `ast-0032-target-nearest-character` | Target: nearest character (ring glyph) | 2 | 09, 23 |
+| AST-0033 | `ast-0033-aggro-target-skull` | Enemy Movement composite symbol (Move icon with push, aggro and leap s | 2 | 09, 23 |
+| AST-0033 | `ast-0033-enemy-movement-composite-symbol` | Enemy Movement composite symbol (Move icon with push, aggro and leap s | 4 | 08, 09, 15, 23 |
 | AST-0033 | `ast-0033-leap` | Enemy Movement composite symbol (Move icon with push, aggro and leap s | 1 | 09 |
 | AST-0034 | `ast-0034-turn-90-right` | Turn 90° right | 1 | 16 |
 | AST-0035 | `ast-0035-turn-90-left` | Turn 90° left | 1 | 16 |
 | AST-0036 | `ast-0036-turn-around` | Turn around (180°) | 1 | 16 |
-| AST-0037 | `ast-0037-enemy-attack-composite-symbol` | Enemy Attack composite symbol (Attack icon with push, aggro, node and  | 3 | 08, 09, 15 |
+| AST-0037 | `ast-0037-enemy-attack-composite-symbol` | Enemy Attack composite symbol (Attack icon with push, aggro, node and  | 4 | 08, 09, 15, 23 |
 | AST-0038 | `ast-0038-area-attack-icon` | Area attack icon (damage all nodes in specified arcs) | 2 | 16, 17 |
 | AST-0039 | `ast-0039-neutral-boss-arc` | Neutral boss arc | 1 | 16 |
 | AST-0040 | `ast-0040-attack-boss-arc` | Attack boss arc | 1 | 16 |
@@ -289,11 +289,10 @@ Figures placed (from `layout/tuning.json`):
 | AST-0170 | in §8.4 | 160pt | A push-move. The Knight holds the aggro token. 1 The enemy pushes the Assassin off its own node. 2 It moves to |
 | AST-0171 | in §9.3 | 130pt | An attack icon. 1 Target. 2 Attack value, on crossed swords for a physical attack. 3 Node attack. 4 Push. |
 | AST-0131 | in §9.3 | 60pt | Necromancer |
-| AST-0138 | in §9.3 | 50pt | Silver Knight Spearman |
 | AST-0138 | in §9.5 | 80pt | Falchion Skeleton |
 | AST-0138 | in §9.6 | 66pt | Firebomb Hollow |
 | AST-0086 | in §10.3 | 69pt | The Dragonslayer Spear. The yellow disc marks magical damage. All three attack options have it, and the shaft  |
-| AST-0172 | in §16.3 | 252pt | A boss turn: that of the example, not of the card above. 1 The boss turns to face the adjacent node nearest it |
+| AST-0172 | in §16.3 | 252pt | A boss turn: that of the example, not of the card above. The small skull is the aggro token. 1 The boss turns  |
 | AST-0192 | in §15.6 | 160pt | The arcs turn with the boss. Here it faces along a diagonal. |
 | AST-0173 | in §15.6 | 160pt | Boss arcs. The boss faces along a column of nodes. The left and back arcs are weak, as in the example. The Ass |
 | AST-0174 | in §15.6 | 160pt | Round the boss. Three nodes of movement. 1 The Knight steps onto the boss's node and keeps the back arc. 2 The |
@@ -334,54 +333,57 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | in §12.1 | 59pt | Siegward of Catarina |
 | AST-0138 | in chapter 13 | 59.6pt | A mimic at rest |
 | AST-0138 | in chapter 13 | 48.7pt | A mimic revealed |
-| AST-0138 | in chapter 14 | 71pt | A crystal lizard |
-| AST-0207 | in chapter 14 | 61pt | Its data card |
+| AST-0138 | in chapter 14 | 96pt | A crystal lizard |
+| AST-0207 | in chapter 14 | 110pt | Its data card |
 | AST-0193 | in §9.3 | 132.8pt | A card read out. The Hollow Soldier of the example. 1 It moves one node towards the nearest character. 2 It th |
 | AST-0194 | in §16.3 | 132.8pt | A behaviour card read out. 1 A push-move, one node towards the nearest character. 2 An area attack: physical,  |
 | AST-0195 | in §6.2 | 252pt | The marks. The class emblem and the boss are examples. |
 | AST-0161 | in §6.7 | 128pt | A mega-boss’s game board with its Level 4 encounter side up: that of the Old Iron King. It has spawn nodes and |
 | AST-0202 | in §17.1 |  | Executioner Smough, an immense round-bodied knight with a great hammer. |
-| AST-0201 | in §17.1 |  | The data card of Executioner Smough. |
+| AST-0201 | in §17.1 |  | The data card of Executioner Smough: threat 9, health 30, block 2, resist 2, behaviour deck of 5, heat-up poin |
 | AST-0202 | in §17.1 |  | Dragon Slayer Ornstein, a slender knight in a lion helm with a long plume, a spear held upright, one arm point |
-| AST-0201 | in §17.1 |  | The data card of Dragon Slayer Ornstein. |
+| AST-0201 | in §17.1 |  | The data card of Dragon Slayer Ornstein: threat 10, health 20, block 3, resist 3, behaviour deck of 5, heat-up |
 | AST-0202 | in §17.2 |  | A Gargoyle, winged and horned, with an axe, a round shield and a tail that ends in an axe blade. |
-| AST-0201 | in §17.2 |  | The data card of the Gargoyle. |
-| AST-0202 | in §17.3 |  | The Asylum Demon, fat and horned, with a huge hammer. |
-| AST-0201 | in §17.3 |  | The data card of the Asylum Demon. |
-| AST-0202 | in §17.4 |  | Sif, a great wolf with a greatsword in its jaws. |
-| AST-0201 | in §17.4 |  | The data card of Great Grey Wolf Sif. |
+| AST-0201 | in §17.2 |  | The data card of the Gargoyle: threat 10, health 26, block 2, resist 1, behaviour deck of 4, heat-up point 12. |
+| AST-0202 | in §17.4 |  | The Asylum Demon, fat and horned, with a huge hammer. |
+| AST-0201 | in §17.4 |  | The data card of the Asylum Demon: threat 10, health 34, block 1, resist 1, behaviour deck of 4, heat-up point |
+| AST-0202 | in §17.3 |  | Sif, a great wolf with a greatsword in its jaws. |
+| AST-0201 | in §17.3 |  | The data card of Great Grey Wolf Sif: threat 10, health 36, block 2, resist 3, behaviour deck of 5, heat-up po |
 | AST-0202 | in §17.5 |  | Artorias, a knight in a striding pose with a greatsword held behind him. |
-| AST-0201 | in §17.5 |  | The data card of Artorias. |
+| AST-0201 | in §17.5 |  | The data card of Artorias: threat 10, health 25, block 3, resist 3, behaviour deck of 5, heat-up point 15. |
 | AST-0202 | in §17.6 |  | The Smelter Demon, a heavy armoured giant with a long sword held out level. |
-| AST-0201 | in §17.6 |  | The data card of the Smelter Demon. |
+| AST-0201 | in §17.6 |  | The data card of the Smelter Demon: threat 10, health 22, block 4, resist 3, behaviour deck of 5, heat-up poin |
 | AST-0202 | in §17.7 |  | The model of Dragon Slayer Ornstein, a slender knight in a lion helm with a long plume, a spear held upright. |
-| AST-0201 | in §17.7 |  | The data card of the Old Dragonslayer. |
+| AST-0201 | in §17.7 |  | The data card of the Old Dragonslayer: threat 10, health 20, block 2, resist 2, behaviour deck of 4, heat-up p |
 | AST-0202 | in §17.8 |  | The Pursuer, a knight in mid-leap above rubble, with a large shield and a broad sword. |
-| AST-0201 | in §17.8 |  | The data card of the Pursuer. |
+| AST-0201 | in §17.8 |  | The data card of the Pursuer: threat 10, health 28, block 3, resist 2, behaviour deck of 8, heat-up point 12. |
 | AST-0202 | in §17.9 |  | Gravelord Nito, a great heap of bones in a ragged shroud, with a long curved blade. |
-| AST-0201 | in §17.9 |  | The data card of Gravelord Nito. |
-| AST-0202 | in §17.10 |  | Crossbreed Priscilla, tall in a long robe, leaning on a great scythe. |
-| AST-0201 | in §17.10 |  | The data card of Crossbreed Priscilla. |
+| AST-0201 | in §17.9 |  | The data card of Gravelord Nito: threat 10, health 30, block 2, resist 2, behaviour deck of 5, heat-up point 1 |
+| AST-0202 | in §17.12 |  | Crossbreed Priscilla, tall in a long robe, leaning on a great scythe. |
+| AST-0201 | in §17.12 |  | The data card of Crossbreed Priscilla: threat 10, health 40, block 2, resist 1, behaviour deck of 5, heat-up p |
 | AST-0202 | in §17.11 |  | Black Dragon Kalameet on all fours, wings raised, long horns swept back. |
-| AST-0201 | in §17.11 |  | The data card of Black Dragon Kalameet. |
-| AST-0202 | in §17.12 |  | The Executioner's Chariot: a maned skeletal horse drawing a two-wheeled chariot with its rider. |
-| AST-0201 | in §17.12 |  | The data card of the Executioner's Chariot. |
-| AST-0202 | in §17.13 |  | One of the Four Kings: a crowned figure in a cloak of ragged spines, a branching sword in one hand. |
-| AST-0201 | in §17.13 |  | The data card of the Four Kings. |
-| AST-0202 | in §17.14 |  | The Gaping Dragon, crouched low with four ragged wings and a ribbed maw down its body. |
-| AST-0201 | in §17.14 |  | The data card of the Gaping Dragon. |
-| AST-0202 | in §17.15 |  | The Guardian Dragon, its long neck stretched forward and its jaws open. |
-| AST-0201 | in §17.15 |  | The data card of the Guardian Dragon. |
-| AST-0202 | in §17.16 |  | The Last Giant, tall and gaunt, pierced with swords and stakes. |
-| AST-0201 | in §17.16 |  | The data card of the Last Giant. |
-| AST-0202 | in §17.17 |  | Manus, horned and hunched, a staff in one hand and the other a huge claw. |
-| AST-0201 | in §17.17 |  | The data card of Manus, Father of the Abyss. |
-| AST-0202 | in §17.18 |  | The Old Iron King, a horned demon rising from the ground with wide wings. |
-| AST-0201 | in §17.18 |  | The data card of the Old Iron King. |
-| AST-0202 | in §17.19 |  | Vordt, an armoured beast on all fours with a mace. |
-| AST-0201 | in §17.19 |  | The data card of Vordt of the Boreal Valley. |
-| AST-0201 | in §17.3 | 92pt | The data card of the Stray Demon. |
-| AST-0201 | in §17.12 | 92pt | The other side of the data card of the Chariot: the Skeletal Horse. |
+| AST-0201 | in §17.11 |  | The data card of Black Dragon Kalameet: threat 10, health 38, block 4, resist 3, behaviour deck of 6, heat-up  |
+| AST-0202 | in §17.13 |  | The Executioner's Chariot: a maned skeletal horse drawing a two-wheeled chariot with its rider. |
+| AST-0201 | in §17.13 |  | The data card of the Executioner's Chariot: threat 10, a deck of 4, and dashes for health, block and resist. |
+| AST-0202 | in §17.14 |  | One of the Four Kings: a crowned figure in a cloak of ragged spines, a branching sword in one hand. |
+| AST-0201 | in §17.14 |  | The data card of the Four Kings: threat X, health 25, block 2, resist 2, behaviour deck of 4, heat-up point a  |
+| AST-0202 | in §17.18 |  | The Gaping Dragon, crouched low with four ragged wings and a ribbed maw down its body. |
+| AST-0201 | in §17.18 |  | The data card of the Gaping Dragon: threat 10, health 46, block 3, resist 2, behaviour deck of 6, heat-up poin |
+| AST-0202 | in §17.16 |  | The Guardian Dragon, its long neck stretched forward and its jaws open. |
+| AST-0201 | in §17.16 |  | The data card of the Guardian Dragon: threat 10, health 44, block 3, resist 3, behaviour deck of 5, heat-up po |
+| AST-0202 | in §17.10 |  | The Last Giant, tall and gaunt, pierced with swords and stakes. |
+| AST-0201 | in §17.10 |  | The data card of the Last Giant: threat 10, health 44, block 3, resist 3, behaviour deck of 6, heat-up point 1 |
+| AST-0202 | in §17.19 |  | Manus, horned and hunched, a staff in one hand and the other a huge claw. |
+| AST-0201 | in §17.19 |  | The data card of Manus, Father of the Abyss: threat 10, health 48, block 3, resist 3, behaviour deck of 5, hea |
+| AST-0202 | in §17.17 |  | The Old Iron King, a horned demon rising from the ground with wide wings. |
+| AST-0201 | in §17.17 |  | The data card of the Old Iron King: threat 10, health 44, block 3, resist 3, behaviour deck of 6, heat-up poin |
+| AST-0202 | in §17.15 |  | Vordt, an armoured beast on all fours with a mace. |
+| AST-0201 | in §17.15 |  | The data card of Vordt of the Boreal Valley: threat 10, health 42, block 3, resist 3, decks of 4 movement and  |
+| AST-0201 | in §17.4 | 92pt | The data card of the Stray Demon: threat 10, health 34, block 4, resist 3, behaviour deck of 6, heat-up point  |
+| AST-0201 | in §17.13 | 92pt | The other side of the data card of the Chariot: the Skeletal Horse: threat 10, health 24, block 3, resist 3, b |
+| AST-0210 | in §16.2 | 252pt | A boss moves. The small skull is the aggro token. 1 Away: with its back arc turned to one of the ringed nodes, |
+| AST-0211 | in §2.8 | 252pt | Tokens of the core set. Wound tokens: small black discs with one, three and five skulls. Aggro: a glowing skul |
+| AST-0209 | in chapter 6 | 100pt | An encounter tile of the core set, set up. The characters stand on entry nodes at the foot, enemies on two spa |
 
 Frontispiece of the book: AST-0123 `anor-londo-spires-at-sunset`, whole, above the credits on page 2 (tuning key `frontispiece`). It is not one of the closing paintings.
 
@@ -400,16 +402,15 @@ Frontispieces: every chapter opens with a painting shown whole (from `layout/tun
 | Chapter 11 | AST-0130 | `chariot-knight-by-bonfire` | in the column, 427.9 pt high |
 | Chapter 12 | AST-0130 | `phantoms-shanty-town-in-the-murk` | in the column, 324.4 pt high |
 | Chapter 13 | AST-0203 | `concept-mimic` | in the column, 275.1 pt high |
-| Chapter 14 | AST-0204 | `concept-crystal-lizard-on-dark` | across the measure, 297.1 pt high |
+| Chapter 14 | AST-0204 | `concept-crystal-lizard` | across the measure, 250.0 pt high |
 | Chapter 15 | AST-0130 | `kalameet-over-lone-knight` | in the column, 425.7 pt high |
-| Chapter 16 | AST-0130 | `backcover-darkroot-artorias` | in the column, 366.5 pt high |
-| Chapter 17 | AST-0129 | `env-dancer-flaming-blade` | in the column, 179.4 pt high |
+| Chapter 16 | AST-0129 | `env-artorias-crouched` | in the column, 232.4 pt high |
+| Chapter 17 | AST-0156 | `four-kings-cover-art-only` | in the column, 225.4 pt high |
 | Chapter 18 | AST-0129 | `concept-stone-bridge-and-city` | in the column, 236.1 pt high |
-| Chapter 19 | AST-0129 | `env-kalameet-breath-and-knight` | in the column, 187.2 pt high |
 | Chapter 20 | AST-0130 | `phantoms-knight-among-blue-spirits` | in the column, 142.4 pt high |
 | Chapter 21 | AST-0125 | `ruined-cathedral-interior` | in the column, 373.1 pt high |
 
-Closing paintings: chapter 4 AST-0130 `kalameet-overgrown-forest-gate`; chapter 7 AST-0121 `tomb-cavern-with-skull-pillar`; chapter 8 AST-0130 `cover-explorers-art-only`; chapter 16 AST-0130 `iron-keep-throne-in-fire-clouds`; chapter 17 AST-0129 `env-fortress-boulder-engine-2017`; chapter 19 AST-0130 `chariot-rope-bridge-at-dusk`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`; Appendix B AST-0129 `concept-ruined-gate-with-roots-wide`. One is placed only where its chapter ends with 240 pt or more free (or the `min` of its entry) and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
+Closing paintings: chapter 4 AST-0130 `kalameet-overgrown-forest-gate`; chapter 7 AST-0121 `tomb-cavern-with-skull-pillar`; chapter 8 AST-0130 `cover-explorers-art-only`; chapter 16 AST-0130 `iron-keep-throne-in-fire-clouds`; chapter 17 AST-0130 `phantoms-procession-sketch`; chapter 19 AST-0130 `chariot-rope-bridge-at-dusk`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`; Appendix B AST-0129 `concept-ruined-gate-with-roots-wide`. One is placed only where its chapter ends with 240 pt or more free (or the `min` of its entry) and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
 
 Foot galleries in this build: none (the section named starts the page after the gallery). Their pictures come from the chapter's `foot` pool, or its gallery pool where it has none, and are not shown again at the chapter's end.
 
@@ -447,7 +448,7 @@ Chapter-end galleries: where the last page of a chapter has 114 pt or more of em
 3. Contents: three columns, chapter rows in the display face with hanging numbers, section rows beneath, page numbers on dotted leaders in a reserved right gutter.
 4. Chapters 1 to 20.
 5. Glossary (chapter 21), in the two-column flow at 8.5 pt.
-6. Appendix A (New Treasure Cards and Boss Encounter Levels), Appendix B (Changes from the Printed Rules) and Appendix C (Quick Reference, one page).
+6. Appendix A (New Treasure Cards and Boss Encounter Levels), Appendix B (Changes from the Printed Rules) and Appendix E (Quick Reference, one page).
 7. Icon reference page.
 
 There is no separate index: the Glossary entries cite their owning sections, and every keyword in the text links to its entry.

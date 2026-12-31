@@ -905,7 +905,8 @@
      "file": "assets/frames/ast-0201-boss-card-executioner-smough.png",
      "alt": "The data card of Executioner Smough: threat 9, health 30, block 2, resist 2, behaviour deck of 5, heat-up point 0."
     }
-   ]
+   ],
+   "after_text": "Dragon Slayer Ornstein and"
   },
   {
    "name": "unit-ornstein",
@@ -2375,7 +2376,9 @@
   "concept-mimic": "A mimic: a tall, thin body on two legs with a treasure chest for its head, open on rows of teeth, a long tongue hanging out and one long arm raised over it.",
   "concept-crystal-lizard-on-dark": "A crystal lizard: a squat creature of brown rock with a great pale crystal on its back and smaller ones along its tail and legs.",
   "env-fortress-boulder-engine-2017": "A great stone ball stands in the mouth of a dark hall, between iron machines.",
-  "four-kings-cover-art-only": "One of the Four Kings: a helmed figure with a narrow horned crown and a sword, its robe torn into dark leaf-like strips that spread to both sides."
+  "four-kings-cover-art-only": "One of the Four Kings: a helmed figure with a narrow horned crown and a sword, its robe torn into dark leaf-like strips that spread to both sides.",
+  "env-artorias-crouched": "A knight in a blue cloak and a helm with a long dark plume crouches in a ruined hall, a greatsword across his knee.",
+  "concept-crystal-lizard": "A crystal lizard: a squat creature with a rough stone hide and a cluster of great pale crystals growing from its back."
  },
  "keep_parts": [],
  "part_pages": {},

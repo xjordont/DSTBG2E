@@ -57,20 +57,19 @@ An upgrade card that pictures a scroll or parchment is a *spell*, and Andre does
 
 ## 4.3 Spells
 
-- A *spell* is an equipment or upgrade card that pictures a scroll or a sheet of parchment.
+- A *spell* is an equipment or upgrade card that pictures a scroll or parchment: a sorcery, a pyromancy or a miracle.
 - A character is limited to one spell attack option a turn.
 - Spells gain nothing from *stat scaling* and are never *two-handed*.
 - A spell is never used for a *riposte*.
-- Every spell is a sorcery, a pyromancy or a miracle, as listed below.
-- A catalyst is a weapon card that stores up to three spells of one kind. Attach each to the catalyst card.
+- A catalyst is a weapon card that stores up to three spells of its kind. Attach each to the catalyst card.
 - While a catalyst is in a weapon slot, the attack options of each spell stored in it are used as if the spell were *equipped*, if the character meets the spell's stat requirements.
 - Between encounters, spells may move freely between catalyst and *inventory*.
 
-| Kind | Catalyst | Spells |
-|---|---|---|
-| Sorcery | Staff or Catalyst | Aural Decoy, Crystal Hail, Crystal Magic Weapon, Faron Flashsword, Great Magic Weapon, Homing Crystal Soulmass, Magic Shield, Pursuers, Soul Arrow, Soul Greatsword, Soul Spear, Soulstream |
-| Pyromancy | Pyromancy Flame | Carthus Flame Arc, Fire Surge, Fire Whip, Fireball, Great Chaos Fireball, Great Combustion, Poison Mist, Rapport |
-| Miracle | Talisman or Chime | Atonement, Blinding Bolt, Bountiful Light, Bountiful Sunlight, Force, Gravelord Sword Dance, Great Heal, Great Heal Excerpt, Heal, Heal Aid, Magic Barrier, Med Heal, Replenishment, Sacred Oath, Soothing Sunlight |
+| Kind (catalyst) | Spells |
+|---|---|
+| Sorcery (Staff or Catalyst) | Aural Decoy, Crystal Hail, Crystal Magic Weapon, Faron Flashsword, Great Magic Weapon, Homing Crystal Soulmass, Magic Shield, Pursuers, Soul Arrow, Soul Greatsword, Soul Spear, Soulstream |
+| Pyromancy (Pyromancy Flame) | Carthus Flame Arc, Fire Surge, Fire Whip, Fireball, Great Chaos Fireball, Great Combustion, Poison Mist, Rapport |
+| Miracle (Talisman or Chime) | Atonement, Blinding Bolt, Bountiful Light, Bountiful Sunlight, Force, Gravelord Sword Dance, Great Heal, Great Heal Excerpt, Heal, Heal Aid, Magic Barrier, Med Heal, Replenishment, Sacred Oath, Soothing Sunlight |
 
 Magic Shield has no attack option. It gives its *block* and *resist* dice only while it is itself in a weapon slot.
 

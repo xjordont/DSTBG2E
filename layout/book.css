@@ -384,8 +384,8 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 /* ---------- quick reference: two pages of panels, made for the table ---------- */
 .quickref { font-size: 9.5pt; line-height: 12.2pt; }
 .qpage { break-before: page; }
-.quickref .kicker { font: 600 7.4pt/9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.14em; padding-left: 0.14em; text-transform: uppercase; color: #5a4416; text-align: center; margin-top: -8pt; }
-.quickref h1 { font: 700 18pt/1.1 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; text-align: center; margin: 0 12pt; color: #231f20;
+.quickref .kicker, .icons .kicker { font: 600 7.4pt/9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.14em; padding-left: 0.14em; text-transform: uppercase; color: #5a4416; text-align: center; margin-top: -8pt; }
+.quickref h1, .icons h1 { font: 700 18pt/1.1 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; text-align: center; margin: 0 12pt; color: #231f20;
                string-set: chapter attr(data-running), section ""; bookmark-level: 1; bookmark-state: closed; bookmark-label: attr(data-bookmark); }
 .quickref .trow { margin-bottom: 3pt; }
 .qnote p { font: italic 7.6pt/10pt "Libre Caslon Text"; text-align: center; hyphens: manual; margin: 0 0 5pt 0; }

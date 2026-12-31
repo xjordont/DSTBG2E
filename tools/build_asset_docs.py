@@ -174,7 +174,7 @@ for boss,src in [('The Four Kings','DS-Four-Kings-Rules-web.pdf'),('Gaping Drago
          'Boss Encounters, Boss Turns, Boss Special Rules and Campaigns chapters','Booklet supplied by the author on 2026-11-11, after the reconnaissance pass; catalogued in Phase 3, which took the essentials only. Not extracted: the cover with its baked-in logo, the back cover, the other interior paintings, and the card faces and special-rule plates (these exist only as a texture, an art layer and live text, so they need page-region crops).')
 # ---- G11 figures drawn for this book (tools/make_diagrams.py; appended last so that no existing Asset ID moves)
 import make_diagrams
-NAMELESS={'AST-0184':'The parts of an enemy data card','AST-0185':'The parts of a boss data card','AST-0186':'The parts of a behaviour card'}
+NAMELESS={'AST-0184':'The parts of an enemy data card','AST-0185':'The parts of a boss data card','AST-0186':'The parts of a behaviour card','AST-0211':'The tokens and terrain elements of the core set'}
 def drawn(f):
     assert f['ast']==f'AST-{len(entries)+1:04d}', (f['ast'],len(entries)+1)
     entries.append(dict(id=f['ast'],name=f"Drawn figure {f['figure']}: {f['caption'].split('**')[1].rstrip('.,') if f['caption'] else NAMELESS[f['ast']]}",type='drawn figure',
