@@ -2,6 +2,9 @@
  "assets/art/ast-0118-core-2017-front-cover-composition.png": [
   "front cover"
  ],
+ "assets/art/ast-0121-knight-resting-at-bonfire-wide-2017.jpg": [
+  "frontispiece, chapter 11"
+ ],
  "assets/art/ast-0121-tomb-cavern-with-skull-pillar.jpg": [
   "closing painting, chapter 7"
  ],
@@ -29,9 +32,6 @@
  "assets/art/ast-0129-concept-stone-bridge-and-city.jpg": [
   "frontispiece, chapter 18"
  ],
- "assets/art/ast-0129-env-artorias-crouched.png": [
-  "frontispiece, chapter 16"
- ],
  "assets/art/ast-0129-env-burning-town-below-castle.png": [
   "frontispiece, chapter 9"
  ],
@@ -41,23 +41,29 @@
  "assets/art/ast-0129-env-white-city-spires-2017.png": [
   "frontispiece, chapter 5"
  ],
+ "assets/art/ast-0130-backcover-characters-armour.jpg": [
+  "part-5"
+ ],
+ "assets/art/ast-0130-backcover-darkroot-artorias.jpg": [
+  "part-3"
+ ],
+ "assets/art/ast-0130-backcover-phantoms-red-invader.jpg": [
+  "part-4"
+ ],
  "assets/art/ast-0130-characters-pilgrim-before-golden-city.jpg": [
   "back cover"
- ],
- "assets/art/ast-0130-chariot-knight-by-bonfire.jpg": [
-  "frontispiece, chapter 11"
  ],
  "assets/art/ast-0130-chariot-rope-bridge-at-dusk.png": [
   "closing painting, chapter 19"
  ],
- "assets/art/ast-0130-chariot-warrior-against-skeletons.png": [
-  "frontispiece, chapter 10"
+ "assets/art/ast-0130-cover-characters-art-only.jpg": [
+  "part-1"
+ ],
+ "assets/art/ast-0130-cover-darkroot-art-only.jpg": [
+  "part-2"
  ],
  "assets/art/ast-0130-cover-explorers-art-only.jpg": [
   "closing painting, chapter 8"
- ],
- "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png": [
-  "closing painting, chapter 16"
  ],
  "assets/art/ast-0130-kalameet-over-lone-knight.jpg": [
   "frontispiece, chapter 15"
@@ -65,22 +71,22 @@
  "assets/art/ast-0130-phantoms-knight-among-blue-spirits.jpg": [
   "frontispiece, chapter 20"
  ],
- "assets/art/ast-0130-phantoms-procession-sketch.jpg": [
+ "assets/art/ast-0130-phantoms-procession-graded.jpg": [
   "closing painting, chapter 17"
  ],
  "assets/art/ast-0130-phantoms-ruined-castle-on-cliff.jpg": [
-  "frontispiece, chapter 2"
+  "frontispiece, chapter 10"
  ],
  "assets/art/ast-0130-phantoms-shanty-town-in-the-murk.jpg": [
   "frontispiece, chapter 12"
  ],
- "assets/art/ast-0156-four-kings-cover-art-only.jpg": [
-  "frontispiece, chapter 17"
+ "assets/art/ast-0157-gaping-dragon-cover-art-only.jpg": [
+  "frontispiece, chapter 16"
  ],
  "assets/art/ast-0203-concept-mimic.png": [
   "frontispiece, chapter 13"
  ],
- "assets/art/ast-0204-concept-crystal-lizard.png": [
+ "assets/art/ast-0204-concept-crystal-lizard-on-dark.png": [
   "frontispiece, chapter 14"
  ],
  "assets/diagrams/ast-0091-equipment-card-anatomy-2022.png": [
@@ -114,7 +120,7 @@
   "figure, §9.3"
  ],
  "assets/diagrams/ast-0172-boss-turn.svg": [
-  "figure, §16.3"
+  "figure, chapter 16"
  ],
  "assets/diagrams/ast-0173-boss-arcs.svg": [
   "figure, §15.6"
@@ -182,14 +188,14 @@
  "assets/diagrams/ast-0194-overhead-cleave-card-read.svg": [
   "figure, §16.3"
  ],
- "assets/diagrams/ast-0195-treasure-marks.svg": [
-  "figure, §6.2"
- ],
  "assets/diagrams/ast-0210-boss-movement.svg": [
   "figure, §16.2"
  ],
  "assets/diagrams/ast-0211-tokens-of-the-core-set.svg": [
-  "figure, §2.8"
+  "figure, chapter 2"
+ ],
+ "assets/diagrams/ast-0212-parry.svg": [
+  "figure, §9.6"
  ],
  "assets/frames/ast-0086-equipment-card-dragonslayer-spear-2017.png": [
   "figure, §10.3"
@@ -201,70 +207,73 @@
   "figure, §2.6"
  ],
  "assets/frames/ast-0201-boss-card-artorias.png": [
-  "figure, §17.5"
- ],
- "assets/frames/ast-0201-boss-card-asylum-demon.png": [
-  "figure, §17.4"
- ],
- "assets/frames/ast-0201-boss-card-black-dragon-kalameet.png": [
-  "figure, §17.11"
- ],
- "assets/frames/ast-0201-boss-card-crossbreed-priscilla.png": [
-  "figure, §17.12"
- ],
- "assets/frames/ast-0201-boss-card-dragon-slayer-ornstein.png": [
-  "figure, §17.1"
- ],
- "assets/frames/ast-0201-boss-card-executioner-smough.png": [
-  "figure, §17.1"
- ],
- "assets/frames/ast-0201-boss-card-executioners-chariot-a-before-heat-up.png": [
-  "figure, §17.13"
- ],
- "assets/frames/ast-0201-boss-card-executioners-chariot-b-after-heat-up.png": [
-  "figure, §17.13"
- ],
- "assets/frames/ast-0201-boss-card-four-kings.png": [
-  "figure, §17.14"
- ],
- "assets/frames/ast-0201-boss-card-gaping-dragon.png": [
-  "figure, §17.18"
- ],
- "assets/frames/ast-0201-boss-card-gargoyle.png": [
-  "figure, §17.2"
- ],
- "assets/frames/ast-0201-boss-card-gravelord-nito.png": [
-  "figure, §17.9"
- ],
- "assets/frames/ast-0201-boss-card-great-grey-wolf-sif.png": [
-  "figure, §17.3"
- ],
- "assets/frames/ast-0201-boss-card-guardian-dragon.png": [
-  "figure, §17.16"
- ],
- "assets/frames/ast-0201-boss-card-last-giant.png": [
-  "figure, §17.10"
- ],
- "assets/frames/ast-0201-boss-card-manus.png": [
-  "figure, §17.19"
- ],
- "assets/frames/ast-0201-boss-card-old-dragonslayer.png": [
-  "figure, §17.7"
- ],
- "assets/frames/ast-0201-boss-card-old-iron-king.png": [
-  "figure, §17.17"
- ],
- "assets/frames/ast-0201-boss-card-smelter-demon.png": [
   "figure, §17.6"
  ],
- "assets/frames/ast-0201-boss-card-stray-demon.png": [
+ "assets/frames/ast-0201-boss-card-asylum-demon.png": [
+  "figure, §17.5"
+ ],
+ "assets/frames/ast-0201-boss-card-black-dragon-kalameet.png": [
+  "figure, §17.12"
+ ],
+ "assets/frames/ast-0201-boss-card-crossbreed-priscilla.png": [
+  "figure, §17.13"
+ ],
+ "assets/frames/ast-0201-boss-card-dancer-of-the-boreal-valley.png": [
+  "figure, §17.1"
+ ],
+ "assets/frames/ast-0201-boss-card-dragon-slayer-ornstein.png": [
+  "figure, §17.2"
+ ],
+ "assets/frames/ast-0201-boss-card-executioner-smough.png": [
+  "figure, §17.2"
+ ],
+ "assets/frames/ast-0201-boss-card-executioners-chariot-a-before-heat-up.png": [
+  "figure, §17.14"
+ ],
+ "assets/frames/ast-0201-boss-card-executioners-chariot-b-after-heat-up.png": [
+  "figure, §17.14"
+ ],
+ "assets/frames/ast-0201-boss-card-four-kings.png": [
+  "figure, §17.15"
+ ],
+ "assets/frames/ast-0201-boss-card-gaping-dragon.png": [
+  "figure, §17.19"
+ ],
+ "assets/frames/ast-0201-boss-card-gargoyle.png": [
+  "figure, §17.3"
+ ],
+ "assets/frames/ast-0201-boss-card-gravelord-nito.png": [
+  "figure, §17.10"
+ ],
+ "assets/frames/ast-0201-boss-card-great-grey-wolf-sif.png": [
   "figure, §17.4"
  ],
- "assets/frames/ast-0201-boss-card-the-pursuer.png": [
+ "assets/frames/ast-0201-boss-card-guardian-dragon.png": [
+  "figure, §17.17"
+ ],
+ "assets/frames/ast-0201-boss-card-last-giant.png": [
+  "figure, §17.11"
+ ],
+ "assets/frames/ast-0201-boss-card-manus.png": [
+  "figure, §17.20"
+ ],
+ "assets/frames/ast-0201-boss-card-old-dragonslayer.png": [
   "figure, §17.8"
  ],
+ "assets/frames/ast-0201-boss-card-old-iron-king.png": [
+  "figure, §17.18"
+ ],
+ "assets/frames/ast-0201-boss-card-smelter-demon.png": [
+  "figure, §17.7"
+ ],
+ "assets/frames/ast-0201-boss-card-stray-demon.png": [
+  "figure, §17.5"
+ ],
+ "assets/frames/ast-0201-boss-card-the-pursuer.png": [
+  "figure, §17.9"
+ ],
  "assets/frames/ast-0201-boss-card-vordt.png": [
-  "figure, §17.15"
+  "figure, §17.16"
  ],
  "assets/frames/ast-0207-encounter-card-demon-ruins-2017-scan.png": [
   "figure, §6.5"
@@ -279,6 +288,7 @@
   "figure, chapter 14"
  ],
  "assets/frames/ast-0207-equipment-card-greataxe-2017-scan.png": [
+  "figure, §2.5",
   "figure, §4.1"
  ],
  "assets/frames/ast-0207-equipment-card-obscuring-ring-scan.png": [
@@ -288,15 +298,18 @@
   "figure, §4.1"
  ],
  "assets/frames/ast-0207-equipment-card-sunless-armour-2017-scan.png": [
+  "figure, §2.5",
   "figure, §4.1"
  ],
  "assets/frames/ast-0207-equipment-card-titanite-shard-2017-scan.png": [
+  "figure, §2.5",
   "figure, §4.2"
  ],
  "assets/frames/ast-0207-spell-card-fireball-scan.png": [
   "figure, §4.3"
  ],
  "assets/frames/ast-0207-spell-card-heal-scan.png": [
+  "figure, §2.5",
   "figure, §4.3"
  ],
  "assets/frames/ast-0207-spell-card-soul-arrow-scan.png": [
@@ -466,7 +479,7 @@
  "assets/icons/ast-0038-area-attack-icon.png": [
   "icon-reference",
   "inline icon, §16.3",
-  "inline icon, §17.4"
+  "inline icon, §17.5"
  ],
  "assets/icons/ast-0039-neutral-boss-arc.png": [
   "icon-reference",
@@ -480,14 +493,14 @@
   "icon-reference",
   "inline icon, §15.6",
   "inline icon, §16.3",
-  "inline icon, §17.1",
+  "inline icon, §17.2",
   "and 1 more sections"
  ],
  "assets/icons/ast-0042-deal-magical-damage.png": [
   "icon-reference",
   "inline icon, §9.3",
-  "inline icon, §17.11",
-  "inline icon, §17.16",
+  "inline icon, §17.12",
+  "inline icon, §17.17",
   "and 1 more sections"
  ],
  "assets/icons/ast-0043-one-handed-weapon.png": [
@@ -567,7 +580,7 @@
  "assets/icons/ast-0056-shaft.png": [
   "icon-reference",
   "inline icon, §10.3",
-  "inline icon, §17.19",
+  "inline icon, §17.20",
   "inline icon, chapter 21"
  ],
  "assets/icons/ast-0057-shift.png": [
@@ -869,7 +882,25 @@
   "inline icon, §2.7",
   "inline icon, §4.1"
  ],
- "assets/icons/ast-0196-calamity.png": [
+ "assets/icons/ast-0195-mark-boss.png": [
+  "chapter 6"
+ ],
+ "assets/icons/ast-0195-mark-class.png": [
+  "chapter 6"
+ ],
+ "assets/icons/ast-0195-mark-common.png": [
+  "chapter 6"
+ ],
+ "assets/icons/ast-0195-mark-legendary.png": [
+  "chapter 6"
+ ],
+ "assets/icons/ast-0195-mark-starting.png": [
+  "chapter 6"
+ ],
+ "assets/icons/ast-0195-mark-transposed.png": [
+  "chapter 6"
+ ],
+ "assets/icons/ast-0196-calamity-token.png": [
   "icon-reference",
   "inline icon, §2.8",
   "inline icon, §8.5",
@@ -880,7 +911,7 @@
   "icon-reference",
   "inline icon, §2.8",
   "inline icon, §8.5",
-  "inline icon, §17.18",
+  "inline icon, §17.19",
   "and 2 more sections"
  ],
  "assets/icons/ast-0198-distract.png": [
@@ -889,33 +920,33 @@
  ],
  "assets/icons/ast-0199-beam.png": [
   "icon-reference",
-  "inline icon, §17.17"
+  "inline icon, §17.18"
  ],
  "assets/icons/ast-0199-bonus-behaviour.png": [
   "icon-reference",
-  "inline icon, §17.16"
+  "inline icon, §17.17"
  ],
  "assets/icons/ast-0199-crawl.png": [
   "icon-reference",
-  "inline icon, §17.18"
+  "inline icon, §17.19"
  ],
  "assets/icons/ast-0199-inferno.png": [
   "icon-reference",
-  "inline icon, §17.16"
+  "inline icon, §17.17"
  ],
  "assets/icons/ast-0199-raise-skeleton.png": [
   "icon-reference",
   "inline icon, §9.3",
-  "inline icon, §17.9",
-  "inline icon, §17.13"
+  "inline icon, §17.10",
+  "inline icon, §17.14"
  ],
  "assets/icons/ast-0199-strafe.png": [
   "icon-reference",
-  "inline icon, §17.11"
+  "inline icon, §17.12"
  ],
  "assets/icons/ast-0199-wind-up.png": [
   "icon-reference",
-  "inline icon, §17.4"
+  "inline icon, §17.5"
  ],
  "assets/icons/ast-0200-discard.png": [
   "icon-reference",
@@ -931,6 +962,7 @@
   "stylesheet"
  ],
  "assets/photography/ast-0131-miniature-necromancer.png": [
+  "figure, chapter 2",
   "figure, §9.3"
  ],
  "assets/photography/ast-0131-miniature-skeleton-soldier.png": [
@@ -957,10 +989,29 @@
  "assets/photography/ast-0136-dice-set.png": [
   "figure, §2.7"
  ],
- "assets/photography/ast-0138-expansion-miniature-crystal-lizard.png": [
-  "figure, chapter 14"
+ "assets/photography/ast-0138-expansion-miniature-black-hollow-mage.png": [
+  "figure, chapter 2"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-character-cleric.png": [
+  "figure, chapter 2"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-character-deprived.png": [
+  "figure, chapter 2"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-character-mercenary.png": [
+  "figure, chapter 2"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-character-pyromancer.png": [
+  "figure, chapter 2"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-character-sorcerer.png": [
+  "figure, chapter 2"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-character-thief.png": [
+  "figure, chapter 2"
  ],
  "assets/photography/ast-0138-expansion-miniature-falchion-skeleton.png": [
+  "figure, chapter 2",
   "figure, §9.5"
  ],
  "assets/photography/ast-0138-expansion-miniature-firebomb-hollow.png": [
@@ -988,6 +1039,7 @@
   "figure, §2.4"
  ],
  "assets/photography/ast-0138-expansion-miniature-ironclad-soldier.png": [
+  "figure, chapter 2",
   "figure, §9.1"
  ],
  "assets/photography/ast-0138-expansion-miniature-mimic-closed.png": [
@@ -995,6 +1047,18 @@
  ],
  "assets/photography/ast-0138-expansion-miniature-mimic.png": [
   "figure, chapter 13"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-mushroom-parent.png": [
+  "figure, chapter 2"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-shears-scarecrow.png": [
+  "figure, chapter 2"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-silver-knight-spearman.png": [
+  "figure, chapter 2"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-stone-knight.png": [
+  "figure, chapter 2"
  ],
  "assets/photography/ast-0138-expansion-miniature-summon-eygon-of-carim.png": [
   "figure, §12.1"
@@ -1021,62 +1085,71 @@
   "figure, §6.7"
  ],
  "assets/photography/ast-0202-boss-model-artorias.png": [
-  "figure, §17.5"
- ],
- "assets/photography/ast-0202-boss-model-asylum-demon.png": [
-  "figure, §17.4"
- ],
- "assets/photography/ast-0202-boss-model-black-dragon-kalameet.png": [
-  "figure, §17.11"
- ],
- "assets/photography/ast-0202-boss-model-crossbreed-priscilla.png": [
-  "figure, §17.12"
- ],
- "assets/photography/ast-0202-boss-model-dragon-slayer-ornstein.png": [
-  "figure, §17.1",
-  "figure, §17.7"
- ],
- "assets/photography/ast-0202-boss-model-executioner-smough.png": [
-  "figure, §17.1"
- ],
- "assets/photography/ast-0202-boss-model-executioners-chariot.png": [
-  "figure, §17.13"
- ],
- "assets/photography/ast-0202-boss-model-four-kings.png": [
-  "figure, §17.14"
- ],
- "assets/photography/ast-0202-boss-model-gaping-dragon.png": [
-  "figure, §17.18"
- ],
- "assets/photography/ast-0202-boss-model-gargoyle.png": [
-  "figure, §17.2"
- ],
- "assets/photography/ast-0202-boss-model-gravelord-nito.png": [
-  "figure, §17.9"
- ],
- "assets/photography/ast-0202-boss-model-great-grey-wolf-sif.png": [
-  "figure, §17.3"
- ],
- "assets/photography/ast-0202-boss-model-guardian-dragon.png": [
-  "figure, §17.16"
- ],
- "assets/photography/ast-0202-boss-model-last-giant.png": [
-  "figure, §17.10"
- ],
- "assets/photography/ast-0202-boss-model-manus.png": [
-  "figure, §17.19"
- ],
- "assets/photography/ast-0202-boss-model-old-iron-king.png": [
-  "figure, §17.17"
- ],
- "assets/photography/ast-0202-boss-model-smelter-demon.png": [
   "figure, §17.6"
  ],
- "assets/photography/ast-0202-boss-model-the-pursuer.png": [
+ "assets/photography/ast-0202-boss-model-asylum-demon.png": [
+  "figure, §17.5"
+ ],
+ "assets/photography/ast-0202-boss-model-black-dragon-kalameet.png": [
+  "figure, §17.12"
+ ],
+ "assets/photography/ast-0202-boss-model-crossbreed-priscilla.png": [
+  "figure, §17.13"
+ ],
+ "assets/photography/ast-0202-boss-model-dancer-of-the-boreal-valley.png": [
+  "figure, §17.1"
+ ],
+ "assets/photography/ast-0202-boss-model-dragon-slayer-ornstein.png": [
+  "figure, §17.2",
   "figure, §17.8"
  ],
- "assets/photography/ast-0202-boss-model-vordt.png": [
+ "assets/photography/ast-0202-boss-model-executioner-smough.png": [
+  "figure, §17.2"
+ ],
+ "assets/photography/ast-0202-boss-model-executioners-chariot.png": [
+  "figure, §17.14"
+ ],
+ "assets/photography/ast-0202-boss-model-four-kings.png": [
   "figure, §17.15"
+ ],
+ "assets/photography/ast-0202-boss-model-gaping-dragon.png": [
+  "figure, §17.19"
+ ],
+ "assets/photography/ast-0202-boss-model-gargoyle.png": [
+  "figure, §17.3"
+ ],
+ "assets/photography/ast-0202-boss-model-gravelord-nito.png": [
+  "figure, §17.10"
+ ],
+ "assets/photography/ast-0202-boss-model-great-grey-wolf-sif.png": [
+  "figure, §2.3",
+  "figure, §17.4"
+ ],
+ "assets/photography/ast-0202-boss-model-guardian-dragon.png": [
+  "figure, §17.17"
+ ],
+ "assets/photography/ast-0202-boss-model-last-giant.png": [
+  "figure, §17.11"
+ ],
+ "assets/photography/ast-0202-boss-model-manus.png": [
+  "figure, §17.20"
+ ],
+ "assets/photography/ast-0202-boss-model-old-iron-king.png": [
+  "figure, §17.18"
+ ],
+ "assets/photography/ast-0202-boss-model-smelter-demon.png": [
+  "figure, §2.3",
+  "figure, §17.7"
+ ],
+ "assets/photography/ast-0202-boss-model-the-pursuer.png": [
+  "figure, §2.3",
+  "figure, §17.9"
+ ],
+ "assets/photography/ast-0202-boss-model-titanite-demon.png": [
+  "figure, §2.3"
+ ],
+ "assets/photography/ast-0202-boss-model-vordt.png": [
+  "figure, §17.16"
  ],
  "assets/photography/ast-0205-token-spark-dial-assembled.png": [
   "figure, §7.4"

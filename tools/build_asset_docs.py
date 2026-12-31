@@ -192,8 +192,7 @@ for name,typ in [('Calamity icon and token','icon'),('Corrosion icon and token',
  ('Herald dashboard, larger scan','photography'),('Card scans, larger than the pictures of the rulebooks','frame'),
  ('Tokens of the core set, 2017 edition','photography'),('Encounter tile set up, 2017 edition','photography')]:
     todo(name,typ,'see the sub-entries','—','—','beside the rule it shows','')
-for f in make_diagrams.table():
-    if f['ast'] in _late: drawn(f)
+for f in sorted((f for f in make_diagrams.table() if f['ast'] in _late),key=lambda f:f['ast']): drawn(f)
 # ---- renumber & rename
 n=0
 for e in entries:

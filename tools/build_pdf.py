@@ -427,7 +427,7 @@ def icon_tag(slug):
     p = ROOT / 'assets/icons' / f'{slug}.png'
     if not p.exists():
         MISSING_ICONS.add(slug); return ''
-    if '-mark-' in slug: return f'<img class="cmark" src="assets/icons/{slug}.png" alt="{icon_alt(slug)}">'
+    if '-mark-' in slug: return f'<img class="icon cmark" src="assets/icons/{slug}.png" alt="{icon_alt(slug)}">'
     # a broad icon (the chest) is set lower than a square one, so that all weigh the same; each is centred on the
     # small letters of its line
     from PIL import Image
@@ -1100,7 +1100,7 @@ def figures_for(soup, key, where):
             if b: fig['class'] = cls + ['unit']; fig.append(row)
             else: cls += ['unit', 'beside', 'solo']; fig['class'] = cls; fig.append(pan.extract())
         elif f.get('row'):
-            row = soup.new_tag('div'); row['class'] = 'frow'; share = (520 if where == 'top' else 252) / len(f['row']) - 4
+            row = soup.new_tag('div'); row['class'] = 'frow'; share = (520 if where in ('top', 'end') else 252) / len(f['row']) - 4
             tight = 'float' not in cls and any(len(r.get('label') or '') * 5.1 > share for r in f['row'])      # some names take two lines: all keep the room of two
             for r in f['row']:
                 cell = soup.new_tag('div'); cell['class'] = 'fc'

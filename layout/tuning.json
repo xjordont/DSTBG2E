@@ -11,6 +11,86 @@
   "app-e"
  ],
  "figures": [
+    {
+      "name": "treasure-marked",
+      "asset": "AST-0086",
+      "at": "in",
+      "section": "sec-6-2",
+      "after_text": "The class emblem shows",
+      "row": [
+        {
+          "file": "assets/frames/ast-0086-equipment-card-morning-star-2017.png",
+          "width": "56pt",
+          "label": "Common",
+          "alt": "The common treasure card Morning Star: a chest at the upper right."
+        },
+        {
+          "file": "assets/frames/ast-0086-equipment-card-carthus-flame-arc.png",
+          "width": "56pt",
+          "label": "Transposed",
+          "alt": "The transposed treasure card Carthus Flame Arc: a chest with a blue light above it and a class emblem."
+        },
+        {
+          "file": "assets/frames/ast-0086-equipment-card-dark-sword.png",
+          "width": "56pt",
+          "label": "Legendary",
+          "alt": "The legendary treasure card Dark Sword: a chest with an orange light below it."
+        },
+        {
+          "file": "assets/frames/ast-0086-equipment-card-greatsword-of-artorias.png",
+          "width": "56pt",
+          "label": "Boss",
+          "alt": "The boss treasure card Greatsword of Artorias: the head of a boss with an orange light below it."
+        }
+      ]
+    },
+    {
+      "name": "unit-stone-guardian",
+      "asset": "AST-0088",
+      "at": "in",
+      "section": "sec-8-4",
+      "after_text": "A boss is pushed only when",
+      "unit": 116,
+      "row": [
+        {
+          "file": "assets/photography/ast-0138-expansion-miniature-stone-guardian.png",
+          "alt": "A giant in stone armour with a great axe.",
+          "tone": true
+        },
+        {
+          "file": "assets/frames/ast-0088-enemy-card-stone-guardian.png",
+          "alt": "The data card of the Stone Guardian. The push icon stands beside its movement, with the number 4, and beside its attack of 5."
+        }
+      ],
+      "caption": "<b>The Stone Guardian</b> has a push-move of value 4 and a push-attack of value 5."
+    },
+    {
+      "name": "conditions-on-cards",
+      "asset": "AST-0088",
+      "at": "end",
+      "chapter": "08",
+      "title": "Conditions on the Cards",
+      "row": [
+        {
+          "file": "assets/frames/ast-0088-enemy-card-mushroom-parent.png",
+          "width": "78pt",
+          "label": "Data card: stagger",
+          "alt": "The data card of the Mushroom Parent. A grey arrow, the stagger icon, stands beside its push-move."
+        },
+        {
+          "file": "assets/frames/ast-0088-behaviour-card-sword-slam.png",
+          "width": "78pt",
+          "label": "Behaviour card: stagger",
+          "alt": "The behaviour card Sword Slam. The stagger icon stands beside its attack."
+        },
+        {
+          "file": "assets/frames/ast-0088-behaviour-card-deaths-embrace.png",
+          "width": "78pt",
+          "label": "Behaviour card: poison",
+          "alt": "The behaviour card Death’s Embrace. A green drop, the poison icon, stands beside its attack."
+        }
+      ]
+    },
   {
    "file": "assets/diagrams/ast-0189-character-dashboard.svg",
    "asset": "AST-0189",
@@ -679,27 +759,32 @@
    ]
   },
   {
-   "name": "card-backs",
-   "asset": "AST-0089",
-   "at": "in",
-   "section": "sec-2-6",
-   "after_text": "An encounter card shows the level",
-   "class": "float bytable",
-   "row": [
-    {
-     "file": "assets/frames/ast-0089-card-back-encounter-level-1.png",
-     "width": "37pt",
-     "label": "Encounter",
-     "alt": "The back of a Level 1 encounter card."
+      "name": "card-backs",
+      "asset": "AST-0089",
+      "at": "in",
+      "section": "sec-2-6",
+      "after_text": "An encounter card shows the level",
+      "row": [
+        {
+          "file": "assets/frames/ast-0089-card-back-encounter-level-1.png",
+          "width": "50pt",
+          "label": "Encounter",
+          "alt": "The back of a Level 1 encounter card."
+        },
+        {
+          "file": "assets/frames/ast-0089-card-back-event.png",
+          "width": "58pt",
+          "label": "Event",
+          "alt": "The back of an event card."
+        },
+        {
+          "file": "assets/frames/ast-0089-card-back-treasure.png",
+          "width": "58pt",
+          "label": "Treasure",
+          "alt": "The back of a treasure card."
+        }
+      ]
     },
-    {
-     "file": "assets/frames/ast-0089-card-back-event.png",
-     "width": "37pt",
-     "label": "Event",
-     "alt": "The back of an event card."
-    }
-   ]
-  },
   {
    "file": "assets/photography/ast-0132-token-terrain-gravestone-render.png",
    "asset": "AST-0132",
@@ -1363,62 +1448,62 @@
    "at": "top",
    "chapter": "02",
    "row": [
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-black-hollow-mage.png",
-     "width": "50pt",
-     "label": "Black Hollow Mage",
-     "alt": "A robed figure in a wide, tall headdress.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-falchion-skeleton.png",
-     "width": "54pt",
-     "label": "Falchion Skeleton",
-     "alt": "A skeleton with a curved sword in each hand.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-ironclad-soldier.png",
-     "width": "38pt",
-     "label": "Ironclad Soldier",
-     "alt": "A hulk in heavy armour, a great hammer on the shoulder.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-mushroom-parent.png",
-     "width": "54pt",
-     "label": "Mushroom Parent",
-     "alt": "A great mushroom with arms and legs.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-shears-scarecrow.png",
-     "width": "34pt",
-     "label": "Shears Scarecrow",
-     "alt": "A gaunt figure with a pair of shears held high.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-silver-knight-spearman.png",
-     "width": "37pt",
-     "label": "Silver Knight",
-     "alt": "A horned knight behind a tall shield, a long spear upright.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-stone-knight.png",
-     "width": "62pt",
-     "label": "Stone Knight",
-     "alt": "A knight of stone with a sword and a long shield.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0131-miniature-necromancer.png",
-     "width": "42pt",
-     "label": "Necromancer",
-     "alt": "An old man in rags who carries heads by their hair.",
-     "tone": true
-    }
+     {
+       "file": "assets/photography/ast-0138-expansion-miniature-black-hollow-mage.png",
+       "width": "50pt",
+       "label": "Black Hollow Mage",
+       "alt": "A robed figure in a wide, tall headdress.",
+       "tone": true
+     },
+     {
+       "file": "assets/photography/ast-0138-expansion-miniature-demonic-foliage.png",
+       "width": "50pt",
+       "label": "Demonic Foliage",
+       "alt": "A figure of roots and leaves that stands like a man.",
+       "tone": true
+     },
+     {
+       "file": "assets/photography/ast-0131-miniature-giant-skeleton-archer.png",
+       "width": "54pt",
+       "label": "Giant Skeleton",
+       "alt": "A tall skeleton with a long bow and an arrow in hand.",
+       "tone": true
+     },
+     {
+       "file": "assets/photography/ast-0138-expansion-miniature-mushroom-parent.png",
+       "width": "54pt",
+       "label": "Mushroom Parent",
+       "alt": "A great mushroom with arms and legs.",
+       "tone": true
+     },
+     {
+       "file": "assets/photography/ast-0138-expansion-miniature-shears-scarecrow.png",
+       "width": "34pt",
+       "label": "Shears Scarecrow",
+       "alt": "A gaunt figure with a pair of shears held high.",
+       "tone": true
+     },
+     {
+       "file": "assets/photography/ast-0138-expansion-miniature-silver-knight-spearman.png",
+       "width": "37pt",
+       "label": "Silver Knight",
+       "alt": "A horned knight behind a tall shield, a long spear upright.",
+       "tone": true
+     },
+     {
+       "file": "assets/photography/ast-0138-expansion-miniature-stone-knight.png",
+       "width": "62pt",
+       "label": "Stone Knight",
+       "alt": "A knight of stone with a sword and a long shield.",
+       "tone": true
+     },
+     {
+       "file": "assets/photography/ast-0131-miniature-skeleton-beast.png",
+       "width": "62pt",
+       "label": "Skeleton Beast",
+       "alt": "A skeleton on all fours, its long arms bent.",
+       "tone": true
+     }
    ]
   },
   {
@@ -1461,34 +1546,27 @@
    "section": "sec-2-3",
    "after_text": "Each mini-boss",
    "row": [
-    {
-     "file": "assets/photography/ast-0202-boss-model-titanite-demon.png",
-     "width": "58pt",
-     "label": "Titanite Demon",
-     "alt": "A headless demon of stone with a long polearm.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0202-boss-model-great-grey-wolf-sif.png",
-     "width": "62pt",
-     "label": "Sif",
-     "alt": "A great wolf with a sword in its jaws.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0202-boss-model-smelter-demon.png",
-     "width": "50pt",
-     "label": "Smelter Demon",
-     "alt": "A horned demon in armour with a great sword.",
-     "tone": true
-    },
-    {
-     "file": "assets/photography/ast-0202-boss-model-the-pursuer.png",
-     "width": "54pt",
-     "label": "Pursuer",
-     "alt": "A huge knight with a great sword and a broad shield.",
-     "tone": true
-    }
+     {
+       "file": "assets/photography/ast-0202-boss-model-titanite-demon.png",
+       "width": "76pt",
+       "label": "Titanite Demon",
+       "alt": "A headless demon of stone with a long polearm.",
+       "tone": true
+     },
+     {
+       "file": "assets/photography/ast-0131-miniature-black-knight.png",
+       "width": "60pt",
+       "label": "Black Knight",
+       "alt": "A horned knight with a glaive held low and a long shield.",
+       "tone": true
+     },
+     {
+       "file": "assets/photography/ast-0138-expansion-miniature-sir-alonne.png",
+       "width": "40pt",
+       "label": "Sir Alonne",
+       "alt": "A samurai who holds a very long sword straight up.",
+       "tone": true
+     }
    ]
   }
  ],
