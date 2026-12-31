@@ -1,5 +1,7 @@
 # 17. Boss Special Rules
 
+### Reading an Entry
+
 This chapter gives only what a boss's data card and behaviour cards do not say (see §15.4, §15.5); a boss without an entry is fought by its cards alone. A deck named in an entry replaces the usual one. Its cards are drawn at random, the rest go back to the box, and every deck is shuffled unless its entry says otherwise.
 
 ## 17.1 Dancer of the Boreal Valley

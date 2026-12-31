@@ -572,6 +572,19 @@ class Chapter:
                 nflow += 1
                 flow = soup.new_tag('div', id=f'flow-{self.id}-{nflow}'); flow['class'] = flow_cls + ['cont']
                 d['class'] = ['sec']
+            pair = TUNING.get('wide_sections', {}).get(sid)
+            if pair is not None or not any(isinstance(n, Tag) for n in group[1:]):
+                # a section whose head stands across both columns: over its row of figures (`wide_sections`), or, where
+                # it holds no text, over the figure that closes the chapter
+                if flow.contents: sec.append(flow)
+                head_ = soup.new_tag('div'); head_['class'] = 'widehead'; head_.append(h2.extract()); sec.append(head_); nflow += 1
+                if pair:
+                    row_ = soup.new_tag('div'); row_['class'] = 'widerow'
+                    for fig in sorted((g for g in figures_for(soup, sid, 'in') if g['id'] in pair), key=lambda g: pair.index(g['id'])):
+                        fig.attrs.pop('data-after-text', None); row_.append(fig)
+                    head_.append(row_)
+                flow = soup.new_tag('div', id=f'flow-{self.id}-{nflow}'); flow['class'] = flow_cls + ['under']; d['class'] = ['sec']
+                if not any(isinstance(n, Tag) for n in d.contents): head_['id'] = d['id']; continue
             plate = PLATES.get(sid)
             if plate and sid not in NO_PLATE and flow.contents:
                 flow.contents[-1].append(plate_tag(soup, sid, plate))    # stands at the foot of the section before the break
@@ -584,7 +597,7 @@ class Chapter:
                         if key == '17': h3['class'] = ['bossname']
             flow.append(d)
             for fig in figures_for(soup, sid, 'in'):
-                place_in_section(d, fig)
+                if fig['id'] not in (pair or []): place_in_section(d, fig)
             for fig in figures_for(soup, sid, 'h3'):       # a figure set directly under a sub-heading of the section
                 want = fig.attrs.pop('data-heading')
                 h3 = next((h for h in d.find_all('h3') if plain(h.get_text()) == plain(want)), None)
@@ -600,7 +613,7 @@ class Chapter:
                 flow = soup.new_tag('div', id=f'flow-{self.id}-{nflow}'); flow['class'] = flow_cls + ['cont']
                 d = soup.new_tag('div', id=f'box-{sid}-{slugify(want)}'); d['class'] = ['sec']; flow.append(d)
                 for n in rest: d.append(n.extract())
-        sec.append(flow)
+        if flow.contents: sec.append(flow)
         spec_h = TUNING.get('heroes', {}).get(key, {}); low = spec_h.get('end_art') or {}
         if low.get('column'):              # a wide, low painting that closes the last column, not the page
             pw, ph = img_size(low['file']); w = float(low.get('w', COL_W)); h = w * ph / pw
@@ -835,7 +848,7 @@ class Chapter:
                     name = r[0].get_text(strip=True); r[0].clear(); r[0]['class'] = 'lab'; r[1]['class'] = 'num'
                     a = soup.new_tag('a', href=f'#sec-{self.label}-{i}'); a['class'] = 'xref'; a.string = f'{self.label}.{i}\u2002{name}'; r[0].append(a)
             if heads == ['Section', 'Encounters', 'Boss']:       # the campaign tables share one grid
-                need_ = [66, 122, 64] if any('(' in r[1].get_text() for r in body) else [93, 61, 98]      # one grid with named encounters, one without
+                need_ = [71, 122, 59] if any('(' in r[1].get_text() for r in body) else [93, 61, 98]      # one grid with named encounters, one without
                 cg = soup.new_tag('colgroup')
                 for w_ in need_: k_ = soup.new_tag('col'); k_['style'] = f'width:{w_:.1f}pt'; cg.append(k_)
                 t.insert(0, cg)

@@ -321,9 +321,13 @@
 <rect x="102" y="308.75" width="4.2" height="3.77" fill="#f3ead2"/>
 <circle cx="51.5" cy="249.56" r="4" fill="#c79a3a" stroke="#fbf6e8" stroke-width="0.5"/>
 <circle cx="103.5" cy="278.21" r="4" fill="#1d5f78" stroke="#fbf6e8" stroke-width="0.5"/>
+<circle cx="103.5" cy="278.21" r="1.8" fill="#fbf6e8"/>
 <circle cx="51.5" cy="303.84" r="4" fill="#1f7a55" stroke="#fbf6e8" stroke-width="0.5"/>
+<line x1="51.5" y1="301.36" x2="51.5" y2="306.32" stroke="#fbf6e8" stroke-width="1.68"/>
 <circle cx="18.65" cy="303.84" r="4" fill="none" stroke="#9c8141" stroke-width="0.5"/>
-<circle cx="116.5" cy="307.4" r="5" fill="#d9702a" stroke="#231f20" stroke-width="0.6"/>
+<circle cx="116.5" cy="307.4" r="5" fill="#d9702a" stroke="#231f20" stroke-width="0.5"/>
+<line x1="113.4" y1="307.4" x2="119.6" y2="307.4" stroke="#fbf6e8" stroke-width="2.1"/>
+<line x1="116.5" y1="304.3" x2="116.5" y2="310.5" stroke="#fbf6e8" stroke-width="2.1"/>
 <text x="42.62" y="323" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Assassin</text>
 <rect x="138" y="239" width="100" height="75.4" fill="#4b3a2c" rx="1.6" stroke="#3a322b" stroke-width="0.8"/>
 <rect x="140" y="241.26" width="15.3" height="16.59" fill="#cdbd96"/>
@@ -366,9 +370,13 @@
 <rect x="231" y="308.75" width="4.2" height="3.77" fill="#f3ead2"/>
 <circle cx="180.5" cy="249.56" r="4" fill="#c79a3a" stroke="#fbf6e8" stroke-width="0.5"/>
 <circle cx="232.5" cy="278.21" r="4" fill="#1d5f78" stroke="#fbf6e8" stroke-width="0.5"/>
+<circle cx="232.5" cy="278.21" r="1.8" fill="#fbf6e8"/>
 <circle cx="180.5" cy="303.84" r="4" fill="#1f7a55" stroke="#fbf6e8" stroke-width="0.5"/>
+<line x1="180.5" y1="301.36" x2="180.5" y2="306.32" stroke="#fbf6e8" stroke-width="1.68"/>
 <circle cx="147.65" cy="303.84" r="4" fill="none" stroke="#9c8141" stroke-width="0.5"/>
-<circle cx="245.5" cy="307.4" r="5" fill="#d9702a" stroke="#231f20" stroke-width="0.6"/>
+<circle cx="245.5" cy="307.4" r="5" fill="#d9702a" stroke="#231f20" stroke-width="0.5"/>
+<line x1="242.4" y1="307.4" x2="248.6" y2="307.4" stroke="#fbf6e8" stroke-width="2.1"/>
+<line x1="245.5" y1="304.3" x2="245.5" y2="310.5" stroke="#fbf6e8" stroke-width="2.1"/>
 <text x="173.58" y="323" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Herald</text>
 <rect x="267" y="239" width="100" height="75.4" fill="#4b3a2c" rx="1.6" stroke="#3a322b" stroke-width="0.8"/>
 <rect x="269" y="241.26" width="15.3" height="16.59" fill="#cdbd96"/>
@@ -410,9 +418,13 @@
 <rect x="360" y="308.75" width="4.2" height="3.77" fill="#f3ead2"/>
 <circle cx="309.5" cy="249.56" r="4" fill="#c79a3a" stroke="#fbf6e8" stroke-width="0.5"/>
 <circle cx="361.5" cy="278.21" r="4" fill="#1d5f78" stroke="#fbf6e8" stroke-width="0.5"/>
+<circle cx="361.5" cy="278.21" r="1.8" fill="#fbf6e8"/>
 <circle cx="309.5" cy="303.84" r="4" fill="#1f7a55" stroke="#fbf6e8" stroke-width="0.5"/>
+<line x1="309.5" y1="301.36" x2="309.5" y2="306.32" stroke="#fbf6e8" stroke-width="1.68"/>
 <circle cx="276.65" cy="303.84" r="4" fill="none" stroke="#9c8141" stroke-width="0.5"/>
-<circle cx="374.5" cy="307.4" r="5" fill="#d9702a" stroke="#231f20" stroke-width="0.6"/>
+<circle cx="374.5" cy="307.4" r="5" fill="#d9702a" stroke="#231f20" stroke-width="0.5"/>
+<line x1="371.4" y1="307.4" x2="377.6" y2="307.4" stroke="#fbf6e8" stroke-width="2.1"/>
+<line x1="374.5" y1="304.3" x2="374.5" y2="310.5" stroke="#fbf6e8" stroke-width="2.1"/>
 <text x="302.86" y="323" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Knight</text>
 <rect x="396" y="239" width="100" height="75.4" fill="#4b3a2c" rx="1.6" stroke="#3a322b" stroke-width="0.8"/>
 <rect x="398" y="241.26" width="15.3" height="16.59" fill="#cdbd96"/>
@@ -454,17 +466,25 @@
 <rect x="489" y="308.75" width="4.2" height="3.77" fill="#f3ead2"/>
 <circle cx="438.5" cy="249.56" r="4" fill="#c79a3a" stroke="#fbf6e8" stroke-width="0.5"/>
 <circle cx="490.5" cy="278.21" r="4" fill="#1d5f78" stroke="#fbf6e8" stroke-width="0.5"/>
+<circle cx="490.5" cy="278.21" r="1.8" fill="#fbf6e8"/>
 <circle cx="438.5" cy="303.84" r="4" fill="#1f7a55" stroke="#fbf6e8" stroke-width="0.5"/>
+<line x1="438.5" y1="301.36" x2="438.5" y2="306.32" stroke="#fbf6e8" stroke-width="1.68"/>
 <circle cx="405.65" cy="303.84" r="4" fill="none" stroke="#9c8141" stroke-width="0.5"/>
-<circle cx="503.5" cy="307.4" r="5" fill="#d9702a" stroke="#231f20" stroke-width="0.6"/>
+<circle cx="503.5" cy="307.4" r="5" fill="#d9702a" stroke="#231f20" stroke-width="0.5"/>
+<line x1="500.4" y1="307.4" x2="506.6" y2="307.4" stroke="#fbf6e8" stroke-width="2.1"/>
+<line x1="503.5" y1="304.3" x2="503.5" y2="310.5" stroke="#fbf6e8" stroke-width="2.1"/>
 <text x="429.42" y="323" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Warrior</text>
-<circle cx="104" cy="335" r="4" fill="#c79a3a" stroke="#231f20" stroke-width="0.5"/>
+<circle cx="104" cy="335" r="4.4" fill="#c79a3a" stroke="#231f20" stroke-width="0.5"/>
 <text x="111.5" y="337.6" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Heroic action</text>
-<circle cx="191.38" cy="335" r="4" fill="#1d5f78" stroke="#231f20" stroke-width="0.5"/>
+<circle cx="191.38" cy="335" r="4.4" fill="#1d5f78" stroke="#231f20" stroke-width="0.5"/>
+<circle cx="191.38" cy="335" r="1.98" fill="#fbf6e8"/>
 <text x="198.88" y="337.6" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Luck</text>
-<circle cx="240.46" cy="335" r="4" fill="#1f7a55" stroke="#231f20" stroke-width="0.5"/>
+<circle cx="240.46" cy="335" r="4.4" fill="#1f7a55" stroke="#231f20" stroke-width="0.5"/>
+<line x1="240.46" y1="332.27" x2="240.46" y2="337.73" stroke="#fbf6e8" stroke-width="1.85"/>
 <text x="247.96" y="337.6" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Estus flask</text>
-<circle cx="314.77" cy="335" r="4" fill="#d9702a" stroke="#231f20" stroke-width="0.5"/>
+<circle cx="314.77" cy="335" r="4.4" fill="#d9702a" stroke="#231f20" stroke-width="0.5"/>
+<line x1="312.04" y1="335" x2="317.49" y2="335" stroke="#fbf6e8" stroke-width="1.85"/>
+<line x1="314.77" y1="332.27" x2="314.77" y2="337.73" stroke="#fbf6e8" stroke-width="1.85"/>
 <text x="322.27" y="337.6" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Ember</text>
 <text x="195.94" y="8.6" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Bonfire tile</text>
 <text x="324.72" y="72" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Encounter</text>

@@ -14,4 +14,4 @@
 3. Whether to request original card/dashboard artwork from the owner — embedded card rasters are ≤372–1000 px, too small for print.
 4. Approve the font substitutions (Cinzel / Libre Caslon Text) so they can be installed.
 
-Manifest: `21_asset_manifest.csv` (732 rows). Catalogue data: `work/asset_catalogue_final.json`. Icon label check sheet: `work/icons_contact.png`.
+Manifest: `21_asset_manifest.csv` (736 rows). Catalogue data: `work/asset_catalogue_final.json`. Icon label check sheet: `work/icons_contact.png`.

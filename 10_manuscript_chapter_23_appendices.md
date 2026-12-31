@@ -43,11 +43,18 @@ Tomb of Giants and Painted World of Ariamis add the new treasure cards below (se
 
 ## Boss Encounter Levels
 
-The four bosses of the same sets print no encounter levels on their *data cards*. The road to the Black Knight or the Heavy Knight has Levels 1, 1, 2, 2; the road to Gravelord Nito or Crossbreed Priscilla has Levels 2, 2, 3, 3.
+The four bosses of the same sets print no encounter levels on their *data cards*.
+
+| Boss | Levels |
+|---|---|
+| Black Knight | 1, 1, 2, 2 |
+| Heavy Knight | 1, 1, 2, 2 |
+| Gravelord Nito | 2, 2, 3, 3 |
+| Crossbreed Priscilla | 2, 2, 3, 3 |
 
 # Appendix B. Changes from the Printed Rules
 
-This appendix is for players who know the rulebook printed with the 2017 core set. It is a summary, not a rule.
+This appendix is for players who know the 2017 rulebook. It is a summary, not a rule.
 
 ## The Round
 

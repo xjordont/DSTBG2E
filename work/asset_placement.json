@@ -26,7 +26,7 @@
  "assets/art/ast-0129-concept-misty-ruins-panorama.png": [
   "frontispiece, chapter 1"
  ],
- "assets/art/ast-0129-concept-ruined-gate-with-roots-wide.jpg": [
+ "assets/art/ast-0129-concept-ruined-gate-with-roots-plain.jpg": [
   "closing painting, Appendix B"
  ],
  "assets/art/ast-0129-concept-stone-bridge-and-city.jpg": [
@@ -38,25 +38,25 @@
  "assets/art/ast-0129-env-white-city-spires-2017.png": [
   "frontispiece, chapter 5"
  ],
- "assets/art/ast-0130-backcover-characters-armour.jpg": [
-  "part-5"
- ],
  "assets/art/ast-0130-backcover-darkroot-artorias.jpg": [
   "part-3"
  ],
  "assets/art/ast-0130-backcover-phantoms-red-invader.jpg": [
   "part-4"
  ],
- "assets/art/ast-0130-cover-characters-art-only.jpg": [
+ "assets/art/ast-0130-cover-characters-hood-in-shadow.jpg": [
   "part-2"
  ],
  "assets/art/ast-0130-cover-explorers-art-only.jpg": [
   "closing painting, chapter 8"
  ],
+ "assets/art/ast-0130-cover-phantoms-invader-toned.jpg": [
+  "part-5"
+ ],
  "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png": [
   "frontispiece, chapter 4"
  ],
- "assets/art/ast-0130-kalameet-over-lone-knight.jpg": [
+ "assets/art/ast-0130-kalameet-over-lone-knight-faded.png": [
   "back cover"
  ],
  "assets/art/ast-0130-phantoms-knight-among-blue-spirits.jpg": [
@@ -264,10 +264,10 @@
   "figure, §17.1"
  ],
  "assets/frames/ast-0201-boss-card-dragon-slayer-ornstein.png": [
-  "figure, §17.2"
+  "figure, chapter 17"
  ],
  "assets/frames/ast-0201-boss-card-executioner-smough.png": [
-  "figure, §17.2"
+  "figure, chapter 17"
  ],
  "assets/frames/ast-0201-boss-card-executioners-chariot-a-before-heat-up.png": [
   "figure, §17.14"
@@ -531,7 +531,7 @@
   "icon-reference",
   "inline icon, §15.6",
   "inline icon, §16.3",
-  "inline icon, §17.2",
+  "inline icon, chapter 17",
   "and 1 more sections"
  ],
  "assets/icons/ast-0042-deal-magical-damage.png": [
@@ -1052,10 +1052,10 @@
   "figure, §9.6"
  ],
  "assets/photography/ast-0138-expansion-miniature-invader-armorer-dennis.png": [
-  "figure, §19.8"
+  "figure, §19.4"
  ],
  "assets/photography/ast-0138-expansion-miniature-invader-brylex.png": [
-  "figure, §19.8"
+  "figure, §19.4"
  ],
  "assets/photography/ast-0138-expansion-miniature-invader-fencer-sharron.png": [
   "figure, §2.4"
@@ -1126,26 +1126,8 @@
  "assets/photography/ast-0138-expansion-miniature-summon-sword-master.png": [
   "figure, §2.4"
  ],
- "assets/photography/ast-0157-gaping-dragon-game-board-encounter-side.png": [
-  "figure, chapter 19"
- ],
- "assets/photography/ast-0158-guardian-dragon-game-board-encounter-side.png": [
-  "figure, chapter 19"
- ],
- "assets/photography/ast-0159-last-giant-game-board-encounter-side.png": [
-  "figure, chapter 19"
- ],
- "assets/photography/ast-0160-manus-game-board-encounter-side.png": [
-  "figure, chapter 19"
- ],
  "assets/photography/ast-0161-old-iron-king-game-board-encounter-side.png": [
   "figure, §6.7"
- ],
- "assets/photography/ast-0162-vordt-game-board-encounter-side.png": [
-  "figure, chapter 19"
- ],
- "assets/photography/ast-0163-asylum-demon-game-board-encounter-side.png": [
-  "figure, chapter 19"
  ],
  "assets/photography/ast-0202-boss-model-artorias.png": [
   "figure, §17.6"
@@ -1163,11 +1145,11 @@
   "figure, §17.1"
  ],
  "assets/photography/ast-0202-boss-model-dragon-slayer-ornstein.png": [
-  "figure, §17.2",
+  "figure, chapter 17",
   "figure, §17.8"
  ],
  "assets/photography/ast-0202-boss-model-executioner-smough.png": [
-  "figure, §17.2"
+  "figure, chapter 17"
  ],
  "assets/photography/ast-0202-boss-model-executioners-chariot.png": [
   "figure, §17.14"

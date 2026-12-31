@@ -203,7 +203,7 @@ Use these headings exactly. A chapter owns the rules named after its sections. T
 
 **§9 Enemy Turn** (1,630 words): 9.1 Overview · 9.2 Enemy Movement · 9.3 Enemy Attacks · 9.4 Block and Resist · 9.5 Dodge · 9.6 Parry and Riposte. Owns: enemy movement and targeting, the push-move with a damage value, section 3.4 of this brief. The order of an attack's effects is a numbered list: the damage, the push, the condition. Examples: one enemy turn, one dodge, one parry.
 
-**§10 Character Turn** (1,030 words): 10.1 Turn Order · 10.2 Character Movement · 10.3 Character Attacks (### Range, Shift, Node Attack, Shaft, Repeat, Aid) · 10.4 Two-Handed Attacks · 10.5 Stat Scaling. Owns: section 3.3 of this brief. Examples: one attack, one stat scaling.
+**§10 Character Turn** (1,030 words): 10.1 Turn Order · 10.2 Character Movement · 10.3 Character Attacks (### Range, Shift, Node Attack, Shaft, Repeat, Aid) · 10.4 Two-Handed Attacks · 10.5 Stat Scaling · 10.6 A Round Played Out. Owns: section 3.3 of this brief. Examples: one attack, one stat scaling.
 
 **§11 Returning to the Bonfire** (760 words): 11.1 The Bonfire · 11.2 Resting · 11.3 The Firekeeper · 11.4 Blacksmith Andre · 11.5 Resuming Exploration. Owns: section 3.8 of this brief; 11.5 says only that encounters are reset and how the tiles are reset, and points to §7.5 and §15.1.
 
@@ -213,7 +213,7 @@ Use these headings exactly. A chapter owns the rules named after its sections. T
 
 **§15 Boss Encounters** (1,145 words): 15.1 The Fog Gate · 15.2 Overview · 15.3 Boss Tiles · 15.4 Boss Data Cards · 15.5 Boss Behaviour Cards · 15.6 Arcs and Defence · 15.7 Boards with Nodes of Their Own (added for version 12). Owns: the fog gate, how a boss encounter is set up (four sentences, in 15.2), boss cards, heat-up, arcs. Example: one for arcs.
 
-**§16 Boss Turns** (910 words): 16.1 Overview · 16.2 Boss Movement and Symbols · 16.3 Boss Attacks · 16.4 Boss Aggro · 16.5 Boss Death. Owns: the boss's turn before each character's turn, boss movement symbols, boss aggro (two sentences), section 3.10 of this brief. Example: one boss turn. Characters defend against a boss as against an enemy (§9); do not restate §9.
+**§16 Boss Turns** (910 words): 16.1 Overview · 16.2 Boss Movement and Symbols · 16.3 Boss Attacks · 16.4 Boss Aggro · 16.5 Boss Death · 16.6 A Boss Round Played Out. Owns: the boss's turn before each character's turn, boss movement symbols, boss aggro (two sentences), section 3.10 of this brief. Example: one boss turn. Characters defend against a boss as against an enemy (§9); do not restate §9.
 
 **§17 Boss Special Rules** (3,400 words): 17.1 Dancer of the Boreal Valley · 17.2 Ornstein and Smough · 17.3 Twin Gargoyles · 17.4 Great Grey Wolf Sif · 17.5 Asylum Demon and Stray Demon · 17.6 Artorias · 17.7 Smelter Demon · 17.8 Old Dragonslayer · 17.9 Pursuer · 17.10 Gravelord Nito · 17.11 The Last Giant · 17.12 Black Dragon Kalameet · 17.13 Crossbreed Priscilla · 17.14 Executioner's Chariot · 17.15 The Four Kings · 17.16 Vordt of the Boreal Valley · 17.17 Guardian Dragon · 17.18 Old Iron King · 17.19 Gaping Dragon · 17.20 Manus, Father of the Abyss
 

@@ -87,7 +87,12 @@ img.icon { height: 1.28em; width: auto; vertical-align: -0.29em; margin: 0 0.05e
 .fr .c1 { left: -5.2pt; top: -5.45pt; } .fr .c2 { right: -5.2pt; top: -5.45pt; }
 .fr .c3 { left: -5.2pt; bottom: -5.45pt; } .fr .c4 { right: -5.2pt; bottom: -5.45pt; }
 .intro { font-style: italic; font-size: 10pt; line-height: 13.8pt; max-width: 400pt; margin: 2pt auto 12pt auto; text-align: center; hyphens: manual; }
-.ch02 .intro { max-width: 490pt; }
+/* an opening that holds rules is set in roman, as every rule is */
+.ch02 .intro, .ch19 .intro, .ch20 .intro { font-style: normal; font-size: 9.4pt; line-height: 13pt; max-width: 440pt; }
+.widehead { break-after: avoid; break-inside: avoid; }
+.widehead > h2 { break-after: avoid; margin-top: 4pt; margin-bottom: 4pt; }
+.widerow { display: flex; justify-content: space-between; margin: 0 0 7pt 0; }
+.widerow > figure { flex: none; width: 252pt; margin: 0; }
 .intro p { text-align: center; hyphens: manual; }
 .flow { columns: 2; column-gap: 16pt; }
 .flow.single { columns: 1; max-width: 392pt; margin: 4pt auto 0 auto; font-size: 10pt; line-height: 14pt; }
@@ -242,7 +247,7 @@ table.camp { table-layout: fixed; }
 table.camp th, table.camp td { white-space: normal; padding: 3.7pt 0 3.7pt 4pt; }
 table.camp th { letter-spacing: 0.02em; padding-top: 2.6pt; padding-bottom: 2.1pt; }
 table.camp th:nth-child(2), table.camp td:nth-child(2) { padding-left: 6pt; }
-table.camp th:nth-child(3), table.camp td:nth-child(3) { padding-left: 7pt; padding-right: 4.5pt; }
+table.camp th:nth-child(3), table.camp td:nth-child(3) { padding-left: 5pt; padding-right: 1pt; }
 table.finder { table-layout: fixed; } table.finder th:nth-child(1) { width: 170pt; } table.finder th:nth-child(2) { width: 62pt; } table.finder td { padding-top: 1.9pt; padding-bottom: 1.9pt; white-space: normal; } table.finder a { color: inherit; font-weight: 700; }
 .enc { white-space: nowrap; }
 p.tablenote { font-style: italic; font-size: 8.2pt; margin-top: 2pt; }
@@ -379,10 +384,10 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 @page backcover { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-center { content: none; background: none } }
 .backcover { page: backcover; break-before: page; width: 8.5in; height: 11in; position: relative; color: #f4f2ea;
   background: radial-gradient(ellipse 56% 52% at 50% 50%, rgba(7,6,5,0.30) 0%, rgba(7,6,5,0.62) 55%, rgba(7,6,5,1) 100%), #070605 url("../build/tex/lava_scales_clean.jpg") center / cover no-repeat; }
-.backcover .fr.bcart { position: absolute; left: 2.35in; width: 3.8in; top: 0.8in; outline-color: #c9ad6a; }
+.backcover .fr.bcart { position: absolute; left: 2.1in; width: 4.3in; top: 0.35in; outline: none; }
 .backcover .bcart .cn { display: none; }
 .backcover .bcart img { width: 100%; height: auto; }
-.backcover .bc2 { position: absolute; left: 1.6in; right: 1.6in; top: 7.45in; font: 600 13pt/20pt "Cinzel"; letter-spacing: 0.1em; text-align: center; color: #e3c987; hyphens: manual; }
+.backcover .bc2 { position: absolute; left: 1.6in; right: 1.6in; top: 7.6in; font: 600 13pt/20pt "Cinzel"; letter-spacing: 0.1em; text-align: center; color: #e3c987; hyphens: manual; }
 .backcover .bc3 { position: absolute; left: 1.6in; right: 1.6in; top: 8.55in; font: 400 9.6pt/14.4pt "Libre Caslon Text"; text-align: center; color: #f4f2ea; hyphens: manual; }
 .backcover .bcfoot { position: absolute; left: 1.9in; right: 1.9in; bottom: 0.72in; font: 400 7.4pt/10.4pt "Libre Caslon Text"; text-align: center; color: rgba(244,242,234,0.82); hyphens: manual; }
 
@@ -438,5 +443,5 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .tc.tcpart { margin-bottom: 0; break-after: avoid; }
 .toc .tpart { display: block; position: relative; font: 700 8.2pt/1.25 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; color: #7a2616; padding: 0 15pt 0 0; margin: 2pt 0 3.4pt 0; break-after: avoid; }
 /* a figure over the full measure at the foot of a chapter may bear a title */
-.figtitle { text-align: left; margin: 7pt 0 5pt 0; }
+.figtitle { text-align: left; margin: 13pt 0 5pt 0; }
 td img.cmark { display: block; width: 23pt; height: 23pt; margin: 0 auto; }

@@ -920,7 +920,7 @@ def enemy_card_read():
 
 def boss_card_read():
     """16.3: a behaviour card with a push-move, an area attack and a condition, in the order in which they are resolved."""
-    return numbered_card('ast-0088-behaviour-card-overhead-cleave.png', 104, [(1, 'L', .715, (.06, .715)), (2, 'R', .64, (.555, .70)), (3, 'R', .90, (.57, .88)), (4, 'R', .74, (.915, .74)), (5, 'L', .505, (.045, .505)), (6, 'R', .505, (.955, .505))])
+    return numbered_card('ast-0088-behaviour-card-overhead-cleave.png', 94, [(1, 'L', .715, (.06, .715)), (2, 'R', .64, (.555, .70)), (3, 'R', .90, (.57, .88)), (4, 'R', .74, (.915, .74)), (5, 'L', .505, (.045, .505)), (6, 'R', .505, (.955, .505))])
 
 
 @functools.lru_cache(None)
@@ -991,6 +991,14 @@ def chest(f, fill):
     return sign
 
 
+def token_dot(f, x, y, r, col, edge):
+    """A token of a character in small: a colour and a mark of its own, so that the key serves in black and white."""
+    f.circle(x, y, r, col, edge, .5)
+    if col == BLUE: f.circle(x, y, r * .45, IVORY)                                            # luck: a pale centre
+    elif col == GREEN: f.line(x, y - r * .62, x, y + r * .62, IVORY, r * .42)                 # estus flask: an upright bar
+    elif col == '#d9702a': f.line(x - r * .62, y, x + r * .62, y, IVORY, r * .42); f.line(x, y - r * .62, x, y + r * .62, IVORY, r * .42)      # ember: a cross
+
+
 def dashboard(f, x, y, w, letter, back_up=False):
     """A character's dashboard as a plan, laid out as the printed one: the cards in their slots, the stat track with its cubes
     on the base tier, the endurance bar, the three tokens on their spaces, and the ember token beside the board."""
@@ -1003,8 +1011,8 @@ def dashboard(f, x, y, w, letter, back_up=False):
     for r in range(4):
         for c in range(4): f.rect(X(.585 + c * .1), Y(.6 + r * .075), w * .07, h * .055, '#6a5641' if c else IVORY, None if c else INK, 0 if c else .4)
     for i in range(10): f.rect(X(.48 + i * .05), Y(.925), w * .042, h * .05, PAPER)
-    for a, b, col in ((.425, .14, '#c79a3a'), (.945, .52, BLUE), (.425, .86, GREEN)): f.circle(X(a), Y(b), w * .04, col, IVORY, .5)
-    f.circle(X(.0965), Y(.86), w * .04, 'none', '#9c8141', .5); f.circle(x + w + 7.5, y + h - 7, 5, '#d9702a', INK, .6)
+    for a, b, col in ((.425, .14, '#c79a3a'), (.945, .52, BLUE), (.425, .86, GREEN)): token_dot(f, X(a), Y(b), w * .04, col, IVORY)
+    f.circle(X(.0965), Y(.86), w * .04, 'none', '#9c8141', .5); token_dot(f, x + w + 7.5, y + h - 7, 5, '#d9702a', INK)
     return h
 
 
@@ -1057,7 +1065,7 @@ def table_set_up():
         n = len(start[name]['start']) + (name == 'Herald'); need(n in (3, 4), '6.1'); x = 9 + i * 129; h = dashboard(f, x, y, dw, c, n == 4); f.text(x + dw / 2, y + h + 8.6, name)
     x = 104
     for col, word in (('#c79a3a', 'Heroic action'), (BLUE, 'Luck'), (GREEN, 'Estus flask'), ('#d9702a', 'Ember')):
-        f.circle(x, H - 6, 4, col, INK, .5); f.text(x + 7.5, H - 3.4, word, anchor='start'); x += text_width(word, NAME, 600, 'Cinzel', .2) + 30
+        token_dot(f, x, H - 6, 4.4, col, INK); f.text(x + 7.5, H - 3.4, word, anchor='start'); x += text_width(word, NAME, 600, 'Cinzel', .2) + 30
     # names, and the steps of the list
     f.text(mid['bonfire'][0], Y0 - 3.4, 'Bonfire tile'); f.text(pos[1][0] + S + 27, Y0 + 60, 'Encounter', 7); f.text(pos[1][0] + S + 27, Y0 + 68, 'card', 7)
     f.text(mx, fy + S + 9, 'Mini-boss tile'); f.text(p1, fy + 58, 'Behaviour', ls=0); f.text(p1, fy + 66, 'deck'); f.text(p2, fy + 58, 'Heat-up'); f.text(p2, fy + 66, 'cards'); f.text(dx, fy + 58, 'Health'); f.text(dx, fy + 66, 'dial')
@@ -1086,9 +1094,10 @@ def boss_steps():
     b6, k6, p6 = (1, 3), (3, 1), (3, 3); need(p6 in adjacent(k6), 'F33, 16.2 Leap')
     held = ({b1: r, k1: 6.2, **{n: 3.8 for n in far}}, {b2: 0, m2: r, k2: 6.2}, {b3: 0, k3: None}, {c: None}, {c: None, (2, 0): 6.2}, {b6: 0, k6: None, p6: 6.2})
     ghost = lambda q: f.circle(*q, r, 'none', INK, .7, ' stroke-dasharray="1.8 1.5"')
+    order = (1, 0, 2, 4, 5, 3)      # the place of each picture: the order of the rules of 16.2
     for i in range(6):
-        x, y = (i % 3) * (W + gap), (i // 3) * H; T.append(Tile(f, x + 1, y + 1, S, held=held[i], under=(lambda t: hatch(f, wedge(t, 'right'))) if i == 3 else (lambda t: hatch(f, wedge(t, 'back'))) if i == 4 else None))
-        a = x + S + 8; f.badge(a + 5, y + 7, i + 1, 5, None); f.text(a + 13, y + 9.8, heads[i], 7.8, RUBRIC, 700, 'start', ls=0)
+        x, y = (order[i] % 3) * (W + gap), (order[i] // 3) * H; T.append(Tile(f, x + 1, y + 1, S, held=held[i], under=(lambda t: hatch(f, wedge(t, 'right'))) if i == 3 else (lambda t: hatch(f, wedge(t, 'back'))) if i == 4 else None))
+        a = x + S + 8; f.badge(a + 5, y + 7, order[i] + 1, 5, None); f.text(a + 13, y + 9.8, heads[i], 7.8, RUBRIC, 700, 'start', ls=0)
         for k, l in enumerate(lines(words[i], W - S - 8, 7.2)): f.text(a, y + 22.5 + k * 9.1, l, 7.2, INK, 400, 'start', num, 0)
     t = T[0]; B, K, Z = t.at(b1), t.at(k1), t.at((4, 2))
     for n in far: t.struck(n, 3.6)
@@ -1128,7 +1137,7 @@ def token_plate():
     im = Image.open(PHOTO / 'ast-0205-token-spark-dial-assembled.png').convert('RGBA'); D = 80; f.image(im, x, top + (H - D) / 2, D, D * im.height / im.width); f.text(x + D / 2, low, 'Spark dial')
     boss = Image.open(OUT / 'ast-0098-boss-behaviour-card-anatomy-2022.png').convert('RGB'); W, h = boss.size; boss = boss.crop((round(W * .091), round(h * .139), round(W * .910), round(h * .891)))
     boss = boss.crop((boss.width // 2, 0, boss.width, boss.height)).rotate(-90, expand=True)
-    things = [(Image.open(PHOTO / 'ast-0133-game-tile-bonfire-2017.png').convert('RGB'), 'Bonfire tile'), (Image.open(PHOTO / 'ast-0209-game-tile-2017-encounter-set-up.png').convert('RGB'), 'Encounter tile'), (boss, 'Mini-boss tile'),
+    things = [(Image.open(PHOTO / 'ast-0133-game-tile-bonfire-2017.png').convert('RGB'), 'Bonfire tile'), (Image.open(PHOTO / 'ast-0209-game-tile-2017-encounter-set-up.png').convert('RGB'), 'Encounter tile, set up'), (boss, 'Mini-boss tile'),
               (Image.open(PHOTO / 'ast-0117-mega-boss-board-kalameet-forest.png').convert('RGB'), 'Mega-boss board')]
     gap = (520 - 80 - 4 * H) / 4; x = 80 + gap
     for im, n in things: w = H * im.width / im.height; f.image(im, x, top, w, H); f.rect(x, top, w, H, 'none', WALL, .8); f.text(x + w / 2, low, n); x += H + gap
@@ -1283,7 +1292,7 @@ FIGURES = [
      'The same tile with the boss facing the upper right corner. The lines between the arcs run along its row and its column, and the front arc lies at the upper right.'),
     ('F30', 193, 'hollow-soldier-card-read', '9.3', 'An attack on several characters', 'beside', enemy_card_read, '**A card read out.** The Hollow Soldier of the example. 1 It moves one node towards the nearest character. 2 It then attacks the nearest character: physical, value 4. 3 The target must be on its node: range 0. 4 One dodge icon avoids the attack.',
      'The data card of the Hollow Soldier: threat 5, health 1, block 1, resist 1. Four of its parts are numbered: the movement icon with a 1 in its upper arrow and a ring, the attack icon with a 4 on crossed swords and a ring, the range of 0 and the dodge difficulty of 1.'),
-    ('F31', 194, 'overhead-cleave-card-read', '16.3', 'An attack without the area icon', 'beside', boss_card_read, '**A behaviour card read out.** 1 A push-move, one node towards the nearest character. 2 An area attack: physical, value 6. 3 It strikes the front arc, in green; the left arc, in red, is weak. 4 A character hit is staggered. 5 Range 1. 6 Dodge difficulty 1.',
+    ('F31', 194, 'overhead-cleave-card-read', '16.3', 'An attack without the area icon', 'beside', boss_card_read, '**A behaviour card read out.** 1 A push-move, one node towards the nearest character. 2 An area attack: physical, value 6. 3 It strikes the front arc, in green; the left arc, in red, is weak. 4 A hit staggers. 5 Range 1. 6 Dodge difficulty 1.',
      'The boss behaviour card Overhead Cleave of Artorias. Six of its parts are numbered: the movement icon with a push icon, a 1 and a ring; the attack icon with a 6 on crossed swords and the area icon; the arc diagram, its front arc green, its left arc red and the other two black; the stagger icon; the range of 1 and the dodge difficulty of 1.'),
     ('F33', 210, 'boss-movement', '16.2', '', 'top', boss_steps, '',
      'Six numbered pictures of a tile with a boss and the Knight. 1 Away: the boss in the middle faces the Knight at the left wall; the five nodes further away are ringed and an arrow leads backwards to the one at the right wall. 2 Towards: the boss at the right wall turns to the left and moves to the middle node, the adjacent one nearest the Knight at the left wall. 3 Onto a node: the boss at the foot, which faced right, turns up and moves onto the Knight\'s node; the Knight is on the left side of its base. 4 Turn: the boss has turned from the top to the right; the Knight on its base has not moved and is in its left arc. 5 Rotate: the boss has turned from the top to the foot; the Knight on the node above it is in its back arc. 6 Leap: the boss is placed on the Knight\'s node with its facing unchanged and the Knight is pushed to an adjacent node.'),

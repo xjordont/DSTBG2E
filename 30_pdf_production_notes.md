@@ -17,10 +17,12 @@ Version 12 (2026-12-31) answers the author's list on version 11; section 52 of `
 - **Parts.** `parts` in `layout/tuning.json` names the five part pages, their art and the chapters each holds. `part_page()` sets them, `contents()` puts their headings into the Contents, and `PARTS=1` adds them to a trial build. The Contents fits its page with a few lines to spare; if it runs over, every page after it moves and the facing pairs at the back come apart.
 - **Parchment.** The painted ground of the pages is on a layer of that name (`finish()`), so that a reader can hide it and print on white.
 - **Running heads and folios** are drawn as artifacts, outside the reading order (`tools/wp_patch.py`).
-- **A figure may carry a title** (`title` in `figures`), as the two rounds played out at the ends of chapters 10 and 16 do, and stand at the end of a chapter across both columns.
-- **A figure may stand across the foot of a page** (`at: "foot"` with `section`): it closes the page before a section that `section_starts.force` sends to a new one. The four game boards of chapter 15 do so; they need the room left under both columns there, and longer text in §15.4 or §15.5 pushes them to a page of their own.
+- **Heads across the page.** A section with no text of its own (§10.6, §16.6: the rounds played out) has its head across both columns, over the figure that closes the chapter. A section named in `wide_sections` (§17.2) has its head and a row of its figures across, and its text in two columns below. Both of the first kind fill their page to the foot: a longer text before them sends them to a page of their own.
+- **A figure may carry a title** (`title` in `figures`), as the cards at the end of chapter 8 do.
+- **An opening that holds rules** (chapters 2, 19 and 20) is set in roman, not in the italic of the other openings.
+- **A figure may stand across the foot of a page** (`at: "foot"` with `section`): it closes the page before a section that `section_starts.force` sends to a new one. None does at present: the four special boards of §15.7 are the figure that ends chapter 15.
 - **Cards** are given the rounded corners of the printed ones by `cut_round()` when they are placed; the pictures in `assets/frames/` are not changed.
-- **Campaign tables** (chapter 19) find their own column widths, and give each encounter a line where one of a section has a name.
+- **Campaign tables** (chapter 19) have two fixed grids, one for tables that name an encounter and one for those that do not. The levels run on in one line, and a level with a name is kept whole where it can be.
 - **Rulings box.** `cardrules across` sets the rulings on cards across the page in two inner columns at the end of chapter 7.
 - **Bookmarks** are nested: parts, chapters, sections, sub-heads.
 - **`shared_models`** in `layout/tuning.json` names the one picture that may be shown twice: the Dragon Slayer Ornstein model, with which the Old Dragonslayer is also played. QA fails on any other repeat.

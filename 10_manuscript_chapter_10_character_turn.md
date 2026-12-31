@@ -77,3 +77,5 @@ An attack with a *two-handed* weapon {{icon:ast-0045-two-handed-weapon}} may rer
 - Every attack option of a scaled weapon gains +1 to its attack value. There is no further bonus for a higher stat.
 
 *Example.* A weapon asks for 16 STR and 12 DEX. A character with 26 STR marks it with a red damage cube and adds 1 to the attack value of each of its attacks.
+
+## 10.6 A Round Played Out

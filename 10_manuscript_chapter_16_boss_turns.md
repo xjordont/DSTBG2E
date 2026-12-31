@@ -40,8 +40,6 @@ An attack without the area icon targets one character within range, in any arc; 
 
 Each character attacked defends as against an enemy's attack (see §9.4, §9.5).
 
-The figure at the end of the chapter plays out a boss turn.
-
 ## 16.4 Boss Aggro
 
 A *behaviour card* names its target as an enemy's *data card* does (see §9.2). A character who damages the boss takes the *aggro* token at once (see §7.5), and so holds it when the boss takes its next turn.
@@ -57,3 +55,5 @@ When the boss's health dial is reduced to zero, the boss is defeated and the enc
 5. Place each character's *ember* token on the dashboard: every character is now *embered*.
 6. The party returns to the *bonfire* and *rests* without spending a spark.
 7. Set up the next stage: after the *mini-boss* (see §6.6) or after the *main-boss* (see §6.7).
+
+## 16.6 A Boss Round Played Out

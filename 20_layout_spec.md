@@ -351,7 +351,7 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | in chapter 13 | 48.7pt | A mimic revealed |
 | AST-0207 | in chapter 14 | 150pt | The data card |
 | AST-0193 | in §9.3 | 132.8pt | A card read out. The Hollow Soldier of the example. 1 It moves one node towards the nearest character. 2 It th |
-| AST-0194 | in §16.3 | 132.8pt | A behaviour card read out. 1 A push-move, one node towards the nearest character. 2 An area attack: physical,  |
+| AST-0194 | in §16.3 | 122.8pt | A behaviour card read out. 1 A push-move, one node towards the nearest character. 2 An area attack: physical,  |
 | AST-0161 | in §6.7 | 128pt | A mega-boss’s game board with its Level 4 encounter side up: that of the Old Iron King. It has spawn nodes and |
 | AST-0202 | in §17.1 |  | The Dancer of the Boreal Valley, tall and stooped in a veil and a barred helm, a curved sword in each hand. |
 | AST-0201 | in §17.1 |  | The data card of the Dancer of the Boreal Valley: threat 10, health 34, block 2, resist 2, behaviour deck of 5 |
@@ -400,14 +400,8 @@ Figures placed (from `layout/tuning.json`):
 | AST-0210 | top of chapter 16 | 520pt | How a boss moves (see §16.2). Six movements, each on its own tile. |
 | AST-0214 | end of chapter 15 | 520pt | The nodes that chapter 17 names, marked on the boss sides of their boards. The doorway is at the foot. |
 | AST-0211 | end of chapter 02 | 520pt | Tokens, tiles and cards. All are of the core set but the mega-boss board and the enemy data card. |
-| AST-0157 | in §19.3 | 66pt | Gaping Dragon |
-| AST-0158 | in §19.3 | 66pt | Guardian Dragon |
-| AST-0159 | in §19.3 | 66pt | The Last Giant |
-| AST-0160 | in §19.3 | 66pt | Manus |
-| AST-0162 | in §19.3 | 66pt | Vordt |
-| AST-0163 | in §19.3 | 66pt | Asylum Demon |
-| AST-0138 | in §19.8 | 72pt | Armorer Dennis |
-| AST-0138 | in §19.8 | 92pt | Invader Brylex |
+| AST-0138 | in §19.4 | 72pt | Armorer Dennis |
+| AST-0138 | in §19.4 | 92pt | Invader Brylex |
 | AST-0138 | in §19.15 | 62pt | Melinda the Butcher |
 | AST-0138 | in §19.15 | 98pt | Oliver the Collector |
 | AST-0220 | in chapter 6 | 206pt | One emblem marks the Cleric’s dashboard and the cards of the Cleric’s starting equipment (Tomb of Giants set). |
@@ -456,13 +450,13 @@ Frontispieces: every chapter opens with a painting shown whole (from `layout/tun
 | Chapter 11 | AST-0121 | `knight-resting-at-bonfire-wide-2017` | in the column, 293.1 pt high |
 | Chapter 12 | AST-0130 | `phantoms-shanty-town-in-the-murk` | in the column, 324.4 pt high |
 | Chapter 13 | AST-0203 | `concept-mimic-on-dim-ground` | in the column, 275.1 pt high |
-| Chapter 14 | AST-0204 | `concept-crystal-lizard-wide` | across the measure, 239.6 pt high |
+| Chapter 14 | AST-0204 | `concept-crystal-lizard-wide` | across the measure, 167.7 pt high |
 | Chapter 15 | AST-0162 | `vordt-on-dim-ground` | in the column, 225.4 pt high |
 | Chapter 18 | AST-0129 | `concept-stone-bridge-and-city` | in the column, 236.1 pt high |
 | Chapter 20 | AST-0130 | `phantoms-knight-among-blue-spirits` | in the column, 142.4 pt high |
 | Chapter 21 | AST-0125 | `ruined-cathedral-interior` | in the column, 373.1 pt high |
 
-Closing paintings: chapter 4 AST-0130 `kalameet-overgrown-forest-gate`; chapter 8 AST-0130 `cover-explorers-art-only`; chapter 17 AST-0130 `phantoms-procession-graded`; chapter 19 AST-0129 `env-kalameet-breath-and-knight`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`; Appendix B AST-0129 `concept-ruined-gate-with-roots-wide`. One is placed only where its chapter ends with 240 pt or more free (or the `min` of its entry) and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
+Closing paintings: chapter 4 AST-0130 `kalameet-overgrown-forest-gate`; chapter 8 AST-0130 `cover-explorers-art-only`; chapter 17 AST-0130 `phantoms-procession-graded`; chapter 19 AST-0129 `env-kalameet-breath-and-knight`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`; Appendix B AST-0129 `concept-ruined-gate-with-roots-plain`. One is placed only where its chapter ends with 240 pt or more free (or the `min` of its entry) and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
 
 Foot galleries in this build: none (the section named starts the page after the gallery). Their pictures come from the chapter's `foot` pool, or its gallery pool where it has none, and are not shown again at the chapter's end.
 

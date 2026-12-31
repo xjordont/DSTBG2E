@@ -74,7 +74,7 @@ Until that moment the last card resolved still shows the *weak arcs* (see §15.6
 
 The base of a boss model is divided into four *arcs*: front, left, right and back.
 
-A boss always faces an adjacent *node* directly: the centre of its front arc lines up with the centre of that node. This splits the tile into four areas, one for each of the boss's arcs. Every node on the tile is in at least one of the four arcs. A node on the line between two arcs is in both.
+A boss always faces an adjacent *node* directly: the centre of its front arc lines up with the centre of that node. This splits the tile into four areas, one for each arc. Every node on the tile is in at least one arc. A node on the line between two arcs is in both.
 
 ### Character Arc Movement
 
@@ -82,7 +82,7 @@ In a boss encounter characters move by these further rules.
 
 - **On the boss's node.** The character's model stands on the base of the boss model, in one of its four arcs.
 - **Moving onto it.** A character keeps the arc of the node they leave. If that node is split between two arcs, the player chooses either.
-- **Moving round.** A character on the boss's node may move to an adjacent arc of the base in place of moving off the node. With several nodes of movement, as in a *run*, they may do so more than once: from the front arc to a side arc, for instance, and then to the back arc.
+- **Moving round.** A character on the boss's node may move to an adjacent arc of the base in place of moving off the node. With several nodes of movement, as in a *run*, they may do so more than once: from the front arc to a side arc and then to the back arc.
 - **Moving off.** A *walk* or a run takes the character to an adjacent node within the arc they leave.
 - **Pushed off.** A character *pushed* off the boss's node moves to the adjacent node at the centre of their arc. If they cannot enter it, the players choose any adjacent node.
 - **Dodging.** A character who *dodges* a boss's attack need not keep their arc. They move to any adjacent node or, from the boss's node or a node adjacent to it, onto any arc of the boss's base.
