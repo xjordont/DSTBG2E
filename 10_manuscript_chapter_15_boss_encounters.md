@@ -31,7 +31,7 @@ A boss *data card* holds much the same information as an enemy data card, but it
 
 1. Name.
 2. *Threat* {{icon:ast-0026-threat-level}}.
-3. Starting health {{icon:ast-0029-starting-health}}.
+3. Starting health {{icon:ast-0029-starting-health}}, tracked on a health dial.
 4. Boss type icon: mini {{icon:ast-0069-boss-icon-mini-boss-standard-skull}}, main {{icon:ast-0069-boss-icon-main-boss-advanced-crowned-skull}} or the *mega-boss*'s own, as {{icon:ast-0070-mega-boss-icon-black-dragon-kalameet}} for Black Dragon Kalameet.
 5. Behaviour deck size {{icon:ast-0027-behaviour-deck-size}}.
 6. *Block* {{icon:ast-0028-block-resist-shield}}.
@@ -40,9 +40,6 @@ A boss *data card* holds much the same information as an enemy data card, but it
 9. Special ability.
 10. Set symbol.
 11. Encounter levels, on most cards: how many encounters of Levels 1, 2 and 3 lead to this boss (see §6.5).
-
-- Threat, block and resist work as they do on an enemy data card (see §8.2).
-- A boss's health is tracked on its health dial in place of wound tokens.
 
 ## 15.5 Boss Behaviour Cards
 

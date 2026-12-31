@@ -28,7 +28,7 @@ A Level 4 encounter is fought on the Level 4 side of a *mega-boss* game board, w
 
 ### The End of a Section
 
-A section ends when its last boss is defeated or, if it lists no boss, when its last encounter is first cleared. The players win the campaign when its last section ends. After any other section:
+A section ends when its last boss is defeated or, if it lists no boss, when its last encounter is first cleared. The players win the campaign when its last section ends; a boss's defeat is first followed by PvP (see §16.5). After any other section:
 
 1. If a boss ended the section, carry out steps 1 to 5 of §16.5, with the rewards of §18.5.
 2. The party *rests* without spending a *spark*.
@@ -36,7 +36,7 @@ A section ends when its last boss is defeated or, if it lists no boss, when its 
 4. Restock the *shop* (see §18.6).
 5. Lay out the next section by steps 3 and 4 of the setup above and deal its treasure cards, *event cards* and *ambush cards* as at setup (see §6.5).
 
-The characters keep their stats, treasure cards and *souls*, and the spark dial stays as it stands. The rest of §6.6 and §6.7 is not used.
+The characters keep their stats, treasure cards and *souls*, and the spark dial stays as it stands. To stop between sessions, note all of these, the shop, the *legendary treasure* on offer (see §18.8) and whether the *bonfire ascetic* is burnt. The rest of §6.6 and §6.7 is not used.
 
 After the defeat of a boss that is not the last of its section, carry out only steps 1, 4 and 5 of §16.5, with the same rewards. The characters then recover as after a cleared encounter (see §7.5) and the party plays on.
 

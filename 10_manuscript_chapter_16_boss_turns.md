@@ -17,8 +17,8 @@ The cards come round in the same order each time the deck is renewed, and player
 
 A boss moves by the rules for enemy movement (see §9.2), with these exceptions.
 
-- **Towards a target.** The boss first turns to line up the centre of its front *arc* with the adjacent *node* closest to the target character. It then moves forwards into that node. The boss does this again for each node of movement the *behaviour card* shows.
-- **Away from a target.** The boss first turns to line up the centre of its back arc with the adjacent node furthest from the target character. It then moves backwards into that node. The boss does this again for each node of movement the behaviour card shows, and stops once no adjacent node is further from the target.
+- **Towards a target.** The boss first turns to line up the centre of its front *arc* with the adjacent *node* closest to the target character. It then moves forwards into that node. It does this again for each node of movement the *behaviour card* shows.
+- **Away from a target.** The boss first turns to line up the centre of its back arc with the adjacent node furthest from the target character. It then moves backwards into that node. It does this again for each node shown and stops once no adjacent node is further from the target.
 - **Towards a target on the boss's node.** The boss stays on its node and turns to bring the target into its front arc. If the movement is a *push-move*, the boss instead pushes every character off its node first (see §15.6) and then moves towards the target.
 - **Onto a character's node.** Unless a push-move pushes the character away (see §8.4), the character is placed on the boss's base in the arc the character was in before the boss turned or moved. If the character was on a node split between two arcs, the player chooses either.
 - **No target.** The boss moves the nodes shown in the arrow's direction, up being forwards, without turning. It stops where no node lies that way.
@@ -36,7 +36,7 @@ A boss attacks by the rules for enemy attacks (see §9.3), but its attacks may b
 
 - **Marked nodes.** Some bosses have marked-node attacks, which strike every character on the nodes a card marks, whatever the arc or *range*. These cards form a deck of their own: each attack reveals the top card and discards it once resolved. When that deck is empty, turn its discard pile face down without shuffling.
 
-An attack without the area icon targets one character within range, in whatever arc that character stands.
+An attack without the area icon targets one character within range, in any arc; with the *node attack* icon {{icon:ast-0054-node-attack}}, it targets every character on that character's node.
 
 Each character attacked defends as against an enemy's attack (see §9.4, §9.5).
 

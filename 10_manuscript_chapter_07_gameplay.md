@@ -64,7 +64,7 @@ An encounter is fought in rounds.
 2. Each character takes a turn, in any order the party chooses each round.
 3. Rounds continue until every enemy model is dead or the encounter is *failed*.
 
-Whenever a character deals damage, the aggro token passes to that character. If no character deals damage, it stays where it is.
+Whenever a character deals damage, the aggro token passes to that character; damage from a trap or a *condition* does not move it. If no character deals damage, it stays where it is.
 
 A boss takes a turn before each character's turn; a *summon* and an invader take one after it (see §16.1, §12.1, §12.2).
 
@@ -159,6 +159,16 @@ When the encounters are reset:
 2. Set aside each card with the discard icon {{icon:ast-0200-discard}} until a boss is defeated.
 3. Shuffle the others into the decks of their levels.
 4. Deal a new card face down to each encounter whose card was revealed, unless it has ever been *cleared*.
+
+### Trap Cards
+
+In each encounter, a trap card takes the place of the first trap token that is flipped and is not blank (see §5.5).
+
+1. Draw the top trap card and lay it with its foot towards the *entry nodes*.
+2. The card hits every model on a node it marks, enemies included, with the damage and dodge difficulty it gives for the encounter's level, or for Level 3 in a Level 4 encounter.
+3. A character may dodge, and one who dodges stays on the node. A character who does not dodge, or whose dodge fails, blocks or resists with the armour card and its *upgrades* alone. An enemy subtracts its block or resist.
+4. Each model hit takes the *condition* the card shows or, if the card shows a push, is pushed to an adjacent node of the players' choice.
+5. Shuffle the card back into the trap deck.
 
 Some cards need a further rule.
 

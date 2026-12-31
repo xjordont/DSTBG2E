@@ -29,7 +29,7 @@ Where a campaign *section* lists the Twin Gargoyles, two Gargoyles are fought on
 
 - When the first of two Gargoyles falls, return its model to the *spawn node*, set the dial to its starting health {{icon:ast-0029-starting-health}} and build a new behaviour deck. Play goes on in the same order.
 - A character on the spawn node is *pushed* off it; the others keep their nodes. All keep their cubes and tokens, and a dead character stays out.
-- Each Gargoyle heats up at its own *heat-up* point.
+- Each Gargoyle heats up at its own *heat-up* point. The *stamina* its data card then adds is paid for each attack.
 - The rewards of a defeated boss are given once, when the last Gargoyle falls (see §16.5).
 - If the encounter is *failed* or ended by a card, every Gargoyle is fought again.
 

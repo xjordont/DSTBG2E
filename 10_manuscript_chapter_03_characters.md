@@ -2,19 +2,7 @@
 
 ## 3.1 Character Dashboards
 
-Each character has a model and a dashboard of the same name, which shows:
-
-1. Name.
-2. Illustration.
-3. *Heroic action*.
-4. Equipment slots.
-5. *Endurance bar*.
-6. Stat progression track.
-7. *Threat* {{icon:ast-0059-taunt}}, printed as the taunt level.
-8. Heroic action token slot.
-9. *Luck* token slot.
-10. *Estus flask* token slot.
-11. *Ember* token slot.
+Each character has a model and a dashboard of the same name. The figure above names its parts; *threat* {{icon:ast-0059-taunt}} is printed as the taunt level.
 
 ## 3.2 Equipment Slots
 

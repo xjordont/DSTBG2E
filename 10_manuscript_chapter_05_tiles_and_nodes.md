@@ -71,21 +71,10 @@ An encounter card with the *trap* icon, two spears along its foot {{icon:ast-006
 - Shuffle all the trap tokens face down and deal one to each *basic node* of the tile, except the nodes along a wall that has a doorway.
 - If several encounters have traps and the tokens do not go round, fill the basic nodes furthest from the tile's entry first and stop when the tokens run out.
 
-When a character moves or is pushed onto a node with a face-down trap token, flip the token. A blank token does nothing. Any other shows a damage value and a *dodge difficulty*, and the trap is sprung.
+When a character moves or is pushed onto a node with a face-down trap token, flip the token. A blank token does nothing. Any other is sprung: it shows its damage on the left and its *dodge difficulty* on the right.
 
 - The trap hits every model on that node, enemies included, for the damage shown.
 - That damage cannot be *blocked* or *resisted*.
 - A character may dodge the trap (see §9.5). A character who dodges it stays on the node.
 
-Traps do not affect movement.
-
-### Trap Cards
-
-With the Events Expansion II, the first trap token of each encounter that is flipped and is not blank is not resolved. A trap card takes its place.
-
-1. Draw the top trap card and lay it with its foot towards the *entry nodes*.
-2. The card hits every model on a node it marks, enemies included, with the damage and dodge difficulty it gives for the encounter's level, or for Level 3 in a Level 4 encounter.
-    - A character may dodge, and one who dodges stays on the node. A character who does not dodge, or whose dodge fails, blocks or resists with the armour card and its *upgrades* alone.
-    - An enemy subtracts its block or resist.
-3. Each model hit takes the *condition* the card shows or, if the card shows a push, is pushed to an adjacent node of the players' choice.
-4. Shuffle the card back into the trap deck.
+Traps do not affect movement. With the Events Expansion II, trap cards are in play too (see §7.8).

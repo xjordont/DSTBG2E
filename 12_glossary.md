@@ -10,8 +10,6 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Area attack.** A boss's attack on every character within range in its attack arcs (see §16.3).
 
-**Area-of-effect.** {{icon:ast-0054-node-attack}} An icon that makes an attack target every model on one node: every enemy for a character's attack, every character for an enemy's node attack (see §9.3, §10.3).
-
 **Back-up slot.** The dashboard slot for treasure cards that are kept at hand during an encounter but are not equipped (see §3.2).
 
 **Barrel.** {{icon:ast-0013-barrel}} A terrain piece that no model moves onto except by a dodge or a push, which destroys it (see §5.5).
@@ -109,6 +107,8 @@ Terms set in *italics* in this book are listed here with the section that gives 
 **Minor action.** An action of a character's turn that may be taken beside the major action: walk, run or heroic action (see §10.1).
 
 **Node.** A circular symbol printed on a tile, where models stand and by which movement and range are counted (see §5.1).
+
+**Node attack.** {{icon:ast-0054-node-attack}} An attack that targets every model on one node: every enemy for a character's attack, every character for an enemy's (see §9.3, §10.3).
 
 **Node model limit.** At most three models, bosses not counted, may share one node; a model entering a full node pushes another off (see §5.3).
 

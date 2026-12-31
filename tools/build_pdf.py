@@ -566,6 +566,7 @@ class Chapter:
                 spec_ = TUNING.get('heroes', {}).get(key, {})
                 got = gallery(soup, 'foot-' + sid, [f for f in spec_.get('foot') or [] if f not in shown], FOOT[sid], spec_, foot=True) if sid in FOOT else None
                 sec.append(flow)
+                for fig in figures_for(soup, sid, 'foot'): sec.append(fig)      # a figure across the foot of the page before this section
                 if got:
                     sec.append(got[0]); shown += got[1]
                 nflow += 1
@@ -606,6 +607,11 @@ class Chapter:
             box = soup.new_tag('div', id=f'panel-{self.id}'); box['class'] = ['endart', 'incol']; box['style'] = f"margin-top:{low.get('space', 16)}pt" if not low.get('next') else 'margin-top:0;break-before:column'      # `next`: a column of its own beside a short text
             im = soup.new_tag('img', src=low['file'], alt=alt_for(low['file'], low)); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'
             box.append(framed(soup, im, w, h)); d.append(box)
+        last = d.find_all('p')
+        for q in last:                     # rulings on single cards that close a chapter: one box across the measure, its list in two columns
+            lst = q.find_next_sibling()
+            if plain(q.get_text()) in TUNING.get('set_apart', []) and lst is not None and lst.name == 'ul' and lst.find_next_sibling() is None:
+                box = soup.new_tag('div', id=f'rulings-{self.id}'); box['class'] = ['cardrules', 'across']; box.append(q.extract()); box.append(lst.extract()); sec.append(box); break
         for fig in figures_for(soup, key, 'end'):
             sec.append(fig)
         if self.id not in NO_ENDMARK:
@@ -772,7 +778,7 @@ class Chapter:
                     p['class'] = (p.get('class') or []) + ['defn']
         for p in soup.find_all('p'):                     # rulings on single cards (`set_apart`), their sentence and its list: smaller, between two rules
             lst = p.find_next_sibling()
-            if plain(p.get_text()) in TUNING.get('set_apart', []) and lst is not None and lst.name == 'ul':
+            if plain(p.get_text()) in TUNING.get('set_apart', []) and lst is not None and lst.name == 'ul' and 'cardrules' not in (p.parent.get('class') or []):
                 box = soup.new_tag('div'); box['class'] = 'cardrules'; p.wrap(box); box.append(lst.extract())
         if self.num == '02':                             # a list of enemies or phantoms: the icon stands in a column of its own before the name
             for img in soup.select('li > img.icon'):
@@ -830,12 +836,28 @@ class Chapter:
                     a = soup.new_tag('a', href=f'#sec-{self.label}-{i}'); a['class'] = 'xref'; a.string = f'{self.label}.{i}\u2002{name}'; r[0].append(a)
             if heads == ['Section', 'Encounters', 'Boss']:       # the campaign tables share one grid
                 lists = [r[1] for r in body if len(r) > 1]
+                # the widths: the list as wide as its longest line, the names of sections and bosses by what they hold
+                longest = lambda k: max(max(text_width(x.strip()) for x in re.split(r'(?<=,) (?=\d)|(?= (?:and|with) )|(?<=Hidden) ', r[k].get_text()) if x.strip()) if k == 1 and '(' in r[k].get_text() else text_width(r[k].get_text().strip()) for r in body)
+                need_ = [longest(0) * 1.06 + 9, max(longest(1) + 16, 62), max(longest(2) + 14, 40)]; spare = 252 - need_[1]
+                if sum(need_) > 252:                             # too long for one line each: the two names share what is left in the way that takes the fewest lines
+                    def turns(text, room):
+                        n, x = 1, 0
+                        for w_ in text.split():
+                            k_ = text_width(w_ + ' ') * 1.03
+                            if x and x + k_ > room + 2: n, x = n + 1, 0
+                            x += k_
+                        return n
+                    def depth(a): return sum(max(len(re.split(r'(?<=,) (?=\d)', r[1].get_text())) if '(' in r[1].get_text() else 1, turns(r[0].get_text(), a - 5), turns(r[2].get_text(), spare - a - 12)) for r in body)
+                    word_ = lambda k, pad: int(max(text_width(w_) for r in body for w_ in r[k].get_text().split()) * 1.03 + pad) + 1
+                    a = min(range(word_(0, 6), int(spare) - word_(2, 13)), key=lambda a: (depth(a), abs(a - spare * need_[0] / (need_[0] + need_[2])))); need_ = [a, need_[1], spare - a]
+                else: need_[2] = 252 - need_[0] - need_[1]
+                cg = soup.new_tag('colgroup')
+                for w_ in need_: k_ = soup.new_tag('col'); k_['style'] = f'width:{w_:.1f}pt'; cg.append(k_)
+                t.insert(0, cg)
                 t['class'] = ([t['class']] if isinstance(t.get('class'), str) else (t.get('class') or [])) + ['camp']
-                for c in lists:                                  # a cell with a name in it: each named encounter has a line of its own, and so has each run of bare levels
+                for c in lists:                                  # a cell with a name in it: each encounter has a line of its own
                     if '(' not in c.get_text() or c.find(True): continue
                     items = re.split(r'(?<=,) (?=\d)', c.get_text().strip()); c.clear()
-                    for i in range(len(items) - 1, 0, -1):
-                        if '(' not in items[i - 1] + items[i]: items[i - 1:i + 1] = [items[i - 1] + ' ' + items[i]]
                     for i, it in enumerate(items):
                         # an entry too long for a line goes on under its name, not under its level
                         first = True
@@ -965,7 +987,7 @@ class Chapter:
             parts, last = [], 0
             for m in ref.finditer(s):
                 if m.group(3):
-                    target = f'app-{m.group(3).lower()}'
+                    target = {'C': 'icon-reference', 'D': 'enemy-icons'}.get(m.group(3), f'app-{m.group(3).lower()}')
                 else:
                     target = f'sec-{m.group(1)}-{m.group(2)}' if m.group(2) else f'ch-{m.group(1)}'
                 if target not in all_ids:
@@ -1060,8 +1082,14 @@ def even_lines(html, width, size=8.0):
     return '<br/>'.join(' '.join(l) for l in wrap(limit))
 
 
+def cut_round(im, file):
+    """A printed card is shown as it is cut, with its corners rounded; a scan square at the corners is clipped."""
+    if '-card-' in file and file.startswith('assets/frames/') and '-boss-card-' not in file:
+        w, h = img_size(file); im['style'] = f"{im.get('style', '')};border-radius:5.4% / {5.4 * w / h:.2f}%".lstrip(';')
+
+
 def figures_for(soup, key, where):
-    """Figures placed by layout/tuning.json, each {"file" or "row", "at": "top|end|in|h3", "chapter"/"section", ...}:
+    """Figures placed by layout/tuning.json, each {"file" or "row", "at": "top|end|in|h3|foot", "chapter"/"section", ...}:
     after_text  the first words of the paragraph, step or point the figure follows (it is set after the whole list);
                 without it the figure stands under the head of its section
     heading     for "h3": the sub-heading the figure stands under
@@ -1075,7 +1103,7 @@ def figures_for(soup, key, where):
     for f in TUNING.get('figures', []):
         if f.get('at') != where:
             continue
-        if (where in ('in', 'h3') and f.get('section') != key) or (where not in ('in', 'h3') and f.get('chapter') != key):
+        if (where in ('in', 'h3', 'foot') and f.get('section') != key) or (where not in ('in', 'h3', 'foot') and f.get('chapter') != key):
             continue
         files = figure_files(f)
         fig = soup.new_tag('figure'); fig['id'] = 'fig-' + slugify(f.get('name') or pathlib.Path(files[0]).stem)
@@ -1095,25 +1123,26 @@ def figures_for(soup, key, where):
             im = soup.new_tag('img', src='build/fig/' + pathlib.Path(m['file']).name, alt=alt_for(m['file'], m)); h = w * mh / mw
             im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt;margin-top:{H - h - 9:.1f}pt'; pan.append(im); row.append(pan)
             if b:
-                im = soup.new_tag('img', src='build/fig/' + pathlib.Path(b['file']).name, alt=alt_for(b['file'], b)); im['style'] = f'width:{B:.1f}pt;height:{H:.1f}pt'; row.append(im)
+                im = soup.new_tag('img', src='build/fig/' + pathlib.Path(b['file']).name, alt=alt_for(b['file'], b)); im['style'] = f'width:{B:.1f}pt;height:{H:.1f}pt'; cut_round(im, b['file']); row.append(im)
                 im['class'] = 'ubd' if not b['file'].endswith('.svg') else 'udr'
             if b: fig['class'] = cls + ['unit']; fig.append(row)
             else: cls += ['unit', 'beside', 'solo']; fig['class'] = cls; fig.append(pan.extract())
         elif f.get('row'):
-            row = soup.new_tag('div'); row['class'] = 'frow'; share = (520 if where in ('top', 'end') else 252) / len(f['row']) - 4
+            row = soup.new_tag('div'); row['class'] = 'frow'; share = (520 if where in ('top', 'end', 'foot') else 252) / len(f['row']) - 4
             tight = 'float' not in cls and any(len(r.get('label') or '') * 5.1 > share for r in f['row'])      # some names take two lines: all keep the room of two
             for r in f['row']:
                 cell = soup.new_tag('div'); cell['class'] = 'fc'
                 im = soup.new_tag('img', src='build/fig/' + pathlib.Path(r['file']).name, alt=alt_for(r['file'], r))
-                im['style'] = f'width: {r["width"]}'; cell.append(im)
+                im['style'] = f'width: {r["width"]}'; cut_round(im, r['file']); cell.append(im)
                 if r.get('label'):
                     c = soup.new_tag('div'); c['class'] = 'pc'; c.string = r['label']; cell.append(c)
-                    if tight: c['style'] = f'width: {share:.0f}pt; height: 18pt'
+                    if tight: c['style'] = f'width: {r.get("lw", round(share))}pt; height: 18pt'
                 row.append(cell)
             fig.append(row)
         else:
             img = soup.new_tag('img', src='build/fig/' + pathlib.Path(f['file']).name, alt=alt_for(f['file'], f))
             if f.get('width'): img['style'] = f'width: {f["width"]}'
+            cut_round(img, f['file'])
             if 'side' in cls and f.get('width'): fig['style'] = f'width: {f["width"]}'      # its caption keeps to the width of the plate
             fig.append(img)
             if f.get('label'):          # a small picture named in the capitals of the galleries
@@ -1205,7 +1234,7 @@ def part_page(i, part, chapters):
     rows = [(c.id, c.label, c.title) for c in chapters if c.num in part['chapters'] and c.num != '23'] + ([(a, b, c) for a, b, c in back_matter(chapters)] if '23' in part['chapters'] else [])
     kids = ''.join(f'<li><a href="#{a}"><span class="tn">{b}</span>{c}</a></li>' for a, b, c in rows)
     return (f'<section class="part" id="part-{i + 1}"><img class="pa" src="{part["art"]}" alt="{alt}" style="width:{w}pt;height:{w * ph / pw:.1f}pt;left:{(612 - w) / 2:.1f}pt;top:{part.get("top", 0)}pt">'
-            f'<div class="pshade" style="top:{part.get("shade", 430)}pt"></div><div class="pfoot"><p class="pk">Part {NUMBERS[i]}</p><h1 data-bookmark="Part {NUMBERS[i]}. {part["title"]}">{part["title"]}</h1><div class="crule"></div><ul class="plist{" two" if len(rows) > 5 else ""}">{kids}</ul></div></section>')
+            f'<div class="pshade" style="top:{part.get("shade", 430)}pt"></div><div class="pfoot"><p class="pk">Part {NUMBERS[i]}</p><h1 data-bookmark="Part {NUMBERS[i]}: {part["title"]}">{part["title"]}</h1><div class="crule"></div><ul class="plist{" two" if len(rows) > 5 else ""}">{kids}</ul></div></section>')
 
 
 def back_matter(chapters):
@@ -1224,7 +1253,7 @@ def contents(chapters):
             if not {c.num, c.id} & set(TUNING.get('toc_no_sections', [])) else ''
         n = len(c.sections) + sum(map(len, c.entries.values()))
         for i, part in enumerate(TUNING.get('parts', [])):
-            if c.num == part['chapters'][0]: head = f'<a class="tpart" href="#part-{i + 1}">Part {NUMBERS[i]}: {part["title"]}</a>' + head
+            if c.num == part['chapters'][0]: rows.append(f'<div class="tc tcpart"><a class="tpart" href="#part-{i + 1}">Part {NUMBERS[i]}: {part["title"]}</a></div>')
         rows.append(f'<div class="tc{" long" if subs and n > 14 else ""}">{head}{subs}</div>')      # a long chapter may run over into the next column
     rows.insert(-1, '<div class="tc"><a class="tch" href="#icon-reference"><span class="tn">C</span>Icon Reference</a></div><div class="tc"><a class="tch" href="#enemy-icons"><span class="tn">D</span>Enemy and Phantom Icons</a></div>')
     return f'<section class="front" id="contents"><h1 class="ft">Contents</h1>{rule}<div class="toc">{"".join(rows)}</div></section>'
@@ -1242,7 +1271,7 @@ ICON_NAMES = {
     'enemy-attack-composite-symbol': 'Attack icon', 'area-attack-icon': 'Area attack', 'neutral-boss-arc': 'Normal arc', 'attack-boss-arc': 'Attack arc',
     'weak-boss-arc': 'Weak arc', 'ast-0042-deal-magical-damage': 'Magical damage, enemy attacks', 'ast-0052-deal-magical-damage': 'Magical damage, equipment', 'one-handed-weapon': 'One-handed weapon', 'weapon-upgrade': 'Weapon upgrade',
     'two-handed-weapon': 'Two-handed weapon', 'armour-upgrade': 'Armour upgrade', 'armour': 'Armour', 'block': 'Block', 'upgrade-slots': 'Upgrade slots',
-    'resist': 'Resist', 'black-dice': 'Black die', 'blue-dice': 'Blue die', 'node-attack': 'Node attack and area-of-effect', 'orange-dice': 'Orange die',
+    'resist': 'Resist', 'black-dice': 'Black die', 'blue-dice': 'Blue die', 'node-attack': 'Node attack', 'orange-dice': 'Orange die',
     'shaft': 'Shaft', 'shift': 'Shift', 'push-affected-enemies': 'Push', 'attack-range': 'Range', 'repeat-behaviour-or-attack': 'Repeat', 'dodge': 'Dodge',
     'ast-0196-calamity-token': 'Calamity', 'ast-0197-corrosion': 'Corrosion', 'ast-0198-distract': 'Distract', 'ast-0200-discard': 'Discard (event cards)',
     'ast-0199-wind-up': 'Wind Up', 'ast-0199-raise-skeleton': 'Resurrect, Raise Skeleton', 'ast-0199-crawl': 'Crawl', 'ast-0199-inferno': 'Inferno',
@@ -1265,7 +1294,7 @@ ICON_GROUPS = [
     ('Conditions', ['Bleed', 'Poison', 'Frostbite', 'Stagger', 'Calamity', 'Corrosion']),
     ('Equipment and dashboards', ['One-handed weapon', 'Two-handed weapon', 'Armour', 'Weapon upgrade', 'Armour upgrade', 'Upgrade slots', 'Range', 'Block', 'Resist', 'Dodge', 'Magical damage, equipment', 'Shaft', 'Shift', 'Threat (dashboard)']),
     ('Data cards', ['Threat', 'Health', 'Block and resist values', 'Mini-boss', 'Main-boss', 'Behaviour deck size', 'Heat-up point', 'Distract']),
-    ('Movement and attacks', ['Movement icon', 'Attack icon', 'Character with the aggro token', 'Nearest character', 'Leap', 'Push', 'Push with a damage value', 'Node attack and area-of-effect', 'Magical damage, enemy attacks', 'Repeat', 'Resurrect, Raise Skeleton']),
+    ('Movement and attacks', ['Movement icon', 'Attack icon', 'Character with the aggro token', 'Nearest character', 'Leap', 'Push', 'Push with a damage value', 'Node attack', 'Magical damage, enemy attacks', 'Repeat', 'Resurrect, Raise Skeleton']),
     ('Boss behaviour cards', ['Normal arc', 'Attack arc', 'Weak arc', 'Area attack', 'Turn 90\u00b0 left', 'Turn 90\u00b0 right', 'Rotate', 'Beam', 'Bonus Behaviour', 'Crawl', 'Inferno', 'Strafe', 'Wind Up'])]
 ICON_COLUMNS = ('Equipment and dashboards', 'Movement and attacks')      # the groups that open the second and third columns
 
@@ -1298,7 +1327,7 @@ def icon_reference(chapters):
     second = {'Spawn node': 'ast-0010-secondary-spawn-node', 'Terrain node': 'ast-0018-secondary-terrain-node'}      # two signs, one meaning
 
     def cell(name):
-        slug, tid, num = rows[name]; pics = ((slug, -6), (second[name], 13)) if name in second else ((slug, None),)
+        slug, tid, num = rows[name]; pics = ((slug, -3), (second[name], 10.5)) if name in second else ((slug, None),)
         imgs = ''.join(f'<img{"" if x is None else " class=two"} src="build/icons/{q}.png" alt=""{"" if x is None else f""" style="left:{x}pt" """}>' for q, x in pics)
         ref = f' <a class="xref" href="#{tid}">\u00a7{num}</a>' if num else ''
         return f'<li class="ek">{imgs}<span>{name}{ref}</span></li>'
@@ -1712,6 +1741,7 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
         for idx, part in enumerate(split_h1(md)):
             ch = Chapter(num, part); ch.structure(heads); chapters.append(ch); jobs.append((num, idx))
     all_ids = set().union(*[c.ids for c in chapters]) if chapters else set()
+    all_ids |= {'icon-reference', 'enemy-icons'}      # the two appendices made by this program
     if only:        # the references to chapters that are not built are known from the headings of the manuscript
         for num in ORDER:
             text = chapter_file(num).read_text(encoding='utf-8') if chapter_file(num) else ''
@@ -1962,6 +1992,7 @@ def finish(doc, pdf):
     for o in [o for o in by_ref.values() if 'Title' in o and 'Dest' in o]:
         title = getattr(o['Title'], 'string', '')
         if title == 'Cover' or title.startswith('Part '): o['Dest'][2:4] = [0, 792]
+        else: o['Dest'][2] = 0      # a centred title stands half-way across: the view opens at the left edge
     # the painted ground of the leaves lies on a layer that a reader can hide, to read or print on white
     leaves = [o for o in pdf.objects if hasattr(o, 'extra') and o.extra.get('Subtype') == '/Image' and (o.extra.get('Width'), o.extra.get('Height')) in LEAF_SIZES()]
     if leaves:

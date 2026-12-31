@@ -4,79 +4,49 @@
 <line x1="88.7" y1="43.97" x2="98.56" y2="43.97" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="88.7" y1="43.97" x2="98.56" y2="43.97" stroke="#7a2616" stroke-width="0.9" stroke-linecap="round"/>
 <circle cx="98.56" cy="43.97" r="1.5" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.4"/>
-<circle cx="83" cy="43.97" r="5.7" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="80.98" y="46.68" font-family="Libre Caslon Text" font-weight="700" font-size="7.13" fill="#fbf6e8">3</text>
-<text x="14.85" y="46.47" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Heroic action</text>
+<text x="27.75" y="46.47" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Heroic action</text>
 <line x1="88.7" y1="89.6" x2="103.81" y2="89.6" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="88.7" y1="89.6" x2="103.81" y2="89.6" stroke="#7a2616" stroke-width="0.9" stroke-linecap="round"/>
 <circle cx="103.81" cy="89.6" r="1.5" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.4"/>
-<circle cx="83" cy="89.6" r="5.7" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="80.86" y="92.39" font-family="Libre Caslon Text" font-weight="700" font-size="7.23" fill="#fbf6e8">4</text>
-<text x="6.75" y="92.1" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Equipment slots</text>
+<text x="19.65" y="92.1" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Equipment slots</text>
 <line x1="88.7" y1="166.49" x2="108.27" y2="166.49" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="88.7" y1="166.49" x2="108.27" y2="166.49" stroke="#7a2616" stroke-width="0.9" stroke-linecap="round"/>
 <circle cx="108.27" cy="166.49" r="1.5" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.4"/>
-<circle cx="83" cy="166.49" r="5.7" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="79.75" y="169.28" font-family="Libre Caslon Text" font-weight="700" font-size="7.23" fill="#fbf6e8">11</text>
-<text x="22.43" y="168.99" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Ember token</text>
+<text x="35.33" y="168.99" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Ember token</text>
 <line x1="190.33" y1="17.7" x2="190.33" y2="34.67" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="190.33" y1="17.7" x2="190.33" y2="34.67" stroke="#7a2616" stroke-width="0.9" stroke-linecap="round"/>
 <circle cx="190.33" cy="34.67" r="1.5" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.4"/>
-<circle cx="190.33" cy="12" r="5.7" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="188.13" y="14.71" font-family="Libre Caslon Text" font-weight="700" font-size="7.13" fill="#fbf6e8">8</text>
-<text x="95.18" y="14.5" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Heroic action token</text>
+<text x="104.38" y="11" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Heroic action token</text>
 <line x1="215.97" y1="17.7" x2="215.97" y2="95.85" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="215.97" y1="17.7" x2="215.97" y2="95.85" stroke="#7a2616" stroke-width="0.9" stroke-linecap="round"/>
 <circle cx="215.97" cy="95.85" r="1.5" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.4"/>
-<circle cx="215.97" cy="12" r="5.7" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="214.17" y="14.72" font-family="Libre Caslon Text" font-weight="700" font-size="6.93" fill="#fbf6e8">7</text>
-<text x="225.17" y="14.5" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Threat</text>
+<text x="215.97" y="11" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Threat</text>
 <line x1="326.45" y1="50.34" x2="274.4" y2="62.56" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="326.45" y1="50.34" x2="274.4" y2="62.56" stroke="#7a2616" stroke-width="0.9" stroke-linecap="round"/>
 <circle cx="274.4" cy="62.56" r="1.5" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.4"/>
-<circle cx="332" cy="49.04" r="5.7" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="329.95" y="51.6" font-family="Libre Caslon Text" font-weight="700" font-size="6.93" fill="#fbf6e8">2</text>
-<text x="341.2" y="51.54" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Illustration</text>
+<text x="328.3" y="51.54" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Illustration</text>
 <line x1="326.6" y1="81.28" x2="274.4" y2="98.89" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="326.6" y1="81.28" x2="274.4" y2="98.89" stroke="#7a2616" stroke-width="0.9" stroke-linecap="round"/>
 <circle cx="274.4" cy="98.89" r="1.5" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.4"/>
-<circle cx="332" cy="79.46" r="5.7" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="330.37" y="82.25" font-family="Libre Caslon Text" font-weight="700" font-size="7.23" fill="#fbf6e8">1</text>
-<text x="341.2" y="81.96" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Name</text>
+<text x="328.3" y="81.96" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Name</text>
 <line x1="326.36" y1="103.99" x2="313.42" y2="102.1" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="326.36" y1="103.99" x2="313.42" y2="102.1" stroke="#7a2616" stroke-width="0.9" stroke-linecap="round"/>
 <circle cx="313.42" cy="102.1" r="1.5" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.4"/>
-<circle cx="332" cy="104.81" r="5.7" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="329.86" y="107.53" font-family="Libre Caslon Text" font-weight="700" font-size="7.16" fill="#fbf6e8">9</text>
-<text x="341.2" y="107.31" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Luck token</text>
+<text x="328.3" y="107.31" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Luck token</text>
 <line x1="326.3" y1="145.36" x2="315.65" y2="145.36" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="326.3" y1="145.36" x2="315.65" y2="145.36" stroke="#7a2616" stroke-width="0.9" stroke-linecap="round"/>
 <circle cx="315.65" cy="145.36" r="1.5" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.4"/>
-<circle cx="332" cy="145.36" r="5.7" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="329.86" y="148.08" font-family="Libre Caslon Text" font-weight="700" font-size="7.15" fill="#fbf6e8">6</text>
-<text x="341.2" y="147.86" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Stat track</text>
+<text x="328.3" y="147.86" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Stat track</text>
 <line x1="326.3" y1="181.7" x2="315.65" y2="181.7" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="326.3" y1="181.7" x2="315.65" y2="181.7" stroke="#7a2616" stroke-width="0.9" stroke-linecap="round"/>
 <circle cx="315.65" cy="181.7" r="1.5" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.4"/>
-<circle cx="332" cy="181.7" r="5.7" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="330.1" y="184.41" font-family="Libre Caslon Text" font-weight="700" font-size="6.9" fill="#fbf6e8">5</text>
-<text x="341.2" y="184.2" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Endurance bar</text>
+<text x="328.3" y="184.2" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Endurance bar</text>
 <line x1="190.33" y1="195.29" x2="190.33" y2="174.94" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="190.33" y1="195.29" x2="190.33" y2="174.94" stroke="#7a2616" stroke-width="0.9" stroke-linecap="round"/>
 <circle cx="190.33" cy="174.94" r="1.5" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.4"/>
-<circle cx="190.33" cy="200.99" r="5.7" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="186.49" y="203.71" font-family="Libre Caslon Text" font-weight="700" font-size="7.12" fill="#fbf6e8">10</text>
-<text x="199.53" y="203.49" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Estus flask token</text>
+<text x="154.07" y="207.99" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Estus flask token</text>
 <text x="105.19" y="78.61" font-family="Cinzel" font-weight="700" font-size="5.6" letter-spacing="0.1" fill="#231f20">Weapon</text>
 <text x="142.03" y="38.05" font-family="Cinzel" font-weight="700" font-size="5.6" letter-spacing="0.1" fill="#231f20">Back-up</text>
 <text x="178.34" y="78.61" font-family="Cinzel" font-weight="700" font-size="5.6" letter-spacing="0.1" fill="#231f20">Weapon</text>
 <text x="141.81" y="119.17" font-family="Cinzel" font-weight="700" font-size="5.6" letter-spacing="0.1" fill="#231f20">Armour</text>
-<circle cx="133.55" cy="123.4" r="5.2" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="131.59" y="125.94" font-family="Libre Caslon Text" font-weight="700" font-size="6.59" fill="#fbf6e8">4</text>
-<circle cx="170.34" cy="82.84" r="5.2" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="168.39" y="85.39" font-family="Libre Caslon Text" font-weight="700" font-size="6.59" fill="#fbf6e8">4</text>
-<circle cx="206.69" cy="123.4" r="5.2" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="204.74" y="125.94" font-family="Libre Caslon Text" font-weight="700" font-size="6.59" fill="#fbf6e8">4</text>
-<circle cx="170.34" cy="163.95" r="5.2" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="168.39" y="166.5" font-family="Libre Caslon Text" font-weight="700" font-size="6.59" fill="#fbf6e8">4</text>
 </svg>

@@ -43,8 +43,6 @@ Enemies grow stronger with the number of characters in the game, and stronger ag
 - Bosses, the enemies set up with the Executioner's Chariot, *mimics*, *invaders*, *summons* and *crystal lizards* are never scaled.
 - Nothing else printed on a *data card* changes.
 
-The play aid kept with this book has a two-sided card with the party's line of this table, before and after the mini-boss falls.
-
 *Example.* With three characters, a Hollow Soldier printed with 1 health and an attack of 4 has 3 health and an attack of 5. Once the mini-boss has fallen it has 5 health and an attack of 6.
 
 ## 8.4 Pushing

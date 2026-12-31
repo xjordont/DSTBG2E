@@ -21,7 +21,7 @@ The movement icon {{icon:ast-0033-enemy-movement-composite-symbol}} shows how an
 
 Movement follows these rules.
 
-- **Nearest character.** Find the nearest character, counted as *range* is (see §5.4), at the start of the movement, not at each node. If several are tied, the target is the one with the aggro token. If none of them holds it, the target is the one with the highest *threat*.
+- **Nearest character.** Find the nearest character, counted as *range* is (see §5.4), at the start of the movement, not at each node. If several are tied, the target is the one with the aggro token or, if none of them holds it, the one with the highest *threat*. The players settle a further tie.
 - **Choice of node.** An enemy takes the shortest way to its target through nodes it may enter (see §5.5), and does not move if there is none. When two nodes take it equally close to where it is going, the players choose which it enters.
 - **Already there.** An enemy does not move towards a character whose node it shares, unless the movement is a *push-move*: that one first clears the enemy's own node (see §8.4).
 - **Moving away.** Each node the enemy enters must be further from the character than the node it leaves. If there is none, it stays.
@@ -45,7 +45,7 @@ Some enemies of Tomb of Giants and Painted World of Ariamis leap. An enemy whose
 The attack icon {{icon:ast-0037-enemy-attack-composite-symbol}} shows the attack an enemy makes. Crossed swords mark a physical attack, and four flames round a white circle {{icon:ast-0042-deal-magical-damage}} mark a magical attack. The number in the centre of the icon is the attack value. Smaller icons beside it modify the attack.
 
 - A skull or a ring gives the target, as it does for movement (see §9.2). If the target is beyond the enemy's *range*, the attack is skipped.
-- The *area-of-effect* icon {{icon:ast-0054-node-attack}} makes a node attack, which targets every character on the target's *node*. Each defends separately.
+- The *node attack* icon {{icon:ast-0054-node-attack}} targets every character on the target's *node*. Each defends separately.
 - The *push* icon {{icon:ast-0058-push-affected-enemies}} makes a *push-attack* (see §8.4).
 - A *condition* icon {{icon:ast-0063-bleed}} {{icon:ast-0065-poison}} {{icon:ast-0064-frostbite}} {{icon:ast-0066-stagger}} marks each character hit with the matching condition token (see §8.5).
 
@@ -101,7 +101,7 @@ A character may *parry* an attack only when all of these hold.
 - The character has a weapon or shield in the left weapon slot and is not wielding that card *two-handed* (see §10.4).
 - The attacker is on the character's *node*.
 - The attacker is not a boss.
-- The attack is not a *push-attack*, a *push-move* or a node attack.
+- The attack is not a *push-attack*, a *push-move* or a *node attack*.
 
 A parry is paid for and rolled as a *dodge* (see §9.5), but it always needs a result of at least 1. A card that forbids its wearer to dodge does not forbid a parry.
 

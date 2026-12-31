@@ -96,9 +96,9 @@
    "asset": "AST-0189",
    "at": "top",
    "chapter": "03",
-   "width": "415pt",
-   "caption": "<strong>A character dashboard,</strong> the Herald's. The numbers are those of the list in §3.1.",
-   "alt": "The dashboard of the Herald with eleven numbered parts, named round it: name, illustration, heroic action, equipment slots, endurance bar, stat progression track, threat, and the slots of the heroic action, luck, estus flask and ember tokens. The equipment slots are named on the board: a weapon slot at the left and at the right, between them the back-up slot at the top and the armour slot below it."
+   "width": "470pt",
+   "caption": "<strong>A character dashboard,</strong> the Herald's, and its parts.",
+   "alt": "The dashboard of the Herald with eleven parts, named round it: name, illustration, heroic action, equipment slots, endurance bar, stat progression track, threat, and the slots of the heroic action, luck, estus flask and ember tokens. The equipment slots are named on the board: a weapon slot at the left and at the right, between them the back-up slot at the top and the armour slot below it."
   },
   {
    "file": "assets/diagrams/ast-0188-the-table-set-up.svg",
@@ -759,32 +759,32 @@
    ]
   },
   {
-      "name": "card-backs",
-      "asset": "AST-0089",
-      "at": "in",
-      "section": "sec-2-6",
-      "after_text": "An encounter card shows the level",
-      "row": [
-        {
-          "file": "assets/frames/ast-0089-card-back-encounter-level-1.png",
-          "width": "50pt",
-          "label": "Encounter",
-          "alt": "The back of a Level 1 encounter card."
-        },
-        {
-          "file": "assets/frames/ast-0089-card-back-event.png",
-          "width": "58pt",
-          "label": "Event",
-          "alt": "The back of an event card."
-        },
-        {
-          "file": "assets/frames/ast-0089-card-back-treasure.png",
-          "width": "58pt",
-          "label": "Treasure",
-          "alt": "The back of a treasure card."
-        }
-      ]
+   "name": "card-backs",
+   "asset": "AST-0089",
+   "at": "in",
+   "section": "sec-2-6",
+   "after_text": "An encounter card shows the level",
+   "row": [
+    {
+     "file": "assets/frames/ast-0089-card-back-encounter-level-1.png",
+     "width": "56pt",
+     "label": "Encounter",
+     "alt": "The back of a Level 1 encounter card."
     },
+    {
+     "file": "assets/frames/ast-0089-card-back-event.png",
+     "width": "56pt",
+     "label": "Event",
+     "alt": "The back of an event card."
+    },
+    {
+     "file": "assets/frames/ast-0089-card-back-treasure.png",
+     "width": "56pt",
+     "label": "Treasure",
+     "alt": "The back of a treasure card."
+    }
+   ]
+  },
   {
    "file": "assets/photography/ast-0132-token-terrain-gravestone-render.png",
    "asset": "AST-0132",
@@ -817,6 +817,15 @@
    "class": "float",
    "ground": true,
    "alt": "A closed treasure chest model."
+  },
+  {
+   "file": "assets/diagrams/ast-0215-trap-tokens.svg",
+   "asset": "AST-0215",
+   "at": "in",
+   "section": "sec-5-5",
+   "after_text": "When a character moves or is pushed",
+   "width": "252pt",
+   "alt": "Three round trap tokens. Face down: two yellow spears in a glowing ring on stone. Blank: bare stone. Sprung: a wall with two white discs on it, a 2 beside a sword for the damage at the left and a 2 beside a rolling figure for the dodge difficulty at the right."
   },
   {
    "file": "assets/photography/ast-0205-token-spark-dial-assembled.png",
@@ -910,7 +919,7 @@
     {
      "file": "assets/frames/ast-0207-enemy-card-crystal-lizard-scan.png",
      "alt": "The data card of the Crystal Lizard, a creature of rock with a great pale crystal on its back.",
-     "width": "140pt",
+     "width": "150pt",
      "label": "The data card"
     }
    ]
@@ -1350,12 +1359,20 @@
   {
    "file": "assets/diagrams/ast-0210-boss-movement.svg",
    "asset": "AST-0210",
-   "at": "in",
-   "section": "sec-16-2",
-   "after_text": "Onto a character",
-   "width": "252pt",
-   "caption": "<strong>A boss moves.</strong> The small skull is the aggro token. 1 Away: with its back arc turned to one of the ringed nodes, all equally far from the Knight, it steps backwards. 2 Towards: the Knight stands in its left arc before it turns. 3 So the Knight is placed on the left of its base.",
-   "alt": "Three tiles. 1: the boss faces the Knight at the left wall; the five nodes on its other sides are ringed, and an arrow leads backwards to the one at the right wall. 2: the boss at the foot faces right, the Knight on the node above it; a turning arrow and a straight one lead up to the Knight. 3: the boss stands on that node facing up, with the Knight on the left side of its base."
+   "at": "top",
+   "width": "520pt",
+   "caption": "<strong>How a boss moves</strong> (see §16.2). Six movements, each on its own tile.",
+   "alt": "Six numbered pictures of a tile with a boss and the Knight. 1 Away: the boss in the middle faces the Knight at the left wall; the five nodes further away are ringed and an arrow leads backwards to the one at the right wall. 2 Towards: the boss at the right wall turns to the left and moves to the middle node, the adjacent one nearest the Knight at the left wall. 3 Onto a node: the boss at the foot, which faced right, turns up and moves onto the Knight's node; the Knight is on the left side of its base. 4 Turn: the boss has turned from the top to the right; the Knight on its base has not moved and is in its left arc. 5 Rotate: the boss has turned from the top to the foot; the Knight on the node above it is in its back arc. 6 Leap: the boss is placed on the Knight's node with its facing unchanged and the Knight is pushed to an adjacent node.",
+   "chapter": "16"
+  },
+  {
+   "file": "assets/diagrams/ast-0214-special-boss-boards.svg",
+   "asset": "AST-0214",
+   "width": "520pt",
+   "caption": "<strong>Boards with nodes of their own.</strong> The boss sides of four game boards. Chapter 17 gives the rules of the marked nodes.",
+   "alt": "Four plans of game boards of seven staggered rows of nodes, each with its doorway at the foot. Asylum Demon: the pillar nodes are the four one step in from each corner along the diagonals. Guardian Dragon: the cage nodes are the four corner nodes. Old Iron King: the Iron King nodes are the middle node of the second row, opposite the doorway, and the outer nodes of the middle row; the first row has only its corner nodes, and the third and fifth rows only their two inner nodes. Executioner's Chariot: a wall fills the centre.",
+   "at": "foot",
+   "section": "sec-15-6"
   },
   {
    "file": "assets/diagrams/ast-0211-tokens-of-the-core-set.svg",
@@ -1400,45 +1417,77 @@
   },
   {
    "name": "character-models",
-   "asset": "AST-0138",
+   "asset": "AST-0213",
    "at": "top",
    "chapter": "02",
    "row": [
     {
-     "file": "assets/photography/ast-0138-expansion-miniature-character-cleric.png",
-     "width": "62pt",
-     "label": "Cleric",
-     "alt": "A woman in a hood with a mace and a kite shield."
+     "file": "assets/photography/ast-0213-core-miniature-character-assassin.png",
+     "width": "66pt",
+     "label": "Assassin",
+     "alt": "A hooded figure in a deep lunge, a sword held far back and a small round shield before him.",
+     "lw": 54
     },
     {
-     "file": "assets/photography/ast-0138-expansion-miniature-character-deprived.png",
-     "width": "54pt",
-     "label": "Deprived",
-     "alt": "A man in a loincloth with a club and a shield of planks."
+     "file": "assets/photography/ast-0213-core-miniature-character-herald.png",
+     "width": "52pt",
+     "label": "Herald",
+     "alt": "A knight with a spear held low and a kite shield.",
+     "lw": 46
     },
     {
-     "file": "assets/photography/ast-0138-expansion-miniature-character-mercenary.png",
-     "width": "62pt",
-     "label": "Mercenary",
-     "alt": "A man in a headscarf, a curved sword raised."
+     "file": "assets/photography/ast-0213-core-miniature-character-knight.png",
+     "width": "35pt",
+     "label": "Knight",
+     "alt": "A knight in full plate, his sword drawn across his body and a shield on his arm.",
+     "lw": 44
     },
     {
-     "file": "assets/photography/ast-0138-expansion-miniature-character-pyromancer.png",
-     "width": "42pt",
-     "label": "Pyromancer",
-     "alt": "A woman in furs, an axe raised, a round shield low."
-    },
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-character-sorcerer.png",
+     "file": "assets/photography/ast-0213-core-miniature-character-warrior.png",
      "width": "58pt",
-     "label": "Sorcerer",
-     "alt": "A man in a long hooded robe, a round shield at his back."
+     "label": "Warrior",
+     "alt": "A broad man in mail and furs with a long axe and a round shield.",
+     "lw": 50
     },
     {
-     "file": "assets/photography/ast-0138-expansion-miniature-character-thief.png",
-     "width": "64pt",
-     "label": "Thief",
-     "alt": "A hooded man, crouched, with a curved knife and a round shield."
+     "file": "assets/photography/ast-0213-core-miniature-hollow-soldier.png",
+     "width": "54pt",
+     "label": "Hollow Soldier",
+     "alt": "A hollow in ragged mail with a straight sword and a round shield.",
+     "lw": 50,
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0213-core-miniature-crossbow-hollow.png",
+     "width": "32pt",
+     "label": "Crossbow Hollow",
+     "alt": "A hooded hollow with a crossbow.",
+     "lw": 58,
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0213-core-miniature-large-hollow-soldier.png",
+     "width": "48pt",
+     "label": "Large Hollow Soldier",
+     "alt": "A tall, bare-headed hollow who holds a great axe across his body.",
+     "lw": 56,
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0213-core-miniature-silver-knight-swordsman.png",
+     "width": "36pt",
+     "label": "Silver Knight Swordsman",
+     "alt": "A knight in a horned helm with a sword and a great engraved shield.",
+     "lw": 62,
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0213-core-miniature-silver-knight-greatbowman.png",
+     "width": "48pt",
+     "label": "Silver Knight Greatbowman",
+     "alt": "A knight in a horned helm who draws a bow taller than himself.",
+     "lw": 66,
+     "tone": true
     }
    ]
   },
@@ -1448,63 +1497,74 @@
    "at": "top",
    "chapter": "02",
    "row": [
-     {
-       "file": "assets/photography/ast-0138-expansion-miniature-black-hollow-mage.png",
-       "width": "50pt",
-       "label": "Black Hollow Mage",
-       "alt": "A robed figure in a wide, tall headdress.",
-       "tone": true
-     },
-     {
-       "file": "assets/photography/ast-0138-expansion-miniature-demonic-foliage.png",
-       "width": "50pt",
-       "label": "Demonic Foliage",
-       "alt": "A figure of roots and leaves that stands like a man.",
-       "tone": true
-     },
-     {
-       "file": "assets/photography/ast-0131-miniature-giant-skeleton-archer.png",
-       "width": "54pt",
-       "label": "Giant Skeleton",
-       "alt": "A tall skeleton with a long bow and an arrow in hand.",
-       "tone": true
-     },
-     {
-       "file": "assets/photography/ast-0138-expansion-miniature-mushroom-parent.png",
-       "width": "54pt",
-       "label": "Mushroom Parent",
-       "alt": "A great mushroom with arms and legs.",
-       "tone": true
-     },
-     {
-       "file": "assets/photography/ast-0138-expansion-miniature-shears-scarecrow.png",
-       "width": "34pt",
-       "label": "Shears Scarecrow",
-       "alt": "A gaunt figure with a pair of shears held high.",
-       "tone": true
-     },
-     {
-       "file": "assets/photography/ast-0138-expansion-miniature-silver-knight-spearman.png",
-       "width": "37pt",
-       "label": "Silver Knight",
-       "alt": "A horned knight behind a tall shield, a long spear upright.",
-       "tone": true
-     },
-     {
-       "file": "assets/photography/ast-0138-expansion-miniature-stone-knight.png",
-       "width": "62pt",
-       "label": "Stone Knight",
-       "alt": "A knight of stone with a sword and a long shield.",
-       "tone": true
-     },
-     {
-       "file": "assets/photography/ast-0131-miniature-skeleton-beast.png",
-       "width": "62pt",
-       "label": "Skeleton Beast",
-       "alt": "A skeleton on all fours, its long arms bent.",
-       "tone": true
-     }
-   ]
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-character-cleric.png",
+     "width": "50pt",
+     "label": "Cleric",
+     "alt": "A woman in a hood with a mace and a kite shield.",
+     "lw": 46
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-character-deprived.png",
+     "width": "43pt",
+     "label": "Deprived",
+     "alt": "A man in a loincloth with a club and a shield of planks.",
+     "lw": 50
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-character-mercenary.png",
+     "width": "50pt",
+     "label": "Mercenary",
+     "alt": "A man in a headscarf, a curved sword raised.",
+     "lw": 58
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-character-pyromancer.png",
+     "width": "34pt",
+     "label": "Pyromancer",
+     "alt": "A woman in furs, an axe raised, a round shield low.",
+     "lw": 64
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-character-sorcerer.png",
+     "width": "46pt",
+     "label": "Sorcerer",
+     "alt": "A man in a long hooded robe, a round shield at his back.",
+     "lw": 52
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-character-thief.png",
+     "width": "51pt",
+     "label": "Thief",
+     "alt": "A hooded man, crouched, with a curved knife and a round shield.",
+     "lw": 48
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-mushroom-parent.png",
+     "width": "43pt",
+     "label": "Mushroom Parent",
+     "alt": "A great mushroom with arms and legs.",
+     "tone": true,
+     "lw": 54
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-stone-knight.png",
+     "width": "50pt",
+     "label": "Stone Knight",
+     "alt": "A knight of stone with a sword and a long shield.",
+     "tone": true,
+     "lw": 48
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-shears-scarecrow.png",
+     "width": "27pt",
+     "label": "Shears Scarecrow",
+     "alt": "A gaunt figure with a pair of shears held high.",
+     "tone": true,
+     "lw": 60
+    }
+   ],
+   "caption": "<strong>Miniatures.</strong> Above, characters and enemies of the core set; below, those of expansions."
   },
   {
    "name": "treasure-kinds",
@@ -1513,31 +1573,31 @@
    "section": "sec-2-5",
    "after_text": "In all, 519 treasure cards",
    "row": [
-    {
-     "file": "assets/frames/ast-0207-equipment-card-greataxe-2017-scan.png",
-     "width": "56pt",
-     "label": "Weapon",
-     "alt": "The treasure card Greataxe."
-    },
-    {
-     "file": "assets/frames/ast-0207-equipment-card-sunless-armour-2017-scan.png",
-     "width": "56pt",
-     "label": "Armour",
-     "alt": "The treasure card Sunless Armour."
-    },
-    {
-     "file": "assets/frames/ast-0207-spell-card-heal-scan.png",
-     "width": "56pt",
-     "label": "Spell",
-     "alt": "The spell card Heal."
-    },
-    {
-     "file": "assets/frames/ast-0207-equipment-card-titanite-shard-2017-scan.png",
-     "width": "56pt",
-     "label": "Upgrade",
-     "alt": "The treasure card Titanite Shard."
-    }
-   ]
+        {
+          "file": "assets/frames/ast-0086-equipment-card-hand-axe.png",
+          "width": "56pt",
+          "label": "Hand Axe",
+          "alt": "The starting equipment card Hand Axe."
+        },
+        {
+          "file": "assets/frames/ast-0086-equipment-card-winged-spear.png",
+          "width": "56pt",
+          "label": "Winged Spear",
+          "alt": "The treasure card Winged Spear, a two-handed weapon."
+        },
+        {
+          "file": "assets/frames/ast-0086-equipment-card-chloranthy-ring.png",
+          "width": "56pt",
+          "label": "Chloranthy Ring",
+          "alt": "The treasure card Chloranthy Ring, an armour upgrade."
+        },
+        {
+          "file": "assets/frames/ast-0086-equipment-card-ember.png",
+          "width": "56pt",
+          "label": "Ember",
+          "alt": "The ember card."
+        }
+      ]
   },
   {
    "name": "boss-models",
@@ -1546,27 +1606,27 @@
    "section": "sec-2-3",
    "after_text": "Each mini-boss",
    "row": [
-     {
-       "file": "assets/photography/ast-0202-boss-model-titanite-demon.png",
-       "width": "76pt",
-       "label": "Titanite Demon",
-       "alt": "A headless demon of stone with a long polearm.",
-       "tone": true
-     },
-     {
-       "file": "assets/photography/ast-0131-miniature-black-knight.png",
-       "width": "60pt",
-       "label": "Black Knight",
-       "alt": "A horned knight with a glaive held low and a long shield.",
-       "tone": true
-     },
-     {
-       "file": "assets/photography/ast-0138-expansion-miniature-sir-alonne.png",
-       "width": "40pt",
-       "label": "Sir Alonne",
-       "alt": "A samurai who holds a very long sword straight up.",
-       "tone": true
-     }
+    {
+     "file": "assets/photography/ast-0202-boss-model-titanite-demon.png",
+     "width": "76pt",
+     "label": "Titanite Demon",
+     "alt": "A headless demon of stone with a long polearm.",
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0213-core-miniature-boreal-outrider-knight.png",
+     "width": "62pt",
+     "label": "Boreal Outrider Knight",
+     "alt": "A knight crouched on one hand, a curved sword raised over his head.",
+     "lw": 76
+    },
+    {
+     "file": "assets/photography/ast-0213-core-miniature-winged-knight.png",
+     "width": "72pt",
+     "label": "Winged Knight",
+     "alt": "A stout knight in heavy armour with a long halberd and small wings on his back.",
+     "lw": 70
+    }
    ]
   }
  ],
@@ -1664,11 +1724,7 @@
     "max_h": 250
    }
   },
-  "16": {
-   "header": {
-    "file": "assets/art/ast-0157-gaping-dragon-cover-art-only.jpg"
-   }
-  },
+  "16": {},
   "17": {
    "end_art": {
     "file": "assets/art/ast-0130-phantoms-procession-graded.jpg",
@@ -1682,9 +1738,9 @@
   },
   "19": {
    "end_art": {
-    "file": "assets/art/ast-0130-chariot-rope-bridge-at-dusk.png",
-    "w": 252,
-    "column": true
+    "file": "assets/art/ast-0129-env-kalameet-breath-and-knight.png",
+    "w": 230,
+    "min": 130
    }
   },
   "20": {
@@ -2419,7 +2475,10 @@
   "cost_split": 160,
   "end_min": 240,
   "force": {
-   "sec-7-5": "page",
+   "sec-15-6": "page",
+    "sec-19-14": "page",
+    "app-a-boss-encounter-levels": "column",
+    "sec-7-5": "page",
    "sec-6-1": "column",
    "sec-17-3": "page",
    "sec-17-5": "column",

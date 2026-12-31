@@ -4443,3 +4443,19 @@ Skill 1.0, 1,200 games a cell, ±3; skill 0.9, 600 games, ±4 (`work/phase14/sim
 | Core set, skill 0.9 | 57 | 37 | 40 | 39 |
 | Every set, skill 0.9 | 44 | 39 | 42 | 47 |
 | The First Journey, campaign | 48 | 46 | 54 | 62 |
+
+### 52.7 Third review round
+
+The last of the three rounds, by fresh reviewers on a build of 72 pages. Designer 8.0, new player 8.5, technical 9; neither the technical nor the rules reviewer found anything that bars release. What was verified was mended; most of it is pages, not rules. Rulings:
+
+| Question | Ruling, and why |
+|---|---|
+| "Area-of-effect" (§9.2, §16.3) | It is now the *node attack*. The old name promised an area of several nodes; the icon means every model on one node. |
+| Enemies of equal threat and range to the target (§9.2) | The players settle a further tie. |
+| Damage from a trap or a condition (§7.5) | It does not move the aggro token, for no attack was made. |
+| The Gargoyle's added stamina (§17.3) | It is paid for each attack, not for each activation. |
+| Trap cards (§7.8) | They stand with the other cards of the Events Expansion II, no longer in chapter 5. |
+
+The boss movements of §16.2 are drawn, one panel for each; so are the four game boards with nodes of their own (§15.4) and the three sides of a trap token (§5.5). The models of chapter 2 are those of the core set. Campaign tables give a named encounter a line of its own.
+
+Reviewers asked in each round for a "your first game" box. The author has ruled it out, and it is not in the book.

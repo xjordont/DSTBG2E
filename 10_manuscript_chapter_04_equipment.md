@@ -30,7 +30,8 @@ Dice are shown by colour, as black {{icon:ast-0051-black-dice}}, blue {{icon:ast
 
 Where a card's text differs from this book, the card is followed, except for the *ember* card (see §4.4).
 
-- An activation is a turn. "The next enemy activation" and "until the next character activation" end once every enemy has taken its next turn, and the party's first activation is one turn of every character.
+- An activation is a turn. The party's first activation is one turn of every character.
+- "The next enemy activation" and "until the next character activation" last until every enemy has taken its next turn.
 - "+1 damage" adds to the attack value and "+1 success" to the result of a roll. Health gained is damage removed, health lost is damage suffered and stamina gained is stamina recovered. No cost falls below 0.
 - *Stamina* that a card gives at the start of a turn replaces the 1 recovered then (see §10.1).
 - A card used "once per spark" is turned face down until the next *rest* at the *bonfire*. A card that is discarded returns to the box.

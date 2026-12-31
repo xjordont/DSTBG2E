@@ -1394,7 +1394,8 @@ def listed_kinds():
     """The table of 4.3 as it stands in the manuscript: ({spell: kind}, {word in a catalyst's name: kind}, names listed twice)."""
     book = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '10_manuscript_chapter_04_equipment.md'), encoding='utf-8').read()
     part = book.split('\n## 4.3 ')[1].split('\n## ')[0]; rows = [[x.strip() for x in ln.strip().strip('|').split('|')] for ln in part.splitlines() if ln.startswith('|')]
-    assert rows[0] == ['Kind', 'Catalyst', 'Spells'] and len(rows) == 5, rows
+    assert rows[0] == ['Kind (catalyst)', 'Spells'] and len(rows) == 5, rows
+    rows = [rows[0], rows[1]] + [[r[0].split(' (')[0], r[0].split(' (')[1].rstrip(')'), r[1]] for r in rows[2:]]      # kind, catalyst, spells
     names = [(x.strip(), k.lower()) for k, _, sp in rows[2:] for x in sp.split(',')]; cats = {w.strip(): k.lower() for k, c_, _ in rows[2:] for w in c_.split(' or ')}
     return dict(names), cats, [n for n, k in Counter(n for n, _ in names).items() if k > 1]
 _bk, _ct, _tw = listed_kinds(); _sc = {k: v for k, v in CARDS.items() if v.get('spell') or CH_base(k) in SPELL_UPS}

@@ -47,9 +47,9 @@ Some attack options show a range {{icon:ast-0060-attack-range}} that differs fro
 
 An attack option with the *shift* icon {{icon:ast-0057-shift}} lets the character move up to the number of nodes shown. A shift icon before the dice icons is used before the target is named, and must end with an enemy within range. One after the dice icons is used after the roll. An icon without a number allows one node. A shift costs no stamina and is separate from the character's *walk* and *run*.
 
-### Area-of-Effect
+### Node Attack
 
-An attack with the *area-of-effect* icon {{icon:ast-0054-node-attack}} targets every enemy on a single node within range in place of one enemy. Make the attack roll once and compare it with the block or resist of each enemy on the node.
+An attack with the *node attack* icon {{icon:ast-0054-node-attack}} targets every enemy on a single node within range in place of one enemy. Make the attack roll once and compare it with the block or resist of each enemy on the node.
 
 ### Shaft
 

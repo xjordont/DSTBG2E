@@ -71,7 +71,7 @@ img.icon { height: 1.28em; width: auto; vertical-align: -0.29em; margin: 0 0.05e
 .banner .kicker { font: 600 7.4pt/9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.14em; padding-left: 0.14em; text-transform: uppercase; color: #5a4416; margin-bottom: 2pt; }
 .trow { display: flex; align-items: center; }
 .banner h1 { flex: 0 1 auto; max-width: 400pt; font: 700 20pt/1.12 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; margin: 0 12pt; text-align: center; hyphens: manual; color: #231f20;
-             string-set: chapter attr(data-running), section ""; bookmark-level: 1; bookmark-state: closed; bookmark-label: attr(data-bookmark); }
+             string-set: chapter attr(data-running), section ""; bookmark-level: 2; bookmark-state: closed; bookmark-label: attr(data-bookmark); }
 .tarm { flex: 1 1 40pt; min-width: 40pt; display: flex; align-items: center; }
 .tarm .kn { flex: none; width: 8.4pt; height: 8.4pt; background: url("../assets/ornaments/ast-0075-knot-square.png") center / contain no-repeat; }
 .tarm span { flex: 1; height: 0; border-top: 0.5pt solid #3a322b; margin: 0 0 0 2pt; }
@@ -116,13 +116,13 @@ img.icon { height: 1.28em; width: auto; vertical-align: -0.29em; margin: 0 0.05e
 
 /* ---------- headings ---------- */
 h2 { font: 700 11.8pt/1.18 "Caslon Figures", "Cinzel"; letter-spacing: 0.015em; margin: 13pt 0 5pt 0; padding-bottom: 2.4pt; border-bottom: 0.5pt solid var(--rule);
-     break-after: avoid; string-set: section attr(data-run); bookmark-level: 2; hyphens: manual; text-align: left; position: relative; }
+     break-after: avoid; string-set: section attr(data-run); bookmark-level: 3; hyphens: manual; text-align: left; position: relative; }
 /* the section rule ends in a knot, centred on the rule */
 h2::after { content: ""; position: absolute; right: 0; bottom: -2.95pt; width: 5.4pt; height: 5.4pt; background: url("../assets/ornaments/ast-0075-knot-square.png") center / contain no-repeat; }
 h2 .secnum { color: #5a4416; margin-right: 0.2em; string-set: section attr(data-own); }
 h2.long { font-size: 11.3pt; letter-spacing: 0; }
 .sec:first-child > h2:first-child { margin-top: 0; }
-h3 { font: 700 8.7pt/1.2 "Caslon Figures", "Cinzel"; letter-spacing: 0.06em; text-transform: uppercase; margin: 9pt 0 3pt 0; break-after: avoid; bookmark-level: 3; hyphens: manual; text-align: left; color: #5a4416; }
+h3 { font: 700 8.7pt/1.2 "Caslon Figures", "Cinzel"; letter-spacing: 0.06em; text-transform: uppercase; margin: 9pt 0 3pt 0; break-after: avoid; bookmark-level: 4; hyphens: manual; text-align: left; color: #5a4416; }
 h4 { font: italic 700 8.9pt/1.25 "Libre Caslon Text"; margin: 6pt 0 2pt 0; break-after: avoid; bookmark-level: none; }
 /* the name of a boss stands over all the rules of that boss: between a section head and a sub-head, on the same lines */
 h3.bossname { font-size: 10.4pt; line-height: 10.5pt; letter-spacing: 0.02em; text-transform: none; color: #231f20; }
@@ -211,6 +211,7 @@ li.setup + li.setup::before { top: calc(0.47em + 2.4pt); }
            background-color: var(--tint); background-origin: border-box; background-repeat: no-repeat; background-size: 4.8pt 4.8pt;
            background-image: url("../assets/ornaments/ast-0075-knot-square.png"), url("../assets/ornaments/ast-0075-knot-square.png"), url("../assets/ornaments/ast-0075-knot-square.png"), url("../assets/ornaments/ast-0075-knot-square.png");
            background-position: left top, right top, left bottom, right bottom; }
+.cardrules.across { margin: 10pt 0 0 0; break-inside: avoid; } .cardrules.across > ul { columns: 2; column-gap: 16pt; margin: 0; }
 .cardrules > p { font: 700 8.2pt/11pt "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; color: #5a4416; }
 .su { display: block; padding-left: 9pt; text-indent: -9pt; }
 .sl { font: 600 7pt "Caslon Figures", "Cinzel"; letter-spacing: 0.08em; text-transform: uppercase; color: #5a4416; margin-right: 0.25em; }
@@ -234,7 +235,7 @@ tbody tr:last-child td { border-bottom: 0.8pt solid #231f20; }
 td.num, th.num { text-align: center; }
 td.nw { white-space: nowrap; }
 td:first-child, th:first-child { hyphens: manual; }
-/* the campaign tables, all on one grid (252 pt less 21.5 pt of gaps); each named encounter has a line of its own */
+/* the campaign tables: each has the widths its own names need (tools/build_pdf.py); where an encounter is named, each has a line of its own */
 table.spells { table-layout: fixed; } table.spells td { white-space: normal; }
 table.spells th:nth-child(1) { width: 46pt; } table.spells th:nth-child(2) { width: 47pt; }
 table.camp { table-layout: fixed; }
@@ -242,7 +243,6 @@ table.camp th, table.camp td { white-space: normal; padding: 3.7pt 0 3.7pt 4pt; 
 table.camp th { letter-spacing: 0.02em; padding-top: 2.6pt; padding-bottom: 2.1pt; }
 table.camp th:nth-child(2), table.camp td:nth-child(2) { padding-left: 6pt; }
 table.camp th:nth-child(3), table.camp td:nth-child(3) { padding-left: 7pt; padding-right: 4.5pt; }
-table.camp th:nth-child(1) { width: 70pt; } table.camp th:nth-child(2) { width: 101.5pt; } table.camp th:nth-child(3) { width: 59pt; }
 table.finder { table-layout: fixed; } table.finder th:nth-child(1) { width: 170pt; } table.finder th:nth-child(2) { width: 62pt; } table.finder td { padding-top: 1.9pt; padding-bottom: 1.9pt; white-space: normal; } table.finder a { color: inherit; font-weight: 700; }
 .enc { display: block; white-space: nowrap; } .enc.more { padding-left: 8.4pt; }
 p.tablenote { font-style: italic; font-size: 8.2pt; margin-top: 2pt; }
@@ -361,7 +361,7 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 /* the two pages of signs, one grid */
 .icons .trow { margin-bottom: 6pt; }
 .ekgrid { columns: 3; column-fill: auto; column-gap: 18pt; margin: 4pt 0 0 0; }
-.ekh { bookmark-level: 2; string-set: none; font: 600 9.4pt/1.2 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; color: #5a4416; margin: 11pt 0 3pt 0; padding-bottom: 2pt; border-bottom: 0.6pt solid #b9a36a; }
+.ekh { bookmark-level: 3; string-set: none; font: 600 9.4pt/1.2 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; color: #5a4416; margin: 11pt 0 3pt 0; padding-bottom: 2pt; border-bottom: 0.6pt solid #b9a36a; }
 .ekh::after { content: none; }
 .ekk.nc { break-before: column; }
 .ekgrid > .ekk:first-child .ekh, .ekk.nc .ekh { margin-top: 0; }
@@ -371,7 +371,7 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .ekl > li.ek::before { content: none; }
 .ek img { position: absolute; left: 3pt; top: 0.6pt; height: 19.6pt; width: 23pt; object-fit: contain; }
 .signs .ek img { height: 17.6pt; top: 1.4pt; }
-.signs .ek img.two { width: 17pt; }
+.signs .ek img.two { width: 13pt; }
 .ek span { display: block; }
 @page backcover { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-center { content: none; background: none } }
 .backcover { page: backcover; break-before: page; width: 8.5in; height: 11in; position: relative; color: #f4f2ea;
@@ -387,7 +387,7 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .qpage { break-before: page; }
 .quickref .kicker, .icons .kicker { font: 600 7.4pt/9pt "Caslon Figures", "Cinzel"; letter-spacing: 0.14em; padding-left: 0.14em; text-transform: uppercase; color: #5a4416; text-align: center; margin-top: -8pt; }
 .quickref h1, .icons h1 { font: 700 18pt/1.1 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; text-align: center; margin: 0 12pt; color: #231f20;
-               string-set: chapter attr(data-running), section ""; bookmark-level: 1; bookmark-state: closed; bookmark-label: attr(data-bookmark); }
+               string-set: chapter attr(data-running), section ""; bookmark-level: 2; bookmark-state: closed; bookmark-label: attr(data-bookmark); }
 .quickref .trow { margin-bottom: 3pt; }
 .qnote p { font: italic 7.6pt/10pt "Libre Caslon Text"; text-align: center; hyphens: manual; margin: 0 0 5pt 0; }
 .qrow { display: flex; margin-bottom: 6.5pt; column-gap: 6pt; }
@@ -416,8 +416,8 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .qic { display: inline-block; width: 13pt; height: 9.5pt; margin-right: 3pt; vertical-align: -2.4pt; background: center / contain no-repeat; }
 
 /* ---------- the pages that open the parts ---------- */
-@page part { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-center { content: none; background: none } }
-.part { page: part; break-before: page; width: 8.5in; height: 11in; position: relative; overflow: hidden; background: #0b0b0b; color: #f4f2ea; string-set: chapter "", section ""; }
+@page part { margin: 0; background: #0b0b0b; @top-left { content: none } @top-right { content: none } @bottom-center { content: none; background: none } }
+.part { page: part; break-before: page; width: 8.56in; height: 11in; position: relative; overflow: hidden; background: #0b0b0b; color: #f4f2ea; string-set: chapter "", section ""; }
 .part .pa { position: absolute; display: block; }
 .part .pshade { position: absolute; left: 0; width: 612pt; height: 130pt; background: linear-gradient(to bottom, rgba(11,11,11,0), rgba(11,11,11,1)); }
 .part .pfoot { position: absolute; left: 66pt; width: 480pt; bottom: 48pt; text-align: center; }
@@ -431,6 +431,7 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .part li a { display: block; position: relative; padding: 0 16pt 0 20pt; }
 .part li a::after { content: leader(". ") "\00a0" target-counter(attr(href), page); margin-right: -16pt; }
 .part li .tn { position: absolute; left: 0; color: #c9ad6a; }
+.tc.tcpart { margin-bottom: 0; break-after: avoid; }
 .toc .tpart { display: block; position: relative; font: 700 8.2pt/1.25 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; color: #7a2616; padding: 0 15pt 0 0; margin: 2pt 0 3.4pt 0; break-after: avoid; }
 /* a figure over the full measure at the foot of a chapter may bear a title */
 .figtitle { text-align: left; margin: 7pt 0 5pt 0; }

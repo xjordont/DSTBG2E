@@ -162,7 +162,7 @@ A frostbite or stagger token placed during the model's own turn stays until the 
 
 ## Beginning a Boss Encounter (see §15.2, §15.5)
 
-1. Shuffle the boss's behaviour cards and deal its deck size face down. The *heat-up* cards lie beside the tile.
+1. The behaviour deck was built at setup, the *heat-up* cards beside it. Build it afresh only after a *failed* encounter or one a card ended.
 2. Place the characters on the *entry nodes* and the boss on its *spawn node*, facing them.
 3. Set its health dial and give out the *aggro* token.
 
@@ -200,7 +200,7 @@ Both additions double once the *mini-boss* has fallen, but not in a campaign (se
 ## After a Cleared Encounter (see §7.5)
 
 1. Take back dropped *souls* and gain the reward.
-2. On a first clear, take the tile's treasure cards and open any *chest*. A *gravestone* shows one hidden card. Mark the encounter card with a black cube.
+2. On a first clear, take the tile's treasure cards. Open any *chest*; a *gravestone* shows one hidden card. Mark the encounter card with a black cube.
 3. Remove all *stamina* cubes and *condition* tokens. Damage stays.
 4. Visit Andre, then go on to the next tile, or *rest* at the *bonfire* for a *spark*.
 

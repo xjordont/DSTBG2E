@@ -197,13 +197,40 @@
  "assets/diagrams/ast-0212-parry.svg": [
   "figure, §9.6"
  ],
+ "assets/frames/ast-0086-equipment-card-carthus-flame-arc.png": [
+  "figure, §6.2"
+ ],
+ "assets/frames/ast-0086-equipment-card-dark-sword.png": [
+  "figure, §6.2"
+ ],
  "assets/frames/ast-0086-equipment-card-dragonslayer-spear-2017.png": [
   "figure, §10.3"
+ ],
+ "assets/frames/ast-0086-equipment-card-greatsword-of-artorias.png": [
+  "figure, §6.2"
+ ],
+ "assets/frames/ast-0086-equipment-card-morning-star-2017.png": [
+  "figure, §6.2"
+ ],
+ "assets/frames/ast-0088-behaviour-card-deaths-embrace.png": [
+  "figure, chapter 8"
+ ],
+ "assets/frames/ast-0088-behaviour-card-sword-slam.png": [
+  "figure, chapter 8"
+ ],
+ "assets/frames/ast-0088-enemy-card-mushroom-parent.png": [
+  "figure, chapter 8"
+ ],
+ "assets/frames/ast-0088-enemy-card-stone-guardian.png": [
+  "figure, §8.4"
  ],
  "assets/frames/ast-0089-card-back-encounter-level-1.png": [
   "figure, §2.6"
  ],
  "assets/frames/ast-0089-card-back-event.png": [
+  "figure, §2.6"
+ ],
+ "assets/frames/ast-0089-card-back-treasure.png": [
   "figure, §2.6"
  ],
  "assets/frames/ast-0201-boss-card-artorias.png": [
@@ -883,22 +910,22 @@
   "inline icon, §4.1"
  ],
  "assets/icons/ast-0195-mark-boss.png": [
-  "chapter 6"
+  "inline icon, §6.2"
  ],
  "assets/icons/ast-0195-mark-class.png": [
-  "chapter 6"
+  "inline icon, §6.2"
  ],
  "assets/icons/ast-0195-mark-common.png": [
-  "chapter 6"
+  "inline icon, §6.2"
  ],
  "assets/icons/ast-0195-mark-legendary.png": [
-  "chapter 6"
+  "inline icon, §6.2"
  ],
  "assets/icons/ast-0195-mark-starting.png": [
-  "chapter 6"
+  "inline icon, §6.2"
  ],
  "assets/icons/ast-0195-mark-transposed.png": [
-  "chapter 6"
+  "inline icon, §6.2"
  ],
  "assets/icons/ast-0196-calamity-token.png": [
   "icon-reference",
@@ -961,9 +988,17 @@
  "assets/ornaments/ast-0082-section-divider-knot-rule-knot.png": [
   "stylesheet"
  ],
+ "assets/photography/ast-0131-miniature-black-knight.png": [
+  "figure, §2.3"
+ ],
+ "assets/photography/ast-0131-miniature-giant-skeleton-archer.png": [
+  "figure, chapter 2"
+ ],
  "assets/photography/ast-0131-miniature-necromancer.png": [
-  "figure, chapter 2",
   "figure, §9.3"
+ ],
+ "assets/photography/ast-0131-miniature-skeleton-beast.png": [
+  "figure, chapter 2"
  ],
  "assets/photography/ast-0131-miniature-skeleton-soldier.png": [
   "figure, §8.2"
@@ -1010,8 +1045,10 @@
  "assets/photography/ast-0138-expansion-miniature-character-thief.png": [
   "figure, chapter 2"
  ],
+ "assets/photography/ast-0138-expansion-miniature-demonic-foliage.png": [
+  "figure, chapter 2"
+ ],
  "assets/photography/ast-0138-expansion-miniature-falchion-skeleton.png": [
-  "figure, chapter 2",
   "figure, §9.5"
  ],
  "assets/photography/ast-0138-expansion-miniature-firebomb-hollow.png": [
@@ -1039,7 +1076,6 @@
   "figure, §2.4"
  ],
  "assets/photography/ast-0138-expansion-miniature-ironclad-soldier.png": [
-  "figure, chapter 2",
   "figure, §9.1"
  ],
  "assets/photography/ast-0138-expansion-miniature-mimic-closed.png": [
@@ -1056,6 +1092,12 @@
  ],
  "assets/photography/ast-0138-expansion-miniature-silver-knight-spearman.png": [
   "figure, chapter 2"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-sir-alonne.png": [
+  "figure, §2.3"
+ ],
+ "assets/photography/ast-0138-expansion-miniature-stone-guardian.png": [
+  "figure, §8.4"
  ],
  "assets/photography/ast-0138-expansion-miniature-stone-knight.png": [
   "figure, chapter 2"
@@ -1122,7 +1164,6 @@
   "figure, §17.10"
  ],
  "assets/photography/ast-0202-boss-model-great-grey-wolf-sif.png": [
-  "figure, §2.3",
   "figure, §17.4"
  ],
  "assets/photography/ast-0202-boss-model-guardian-dragon.png": [
@@ -1138,11 +1179,9 @@
   "figure, §17.18"
  ],
  "assets/photography/ast-0202-boss-model-smelter-demon.png": [
-  "figure, §2.3",
   "figure, §17.7"
  ],
  "assets/photography/ast-0202-boss-model-the-pursuer.png": [
-  "figure, §2.3",
   "figure, §17.9"
  ],
  "assets/photography/ast-0202-boss-model-titanite-demon.png": [

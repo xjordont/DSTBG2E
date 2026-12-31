@@ -270,6 +270,15 @@ Figures placed (from `layout/tuning.json`):
 
 | Asset | Position | Width | Caption |
 |---|---|---|---|
+| AST-0086 | in §6.2 | 56pt | Common |
+| AST-0086 | in §6.2 | 56pt | Transposed |
+| AST-0086 | in §6.2 | 56pt | Legendary |
+| AST-0086 | in §6.2 | 56pt | Boss |
+| AST-0138 | in §8.4 |  | The Stone Guardian has a push-move of value 4 and a push-attack of value 5. |
+| AST-0088 | in §8.4 |  | The Stone Guardian has a push-move of value 4 and a push-attack of value 5. |
+| AST-0088 | end of chapter 08 | 78pt | Data card: stagger |
+| AST-0088 | end of chapter 08 | 78pt | Behaviour card: stagger |
+| AST-0088 | end of chapter 08 | 78pt | Behaviour card: poison |
 | AST-0189 | top of chapter 03 | 415pt | A character dashboard, the Herald's. The numbers are those of the list in §3.1. |
 | AST-0188 | top of chapter 06 | 512pt | The table set up for four characters and a mini-boss. The numbers are the steps of the list below. Each encoun |
 | AST-0091 | in §4.1 | 130pt | An equipment card. The second attack option (7) costs three stamina and rolls two black dice. The sign beside  |
@@ -325,8 +334,9 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | in §2.4 | 29pt | Jeremiah |
 | AST-0138 | in §2.4 | 44pt | Chester |
 | AST-0138 | in §2.4 | 50pt | Sharron |
-| AST-0089 | in §2.6 | 37pt | Encounter |
-| AST-0089 | in §2.6 | 37pt | Event |
+| AST-0089 | in §2.6 | 50pt | Encounter |
+| AST-0089 | in §2.6 | 58pt | Event |
+| AST-0089 | in §2.6 | 58pt | Treasure |
 | AST-0132 | in §5.5 | 26pt | A gravestone model. |
 | AST-0132 | in §5.5 | 40pt | A barrel model, roped and draped with cloth. |
 | AST-0132 | in §5.5 | 72pt | A closed treasure chest model. |
@@ -398,21 +408,20 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | top of chapter 02 | 58pt | Sorcerer |
 | AST-0138 | top of chapter 02 | 64pt | Thief |
 | AST-0138 | top of chapter 02 | 50pt | Black Hollow Mage |
-| AST-0138 | top of chapter 02 | 54pt | Falchion Skeleton |
-| AST-0138 | top of chapter 02 | 38pt | Ironclad Soldier |
+| AST-0138 | top of chapter 02 | 50pt | Demonic Foliage |
+| AST-0131 | top of chapter 02 | 54pt | Giant Skeleton |
 | AST-0138 | top of chapter 02 | 54pt | Mushroom Parent |
 | AST-0138 | top of chapter 02 | 34pt | Shears Scarecrow |
 | AST-0138 | top of chapter 02 | 37pt | Silver Knight |
 | AST-0138 | top of chapter 02 | 62pt | Stone Knight |
-| AST-0131 | top of chapter 02 | 42pt | Necromancer |
+| AST-0131 | top of chapter 02 | 62pt | Skeleton Beast |
 | AST-0207 | in §2.5 | 56pt | Weapon |
 | AST-0207 | in §2.5 | 56pt | Armour |
 | AST-0207 | in §2.5 | 56pt | Spell |
 | AST-0207 | in §2.5 | 56pt | Upgrade |
-| AST-0202 | in §2.3 | 58pt | Titanite Demon |
-| AST-0202 | in §2.3 | 62pt | Sif |
-| AST-0202 | in §2.3 | 50pt | Smelter Demon |
-| AST-0202 | in §2.3 | 54pt | Pursuer |
+| AST-0202 | in §2.3 | 76pt | Titanite Demon |
+| AST-0131 | in §2.3 | 60pt | Black Knight |
+| AST-0138 | in §2.3 | 40pt | Sir Alonne |
 
 Frontispiece of the book: AST-0123 `anor-londo-spires-at-sunset`, whole, above the credits on page 2 (tuning key `frontispiece`). It is not one of the closing paintings.
 

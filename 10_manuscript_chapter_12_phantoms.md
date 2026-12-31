@@ -67,4 +67,4 @@ Some Level 4 *encounter cards* show the icon of an invader beside a *spawn node*
 - The encounter is not cleared while the invader is on the tile.
 - If any character dies, the invader vanishes at once and gives no reward. If it was the last enemy on the tile and a character still lives, its vanishing is the fall of the last enemy.
 - The invader dies when its health dial reaches zero. At once each character gains the invader's *souls* (see §7.6) and the party takes its treasure card.
-- An invader that has been met does not return when its encounter is *reset*.
+- An invader that came by a token does not return when its encounter is *reset*.
