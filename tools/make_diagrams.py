@@ -767,7 +767,7 @@ def boss_round_played_out():
     heads = ('The start', 'The boss moves', 'The boss attacks', 'The Assassin\u2019s turn')
     words = ('The Knight and the Assassin are both two nodes away. The Knight holds the aggro token and so is the target.', 'Artorias turns to face the adjacent node nearest the Knight and moves into it.',
              'The front arc is struck, to a range of 1. The Knight defends against 6; if hit, the Knight is staggered. The Assassin stands in the left arc and is not attacked.',
-             'The Assassin walks onto the boss\u2019s node in its weak left arc, adds a black die and attacks with the Estoc, whose modifier is less 1. Artorias is at its heat-up point.')
+             'The Assassin walks onto the boss\u2019s node in its weak left arc, adds a black die and attacks with the Estoc, whose modifier is less 1. Artorias is at its heat-up point.')
     held = ({start: R, knight: r, assassin: r}, {start: 0, mid: R, knight: r, assassin: r}, {mid: R, knight: 9.4, assassin: r, **{n: 5 for n in struck if n != knight}}, {mid: R, knight: r, assassin: 0}); T = []
 
     def under(t): hatch(f, wedge(t, 'front')); dots(f, wedge(t, 'left'))

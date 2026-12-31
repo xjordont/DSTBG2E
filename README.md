@@ -5,7 +5,7 @@ An unofficial, non-commercial fan rulebook: edited manuscript, final rulings, la
 | Read this | For |
 |---|---|
 | `10_manuscript_chapter_*.md`, `12_glossary.md` | **the manuscript: the rules, frozen** (one file per chapter; `tools/word_budget.py` counts it). The voice it is written in: `work/phase12/REWRITE_BRIEF.md`; the review standard: `work/phase12/REVIEW_RUBRIC.md` |
-| `31_final_dark_souls_the_board_game_second_edition_v12.pdf` | **the finished book** (66 pages, US Letter, full colour; one edition for screen and home printing), built from the manuscript above. Earlier versions are in the repository history; `30_pdf_production_notes.md` says what each changed |
+| `31_final_dark_souls_the_board_game_second_edition_v12.pdf` | **the finished book** (72 pages, US Letter, full colour; one edition for screen and home printing), built from the manuscript above. Earlier versions are in the repository history; `30_pdf_production_notes.md` says what each changed |
 | `17_final_report.md` | the report on version 2 of the book. Later versions are reported in `41_rules_workshop.md`: version 3 in section 39, 4 in 42, 5 in 43, 6 in 44, 7 in 45 and 46, 8 in 47, 9 in 48, 10 in 49, 11 in 50 and 51, 12 in 52 |
 | `40_bloat_audit.md` | the audit of the rules text against the author's manuscript: where the 57,000 added words are, how they got there, and what should come out |
 | `41_rules_workshop.md` | the design record, round by round, with every idea tested and the reason it was kept or dropped. **Search it before changing a rule.** A later section overrides an earlier one. Start with section 50 (cards as printed, the rules as frozen, win rates and their limits) and 51 (the pages, the release reviews, what is not perfect) and 52 (version 12: the author's second list, the later reviews); then 38 (the settled rules and the consolidation of the text), 42 (the design set against the printed game, the party-size table) and 43 (five reviews and their rulings). Section 14 compares every rule across the 2017 and 2022 rules, the author's manuscript and 28 house rulesets |
@@ -17,6 +17,7 @@ An unofficial, non-commercial fan rulebook: edited manuscript, final rulings, la
 | `01_audit_report.md`, `02_audit_table.csv`, `15_finding_status.csv` | the audit and the status of each finding |
 | `16_gate2_report.md` | the report on version 1 (superseded in part by `17_final_report.md`) |
 | `20_layout_spec.md`, `21_asset_manifest.csv`, `22_asset_extraction_log.md` | layout specification, asset manifest, extraction log |
+| `work/phase14/sim_final.txt` | the simulator output behind the win rates of version 12 |
 | `work/phase13/` | the working papers of version 11: the briefs, the rulings on both rounds of rules review, the simulator output and the art direction |
 | `30_pdf_production_notes.md`, `32_pdf_qa_report.md` | how the PDF is built and checked, and what a printer needs to know |
 

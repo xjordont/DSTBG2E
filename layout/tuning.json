@@ -919,7 +919,7 @@
     {
      "file": "assets/frames/ast-0207-enemy-card-crystal-lizard-scan.png",
      "alt": "The data card of the Crystal Lizard, a creature of rock with a great pale crystal on its back.",
-     "width": "150pt",
+     "width": "214pt",
      "label": "The data card"
     }
    ]
@@ -982,6 +982,7 @@
    "section": "sec-17-2",
    "boss": true,
    "unit": 150,
+   "label": "Executioner Smough",
    "row": [
     {
      "file": "assets/photography/ast-0202-boss-model-executioner-smough.png",
@@ -1001,6 +1002,7 @@
    "section": "sec-17-2",
    "boss": true,
    "unit": 150,
+   "label": "Dragon Slayer Ornstein",
    "row": [
     {
      "file": "assets/photography/ast-0202-boss-model-dragon-slayer-ornstein.png",
@@ -1384,15 +1386,102 @@
    "caption": "<strong>Tokens, tiles and cards.</strong> All are of the core set but the mega-boss board and the enemy data card."
   },
   {
-   "file": "assets/photography/ast-0209-game-tile-2017-encounter-set-up.png",
-   "asset": "AST-0209",
+   "name": "game-boards",
+   "asset": "AST-0157",
+   "at": "foot",
+   "section": "sec-19-3",
+   "row": [
+    {
+     "file": "assets/photography/ast-0157-gaping-dragon-game-board-encounter-side.png",
+     "width": "72pt",
+     "label": "Gaping Dragon",
+     "alt": "The Level 4 encounter side of a game board: a sunken court with low walls, printed with nodes."
+    },
+    {
+     "file": "assets/photography/ast-0158-guardian-dragon-game-board-encounter-side.png",
+     "width": "72pt",
+     "label": "Guardian Dragon",
+     "alt": "The Level 4 encounter side of a game board: brown rock crossed by plank bridges, printed with nodes."
+    },
+    {
+     "file": "assets/photography/ast-0159-last-giant-game-board-encounter-side.png",
+     "width": "72pt",
+     "label": "The Last Giant",
+     "alt": "The Level 4 encounter side of a game board: a red forest floor with bare trees, printed with nodes."
+    },
+    {
+     "file": "assets/photography/ast-0160-manus-game-board-encounter-side.png",
+     "width": "72pt",
+     "label": "Manus",
+     "alt": "The Level 4 encounter side of a game board: a pale blue pool in the dark, printed with nodes."
+    },
+    {
+     "file": "assets/photography/ast-0162-vordt-game-board-encounter-side.png",
+     "width": "72pt",
+     "label": "Vordt",
+     "alt": "The Level 4 encounter side of a game board: broad stone steps, printed with nodes."
+    },
+    {
+     "file": "assets/photography/ast-0163-asylum-demon-game-board-encounter-side.png",
+     "width": "72pt",
+     "label": "Asylum Demon",
+     "alt": "The Level 4 encounter side of a game board: a snowy court among ruined walls, printed with nodes."
+    }
+   ],
+   "caption": "<strong>Six mega-boss game boards,</strong> each with its Level 4 encounter side up (see §18.1)."
+  },
+  {
+   "name": "invaders-of-the-gauntlet",
+   "asset": "AST-0138",
+   "at": "in",
+   "section": "sec-19-8",
+   "after_text": "Section Encounters Boss One: The",
+   "row": [
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-invader-armorer-dennis.png",
+     "width": "72pt",
+     "label": "Armorer Dennis",
+     "alt": "An armoured invader with a long sword and a tall kite shield."
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-invader-brylex.png",
+     "width": "92pt",
+     "label": "Invader Brylex",
+     "alt": "An invader in a pointed hat who thrusts a barbed greatsword forward."
+    }
+   ]
+  },
+  {
+   "name": "invaders-of-the-ice-cave",
+   "asset": "AST-0138",
+   "at": "in",
+   "section": "sec-19-15",
+   "after_text": "The section ends when the encounter",
+   "row": [
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-invader-melinda-the-butcher.png",
+     "width": "62pt",
+     "label": "Melinda the Butcher",
+     "alt": "A hooded invader with a broad axe over her shoulder."
+    },
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-invader-oliver-the-collector.png",
+     "width": "98pt",
+     "label": "Oliver the Collector",
+     "alt": "An invader in a horned helm with a spiked club in one hand and a sword raised in the other."
+    }
+   ]
+  },
+  {
+   "file": "assets/photography/ast-0137-character-set-cleric.png",
+   "asset": "AST-0137",
    "at": "in",
    "section": "ch-6",
    "after_text": "The last two sections",
-   "width": "102pt",
+   "width": "112pt",
    "class": "beside",
-   "caption": "<strong>An encounter tile</strong> of the core set, set up. The characters stand on entry nodes at the foot, enemies on two spawn nodes; the four spear tokens are traps.",
-   "alt": "A printed encounter tile seen from above: a paved court with a flight of steps, doorways at the foot and at the right. Four character tokens stand on two nodes of the bottom wall, two enemies at the upper left, one at the lower right, a barrel at the lower left and four trap tokens between them.",
+   "caption": "<strong>A dashboard and its cards.</strong> The Cleric’s starting equipment bears the emblem of the Cleric’s dashboard (Tomb of Giants set).",
+   "alt": "The Cleric's dashboard with cards of the starting equipment fanned over it: a card back and the Mace; above them the emblem of the class, a mace on a white disc.",
    "lift": 0.62
   },
   {
@@ -1642,7 +1731,7 @@
   "03": {},
   "04": {
    "header": {
-    "file": "assets/art/ast-0129-env-frost-knight.png"
+    "file": "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png"
    },
    "end_art": {
     "file": "assets/art/ast-0130-kalameet-overgrown-forest-gate.jpg",
@@ -1660,13 +1749,14 @@
     "file": "assets/art/ast-0128-ashen-one-key-art.jpg"
    },
    "end_art": {
-    "file": "assets/art/ast-0121-tomb-cavern-with-skull-pillar.jpg",
-    "w": 520
+    "file": "assets/art/ast-0129-concept-flooded-cavern-light-shaft.jpg",
+    "w": 252,
+    "column": true
    }
   },
   "08": {
    "header": {
-    "file": "assets/art/ast-0124-black-knight-in-flames.jpg"
+    "file": "assets/art/ast-0127-knight-kneeling-in-dark-forest.jpg"
    },
    "end_art": {
     "file": "assets/art/ast-0130-cover-explorers-art-only.jpg",
@@ -1713,15 +1803,12 @@
   },
   "14": {
    "header": {
-    "file": "assets/art/ast-0204-concept-crystal-lizard-on-dark.png",
-    "span": "full",
-    "max_h": 240
+    "file": "assets/art/ast-0204-concept-crystal-lizard-on-dark.png"
    }
   },
   "15": {
    "header": {
-    "file": "assets/art/ast-0130-kalameet-over-lone-knight.jpg",
-    "max_h": 250
+    "file": "assets/art/ast-0162-vordt-cover-art-only.jpg"
    }
   },
   "16": {},
@@ -2468,7 +2555,8 @@
   "max_blank_for": {
    "sec-9-5": 170,
    "sec-15-6": 170,
-   "sec-4-3": 60
+   "sec-4-3": 60,
+    "sec-7-5": 60
   },
   "max_band": 340,
   "cost_page": 110,
@@ -2477,8 +2565,8 @@
   "force": {
    "sec-15-6": "page",
     "sec-19-14": "page",
+    "sec-19-3": "page",
     "app-a-boss-encounter-levels": "column",
-    "sec-7-5": "page",
    "sec-6-1": "column",
    "sec-17-3": "page",
    "sec-17-5": "column",
@@ -2499,7 +2587,7 @@
   "file": "assets/art/ast-0123-anor-londo-spires-at-sunset.jpg",
   "height": 508
  },
- "back_cover_art": "assets/art/ast-0130-characters-pilgrim-before-golden-city.jpg",
+ "back_cover_art": "assets/art/ast-0130-kalameet-over-lone-knight.jpg",
  "captions_fixed": {
   "asylum-demon-game-board-boss-side": "Asylum Demon",
   "four-kings-game-board-boss-side": "The Four Kings",
@@ -2651,6 +2739,7 @@
   "iron-keep-throne-in-fire-clouds": "An empty stone throne among red clouds of smoke.",
   "kalameet-over-lone-knight": "A black dragon hangs in a yellow sky above a lone knight on a hill.",
   "tomb-colossus-and-lone-knight": "Many long arms with blades rise from a great wheeled throne above a lone knight in the water.",
+  "vordt-cover-art-only": "Vordt, an armoured beast white with frost, crouches over his mace on black.",
   "vordt-art-vordt-on-black": "Vordt, an armoured beast white with frost, crouches over his mace in the dark.",
   "concept-stone-bridge-and-city": "The dark arch of a stone bridge over water, a city in the haze beyond.",
   "anor-londo-spires-at-sunset": "The spires, buttresses and arches of Anor Londo in the red light of sunset.",
@@ -2711,7 +2800,7 @@
  ],
  "rule_heads": [],
  "set_apart": [
-  "Some cards need a further rule."
+  
  ],
  "no_rule": [],
  "air": {},
@@ -2736,9 +2825,11 @@
     "05",
     "06"
    ],
-   "art": "assets/art/ast-0130-cover-characters-art-only.jpg",
-   "shade": 430,
-   "alt": "A hooded traveller in fur and leather, a round shield on the back."
+   "art": "assets/art/ast-0124-black-knight-on-black.jpg",
+   "w": 440,
+   "top": 10,
+   "shade": 560,
+   "alt": "A black knight with a horned helm holds a sword level while flames curl behind him."
   },
   {
    "title": "The Adventure",

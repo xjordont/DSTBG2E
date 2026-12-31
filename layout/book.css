@@ -257,9 +257,10 @@ figcaption { font-style: italic; font-size: 8pt; line-height: 10.3pt; text-align
 .topfig figure, .endfig figure { margin: 0 auto; }
 /* every caption is ranged left on its picture; under a wide figure it keeps to the width of the figure */
 .topfig figcaption, .endfig figcaption { margin-left: auto; margin-right: auto; }
-.ch03 .topfig figcaption { width: 415pt; } .ch06 .topfig figcaption { width: 512pt; }
+.ch03 .topfig figcaption { width: 415pt; text-align: center; } .ch06 .topfig figcaption { width: 512pt; }
 figure.boss { break-after: avoid; }
 /* a numbered part of a figure: a line of its own, its number in the red disc it has in the figure */
+figcaption .cstep { font-style: normal; } figcaption .cstep em { font-style: italic; }
 .cstep { display: block; padding-left: 12.5pt; text-indent: -12.5pt; margin-top: 1.2pt; }
 .cdisc { display: inline-block; box-sizing: border-box; width: 9pt; height: 9pt; margin-right: 1.4pt; border-radius: 50%; background: #7a2616; color: #fbf6e8; font: 700 7pt/9pt "Libre Caslon Text"; text-align: center; text-indent: 0; vertical-align: 0.4pt; }
 /* the boss unit: the model on a tinted panel, its game board or its data card beside it */
@@ -296,7 +297,8 @@ figure.bytable .fc + .fc { margin-left: 3.5pt; }
 .float .fc + .fc { margin-left: 7pt; }
 .frow .pc, figure > .pc { height: auto; margin-top: 3pt; letter-spacing: 0.06em; }
 /* the list of the eleven numbers stands whole beside the card it explains */
-#fig-ast-0091-equipment-card-anatomy-2022 + p { break-before: column; }
+#fig-equipment-kinds + p, #fig-crystal-lizard { break-before: column; }
+#fig-crystal-lizard { margin-top: 0; }
 figure.legend figcaption { columns: 2; column-gap: 12pt; text-align: left; }
 
 /* ---------- glossary and F.A.Q. ---------- */
@@ -308,17 +310,17 @@ p.faq-a { margin-top: 1.6pt; }
 p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7a622b; margin-right: 0.4em; }
 
 /* ---------- cover and front matter ---------- */
-.cover { page: cover; width: 8.5in; height: 11in; background: #070605 url("../assets/art/ast-0118-core-2017-front-cover-composition.png") center top / cover no-repeat; color: #f4f2ea; text-align: center; position: relative; overflow: hidden; }
+.cover { page: cover; width: 8.5in; height: 11in; background: #070605 url("../assets/art/ast-0118-front-cover-pilgrim-before-golden-city.jpg") center top / cover no-repeat; color: #f4f2ea; text-align: center; position: relative; overflow: hidden; }
 .cover .cscales { display: none; }
 .cover .cscales { position: absolute; left: -0.3in; right: -0.3in; top: 4.4in; height: 5.6in;
                   background-image: radial-gradient(ellipse 38% 44% at 50% 46%, rgba(11,10,9,0) 0%, rgba(11,10,9,0.35) 45%, rgba(11,10,9,0.86) 78%, rgba(11,10,9,1) 100%), url("../build/tex/lava_scales_clean.jpg");
                   background-size: cover; background-position: center; }
-.cover .ctitle { position: absolute; left: 1.4in; right: 1.4in; top: 5.28in; padding: 16pt 0 20pt 0; background: radial-gradient(ellipse closest-side, rgba(7,6,5,0.82) 0%, rgba(7,6,5,0.6) 55%, rgba(7,6,5,0) 100%); }
+.cover .ctitle { position: absolute; left: 2.8in; right: 0.17in; top: 9.93in; }
 /* the title is the logo in the cover art; its words stay in the text layer for search and screen readers */
 .cover .c1 { font: 700 1pt/1pt "Cinzel"; color: transparent; margin: 0; padding-bottom: 1pt; bookmark-level: 1; bookmark-label: "Cover"; string-set: none; }
-.cover .crule { width: 2.7in; margin: 0 auto 17pt auto; border-top: 0.8pt solid #c9ad6a; height: 0; }
-.cover .c3 { font: 600 12.5pt/1.2 "Cinzel"; letter-spacing: 0.36em; color: #c9ad6a; padding-left: 0.36em; }
-.cover .cfoot { position: absolute; left: 0; right: 0; bottom: 0.62in; font: 400 8pt "Cinzel"; letter-spacing: 0.22em; color: rgba(244,242,234,0.8); }
+.cover .crule { display: none; }
+.cover .c3 { font: 600 11.5pt/1.2 "Cinzel"; letter-spacing: 0.3em; color: #e3c987; padding-left: 0.3em; }
+.cover .cfoot { position: absolute; left: 2.8in; right: 0.17in; bottom: 0.42in; font: 400 7.6pt "Cinzel"; letter-spacing: 0.22em; color: rgba(244,242,234,0.8); }
 .front { page: front; break-before: page; }
 .front h1.ft { font: 700 18pt/1.09 "Caslon Figures", "Cinzel"; letter-spacing: 0.05em; text-align: center; margin: 0 0 4pt 0; string-set: chapter "", section ""; bookmark-level: 1;
                display: flex; align-items: center; justify-content: center; }
@@ -337,6 +339,7 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .front .ftrule i { display: inline-block; width: 160pt; height: 6.3pt; opacity: 0.8; background: url("../assets/ornaments/ast-0082-section-divider-knot-rule-knot.png") center / 100% auto no-repeat; }
 .foreword { max-width: 372pt; margin: 76pt auto 0 auto; font-size: 10.2pt; line-height: 14.6pt; }
 .foreword p + p { margin-top: 7pt; }
+.foreword h3 { margin: 14pt 0 4pt 0; }
 /* the credits stand in the lower half of a page of their own, behind the cover */
 .colophon-page > .fr { margin-top: 12pt; }
 .colophon { max-width: 372pt; margin: 26pt auto 0 auto; font-size: 8.3pt; line-height: 11.6pt; text-align: center; color: #3a322b; }
@@ -377,6 +380,7 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .backcover { page: backcover; break-before: page; width: 8.5in; height: 11in; position: relative; color: #f4f2ea;
   background: radial-gradient(ellipse 56% 52% at 50% 50%, rgba(7,6,5,0.30) 0%, rgba(7,6,5,0.62) 55%, rgba(7,6,5,1) 100%), #070605 url("../build/tex/lava_scales_clean.jpg") center / cover no-repeat; }
 .backcover .fr.bcart { position: absolute; left: 2.35in; width: 3.8in; top: 0.8in; outline-color: #c9ad6a; }
+.backcover .bcart .cn { display: none; }
 .backcover .bcart img { width: 100%; height: auto; }
 .backcover .bc2 { position: absolute; left: 1.6in; right: 1.6in; top: 7.45in; font: 600 13pt/20pt "Cinzel"; letter-spacing: 0.1em; text-align: center; color: #e3c987; hyphens: manual; }
 .backcover .bc3 { position: absolute; left: 1.6in; right: 1.6in; top: 8.55in; font: 400 9.6pt/14.4pt "Libre Caslon Text"; text-align: center; color: #f4f2ea; hyphens: manual; }

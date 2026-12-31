@@ -170,7 +170,7 @@ In each encounter, a trap card takes the place of the first trap token that is f
 4. Each model hit takes the *condition* the card shows or, if the card shows a push, is pushed to an adjacent node of the players' choice.
 5. Shuffle the card back into the trap deck.
 
-Some cards need a further rule.
+### Card Rulings
 
 - **Costs and rewards.** A card's cost in *souls* is paid by one character; its reward in souls goes to each. A party is defeated, or perishes, when it has *failed* the encounter.
 - **Any entry node** on a card is any *basic node* along a wall that has a doorway.

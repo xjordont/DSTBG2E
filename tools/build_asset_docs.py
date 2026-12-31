@@ -313,13 +313,16 @@ WHY_NOT={'logo':'the wordmark is used nominatively only and the title is set in 
 EMBEDDED={'assets/photography/ast-0132-token-terrain-bonfire-render.png':'AST-0167','assets/frames/ast-0087-encounter-card-the-forgotten-2017.png':'AST-0168',
  'assets/photography/ast-0132-token-array-souls-wounds-conditions-terrain.png':'AST-0177','assets/diagrams/ast-0098-boss-behaviour-card-anatomy-2022.png':'AST-0181',
  'assets/frames/ast-0088-enemy-card-skeleton-soldier.png':'AST-0184','assets/frames/ast-0088-boss-card-dancer-of-the-boreal-valley-2017.png':'AST-0185','assets/photography/ast-0206-dashboard-2017-herald.png':'AST-0189','assets/frames/ast-0088-behaviour-card-blade-dance-2017.png':'AST-0186',
- 'assets/frames/ast-0088-enemy-card-hollow-soldier-2017.png':'AST-0193','assets/frames/ast-0088-behaviour-card-overhead-cleave.png':'AST-0194'}
+ 'assets/frames/ast-0088-enemy-card-hollow-soldier-2017.png':'AST-0193','assets/frames/ast-0088-behaviour-card-overhead-cleave.png':'AST-0194',
+ **{f'assets/photography/ast-0216-trap-token-{n}.png':'AST-0215' for n in ('face-down','blank','sprung')}}
 # files left out for a reason of their own
 _ENC='the Level 4 encounter side of a board; beside the boss it would show the side the boss is not fought on, and one such side is shown in §6.7'
 _ART='a closing painting weighed for the book; another of the same scene or a stronger one was taken, and no more than seven close a chapter'
-LEFT_OUT={**{f'assets/photography/ast-{b}-game-board-{side}-side.png':_ENC for b in ('0159-last-giant','0160-manus','0162-vordt') for side in ('encounter','boss')},
+LEFT_OUT={**{f'assets/photography/ast-{b}-game-board-boss-side.png':_ENC for b in ('0159-last-giant','0160-manus','0162-vordt')},
  'assets/photography/ast-0117-mega-boss-board-kalameet-forest.png':_ENC,
  'assets/frames/ast-0088-behaviour-card-sword-slam.png':'the behaviour card read out in §16.3 (AST-0194) shows the same parts with their numbers',
+ 'assets/art/ast-0118-core-2017-front-cover-composition.png':'the front cover of versions up to 11; the pilgrim painting took its place',
+ 'assets/art/ast-0124-black-knight-in-flames.jpg':'the source of the picture that opens Part One, where its edges run into the black of the page',
  'assets/art/ast-0130-chariot-warrior-against-skeletons.png':'a screen picture, not a painting',
  'assets/art/ast-0130-chariot-rope-bridge-at-dusk.png':_ART,'assets/art/ast-0122-ruined-keep-over-graveyard-wide-2017.jpg':_ART}
 for _f in list(EMBEDDED)+list(LEFT_OUT): assert os.path.exists(_f), _f
@@ -438,7 +441,7 @@ with open('21_asset_manifest.csv','w',newline='') as f:
         if e.get('format')=='svg' and (not e.get('dims') or dims=='—') and e.get('bbox_pt'):
             b=e['bbox_pt']; dims=f'{round(b[2]-b[0],1)}x{round(b[3]-b[1],1)} pt (vector)'
         note=(e['notes'] or '')
-        if e.get('file'): note=(f"file: {e['file']}. "+note).strip()
+        if e.get('file') and e['file'] not in [r['file'] for r in e.get('sub') or []]: note=(f"file: {e['file']}. "+note).strip()      # unless a sub-entry has a row for that same file
         elif e.get('files_note'): note=(f"files: {e['files_note']}. "+note).strip()
         p2=bool(e.get('p2b_note') is not None and (e.get('single') or e['sub'] or e['p2b']))   # Phase 2B rows keep their whole note
         st,pl=usage(e)

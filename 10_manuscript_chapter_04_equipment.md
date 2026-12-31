@@ -9,24 +9,22 @@ Each equipment card shows the following.
 1. Equipment name.
 2. Equipment type: *starting equipment*, *common treasure*, *class treasure*, *transposed treasure*, *legendary treasure* or *boss treasure*.
 3. Equipment slot: one-handed weapon, two-handed weapon or armour.
-4. The icon of the core set or expansion the card comes from.
+4. The icon of the set the card comes from.
 5. Attack *range* {{icon:ast-0060-attack-range}}.
-6. Minimum stats needed to equip the card (STR, DEX, INT, FTH).
-7. Attack options. Each gives its *stamina* cost in square brackets, then the dice it rolls. The number on a die icon is how many dice of that colour.
+6. Minimum stats (STR, DEX, INT, FTH).
+7. Attack options. Each line is a separate attack or special effect, used as part of the character's *major action* (see §10.3). It gives its *stamina* cost in square brackets, then the dice it rolls. The number on a die icon is how many dice of that colour.
 8. *Block* dice {{icon:ast-0048-block}}.
 9. *Resist* dice {{icon:ast-0050-resist}}.
-10. *Dodge* dice {{icon:ast-0062-dodge}}.
-11. *Upgrade* slots {{icon:ast-0049-upgrade-slots}}.
+10. *Dodge* dice {{icon:ast-0062-dodge}}. The dice of 8 to 10 are rolled when the character is attacked (see §9.4, §9.5).
+11. *Upgrade* slots {{icon:ast-0049-upgrade-slots}}, for as many upgrade cards (see §4.2).
+
+### Using a Card
 
 A character may equip a card only if each stat on their dashboard is at least the value the card lists for it.
 
-Each line of the attack options is a separate attack or special effect, used as part of the character's *major action* (see §10.3).
-
-The block, resist and dodge dice are rolled when the character is attacked (see §9.4, §9.5).
-
-The upgrade slots show how many upgrade cards may be fitted to the card (see §4.2).
-
 Dice are shown by colour, as black {{icon:ast-0051-black-dice}}, blue {{icon:ast-0053-blue-dice}} and orange {{icon:ast-0055-orange-dice}} icons. The number beside the dodge icon is a number of green dice {{icon:ast-0136-green-dice}}. Some cards carry a modifier beside the dice, which adds a fixed value to the roll or subtracts a fixed value from it.
+
+### Card Wording
 
 Where a card's text differs from this book, the card is followed, except for the *ember* card (see §4.4).
 

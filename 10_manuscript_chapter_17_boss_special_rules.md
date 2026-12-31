@@ -43,7 +43,7 @@ When Sif's health falls to three or less, return the behaviour deck and its disc
 
 The Asylum Demon is a *mini-boss* and the Stray Demon a *mega-boss*. One model serves for both.
 
-**Setup.** Both are fought on the mega-boss side of the Asylum Demon board. For the Asylum Demon that board takes the place of the mini-boss tile, with the *fog gate* on its doorway, and the model starts on the mega-boss *spawn node*. Place a pillar token on each of the four pillar *nodes*.
+**Setup.** Both are fought on the mega-boss side of the Asylum Demon board. For the Asylum Demon that board takes the place of the mini-boss tile, with the *fog gate* on its doorway, and the model starts on the mega-boss *spawn node*. Place a pillar token on each of the four pillar *nodes* (see §15.5).
 
 **Pillars of Woe.** Pillars block movement: no model may enter a pillar's node or be *pushed* onto it.
 
@@ -137,7 +137,7 @@ The Chariot is a *mega-boss* fought in two parts, before and after its *heat-up*
 - The data card lies front side up, and both models stand on the mega-boss *spawn node*.
 - Two Black Hollow Mages and four Falchion Skeletons stand on the enemy spawn nodes shown on the mega-boss setup card. They are enemies, act from their own data cards (see §8.2) and are not scaled (see §8.3).
 
-**The centre.** The centre of the board is a wall. Nodes on opposite sides of it are not adjacent, *range* is counted around it, and no model may move, *dodge* or be *pushed* into it.
+**The centre.** The centre of the board is a wall (see §15.5). Nodes on opposite sides of it are not adjacent, *range* is counted around it, and no model may move, *dodge* or be *pushed* into it.
 
 **Before the heat-up.** The Chariot cannot be attacked or damaged, and nothing a character does affects it. Before each character's turn, every enemy model on the board takes a turn, in descending *threat* order (see §7.5): the Chariot, each Black Hollow Mage and each Falchion Skeleton.
 
@@ -209,7 +209,7 @@ If no king is in play at the start of a boss turn and no Royal Summons is due, d
 
 **Setup.** The four Fiery Breath cards form a Fiery Breath deck beside the behaviour deck.
 
-- The four corner nodes of the Guardian Dragon's board are cage nodes. No model may move, *dodge* or be *pushed* into a cage node. The Guardian Dragon stands on one only when an Inferno icon places it there.
+- The four corner nodes of the Guardian Dragon's board are cage nodes (see §15.5). No model may move, *dodge* or be *pushed* into a cage node. The Guardian Dragon stands on one only when an Inferno icon places it there.
 - When the Guardian Dragon heats up, both Cage Grasp Inferno cards join the behaviour deck, in place of one *heat-up* card taken at random.
 - When the Bonus Behaviour icon {{icon:ast-0199-bonus-behaviour}} is resolved, the Guardian Dragon at once draws the next card of its behaviour deck and resolves it in full, in the same turn. If the deck is empty, turn the discard pile over first. The second card shows the *weak arcs* from the moment it is drawn.
 
@@ -226,7 +226,7 @@ The Guardian Dragon stays on the cage node until one of its behaviour cards move
 
 **Setup.** The behaviour deck is the three Fire Beam cards and three standard cards. The six Blasted Nodes cards form a Beam deck beside it. The model starts on the Iron King node opposite the doorway.
 
-- The Old Iron King stands only on the three Iron King *nodes* of its board. The lava behind them holds no nodes and is a wall. A character on the Old Iron King's node cannot stand in its back *arc*.
+- The Old Iron King stands only on the three Iron King *nodes* of its board (see §15.5). The lava behind them holds no nodes and is a wall. A character on the Old Iron King's node cannot stand in its back *arc*.
 
 **Beam.** The Beam icon {{icon:ast-0199-beam}} on the Fire Beam cards is a magical {{icon:ast-0042-deal-magical-damage}} marked-node attack (see §16.3). It uses the attack value and the dodge difficulty of the Fire Beam card. When it is resolved:
 

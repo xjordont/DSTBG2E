@@ -137,7 +137,7 @@ The icon set is the 2022 symbol key extracted in Phase 0 (160 icons, `assets/ico
 | AST-0051 | `ast-0051-black-dice` | Black dice | 3 | 02, 04, 15 |
 | AST-0052 | `ast-0052-deal-magical-damage` | Deal magical damage (character attack orb) | 1 | 10 |
 | AST-0053 | `ast-0053-blue-dice` | Blue dice | 2 | 02, 04 |
-| AST-0054 | `ast-0054-node-attack` | Node attack (damage all enemies on target node) | 2 | 09, 10 |
+| AST-0054 | `ast-0054-node-attack` | Node attack (damage all enemies on target node) | 3 | 09, 10, 16 |
 | AST-0055 | `ast-0055-orange-dice` | Orange dice | 2 | 02, 04 |
 | AST-0056 | `ast-0056-shaft` | Shaft (cannot attack at Range 0) | 2 | 10, 17 |
 | AST-0057 | `ast-0057-shift` | Shift (move indicated number of nodes in any direction) | 2 | 10, 12 |
@@ -279,7 +279,7 @@ Figures placed (from `layout/tuning.json`):
 | AST-0088 | end of chapter 08 | 78pt | Data card: stagger |
 | AST-0088 | end of chapter 08 | 78pt | Behaviour card: stagger |
 | AST-0088 | end of chapter 08 | 78pt | Behaviour card: poison |
-| AST-0189 | top of chapter 03 | 415pt | A character dashboard, the Herald's. The numbers are those of the list in §3.1. |
+| AST-0189 | top of chapter 03 | 470pt | A character dashboard, the Herald's, and its parts. |
 | AST-0188 | top of chapter 06 | 512pt | The table set up for four characters and a mini-boss. The numbers are the steps of the list below. Each encoun |
 | AST-0091 | in §4.1 | 130pt | An equipment card. The second attack option (7) costs three stamina and rolls two black dice. The sign beside  |
 | AST-0207 | in §4.1 | 62pt | One-handed |
@@ -334,12 +334,13 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | in §2.4 | 29pt | Jeremiah |
 | AST-0138 | in §2.4 | 44pt | Chester |
 | AST-0138 | in §2.4 | 50pt | Sharron |
-| AST-0089 | in §2.6 | 50pt | Encounter |
-| AST-0089 | in §2.6 | 58pt | Event |
-| AST-0089 | in §2.6 | 58pt | Treasure |
+| AST-0089 | in §2.6 | 56pt | Encounter |
+| AST-0089 | in §2.6 | 56pt | Event |
+| AST-0089 | in §2.6 | 56pt | Treasure |
 | AST-0132 | in §5.5 | 26pt | A gravestone model. |
 | AST-0132 | in §5.5 | 40pt | A barrel model, roped and draped with cloth. |
 | AST-0132 | in §5.5 | 72pt | A closed treasure chest model. |
+| AST-0215 | in §5.5 | 252pt | Three round trap tokens. Face down: two yellow spears in a glowing ring on stone. Blank: bare stone. Sprung: a |
 | AST-0205 | in §7.4 | 78pt | Spark dial |
 | AST-0132 | in §7.6 | 150pt | Soul tokens of value 1, 3, 5 and 8 |
 | AST-0138 | in §9.1 | 44pt | Ironclad Soldier |
@@ -348,16 +349,16 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | in §12.1 | 59pt | Siegward of Catarina |
 | AST-0138 | in chapter 13 | 59.6pt | A mimic at rest |
 | AST-0138 | in chapter 13 | 48.7pt | A mimic revealed |
-| AST-0207 | in chapter 14 | 140pt | The data card |
+| AST-0207 | in chapter 14 | 214pt | The data card |
 | AST-0193 | in §9.3 | 132.8pt | A card read out. The Hollow Soldier of the example. 1 It moves one node towards the nearest character. 2 It th |
 | AST-0194 | in §16.3 | 132.8pt | A behaviour card read out. 1 A push-move, one node towards the nearest character. 2 An area attack: physical,  |
 | AST-0161 | in §6.7 | 128pt | A mega-boss’s game board with its Level 4 encounter side up: that of the Old Iron King. It has spawn nodes and |
 | AST-0202 | in §17.1 |  | The Dancer of the Boreal Valley, tall and stooped in a veil and a barred helm, a curved sword in each hand. |
 | AST-0201 | in §17.1 |  | The data card of the Dancer of the Boreal Valley: threat 10, health 34, block 2, resist 2, behaviour deck of 5 |
-| AST-0202 | in §17.2 |  | Executioner Smough, an immense round-bodied knight with a great hammer. |
-| AST-0201 | in §17.2 |  | The data card of Executioner Smough: threat 9, health 30, block 2, resist 2, behaviour deck of 5, heat-up poin |
-| AST-0202 | in §17.2 |  | Dragon Slayer Ornstein, a slender knight in a lion helm with a long plume, a spear held upright, one arm point |
-| AST-0201 | in §17.2 |  | The data card of Dragon Slayer Ornstein: threat 10, health 20, block 3, resist 3, behaviour deck of 5, heat-up |
+| AST-0202 | in §17.2 |  | Executioner Smough |
+| AST-0201 | in §17.2 |  | Executioner Smough |
+| AST-0202 | in §17.2 |  | Dragon Slayer Ornstein |
+| AST-0201 | in §17.2 |  | Dragon Slayer Ornstein |
 | AST-0202 | in §17.3 |  | A Gargoyle, winged and horned, with an axe, a round shield and a tail that ends in an axe blade. |
 | AST-0201 | in §17.3 |  | The data card of the Gargoyle: threat 10, health 26, block 2, resist 1, behaviour deck of 4, heat-up point 12. |
 | AST-0202 | in §17.5 |  | The Asylum Demon, fat and horned, with a huge hammer. |
@@ -396,32 +397,47 @@ Figures placed (from `layout/tuning.json`):
 | AST-0201 | in §17.16 |  | The data card of Vordt of the Boreal Valley: threat 10, health 42, block 3, resist 3, decks of 4 movement and  |
 | AST-0201 | in §17.5 | 92pt | The data card of the Stray Demon: threat 10, health 34, block 4, resist 3, behaviour deck of 6, heat-up point  |
 | AST-0201 | in §17.14 | 92pt | The other side of the data card of the Chariot: the Skeletal Horse: threat 10, health 24, block 3, resist 3, b |
-| AST-0210 | in §16.2 | 252pt | A boss moves. The small skull is the aggro token. 1 Away: with its back arc turned to one of the ringed nodes, |
+| AST-0210 | top of chapter 16 | 520pt | How a boss moves (see §16.2). Six movements, each on its own tile. |
+| AST-0214 | in §15.6 | 520pt | Boards with nodes of their own. The boss sides of four game boards. Chapter 17 gives the rules of the marked n |
 | AST-0211 | end of chapter 02 | 520pt | Tokens, tiles and cards. All are of the core set but the mega-boss board and the enemy data card. |
-| AST-0209 | in chapter 6 | 102pt | An encounter tile of the core set, set up. The characters stand on entry nodes at the foot, enemies on two spa |
+| AST-0157 | in §19.3 | 72pt | Gaping Dragon |
+| AST-0158 | in §19.3 | 72pt | Guardian Dragon |
+| AST-0159 | in §19.3 | 72pt | The Last Giant |
+| AST-0160 | in §19.3 | 72pt | Manus |
+| AST-0162 | in §19.3 | 72pt | Vordt |
+| AST-0163 | in §19.3 | 72pt | Asylum Demon |
+| AST-0138 | in §19.8 | 72pt | Armorer Dennis |
+| AST-0138 | in §19.8 | 92pt | Invader Brylex |
+| AST-0138 | in §19.15 | 62pt | Melinda the Butcher |
+| AST-0138 | in §19.15 | 98pt | Oliver the Collector |
+| AST-0137 | in chapter 6 | 112pt | A dashboard and its cards. The Cleric’s starting equipment bears the emblem of the Cleric’s dashboard (Tomb of |
 | AST-0172 | end of chapter 16 | 520pt | The health of Artorias stood at 16. The Assassin now holds the aggro token. The deck changes when the next car |
 | AST-0212 | in §9.6 | 252pt | A parry. The Warrior meets the attack, staggers the Hollow Soldier and strikes back. |
-| AST-0138 | top of chapter 02 | 62pt | Cleric |
-| AST-0138 | top of chapter 02 | 54pt | Deprived |
-| AST-0138 | top of chapter 02 | 62pt | Mercenary |
-| AST-0138 | top of chapter 02 | 42pt | Pyromancer |
-| AST-0138 | top of chapter 02 | 58pt | Sorcerer |
-| AST-0138 | top of chapter 02 | 64pt | Thief |
-| AST-0138 | top of chapter 02 | 50pt | Black Hollow Mage |
-| AST-0138 | top of chapter 02 | 50pt | Demonic Foliage |
-| AST-0131 | top of chapter 02 | 54pt | Giant Skeleton |
-| AST-0138 | top of chapter 02 | 54pt | Mushroom Parent |
-| AST-0138 | top of chapter 02 | 34pt | Shears Scarecrow |
-| AST-0138 | top of chapter 02 | 37pt | Silver Knight |
-| AST-0138 | top of chapter 02 | 62pt | Stone Knight |
-| AST-0131 | top of chapter 02 | 62pt | Skeleton Beast |
-| AST-0207 | in §2.5 | 56pt | Weapon |
-| AST-0207 | in §2.5 | 56pt | Armour |
-| AST-0207 | in §2.5 | 56pt | Spell |
-| AST-0207 | in §2.5 | 56pt | Upgrade |
+| AST-0213 | top of chapter 02 | 66pt | Assassin |
+| AST-0213 | top of chapter 02 | 52pt | Herald |
+| AST-0213 | top of chapter 02 | 35pt | Knight |
+| AST-0213 | top of chapter 02 | 58pt | Warrior |
+| AST-0213 | top of chapter 02 | 54pt | Hollow Soldier |
+| AST-0213 | top of chapter 02 | 32pt | Crossbow Hollow |
+| AST-0213 | top of chapter 02 | 48pt | Large Hollow Soldier |
+| AST-0213 | top of chapter 02 | 36pt | Silver Knight Swordsman |
+| AST-0213 | top of chapter 02 | 48pt | Silver Knight Greatbowman |
+| AST-0138 | top of chapter 02 | 50pt | Cleric |
+| AST-0138 | top of chapter 02 | 43pt | Deprived |
+| AST-0138 | top of chapter 02 | 50pt | Mercenary |
+| AST-0138 | top of chapter 02 | 34pt | Pyromancer |
+| AST-0138 | top of chapter 02 | 46pt | Sorcerer |
+| AST-0138 | top of chapter 02 | 51pt | Thief |
+| AST-0138 | top of chapter 02 | 43pt | Mushroom Parent |
+| AST-0138 | top of chapter 02 | 50pt | Stone Knight |
+| AST-0138 | top of chapter 02 | 27pt | Shears Scarecrow |
+| AST-0086 | in §2.5 | 56pt | Hand Axe |
+| AST-0086 | in §2.5 | 56pt | Winged Spear |
+| AST-0086 | in §2.5 | 56pt | Chloranthy Ring |
+| AST-0086 | in §2.5 | 56pt | Ember |
 | AST-0202 | in §2.3 | 76pt | Titanite Demon |
-| AST-0131 | in §2.3 | 60pt | Black Knight |
-| AST-0138 | in §2.3 | 40pt | Sir Alonne |
+| AST-0213 | in §2.3 | 62pt | Boreal Outrider Knight |
+| AST-0213 | in §2.3 | 72pt | Winged Knight |
 
 Frontispiece of the book: AST-0123 `anor-londo-spires-at-sunset`, whole, above the credits on page 2 (tuning key `frontispiece`). It is not one of the closing paintings.
 
@@ -430,23 +446,22 @@ Frontispieces: every chapter opens with a painting shown whole (from `layout/tun
 | Opener | Asset | Painting | Set at |
 |---|---|---|---|
 | Chapter 1 | AST-0129 | `concept-misty-ruins-panorama` | across the measure, 240.5 pt high |
-| Chapter 4 | AST-0129 | `env-frost-knight` | in the column, 179.4 pt high |
+| Chapter 4 | AST-0130 | `iron-keep-throne-in-fire-clouds` | in the column, 127.2 pt high |
 | Chapter 5 | AST-0129 | `env-white-city-spires-2017` | in the column, 179.4 pt high |
 | Chapter 7 | AST-0128 | `ashen-one-key-art` | in the column, 315.0 pt high |
-| Chapter 8 | AST-0124 | `black-knight-in-flames` | in the column, 372.6 pt high |
+| Chapter 8 | AST-0127 | `knight-kneeling-in-dark-forest` | in the column, 372.9 pt high |
 | Chapter 9 | AST-0129 | `env-burning-town-below-castle` | in the column, 177.9 pt high |
 | Chapter 10 | AST-0130 | `phantoms-ruined-castle-on-cliff` | in the column, 229.0 pt high |
 | Chapter 11 | AST-0121 | `knight-resting-at-bonfire-wide-2017` | in the column, 293.1 pt high |
 | Chapter 12 | AST-0130 | `phantoms-shanty-town-in-the-murk` | in the column, 324.4 pt high |
 | Chapter 13 | AST-0203 | `concept-mimic` | in the column, 275.1 pt high |
-| Chapter 14 | AST-0204 | `concept-crystal-lizard-on-dark` | across the measure, 240.0 pt high |
-| Chapter 15 | AST-0130 | `kalameet-over-lone-knight` | in the column, 250.0 pt high |
-| Chapter 16 | AST-0157 | `gaping-dragon-cover-art-only` | in the column, 225.4 pt high |
+| Chapter 14 | AST-0204 | `concept-crystal-lizard-on-dark` | in the column, 144.0 pt high |
+| Chapter 15 | AST-0162 | `vordt-cover-art-only` | in the column, 225.4 pt high |
 | Chapter 18 | AST-0129 | `concept-stone-bridge-and-city` | in the column, 236.1 pt high |
 | Chapter 20 | AST-0130 | `phantoms-knight-among-blue-spirits` | in the column, 142.4 pt high |
 | Chapter 21 | AST-0125 | `ruined-cathedral-interior` | in the column, 373.1 pt high |
 
-Closing paintings: chapter 4 AST-0130 `kalameet-overgrown-forest-gate`; chapter 7 AST-0121 `tomb-cavern-with-skull-pillar`; chapter 8 AST-0130 `cover-explorers-art-only`; chapter 17 AST-0130 `phantoms-procession-graded`; chapter 19 AST-0130 `chariot-rope-bridge-at-dusk`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`; Appendix B AST-0129 `concept-ruined-gate-with-roots-wide`. One is placed only where its chapter ends with 240 pt or more free (or the `min` of its entry) and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
+Closing paintings: chapter 4 AST-0130 `kalameet-overgrown-forest-gate`; chapter 7 AST-0129 `concept-flooded-cavern-light-shaft`; chapter 8 AST-0130 `cover-explorers-art-only`; chapter 17 AST-0130 `phantoms-procession-graded`; chapter 19 AST-0129 `env-kalameet-breath-and-knight`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`; Appendix B AST-0129 `concept-ruined-gate-with-roots-wide`. One is placed only where its chapter ends with 240 pt or more free (or the `min` of its entry) and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
 
 Foot galleries in this build: none (the section named starts the page after the gallery). Their pictures come from the chapter's `foot` pool, or its gallery pool where it has none, and are not shown again at the chapter's end.
 

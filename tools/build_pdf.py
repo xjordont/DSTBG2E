@@ -1125,7 +1125,9 @@ def figures_for(soup, key, where):
             if b:
                 im = soup.new_tag('img', src='build/fig/' + pathlib.Path(b['file']).name, alt=alt_for(b['file'], b)); im['style'] = f'width:{B:.1f}pt;height:{H:.1f}pt'; cut_round(im, b['file']); row.append(im)
                 im['class'] = 'ubd' if not b['file'].endswith('.svg') else 'udr'
-            if b: fig['class'] = cls + ['unit']; fig.append(row)
+            if b:
+                fig['class'] = cls + ['unit']; fig.append(row)
+                if f.get('label'): lab = soup.new_tag('p'); lab['class'] = 'pc'; lab.string = f['label']; fig.append(lab)
             else: cls += ['unit', 'beside', 'solo']; fig['class'] = cls; fig.append(pan.extract())
         elif f.get('row'):
             row = soup.new_tag('div'); row['class'] = 'frow'; share = (520 if where in ('top', 'end', 'foot') else 252) / len(f['row']) - 4
