@@ -3106,7 +3106,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Source: drawn for this book by tools/make_diagrams.py, p.—
 - Type: drawn figure
 - Region: —
-- Dimensions: 512×341 pt (vector)
+- Dimensions: 520×416 pt (vector)
 - Format: svg
 - Method: drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)
 - Cleaned file: assets/diagrams/ast-0188-the-table-set-up.svg
@@ -3511,10 +3511,10 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Source: see the sub-entries, p.—
 - Type: photography
 - Region: —
-- Dimensions: 1 file; 634 px on the long side
+- Dimensions: 2 files; 634 px on the long side
 - Format: png
 - Method: Version 12 (cut by hand from the sources named): see the sub-entries, one per file
-- Cleaned file: assets/photography/ast-0209-game-tile-2017-encounter-set-up.png (sub-entry AST-0209.1)
+- Cleaned file: assets/photography/ast-0209-*.png (2 files, listed as sub-entries AST-0209.1 to AST-0209.2)
 - Proposed placement: beside the rule it shows
 - Final usage: not placed: reserve image, or a component these rules do not use
 - Licensing: authorised under owner's rights assertion
@@ -3522,7 +3522,8 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 
 | Sub-entry | Subject | Cleaned file | Dimensions | Source | Region / image object | Method | Notes |
 |---|---|---|---|---|---|---|---|
-| AST-0209.1 | Encounter tile set up with characters, enemies and traps, 2017 edition | `assets/photography/ast-0209-game-tile-2017-encounter-set-up.png` | 634×634 px | Core rulebook, 2017, p.18 | — | embedded image of the rulebook | — Final usage: not placed: reserve image, or a component these rules do not use. |
+| AST-0209.1 | Encounter tile set up with characters, enemies and traps, 2017 edition | `assets/photography/ast-0209-game-tile-2017-encounter-set-up.png` | 634×634 px | Core rulebook, 2017, p.18 | — | embedded image of the rulebook | — Final usage: not placed: the picture before the pieces were painted out; the bare tile is used in §2.8 and chapter 6. |
+| AST-0209.2 | Encounter tile, its pieces painted out | `assets/photography/ast-0209-game-tile-2017-encounter-bare.png` | 634×634 px | Core rulebook, 2017, p.18 | — | edited from the picture above: the pieces covered with floor from the same tile, the thirteen nodes redrawn | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0188. |
 
 
 #### Group: drawn figures

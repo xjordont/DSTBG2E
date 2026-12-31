@@ -1445,6 +1445,23 @@
   "notes": ""
  },
  {
+  "id": "AST-0209.2",
+  "parent": "AST-0209",
+  "name": "Encounter tile, its pieces painted out",
+  "type": "photography",
+  "src": "Core rulebook, 2017",
+  "page": 18,
+  "bbox_pt": null,
+  "image_object": null,
+  "method": "edited from the picture above: the pieces covered with floor from the same tile, the thirteen nodes redrawn",
+  "file": "assets/photography/ast-0209-game-tile-2017-encounter-bare.png",
+  "format": "png",
+  "dims": "634×634 px",
+  "has_alpha": false,
+  "bytes": 650349,
+  "notes": ""
+ },
+ {
   "id": "AST-0201.23",
   "parent": "AST-0201",
   "name": "Boss data card: Dancer of the Boreal Valley",

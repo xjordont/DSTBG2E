@@ -313,7 +313,7 @@ WHY_NOT={'logo':'the wordmark is used nominatively only and the title is set in 
  'frame':'reference for the stylesheet; boxes and tables are drawn in CSS','typographic specimen':'reference for the type scale',
  'art':P3_WHY,'drawn figure':'drawn for the book and not set in it'}
 # files that a drawn figure (tools/make_diagrams.py) holds: they are in the book as a part of that figure only
-EMBEDDED={'assets/photography/ast-0132-token-terrain-bonfire-render.png':'AST-0167','assets/frames/ast-0087-encounter-card-the-forgotten-2017.png':'AST-0168',
+EMBEDDED={'assets/photography/ast-0209-game-tile-2017-encounter-bare.png':'AST-0188','assets/photography/ast-0132-token-terrain-bonfire-render.png':'AST-0167','assets/frames/ast-0087-encounter-card-the-forgotten-2017.png':'AST-0168',
  'assets/photography/ast-0132-token-array-souls-wounds-conditions-terrain.png':'AST-0177','assets/diagrams/ast-0098-boss-behaviour-card-anatomy-2022.png':'AST-0181',
  'assets/frames/ast-0088-enemy-card-skeleton-soldier.png':'AST-0184','assets/frames/ast-0088-boss-card-dancer-of-the-boreal-valley-2017.png':'AST-0185','assets/photography/ast-0206-dashboard-2017-herald.png':'AST-0189','assets/frames/ast-0088-behaviour-card-blade-dance-2017.png':'AST-0186',
  'assets/frames/ast-0088-enemy-card-hollow-soldier-2017.png':'AST-0193','assets/frames/ast-0088-behaviour-card-overhead-cleave.png':'AST-0194',
@@ -324,7 +324,7 @@ EMBEDDED={'assets/photography/ast-0132-token-terrain-bonfire-render.png':'AST-01
 _ENC='the Level 4 encounter side of a board; beside the boss it would show the side the boss is not fought on, and one such side is shown in §6.7'
 _ART='a closing painting weighed for the book; another of the same scene or a stronger one was taken, and no more than seven close a chapter'
 _SRC='the source of the picture that is placed, which is retouched'
-LEFT_OUT={**{f'assets/photography/ast-{b}-game-board-encounter-side.png':'another Level 4 encounter side; one such side is shown large enough to read in §6.7' for b in ('0157-gaping-dragon','0158-guardian-dragon','0159-last-giant','0160-manus','0162-vordt','0163-asylum-demon')},
+LEFT_OUT={'assets/photography/ast-0209-game-tile-2017-encounter-set-up.png':'the picture before the pieces were painted out; the bare tile is used in §2.8 and chapter 6',**{f'assets/photography/ast-{b}-game-board-encounter-side.png':'another Level 4 encounter side; one such side is shown large enough to read in §6.7' for b in ('0157-gaping-dragon','0158-guardian-dragon','0159-last-giant','0160-manus','0162-vordt','0163-asylum-demon')},
  **{f'assets/art/{n}.jpg':_SRC for n in ('ast-0129-concept-ruined-gate-with-roots-wide','ast-0130-cover-characters-art-only','ast-0130-cover-phantoms-art-only','ast-0130-kalameet-over-lone-knight')},
  'assets/art/ast-0130-backcover-characters-armour.jpg':'the invader in the feathered hat opens Part Five: a clearer figure',
  **{f'assets/photography/ast-{b}-game-board-boss-side.png':_ENC for b in ('0159-last-giant','0160-manus','0162-vordt')},

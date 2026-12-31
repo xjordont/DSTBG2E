@@ -12,7 +12,7 @@ edition, in full colour on the parchment ground, for the screen and for printing
 A chapter file that does not exist yet is skipped with a warning, so partial builds are possible. A partial build
 (--only) writes its HTML, page map, planner trace and report beside its own PDF and leaves those of the book alone;
 --start-page gives its first page the number, and so the side of the spread, that it has in the book."""
-import argparse, datetime, glob, hashlib, json, os, pathlib, re, subprocess, sys
+import functools, argparse, datetime, glob, hashlib, json, os, pathlib, re, subprocess, sys
 import pydyf
 from bs4 import BeautifulSoup, NavigableString, Tag
 
@@ -375,7 +375,7 @@ def take_in(stubs):
 
 def line_ends(doc):
     """Look at the last two lines of every paragraph, step and point (`data-k`) in a render, and settle its binding afresh:
-    LOOSE if the two bound words leave the line above under 84 % of its measure (76 % where lines are set flush left, and there never for two short words); TIGHT if a reference alone makes the last
+    LOOSE if the two bound words leave the line above under 84 % of its measure (86 % where lines are set flush left, 78 % for two short words); TIGHT if a reference alone makes the last
     line and the line above can give it a word and stay as full as that. Each is settled once. True if any is new."""
     new = False; stubs = {}
     def text(b): return b.text if hasattr(b, 'text') else ''.join(text(c) for c in getattr(b, 'children', []))
@@ -399,7 +399,7 @@ def line_ends(doc):
             elif re.fullmatch(r'\((?:see )?\u00a7[^()]*\)[.;:]?', t):
                 word = text(above).split()[-1:] or ['']; share = len(word[0]) + 1
                 if w - share * w / max(1, len(text(above).strip())) * 1.05 >= .8 * full and '\u00a7' not in word[0]: TIGHT.add(key); new = True
-            elif w < (.84 if box.style['text_align_all'] == 'justify' else .76 if len(t) > 10 else 0) * full and len(re.split(r'[ \u00a0]', t)) == 2 and len(t) <= 26 and '\u00a7' not in t:
+            elif w < (.84 if box.style['text_align_all'] == 'justify' else .86 if len(t) > 10 else .78 if len(t) > 6 else 0) * full and len(re.split(r'[ \u00a0]', t)) == 2 and len(t) <= 26 and '\u00a7' not in t:
                 LOOSE.add(key); new = True
         for c in kids: walk(c, key)
     for page in doc.pages: walk(page._page_box, None)
@@ -847,8 +847,8 @@ class Chapter:
                 for i, r in enumerate(body, 1):
                     name = r[0].get_text(strip=True); r[0].clear(); r[0]['class'] = 'lab'; r[1]['class'] = 'num'
                     a = soup.new_tag('a', href=f'#sec-{self.label}-{i}'); a['class'] = 'xref'; a.string = f'{self.label}.{i}\u2002{name}'; r[0].append(a)
-            if heads == ['Section', 'Encounters', 'Boss']:       # the campaign tables share one grid
-                need_ = [71, 122, 59] if any('(' in r[1].get_text() for r in body) else [93, 61, 98]      # one grid with named encounters, one without
+            if heads == ['Section', 'Encounters', 'Boss']:       # each campaign table has widths to suit its words
+                need_ = camp_widths([[c.get_text().strip() for c in r] for r in body])
                 cg = soup.new_tag('colgroup')
                 for w_ in need_: k_ = soup.new_tag('col'); k_['style'] = f'width:{w_:.1f}pt'; cg.append(k_)
                 t.insert(0, cg)
@@ -856,10 +856,10 @@ class Chapter:
                 for r in body:                                   # the levels run on in one line; an entry with a name in it is kept whole where it can be
                     c = r[1]
                     if '(' not in c.get_text() or c.find(True): continue
-                    items = re.split(r'(?<=,) (?=\d)', c.get_text().strip()); c.clear()
+                    items = camp_items(c.get_text()); c.clear()
                     for i, it in enumerate(items):
                         if i: c.append(' ')
-                        if text_width(it) * 1.03 > need_[1] - 10: c.append(it.replace(' (', '\u00a0('))
+                        if text_width(it) > need_[1] - 6.4: c.append(it.replace(' (', '\u00a0('))
                         else: sp = soup.new_tag('span'); sp['class'] = ['enc']; sp.string = it; c.append(sp)
                 for c in t.find_all('td'):
                     if 'nw' in (c.get('class') or []): c['class'] = [k for k in c['class'] if k != 'nw']
@@ -871,12 +871,19 @@ class Chapter:
             w = soup.new_tag('div'); w['class'] = 'tablewrap'; t.wrap(w)
         self.plain_corners()
         self.setup_entries()
+        if self.num == '17': self.entry_index()
         self.bind()
 
     def plain_corners(self):
         """The empty head cell over a column of names heads nothing: it is tagged as a cell and looks as before."""
         for th in self.soup.find_all('th'):
             if not th.get_text(strip=True): th.name = 'td'; th['class'] = 'corner'
+
+    def entry_index(self):
+        """Chapter 17 opens with a list of its entries, two columns of names that lead to them."""
+        heads = [(h.get('id'), h.find('span', class_='secnum'), h) for h in self.soup.find_all('h2')]; h = next(h for h in self.soup.find_all('h3') if h.get_text(strip=True) == 'Reading an Entry')
+        rows = ''.join(f'<li><a class="xref" href="#sec-17-{i}"><span class="ixn">17.{i}</span> {re.sub(r"^[0-9.]+", "", x.get_text().strip()).strip()}</a></li>' for i, (_, _, x) in enumerate(heads, 1))
+        h.find_next_sibling('p').insert_after(BeautifulSoup(f'<ul class="entryindex">{rows}</ul>', 'html.parser'))
 
     def setup_entries(self):
         """The boss entries of the set-up list (chapter 17): the name, then each deck and pile on a line of its own
@@ -1047,9 +1054,40 @@ def figure_files(f):
     return [r['file'] for r in f['row']] if f.get('row') else [f['file']]
 
 
+@functools.lru_cache(None)
 def text_width(s, size=8.1):
     from PIL import ImageFont
     return ImageFont.truetype(str(ROOT / 'assets/fonts/static/LibreCaslonText-Regular.ttf'), 1000).getlength(s) * size / 1000
+
+
+def camp_items(t):
+    """The encounters of a campaign section, in parts that are not broken: a line may end only after a name in brackets."""
+    return re.split(r'(?<=\),) (?=\d)', t.strip())
+
+
+@functools.lru_cache(None)
+def _camp_lines(t, room, items=False):
+    n, w = 1, 0
+    for q in camp_items(t) if items and '(' in t else t.split():
+        k = text_width(q)
+        if k > room and items: n += _camp_lines(q, room) - (w == 0); w = 9999; continue      # a part too long for the line is broken between words
+        if w and w + 2.1 + k > room: n += 1; w = k
+        else: w += (2.1 if w else 0) + k
+        if k > room: n += 9
+    return n
+
+
+def camp_widths(rows, full=252):
+    """The widths of the three columns of a campaign table: those that give the fewest lines and, of these, leave every
+    column the most air. A name in brackets that is broken counts nearly as a line."""
+    pad, best = (4.6, 6.6, 6.6), None
+    for a in range(52, 132):
+        for b in range(68, full - a - 40):
+            w = (a - pad[0], b - pad[1], full - a - b - pad[2])
+            lines = [max(_camp_lines(r[0], w[0]), _camp_lines(r[1], w[1], True), _camp_lines(r[2], w[2])) for r in rows]
+            air = min(w[k] - max((text_width(r[k]) for r in rows if text_width(r[k]) <= w[k]), default=0) for k in range(3)); split = sum(text_width(q) > w[1] for r in rows if '(' in r[1] for q in camp_items(r[1])); key = (sum(lines) + .7 * split, -min(air, 9), abs(a - 92))
+            if best is None or key < best[0]: best = (key, [a, b, full - a - b])
+    return best[1]
 
 
 def even_lines(html, width, size=8.0):
@@ -1995,7 +2033,7 @@ def finish(doc, pdf):
     if leaves:
         layer = pydyf.Dictionary({'Type': '/OCG', 'Name': pydyf.String('Parchment')}); pdf.add_object(layer)
         for o in leaves: o.extra['OC'] = layer.reference
-        pdf.catalog['OCProperties'] = pydyf.Dictionary({'OCGs': pydyf.Array([layer.reference]), 'D': pydyf.Dictionary({'Name': pydyf.String('Layers'), 'Order': pydyf.Array([layer.reference]), 'ON': pydyf.Array([layer.reference])})})
+        pdf.catalog['OCProperties'] = pydyf.Dictionary({'OCGs': pydyf.Array([layer.reference]), 'D': pydyf.Dictionary({'Name': pydyf.String('Layers'), 'Order': pydyf.Array([layer.reference]), 'ON': pydyf.Array([layer.reference])})})      # no automatic print state: PDF/UA-1 (7.10) forbids it
     pdf.catalog['PageLayout'] = '/TwoPageRight'; pdf.catalog['PageMode'] = '/UseOutlines'
     doc.metadata.include_in_pdf(pdf, 'ua', 1, None, True)
 

@@ -20173,7 +20173,7 @@
   "src": "drawn for this book by tools/make_diagrams.py",
   "page": "\u2014",
   "region": "\u2014",
-  "dims": "512\u00d7341 pt (vector)",
+  "dims": "520\u00d7416 pt (vector)",
   "format": "svg",
   "method": "drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)",
   "file": "assets/diagrams/ast-0188-the-table-set-up.svg",
@@ -22111,7 +22111,7 @@
   "src": "see the sub-entries",
   "page": "\u2014",
   "region": "\u2014",
-  "dims": "1 file; 634 px on the long side",
+  "dims": "2 files; 634 px on the long side",
   "format": "png",
   "method": "Version 12 (cut by hand from the sources named): see the sub-entries, one per file",
   "file": null,
@@ -22138,12 +22138,29 @@
     "has_alpha": true,
     "bytes": 636135,
     "notes": ""
+   },
+   {
+    "id": "AST-0209.2",
+    "parent": "AST-0209",
+    "name": "Encounter tile, its pieces painted out",
+    "type": "photography",
+    "src": "Core rulebook, 2017",
+    "page": 18,
+    "bbox_pt": null,
+    "image_object": null,
+    "method": "edited from the picture above: the pieces covered with floor from the same tile, the thirteen nodes redrawn",
+    "file": "assets/photography/ast-0209-game-tile-2017-encounter-bare.png",
+    "format": "png",
+    "dims": "634\u00d7634 px",
+    "has_alpha": false,
+    "bytes": 650349,
+    "notes": ""
    }
   ],
   "review": [],
   "p2b": null,
   "p0_notes": "",
-  "files_note": "assets/photography/ast-0209-game-tile-2017-encounter-set-up.png (sub-entry AST-0209.1)",
+  "files_note": "assets/photography/ast-0209-*.png (2 files, listed as sub-entries AST-0209.1 to AST-0209.2)",
   "p2b_note": "Version 12 extraction, one file per subject from Core rulebook, 2017 p.18."
  },
  {

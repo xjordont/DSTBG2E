@@ -280,7 +280,7 @@ Figures placed (from `layout/tuning.json`):
 | AST-0088 | end of chapter 08 | 78pt | Behaviour card: stagger |
 | AST-0088 | end of chapter 08 | 78pt | Behaviour card: poison |
 | AST-0189 | top of chapter 03 | 470pt | A character dashboard, the Herald's, and its parts. |
-| AST-0188 | top of chapter 06 | 512pt | The table set up for four characters and a mini-boss. The numbers are the steps of the list below. Each encoun |
+| AST-0188 | top of chapter 06 | 520pt | The table set up for the Herald, the Warrior and a mini-boss. The numbers are the steps of the list below. |
 | AST-0091 | in §4.1 | 130pt | An equipment card. The second attack option (7) costs three stamina and rolls two black dice. The sign beside  |
 | AST-0207 | in §4.1 | 62pt | One-handed |
 | AST-0207 | in §4.1 | 62pt | Two-handed |
@@ -299,7 +299,7 @@ Figures placed (from `layout/tuning.json`):
 | AST-0207 | in §6.5 | 56pt | Level 2, trapped |
 | AST-0207 | in §6.5 | 56pt | Level 3 |
 | AST-0187 | in §6.6 | 246pt | The road to the main-boss. The bonfire tile, the four encounter tiles and the two boss tiles joined as one. Th |
-| AST-0168 | in §7.5 | 252pt | An encounter set up. Rows 1 to 4 of the card name four nodes and what goes there: two Hollow Soldiers, a Silve |
+| AST-0168 | in §7.5 | 252pt | An encounter set up. Rows a to d of the card name four nodes and what goes there: two Hollow Soldiers, a Silve |
 | AST-0169 | in §8.4 | 252pt | A push-attack. Left: the Knight is pushed to the node directly opposite the enemy. Right: no node lies directl |
 | AST-0170 | in §8.4 | 160pt | A push-move. The Knight holds the aggro token. 1 The Assassin is pushed off the enemy's node. 2 It moves towar |
 | AST-0171 | in §9.3 | 130pt | An attack icon. 1 Target. 2 Attack value, on crossed swords for a physical attack. 3 Node attack. 4 Push. |
@@ -400,8 +400,8 @@ Figures placed (from `layout/tuning.json`):
 | AST-0210 | top of chapter 16 | 520pt | How a boss moves (see §16.2). Six movements, each on its own tile. |
 | AST-0214 | end of chapter 15 | 520pt | The nodes that chapter 17 names, marked on the boss sides of their boards. The doorway is at the foot. |
 | AST-0211 | end of chapter 02 | 520pt | Tokens, tiles and cards. All are of the core set but the mega-boss board and the enemy data card. |
-| AST-0138 | in §19.4 | 72pt | Armorer Dennis |
-| AST-0138 | in §19.4 | 92pt | Invader Brylex |
+| AST-0138 | in §19.4 | 94pt | Armorer Dennis |
+| AST-0138 | in §19.4 | 120pt | Invader Brylex |
 | AST-0138 | in §19.15 | 62pt | Melinda the Butcher |
 | AST-0138 | in §19.15 | 98pt | Oliver the Collector |
 | AST-0220 | in chapter 6 | 206pt | One emblem marks the Cleric’s dashboard and the cards of the Cleric’s starting equipment (Tomb of Giants set). |
@@ -450,7 +450,7 @@ Frontispieces: every chapter opens with a painting shown whole (from `layout/tun
 | Chapter 11 | AST-0121 | `knight-resting-at-bonfire-wide-2017` | in the column, 293.1 pt high |
 | Chapter 12 | AST-0130 | `phantoms-shanty-town-in-the-murk` | in the column, 324.4 pt high |
 | Chapter 13 | AST-0203 | `concept-mimic-on-dim-ground` | in the column, 275.1 pt high |
-| Chapter 14 | AST-0204 | `concept-crystal-lizard-wide` | across the measure, 167.7 pt high |
+| Chapter 14 | AST-0204 | `concept-crystal-lizard-wide` | across the measure, 230.0 pt high |
 | Chapter 15 | AST-0162 | `vordt-on-dim-ground` | in the column, 225.4 pt high |
 | Chapter 18 | AST-0129 | `concept-stone-bridge-and-city` | in the column, 236.1 pt high |
 | Chapter 20 | AST-0130 | `phantoms-knight-among-blue-spirits` | in the column, 142.4 pt high |

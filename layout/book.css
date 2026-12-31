@@ -244,11 +244,11 @@ td:first-child, th:first-child { hyphens: manual; }
 table.spells { table-layout: fixed; } table.spells td { white-space: normal; }
 table.spells th:nth-child(1) { width: 46pt; } table.spells th:nth-child(2) { width: 47pt; }
 table.camp { table-layout: fixed; }
-table.camp th, table.camp td { white-space: normal; padding: 3.7pt 0 3.7pt 4pt; }
+table.camp th, table.camp td { white-space: normal; padding: 4.6pt 0 4.6pt 4pt; }
 table.camp th { letter-spacing: 0.02em; padding-top: 2.6pt; padding-bottom: 2.1pt; }
 table.camp th:nth-child(2), table.camp td:nth-child(2) { padding-left: 6pt; }
 table.camp th:nth-child(3), table.camp td:nth-child(3) { padding-left: 5pt; padding-right: 1pt; }
-table.finder { table-layout: fixed; } table.finder th:nth-child(1) { width: 170pt; } table.finder th:nth-child(2) { width: 62pt; } table.finder td { padding-top: 1.9pt; padding-bottom: 1.9pt; white-space: normal; } table.finder a { color: inherit; font-weight: 700; }
+table.finder { table-layout: fixed; } table.finder th:nth-child(1) { width: 170pt; } table.finder th:nth-child(2) { width: 62pt; } table.finder td { padding-top: 4.4pt; padding-bottom: 4.4pt; white-space: normal; } table.finder a { color: inherit; font-weight: 700; }
 .enc { white-space: nowrap; }
 p.tablenote { font-style: italic; font-size: 8.2pt; margin-top: 2pt; }
 
@@ -374,16 +374,16 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .ekk.nc { break-before: column; }
 .ekgrid > .ekk:first-child .ekh, .ekk.nc .ekh { margin-top: 0; }
 .ekl { list-style: none; margin: 0; padding: 0; }
-.ekl > li.ek { break-inside: avoid; list-style: none; position: relative; margin: 0; padding: 4.2pt 0 4.2pt 31pt; min-height: 12.4pt; font-size: 9pt; line-height: 12pt; text-align: left; }
+.ekl > li.ek { break-inside: avoid; list-style: none; position: relative; margin: 0; padding: 5.7pt 0 5.7pt 31pt; min-height: 12.4pt; font-size: 9pt; line-height: 12pt; text-align: left; }
 .ekl > li.ek:first-child { break-before: avoid; }
 .ekl > li.ek::before { content: none; }
-.ek img { position: absolute; left: 3pt; top: 0.6pt; height: 19.6pt; width: 23pt; object-fit: contain; }
-.signs .ek img { height: 17.6pt; top: 1.4pt; }
+.ek img { position: absolute; left: 3pt; top: 2.1pt; height: 19.6pt; width: 23pt; object-fit: contain; }
+.signs .ek img { height: 17.6pt; top: 2.9pt; }
 .signs .ek img.two { width: 13pt; }
 .ek span { display: block; }
 @page backcover { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-center { content: none; background: none } }
 .backcover { page: backcover; break-before: page; width: 8.5in; height: 11in; position: relative; color: #f4f2ea;
-  background: radial-gradient(ellipse 56% 52% at 50% 50%, rgba(7,6,5,0.30) 0%, rgba(7,6,5,0.62) 55%, rgba(7,6,5,1) 100%), #070605 url("../build/tex/lava_scales_clean.jpg") center / cover no-repeat; }
+  background: #070605; }
 .backcover .fr.bcart { position: absolute; left: 2.1in; width: 4.3in; top: 0.35in; outline: none; }
 .backcover .bcart .cn { display: none; }
 .backcover .bcart img { width: 100%; height: auto; }
@@ -445,3 +445,10 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 /* a figure over the full measure at the foot of a chapter may bear a title */
 .figtitle { text-align: left; margin: 13pt 0 5pt 0; }
 td img.cmark { display: block; width: 23pt; height: 23pt; margin: 0 auto; }
+
+/* chapter 17: the list of its entries, under the opening words */
+.entryindex { list-style: none; columns: 2; column-gap: 4pt; margin: 7pt 0 4pt 0; padding: 5pt 0 4pt 0; border-top: 0.6pt solid #b9a36a; border-bottom: 0.6pt solid #b9a36a; font-size: 7.1pt; line-height: 13pt; }
+.entryindex li:nth-child(n+11) { position: relative; left: 10pt; }
+.entryindex li { margin: 0; padding: 0 0 0 18.5pt; text-indent: -18.5pt; break-inside: avoid; white-space: nowrap; text-align: left; }
+.entryindex li::before { content: none; }
+.entryindex a { color: inherit; } .entryindex .ixn { display: inline-block; width: 18.5pt; text-indent: 0; color: #7a2a1c; font-weight: 700; }
