@@ -91,8 +91,7 @@ A *frostbite* {{icon:ast-0064-frostbite}} or *stagger* {{icon:ast-0066-stagger}}
 ### Frostbite
 
 - A frostbitten character recovers no *stamina* by any means and cannot take the *rest* action.
-- Each movement of a frostbitten enemy is one *node* shorter, and a movement cut to nothing is skipped. A *leap* is not shortened.
-- The token is removed at the end of the model's turn.
+- Each movement of a frostbitten enemy is one *node* shorter, and a movement cut to nothing is skipped. A *leap* is not shortened. The token is removed at the end of the model's turn.
 
 ### Stagger
 

@@ -1958,6 +1958,10 @@ def finish(doc, pdf):
                 link = by_ref[r if isinstance(r, bytes) else str(r).encode()]
                 item = pydyf.Dictionary({'Type': '/StructElem', 'S': '/TOCI', 'K': pydyf.Array([link.reference]), 'P': sub.reference}); pdf.add_object(item); link['P'] = item.reference; sub['K'].append(item.reference)
             entry['K'][1:] = [sub.reference]
+    # the bookmarks of the cover and the part pages lead to the top of the page, not to the title half-way down it
+    for o in [o for o in by_ref.values() if 'Title' in o and 'Dest' in o]:
+        title = getattr(o['Title'], 'string', '')
+        if title == 'Cover' or title.startswith('Part '): o['Dest'][2:4] = [0, 792]
     # the painted ground of the leaves lies on a layer that a reader can hide, to read or print on white
     leaves = [o for o in pdf.objects if hasattr(o, 'extra') and o.extra.get('Subtype') == '/Image' and (o.extra.get('Width'), o.extra.get('Height')) in LEAF_SIZES()]
     if leaves:

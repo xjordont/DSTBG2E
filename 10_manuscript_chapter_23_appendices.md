@@ -125,7 +125,7 @@ A boss takes a turn before each character's turn; a *summon* and an *invader* ta
 
 ## On the Tile (see §5.3, §5.5, §8.4)
 
-- A *node* holds three models and one boss. A further model *pushes* one off it.
+- A *node* holds three models and one boss. For a further model, one is *pushed* off.
 - *Push*: directly away from the attacker; with no such node the model stays. From its own node, the players choose.
 - *Trap*: flip it when a character enters. Unless blank, it hits every model there; a character who *dodges* stays.
 - No model enters a *gravestone* or *chest*; a *barrel* only by a dodge or push.

@@ -4384,7 +4384,7 @@ The author read version 11 and sent a list: rules, words, pictures, and a second
 | Cut §4.5 | Done. What a card cannot say for itself went where it is needed: four lines to §4.1, one to §3.5, two to §7.7, two to the event cards, which are now §7.8. |
 | The two Covetous rings | They are two cards. The simulator held the Gold ring under the name of the Silver one; its rules were those of the Gold ring, and its name is put right. The book named neither. |
 | No box on a first game | Kept out. |
-| Quick reference | Two facing pages. New: an enemy's turn, how a boss encounter begins and what follows a boss defeated. The dice, tried there, were taken out again: §2.7 holds them. |
+| Quick reference | Two pages. New: an enemy's turn, how a boss encounter begins and what follows a boss defeated. The dice, tried there, were taken out again: §2.7 holds them. |
 
 ### 52.2 Pictures
 
@@ -4408,7 +4408,7 @@ Four fresh reviewers read the finished book without the working notes. New playe
 | The Dancer's shuffle at each turn | The discard pile stays out. Shuffled in, the party loses 80.9, 23.0, 9.4 and 7.2 per cent of its fights with one, two, three and four, against 72.5, 11.7, 4.4 and 3.2. |
 | Attack options that only shift (§10.3) | They need no enemy in range. |
 | Cards discarded in a PvP encounter (§7.8, §20.3) | They come back when it ends. |
-| Both cards of Ornstein and Smough print a heat-up point of 0 | §17.1 says so: neither heats up before the other falls. |
+| Both cards of Ornstein and Smough print a heat-up point of 0 | §17.2 says so: neither heats up before the other falls. |
 
 Chapter 17 was put in a new order so that no boss is split over two pages; its numbers are those of the book. Chapter 19 opens with a table of the campaigns and the expansions each needs. Not taken up: a box on a first game (the author's ruling), and an edition on white ground, which is the author's to decide.
 
@@ -4416,3 +4416,30 @@ Chapter 17 was put in a new order so that no boss is split over two pages; its n
 
 - Pictures beside their own name are marked as decoration, so a screen reader does not say the name twice. The tag tree is in reading order and passes the PDF/UA-1 rules of veraPDF.
 - `tools/print_check.py` measures what a home print does to the ground, the smallest type and the pictures.
+
+### 52.5 Second review round
+
+Four fresh reviewers again. New player 8, designer 8, technical 9; the rules reviewer found nothing that bars release. A reader set to refute the findings threw some out and corrected the mends of nine. Rulings:
+
+| Question | Ruling, and why |
+|---|---|
+| A failed encounter that had been cleared before (§7.5) | Its next clear is a later clear. Otherwise a party could lose on purpose for a second first reward. |
+| Treasures of the Ice Cave, both invaders at once (§19.15) | A refight needs a rest, and a party with no spark loses, as after any failed encounter. |
+| A Hollow Pursuit with no spark (§19.8) | The chest of the last encounter must be opened, for the section can end no other way. |
+| Two characters who tie for a corner in PvP (§20.1) | The die settles it. |
+| A boss whose movement has no target (§16.2) | It moves the nodes shown in the arrow's direction, forwards for up, without turning, and stops where it must. |
+
+The book was put in five parts, each opened by a full page of art, and the ground of the pages lies on a layer named Parchment, which a reader can hide to print on white. Chapter 2 shows models and tokens beside the lists. The Dancer of the Boreal Valley has an entry, so every boss with a rule of its own stands in chapter 17. **Its sections were numbered anew: §17.1 is the Dancer, and every other boss moved up by one.** Sections 1 to 51 of this record use the numbers of their own time.
+
+### 52.6 Win rates
+
+Skill 1.0, 1,200 games a cell, ±3; skill 0.9, 600 games, ±4 (`work/phase14/sim_final.txt`).
+
+| Games won, % | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Core set | 66 | 56 | 60 | 57 |
+| Every set | 55 | 56 | 64 | 65 |
+| Every set, with Tomb of Giants and Painted World of Ariamis | 54 | 59 | 54 | 58 |
+| Core set, skill 0.9 | 57 | 37 | 40 | 39 |
+| Every set, skill 0.9 | 44 | 39 | 42 | 47 |
+| The First Journey, campaign | 48 | 46 | 54 | 62 |
