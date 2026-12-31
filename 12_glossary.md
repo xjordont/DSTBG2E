@@ -14,11 +14,11 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Barrel.** {{icon:ast-0013-barrel}} A terrain piece that no model moves onto except by a dodge or a push, which destroys it (see §5.5).
 
-**Basic node.** The most common type of node, a plain one that is neither a spawn node nor a terrain node (see §5.1).
+**Basic node.** A plain node, neither a spawn node nor a terrain node (see §5.1).
 
 **Behaviour card.** A card from a boss's, mimic's, invader's or summon's deck, whose icons say what that model does on one turn (see §15.5).
 
-**Bleed.** {{icon:ast-0063-bleed}} A condition with no effect until a second bleed token is due on the model, which then suffers damage and loses its token (see §8.5).
+**Bleed.** {{icon:ast-0063-bleed}} A condition with no effect until a second bleed token is due on the model, which then suffers three damage and loses its token (see §8.5).
 
 **Block.** {{icon:ast-0048-block}} The defence against physical attacks: dice on a character's equipped cards, or a value or dice on a data card (see §9.4).
 
@@ -108,7 +108,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Node.** A circular symbol printed on a tile, where models stand and by which movement and range are counted (see §5.1).
 
-**Node model limit.** The greatest number of models that may share one node; a model entering a full node pushes another off (see §5.3).
+**Node model limit.** At most three models, bosses not counted, may share one node; a model entering a full node pushes another off (see §5.3).
 
 **Parry.** A defence rolled as a dodge against an attacker on the character's node: success staggers the attacker, failure the character (see §9.6).
 
@@ -164,7 +164,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Terrain node.** {{icon:ast-0014-primary-terrain-node}} {{icon:ast-0018-secondary-terrain-node}} A node marked with a terrain symbol, where terrain is placed at the start of an encounter (see §5.1).
 
-**Threat.** {{icon:ast-0059-taunt}} {{icon:ast-0026-threat-level}} The value on a dashboard or data card that orders enemy turns and decides who first holds the aggro token (see §7.5).
+**Threat.** {{icon:ast-0059-taunt}} {{icon:ast-0026-threat-level}} The value on a dashboard or data card that orders enemy turns, settles tied targets and decides who first holds the aggro token (see §7.5).
 
 **Tier one.** The lower of the two grades of treasure deck and shop, in use from the start of the game (see §6.2).
 

@@ -1,14 +1,23 @@
 # 30 — PDF Production Notes (Class A)
 
-How the book in `31_final_dark_souls_the_board_game_second_edition_v11.pdf` is made, what was substituted, what the automated QA covers, and what a printer or a designer still has to do. Everything here can be repeated from the repository with the commands in §2.
+How the book in `31_final_dark_souls_the_board_game_second_edition_v12.pdf` is made, what was substituted, what the automated QA covers, and what a printer or a designer still has to do. Everything here can be repeated from the repository with the commands in §2.
 
 ## 1. What was built
 
 | File | Ground | Images | Size | Use |
 |---|---|---|---|---|
-| `31_final_dark_souls_the_board_game_second_edition_v11.pdf` | the leaves of a tome (parchment pages cut from AST-0141 and AST-0140), full colour | 300 ppi at most at placed size; pictures as JPEG, drawn figures as vectors | 14.5 MB | reading on screen and printing |
+| `31_final_dark_souls_the_board_game_second_edition_v12.pdf` | the leaves of a tome (parchment pages cut from AST-0141 and AST-0140), full colour | 300 ppi at most at placed size; pictures as JPEG, drawn figures as vectors | 17 MB | reading on screen and printing |
 
-There is one edition, for screen and for print: 64 pages, US Letter (612 x 792 pt), two columns of 252 pt, in full colour on the parchment ground. Internal links (contents, cross-references, glossary keywords, icon reference) and PDF bookmarks are live. Versions 1 to 7 also came as a second file on a white ground for printing; the author retired it on 2026-12-14 (section 46 of `41_rules_workshop.md`), and the file of version 7 was rebuilt as the single edition, with the same text and pagination and its pictures at up to 300 ppi.
+There is one edition, for screen and for print: 66 pages, US Letter (612 x 792 pt), two columns of 252 pt, in full colour on the parchment ground. Internal links (contents, cross-references, glossary keywords, icon reference) and PDF bookmarks are live. Versions 1 to 7 also came as a second file on a white ground for printing; the author retired it on 2026-12-14 (section 46 of `41_rules_workshop.md`), and the file of version 7 was rebuilt as the single edition, with the same text and pagination and its pictures at up to 300 ppi.
+
+Version 12 (2026-12-31) answers the author's list on version 11; section 52 of `41_rules_workshop.md` says what changed. For the build it means:
+
+- **Chapter 17** shows each boss as one unit, its miniature beside its data card (`unit` in a figure of `layout/tuning.json` is the height of both), and `section_starts.force` gives every boss a page or a column of its own. A longer text for the Pursuer, Gravelord Nito, Kalameet or Manus would run over: their columns are full.
+- **The back of the book** is two pairs of facing pages: the Icon Reference and the Enemy and Phantom Icons (`enemy_icons` in `tools/build_pdf.py`, which reads names, sets and icons from §2.2 and §2.4), then the Quick Reference on two pages (`break_after` in `quick_reference`). They face each other only while the number of pages before them is odd.
+- **`shared_models`** in `layout/tuning.json` names the one picture that may be shown twice: the Dragon Slayer Ornstein model, with which the Old Dragonslayer is also played. QA fails on any other repeat.
+- **PDF/UA.** The file declares PDF/UA-1 and passes veraPDF. The validator is not in the repository; it runs from its Maven packages: `java -cp "lib/*" org.verapdf.apps.GreenfieldCliWrapper -f ua1 build/book.pdf`, with `org.verapdf.apps:greenfield-apps` and its dependencies copied to `lib/`.
+- **`tools/print_check.py`** tries what a home printer does: the strip it cannot reach, the contrast of each word in colour and in grey, the ink. It counts numbers that lie across a line of a drawing as faint, so its list is to be read, not only counted.
+- **New pictures** are recorded in `work/extraction_records_v12.json`, which `tools/build_asset_docs.py` takes into the manifest and the log.
 
 Version 11 (2026-12-29) is the book of the frozen text (section 50 of `41_rules_workshop.md`) in the art direction of `work/phase13/ART_DIRECTION.md` (its section 13 wins); section 51 of the workshop record says what changed and what the reviewers thought. For the build it means:
 
@@ -16,7 +25,7 @@ Version 11 (2026-12-29) is the book of the frozen text (section 50 of `41_rules_
 - **Type.** Section heads are Cinzel Bold; sub-heads are brown capitals; labels and step numbers are red. Lists and steps are set flush left without hyphens, running text is justified.
 - **The Quick Reference is one page** (`quick_reference` in `layout/tuning.json`), followed by the Icon Reference.
 - **New keys in `layout/tuning.json`:** `figures` places each figure and may give it a width, a caption and a side; `icon_fixes` cleans single icons; `alts` holds the text alternatives; `keep_parts` and `part_pages` keep boss entries whole; `toc_entries` puts sub-heads in the contents; `rule_heads` sets a sub-head as a rule and not as a boss's name; `set_apart` tints a block; `air` gives the spacing of a page some room; `column_at` starts a column; `no_rule` leaves out the line over a boss that heads a column in §17.1 (change it if another boss comes to stand there); `alone` on a chapter's painting gives it the first column; `end_art` places closing paintings, with `min`, `column` and `space`. Short last words are avoided by the `snug` entries of `build/layout_plan.json`; after a change to `.snug` in the CSS build in full.
-- **The PDF is tagged:** structure tree, language, a text alternative on every figure, table headers, artifacts, XMP metadata. It opens as two pages with the cover alone. No claim to PDF/UA is made, and no screen reader has been tried.
+- **The PDF is tagged:** structure tree, language, a text alternative on every figure, table headers, artifacts, XMP metadata. It opens as two pages with the cover alone. (Since version 12 it declares PDF/UA-1; no screen reader has been tried.)
 - **Trial builds** of single chapters (`--only`) keep their own page map and report beside their PDF; `--start-page N` gives the first page its number and side in the book.
 
 Version 10 (2026-12-15) is the book after the final review (section 49 of `41_rules_workshop.md`): twenty-eight sentences changed to close open cases and mend consistency, no rule changed; 28,771 words. In the layout a list stays with the sentence that introduces it, the last two words of a paragraph and an icon with its neighbours are bound (`Chapter.bind` in `tools/build_pdf.py`), wrapped contents lines hang, a foot gallery keeps 26 pt clear of the folio, a closing painting needs 190 pt, a figure may float beside a list (`float` in `layout/tuning.json`), a chapter may end on a plate page of its own (`end_page`), the plain campaign tables share one grid, and the back cover carries the title, the opening of the Introduction and the legal line on a ground made by `tools/make_layout_assets.py` (`back()`). The planner sets each frontispiece size twice, once refusing any move that adds a page, and keeps the cheaper plan. After a change to the CSS that alters the layout, delete `build/layout_plan.json` and build in full: `--reuse` would keep the old plan.
@@ -108,7 +117,7 @@ Fonts are cut from the variable OFL files by `tools/make_fonts.py`, which also r
 | No orphan headings | no heading within 34 pt of a column foot | pass |
 | No widow rows in tables | no body row alone at the head or foot of a column where a table breaks (29 tables, none broken) | pass |
 | All cross-references resolve | 1,566 internal links, none dangling; `tools/xref_check.py` reports 0 broken references in the manuscript | pass |
-| Page count within 10% of target | 64 pages against a target of 64 (the target follows the text: it was 130 for the 77,500 words of version 2) | pass |
+| Page count within 10% of target | 66 pages against a target of 64 (the target follows the text: it was 130 for the 77,500 words of version 2) | pass |
 | Style report at zero | `13_style_enforcement_report.md`: 0 violations | pass |
 | No external citation | no rulebook, edition, publisher, or page citation in the PDF text (the colophon's nominative statement is the one permitted mention; Appendix C names "the rulebook printed with the 2017 core set" once, to say whom it is for, and cites no page of it) | pass |
 | Every extracted asset present | see below | pass, with the deviation stated below |
@@ -128,17 +137,16 @@ An independent page-by-page review followed the automated QA of the first versio
 - **Bleed.** The cover and back cover are drawn to the trim with no bleed, and there are no crop marks. For trimmed printing, add 0.125 in of bleed to the first and last pages.
 - **Image resolution.** The source PDFs are web exports. Measured at placed size, of the 100 larger pictures between the covers 55 are 300 ppi or better, 19 are between 200 and 299 and 26 are between 150 and 199. None is below 150. Some scans of cards and the dashboard are soft in the source itself. Higher-resolution originals would drop in under the same file names.
 - **Fonts.** Embedded as subsets. Both are OFL.
-- **PDF standard.** Tagged PDF 1.7, not PDF/X. WeasyPrint can write PDF/A; a PDF/X file needs a prepress tool.
+- **PDF standard.** Tagged PDF 1.7, PDF/UA-1, not PDF/X. WeasyPrint can write PDF/A; a PDF/X file needs a prepress tool.
 
 ## 6. Rights and what is not shown
 
 The author confirmed on 2026-11-11 that they own the rights in all source material, painted illustrations, and artwork. The paintings, card faces, dashboards, and card fans that version 1 withheld were then extracted (`22_asset_extraction_log.md`, "Later additions"), and the masks over the anatomy plates were removed.
 
-Three things are still deliberately absent:
+Two things are still deliberately absent:
 
 - **Art from the two community rulebooks.** Their illustrations are credited to third parties and are outside the author's statement; none was extracted.
-- **The purchaser line.** The 2022 rulebook and the expansion booklets print a line naming their purchaser at the top of each page. It is a separate text object, not part of any image. Every Phase 3 file was taken from an embedded image object, none from a page render, and QA searches the finished PDF for the line.
-- **Card faces of the eight added booklets.** Their pages are layered, and a clean card face would have needed a page render.
+- **The purchaser line.** The 2022 rulebook and the expansion booklets print a line naming their purchaser at the top of each page. It is a separate text object, not part of any image. Every Phase 3 file was taken from an embedded image object, and the data cards of version 12 were put together from the layers of the page, without that line, and QA searches the finished PDF for the line.
 
 ## 7. Handing the book to a designer
 

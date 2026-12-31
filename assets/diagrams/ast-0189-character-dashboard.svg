@@ -67,10 +67,10 @@
 <circle cx="190.33" cy="200.99" r="5.7" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
 <text x="186.49" y="203.71" font-family="Libre Caslon Text" font-weight="700" font-size="7.12" fill="#fbf6e8">10</text>
 <text x="199.53" y="203.49" font-family="Cinzel" font-weight="600" font-size="7.2" letter-spacing="0.2" fill="#231f20">Estus flask token</text>
-<text x="102.56" y="78.61" font-family="Libre Caslon Text" font-weight="700" font-size="7" fill="#231f20">Weapon</text>
-<text x="139.36" y="38.05" font-family="Libre Caslon Text" font-weight="700" font-size="7" fill="#231f20">Back-up</text>
-<text x="175.7" y="78.61" font-family="Libre Caslon Text" font-weight="700" font-size="7" fill="#231f20">Weapon</text>
-<text x="140.15" y="119.17" font-family="Libre Caslon Text" font-weight="700" font-size="7" fill="#231f20">Armour</text>
+<text x="105.19" y="78.61" font-family="Cinzel" font-weight="700" font-size="5.6" letter-spacing="0.1" fill="#231f20">Weapon</text>
+<text x="142.03" y="38.05" font-family="Cinzel" font-weight="700" font-size="5.6" letter-spacing="0.1" fill="#231f20">Back-up</text>
+<text x="178.34" y="78.61" font-family="Cinzel" font-weight="700" font-size="5.6" letter-spacing="0.1" fill="#231f20">Weapon</text>
+<text x="141.81" y="119.17" font-family="Cinzel" font-weight="700" font-size="5.6" letter-spacing="0.1" fill="#231f20">Armour</text>
 <circle cx="133.55" cy="123.4" r="5.2" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
 <text x="131.59" y="125.94" font-family="Libre Caslon Text" font-weight="700" font-size="6.59" fill="#fbf6e8">4</text>
 <circle cx="170.34" cy="82.84" r="5.2" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>

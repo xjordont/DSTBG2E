@@ -317,6 +317,7 @@ else:
 # The tag tree: what a screen reader is told beyond the names of the boxes. Nothing here changes how a page looks.
 import pydyf
 import weasyprint.pdf.tags as wtags
+import weasyprint.pdf.stream as wstream
 from weasyprint.layout.absolute import AbsolutePlaceholder
 if not hasattr(wtags, '_plain_box_tree'):
     wtags._plain_box_tree = wtags._build_box_tree
@@ -325,9 +326,19 @@ if not hasattr(wtags, '_plain_box_tree'):
     def _words(box):
         return box.text if hasattr(box, 'text') else ''.join(_words(c) for c in getattr(box, 'children', []))
 
+    def _silent(box):                                          # a picture without alternative text is decoration: an artifact
+        return isinstance(box, wboxes.ReplacedBox) and box.element is not None and box.element.get('alt') == ''
+
+    _marked = wstream.Stream.marked
+
+    def _marked_or_not(self, box, tag):
+        return self.artifact() if _silent(box) else _marked(self, box, tag)
+    wstream.Stream.marked = _marked_or_not
+
     def _richer_box_tree(box, parent, *args):
         real = box._box if isinstance(box, AbsolutePlaceholder) else box
         name = None if real.element is None else getattr(real, 'element_tag', None)
+        if _silent(real): return
         for el in wtags._plain_box_tree(box, parent, *args):
             _seen[el.reference] = el; kind = el['S']
             if name in ('ul', 'ol') and kind == '/L':          # a list says how it is numbered
@@ -355,3 +366,34 @@ if not hasattr(wtags, '_plain_box_tree'):
                 el['K'].remove(kick.reference); kick['S'] = '/Span'; kick['P'] = head.reference; head['K'].insert(0, kick.reference); _open['kicker'] = None
             yield el
     wtags._build_box_tree = _richer_box_tree
+
+
+# Text is painted in the order in which it is read.
+# A box with `position: relative` (a heading with its knot, a point of a list with its number) is painted after all the
+# plain text of its page, as CSS 2.1 asks, and so a reader who copies a page got its headings at the end. Such a box, if it
+# is not moved and has no z-index, covers nothing: it is painted here in its place among the blocks, its number first.
+import weasyprint.stacking as wstack
+import weasyprint.draw as wdraw
+
+_dispatch_box, _block_level = wstack._dispatch, wdraw.draw_block_level
+
+
+def _dispatch_in_place(box, page, child_contexts, blocks, floats, blocks_and_cells):
+    st = getattr(box, 'style', None)
+    if (type(box) is wboxes.BlockBox and st['position'] == 'relative' and st['z_index'] == 'auto' and st['opacity'] == 1 and not st['transform'] and st['overflow'] == 'visible'
+            and all(st[k] == 'auto' for k in ('left', 'right', 'top', 'bottom')) and not box.is_floated() and (box.element_tag or '') in ('h2', 'li', 'p', 'div')):
+        here = wstack.StackingContext.from_box(box, page)
+        marks = [c for c in here.zero_z_contexts if str(c.box.element_tag or '').endswith('::before')]
+        here.zero_z_contexts = [c for c in here.zero_z_contexts if c not in marks]; here.negative_z_contexts += marks
+        blocks_and_cells[here] = {}
+        return None
+    return _dispatch_box(box, page, child_contexts, blocks, floats, blocks_and_cells)
+
+
+def _draw_block_level(page, stream, blocks_and_cells):
+    for block, inner in blocks_and_cells.items():
+        if isinstance(block, wstack.StackingContext): wdraw.draw_stacking_context(stream, block)
+        else: _block_level(page, stream, {block: inner})
+
+
+wstack._dispatch, wdraw.draw_block_level = _dispatch_in_place, _draw_block_level

@@ -22,7 +22,7 @@ A character may equip a card only if each stat on their dashboard is at least th
 
 Each line of the attack options is a separate attack or special effect, used as part of the character's *major action* (see §10.3).
 
-The block, resist and dodge dice are the card's defence. They are rolled when the character is attacked (see §9.4, §9.5).
+The block, resist and dodge dice are rolled when the character is attacked (see §9.4, §9.5).
 
 The upgrade slots show how many upgrade cards may be fitted to the card (see §4.2).
 
@@ -30,8 +30,8 @@ Dice are shown by colour, as black {{icon:ast-0051-black-dice}}, blue {{icon:ast
 
 Where a card's text differs from this book, the card is followed, except for the *ember* card (see §4.4).
 
-- An activation is a turn. "The next enemy activation" ends once every enemy has taken its next turn, and the party's first activation is one turn of every character.
-- "+1 damage" adds to the attack value and "+1 success" to the result of a roll. Health gained is damage removed, and health lost is damage suffered. No cost falls below 0.
+- An activation is a turn. "The next enemy activation" and "until the next character activation" end once every enemy has taken its next turn, and the party's first activation is one turn of every character.
+- "+1 damage" adds to the attack value and "+1 success" to the result of a roll. Health gained is damage removed, health lost is damage suffered and stamina gained is stamina recovered. No cost falls below 0.
 - *Stamina* that a card gives at the start of a turn replaces the 1 recovered then (see §10.1).
 - A card used "once per spark" is turned face down until the next *rest* at the *bonfire*. A card that is discarded returns to the box.
 
@@ -52,7 +52,7 @@ An upgrade card that pictures a scroll or parchment is a *spell*, and Andre does
 
 *Titanite* is unlike the gems and relics of other upgrade cards: it is fused into the weapon it is fitted to and stays on it.
 
-- Any upgrade card with Titanite in its name (a Titanite Shard, for one) is sold with its weapon, for no extra *souls*.
+- Any upgrade card with Titanite in its name is sold with its weapon, for no extra *souls*.
 - Every other weapon or armour upgrade returns to the character's inventory when the card it is fitted to is sold.
 
 ## 4.3 Spells

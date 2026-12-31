@@ -4384,12 +4384,35 @@ The author read version 11 and sent a list: rules, words, pictures, and a second
 | Cut §4.5 | Done. What a card cannot say for itself went where it is needed: four lines to §4.1, one to §3.5, two to §7.7, two to the event cards, which are now §7.8. |
 | The two Covetous rings | They are two cards. The simulator held the Gold ring under the name of the Silver one; its rules were those of the Gold ring, and its name is put right. The book named neither. |
 | No box on a first game | Kept out. |
-| Quick reference | Two facing pages: how a boss encounter begins and the dice are new. |
+| Quick reference | Two facing pages. New: an enemy's turn, how a boss encounter begins and what follows a boss defeated. The dice, tried there, were taken out again: §2.7 holds them. |
 
 ### 52.2 Pictures
 
 - **Icons.** Found and placed: nine enemies of the Iron Keep, the Explorers and the Executioner's Chariot, and the Mimic; calamity, corrosion, distract, discard, Wind Up, Raise Skeleton, Crawl, Inferno, Bonus Behaviour, Beam and Strafe. The icon reference lists the rules icons among them.
 - **Chapter 17** shows for each boss its miniature and its data card, and nothing else.
-- **Composites, which the author may wish to know of.** The booklets hold some cards too small to print. The data cards of the Asylum Demon, the Old Iron King and both sides of the Executioner's Chariot are put together from larger printings of the same pictures by the publisher; those of Artorias and Sif join the picture of the booklet to a scan of the printed text. No word or value was changed. The Gargoyle's card shows the plain skull of a mini-boss, as on page 5 of the core rulebook; the scan shows a crowned one. The end of Artorias's sword, which the booklet cuts off, is joined on from the picture on the box.
+- **Composites.** The booklets hold some cards too small to print. The data cards of the Asylum Demon, the Old Iron King and both sides of the Executioner's Chariot are put together from larger printings of the same pictures by the publisher; those of Artorias and Sif join the picture of the booklet to a scan of the printed text. No word or value was changed. The Gargoyle's card shows the plain skull of a mini-boss, as on page 5 of the core rulebook; the scan shows a crowned one. The end of Artorias's sword, which the booklet cuts off, is joined on from the picture on the box.
 - **Chapters 13 and 14** open with concept paintings of a mimic and of a crystal lizard.
 - **The spark dial** of §7.4 is a photograph of the assembled dial.
+- **Two further pictures** are drawn: the tokens of the core set (§2.8) and a boss's movement (§16.2). A photograph of a set-up tile stands in chapter 6.
+- **The enemies' icons** have a page of their own, Appendix D, by set; the rules icons are Appendix C, grouped by where a sign is met. The quick reference is Appendix E.
+
+### 52.3 First review round
+
+Four fresh reviewers read the finished book without the working notes. New player 8, designer 8; the rules reviewer found nothing that bars release; the technical reviewer found one major fault (icons read aloud twice). A separate reader tried to refute every finding before anything changed. Rulings made where the text left two readings:
+
+| Question | Ruling, and why |
+|---|---|
+| "until the next character activation" on a printed card (§4.1) | It lasts until every enemy has acted. It is what the card is worth in the original round, where the enemies act between two characters. The simulator had it so for some cards only; now all. |
+| "stamina gained" on a printed card | The same as stamina recovered. |
+| Several push icons on one attack (§8.4) | One push for each icon. |
+| The Dancer's shuffle at each turn | The discard pile stays out. Shuffled in, the party loses 80.9, 23.0, 9.4 and 7.2 per cent of its fights with one, two, three and four, against 72.5, 11.7, 4.4 and 3.2. |
+| Attack options that only shift (§10.3) | They need no enemy in range. |
+| Cards discarded in a PvP encounter (§7.8, §20.3) | They come back when it ends. |
+| Both cards of Ornstein and Smough print a heat-up point of 0 | §17.1 says so: neither heats up before the other falls. |
+
+Chapter 17 was put in a new order so that no boss is split over two pages; its numbers are those of the book. Chapter 19 opens with a table of the campaigns and the expansions each needs. Not taken up: a box on a first game (the author's ruling), and an edition on white ground, which is the author's to decide.
+
+### 52.4 The pages
+
+- Pictures beside their own name are marked as decoration, so a screen reader does not say the name twice. The tag tree is in reading order and passes the PDF/UA-1 rules of veraPDF.
+- `tools/print_check.py` measures what a home print does to the ground, the smallest type and the pictures.

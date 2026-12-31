@@ -951,6 +951,36 @@ def table_set_up():
     return f
 
 
+def boss_steps():
+    """16.2: away from a target, and onto a character's node (before and after)."""
+    S, r = 80, 10; f = Fig(252, S + 2); b, k = (2, 2), (0, 2); d = ranges(k); near = adjacent(b); far = [n for n in near if d[n] == max(d[m] for m in near)]
+    need(sorted(far) == [(2, 0), (2, 4), (3, 1), (3, 3), (4, 2)], 'F33, 16.2 Away'); t = Tile(f, 1, 1, S, held={b: None, k: None, **{n: 3.6 for n in far}}); B, K, Z = t.at(b), t.at(k), t.at((4, 2))
+    need(arcs(b, k, (4, 2)) == {'back'}, 'F33, the back arc')
+    for n in far: t.struck(n, 3.4)
+    f.arrow(B, Z, r + 1, 4.6, w=1.4, head=5); f.boss(*B, r, bearing(b, k)); f.character(*K, 6.2, 'K'); f.aggro(K[0], K[1] - 12.4, 9, TILE); f.badge(8, 9, 1, 4.8, None)
+    b, k = (2, 4), (2, 2); right = (4, 4); need(k in adjacent(b) and arcs(b, right, k) == {'left'}, 'F33, 16.2 Onto a node')
+    t = Tile(f, 86, 1, S, held={b: None, k: None}); B, K = t.at(b), t.at(k)
+    f.arrow(B, K, r + 1, 8, w=1.4, head=5); f.boss(*B, r, 90); f.turn(*B, 16.4, 78, 22, w=1.2, head=4.4); f.character(*K, 6.2, 'K'); f.aggro(K[0] + 14, K[1], 9, TILE); f.badge(93, 9, 2, 4.8, None)
+    t = Tile(f, 171, 1, S, held={k: None}); K = t.at(k); f.boss(*K, r, 0); x = K[0] - r - .5; f.circle(x, K[1], 7.1, IVORY); f.character(x, K[1], 6.2, 'K'); f.aggro(x - 13.5, K[1], 9, TILE); f.badge(178, 9, 3, 4.8, None)
+    return f
+
+
+def token_plate():
+    """2.8: the tokens of the core set by which play is marked, whole, at the size of the token or a little less. The round
+    ones are cut from the photograph of AST-0132.6, the rest from the component page of the 2017 rulebook (AST-0208)."""
+    A = Image.open(PHOTO / 'ast-0132-token-array-souls-wounds-conditions-terrain.png').convert('RGBA'); f = Fig(252, 107)
+    pic = lambda n: Image.open(PHOTO / f'ast-0208-token-{n}-2017.png').convert('RGB')
+
+    def disc(im, r):
+        im = im.convert('RGBA'); k = 4; m = Image.new('L', (im.width * k, im.height * k)); c = im.width * k / 2; ImageDraw.Draw(m).ellipse((c - r * k, c - r * k, c + r * k, c + r * k), fill=255); im.putalpha(m.resize(im.size, Image.LANCZOS)); return im
+    y = 18
+    for x, cx, r, D in ((16, 244, 74, 15), (37, 696, 99, 20), (64.5, 1198, 124, 25)): f.image(coin(A, cx, 124, r), x - D / 2, y - D / 2 + 1, D, D)
+    f.text(41, 45, 'Wounds: 1, 3 and 5'); f.image(coin(A, 1980, 676, 106), 118 - 14, y - 13, 28, 28); f.text(118, 45, 'Aggro'); f.image(disc(pic('first-activation'), 29), 200 - 14.5, y - 13.5, 29, 29); f.text(200, 45, 'First activation')
+    y = 74; im = pic('chest'); w = 36; f.image(im, 21 - 18 + 1, y - 13, w, w * im.height / im.width); f.rect(4, y - 13, w, w * im.height / im.width, 'none', INK, .6); f.text(22, 100, 'Chest')
+    for x, cx, n, D in ((71, 673, 'Gravestone', 26), (121, 1104, 'Barrel', 26), (163, 2827, 'Trap', 22)): f.image(coin(A, cx, 1223, 122), x - D / 2, y - D / 2, D, D); f.text(x, 100, n)
+    im = pic('fog-gate'); w = 58; f.image(im, 219 - w / 2, y - 10, w, w * im.height / im.width); f.rect(219 - w / 2, y - 10, w, w * im.height / im.width, 'none', INK, .6); f.text(219, 100, 'Fog gate'); return f
+
+
 def dashboard_parts():
     """3.1: the printed dashboard with its eleven parts named round it, and the four slots of 3.2 named where they are."""
     im = Image.open(PHOTO / 'ast-0206-dashboard-2017-herald.png').convert('RGB'); w = 223; h = w * im.height / im.width; L, T = 96, 22; f = Fig(w + 2 * L, h + 2 * T); f.image(im, L, T, w, h); f.rect(L, T, w, h, 'none', WALL, .8); r = 5.7
@@ -961,7 +991,7 @@ def dashboard_parts():
         x, y = {'L': (L - 13, Y(at)), 'R': (L + w + 13, Y(at)), 'T': (X(at), T - 10), 'B': (X(at), T + h + 10)}[side]; q = math.hypot(X(px) - x, Y(py) - y); x0, y0 = x + (X(px) - x) * r / q, y + (Y(py) - y) * r / q
         f.line(x0, y0, X(px), Y(py), IVORY, 2.2, cap='round'); f.line(x0, y0, X(px), Y(py), RUBRIC, .9, cap='round'); f.circle(X(px), Y(py), 1.5, RUBRIC, IVORY, .4); f.badge(x, y, n, r, case=None)
         left = side == 'L' or n == 8; f.text(x - r - 3.5 if left else x + r + 3.5, y + 2.5, name, 7.2, anchor='end' if left else 'start')
-    for a, b, t in ((.0965, .335, 'Weapon'), (.2615, .095, 'Back-up'), (.4245, .335, 'Weapon'), (.2615, .575, 'Armour')): f.text(X(a), Y(b), t, 7, weight=700, fam='Libre Caslon Text', ls=0)
+    for a, b, t in ((.0965, .335, 'Weapon'), (.2615, .095, 'Back-up'), (.4245, .335, 'Weapon'), (.2615, .575, 'Armour')): f.text(X(a), Y(b), t, 5.6, weight=700, ls=.1)
     for a, b in ((.0965, .27), (.2615, .03), (.4245, .27), (.2615, .51)): f.badge(X(a + .0665) + 1.2, Y(b + .33), 4, 5.2, case=None)       # the four slots are one entry of the list: each bears its number
     return f
 
@@ -1096,6 +1126,10 @@ FIGURES = [
      'The boss behaviour card Overhead Cleave of Artorias. Six of its parts are numbered: the movement icon with a push icon, a 1 and a ring; the attack icon with a 6 on crossed swords and the area icon; the arc diagram, its front arc green, its left arc red and the other two black; the stagger icon; the range of 1 and the dodge difficulty of 1.'),
     ('F32', 195, 'treasure-marks', '6.2', '', '', treasure_marks, '**The marks.** The class emblem and the boss are examples.',
      'Six round marks. Starting: a black key. Class: a treasure chest with a small white key at its lower left. Transposed: the same with a blue light above. Common: a plain treasure chest. Legendary: a chest over an orange light. Boss: the head of a wolf over an orange light.'),
+    ('F33', 210, 'boss-movement', '16.2', '**Onto a character', '', boss_steps, '**A boss moves.** The small skull is the *aggro* token. 1 Away: with its back arc turned to one of the ringed nodes, all equally far from the Knight, it steps backwards. 2 Towards: the Knight stands in its left arc before it turns. 3 So the Knight is placed on the left of its base.',
+     'Three tiles. 1: the boss faces the Knight at the left wall; the five nodes on its other sides are ringed, and an arrow leads backwards to the one at the right wall. 2: the boss at the foot faces right, the Knight on the node above it; a turning arrow and a straight one lead up to the Knight. 3: the boss stands on that node facing up, with the Knight on the left side of its base.'),
+    ('F34', 211, 'tokens-of-the-core-set', '2.8', '', '', token_plate, '',
+     'Tokens of the core set. Wound tokens: small black discs with one, three and five skulls. Aggro: a glowing skull in a red ring. First activation: a golden disc. Chest: a wooden chest. Gravestone and barrel: round tokens that show each. Trap: two yellow spears in a ring. Fog gate: a long white strip.'),
 ]
 
 

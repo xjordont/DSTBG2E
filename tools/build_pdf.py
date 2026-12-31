@@ -13,6 +13,7 @@ A chapter file that does not exist yet is skipped with a warning, so partial bui
 (--only) writes its HTML, page map, planner trace and report beside its own PDF and leaves those of the book alone;
 --start-page gives its first page the number, and so the side of the spread, that it has in the book."""
 import argparse, datetime, glob, hashlib, json, os, pathlib, re, subprocess, sys
+import pydyf
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -201,7 +202,9 @@ def frontispiece(soup, cid, art, wide):
     wide = pick['wide']; h = pick['h']; w = h * pw / ph
     div = soup.new_tag('div', id=f'front-{cid}'); div['class'] = ['frontis'] + (['wide'] if wide else []) + (['alone'] if art.get('alone') else [])
     im = soup.new_tag('img', src=art['file'], alt=alt_for(art['file'], art)); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'
-    div.append(framed(soup, im, w, h)); return div, wide
+    if art.get('unframed'): im['style'] += ';display:block;margin:0 auto'; div.append(im)      # a drawing on the parchment itself
+    else: div.append(framed(soup, im, w, h))
+    return div, wide
 
 
 def end_panel(soup, cid, key, taken=()):
@@ -521,6 +524,8 @@ class Chapter:
             sec.append(intro); lead = [n for n in lead if n is not first and not (isinstance(n, NavigableString) and not n.strip())]
         for fig in figures_for(soup, key, 'top'):
             sec.append(fig)
+        for t in [n for n in lead if isinstance(n, Tag) and n.name == 'table' and n.find('th') is not None and n.find('th').get_text(strip=True) == 'Campaign']:      # a table for the whole chapter stands across both columns
+            lead = [n for n in lead if n is not t and not (isinstance(n, NavigableString) and not n.strip())]; sec.append(t.extract())
         flow = soup.new_tag('div', id='flow-' + self.id); flow['class'] = flow_cls
         if hdr:
             pic, wide = frontispiece(soup, self.id, hdr, hdr.get('span') == 'full' or 'single' in flow_cls or 'ref' in flow_cls)
@@ -592,7 +597,7 @@ class Chapter:
         spec_h = TUNING.get('heroes', {}).get(key, {}); low = spec_h.get('end_art') or {}
         if low.get('column'):              # a wide, low painting that closes the last column, not the page
             pw, ph = img_size(low['file']); w = float(low.get('w', COL_W)); h = w * ph / pw
-            box = soup.new_tag('div', id=f'panel-{self.id}'); box['class'] = ['endart', 'incol']; box['style'] = f"margin-top:{low.get('space', 16)}pt"
+            box = soup.new_tag('div', id=f'panel-{self.id}'); box['class'] = ['endart', 'incol']; box['style'] = f"margin-top:{low.get('space', 16)}pt" if not low.get('next') else 'margin-top:0;break-before:column'      # `next`: a column of its own beside a short text
             im = soup.new_tag('img', src=low['file'], alt=alt_for(low['file'], low)); im['style'] = f'width:{w:.1f}pt;height:{h:.1f}pt'
             box.append(framed(soup, im, w, h)); d.append(box)
         for fig in figures_for(soup, key, 'end'):
@@ -812,10 +817,14 @@ class Chapter:
                     if cells: cells[0]['style'] = 'width:46%'
             heads = [th.get_text(strip=True) for th in t.find_all('th')]
             if heads == ['Kind', 'Catalyst', 'Spells']: t['class'] = ([t['class']] if isinstance(t.get('class'), str) else (t.get('class') or [])) + ['spells']      # room for the lists
+            if heads == ['Campaign', 'Sections', 'Expansions needed']:      # the finder: each name leads to its campaign
+                t['class'] = ['finder']
+                for i, r in enumerate(body, 1):
+                    name = r[0].get_text(strip=True); r[0].clear(); r[0]['class'] = 'lab'; r[1]['class'] = 'num'
+                    a = soup.new_tag('a', href=f'#sec-{self.label}-{i}'); a['class'] = 'xref'; a.string = f'{self.label}.{i}\u2002{name}'; r[0].append(a)
             if heads == ['Section', 'Encounters', 'Boss']:       # the campaign tables share one grid
-                # `camp` where the encounters are numbers alone, `camp named` where some have a name: two grids, no more
                 lists = [r[1] for r in body if len(r) > 1]
-                t['class'] = ([t['class']] if isinstance(t.get('class'), str) else (t.get('class') or [])) + ['camp'] + (['named'] if any('(' in c.get_text() for c in lists) else [])
+                t['class'] = ([t['class']] if isinstance(t.get('class'), str) else (t.get('class') or [])) + ['camp']
                 for c in lists:                                  # a cell with a name in it: each named encounter has a line of its own, and so has each run of bare levels
                     if '(' not in c.get_text() or c.find(True): continue
                     items = re.split(r'(?<=,) (?=\d)', c.get_text().strip()); c.clear()
@@ -1190,7 +1199,7 @@ def contents(chapters):
             if not {c.num, c.id} & set(TUNING.get('toc_no_sections', [])) else ''
         n = len(c.sections) + sum(map(len, c.entries.values()))
         rows.append(f'<div class="tc{" long" if subs and n > 14 else ""}">{head}{subs}</div>')      # a long chapter may run over into the next column
-    rows.insert(-1, '<div class="tc"><a class="tch" href="#icon-reference">Icon Reference</a></div><div class="tc"><a class="tch" href="#enemy-icons">Enemy and Phantom Icons</a></div>')
+    rows.insert(-1, '<div class="tc"><a class="tch" href="#icon-reference"><span class="tn">C</span>Icon Reference</a></div><div class="tc"><a class="tch" href="#enemy-icons"><span class="tn">D</span>Enemy and Phantom Icons</a></div>')
     return f'<section class="front" id="contents"><h1 class="ft">Contents</h1>{rule}<div class="toc">{"".join(rows)}</div></section>'
 
 
@@ -1222,9 +1231,28 @@ ICON_HOME = {'attack-range': '5.4', 'treasure-chest': '5.5', 'barrel': '5.5', 'g
              'ast-0042-deal-magical-damage': '9.3', 'ast-0052-deal-magical-damage': '10.3'}
 
 
+# The Icon Reference is sorted by where a sign is met, as the player who looks it up has only the sign before them.
+ICON_GROUPS = [
+    ('Encounter cards and tiles', ['Level 1 encounter', 'Level 2 encounter', 'Level 3 encounter', 'Trapped encounter', 'Spawn node', 'Terrain node', 'Chest', 'Barrel', 'Gravestone', 'Discard (event cards)']),
+    ('Dice', ['Black die', 'Blue die', 'Orange die', 'Green die']),
+    ('Conditions', ['Bleed', 'Poison', 'Frostbite', 'Stagger', 'Calamity', 'Corrosion']),
+    ('Equipment and dashboards', ['One-handed weapon', 'Two-handed weapon', 'Armour', 'Weapon upgrade', 'Armour upgrade', 'Upgrade slots', 'Range', 'Block', 'Resist', 'Dodge', 'Magical damage, equipment', 'Shaft', 'Shift', 'Threat (dashboard)']),
+    ('Data cards', ['Threat', 'Health', 'Block and resist values', 'Mini-boss', 'Main-boss', 'Behaviour deck size', 'Heat-up point', 'Distract']),
+    ('Movement and attacks', ['Movement icon', 'Attack icon', 'Character with the aggro token', 'Nearest character', 'Leap', 'Push', 'Push with a damage value', 'Node attack and area-of-effect', 'Magical damage, enemy attacks', 'Repeat', 'Resurrect, Raise Skeleton']),
+    ('Boss behaviour cards', ['Normal arc', 'Attack arc', 'Weak arc', 'Area attack', 'Turn 90\u00b0 left', 'Turn 90\u00b0 right', 'Rotate', 'Beam', 'Bonus Behaviour', 'Crawl', 'Inferno', 'Strafe', 'Wind Up'])]
+ICON_COLUMNS = ('Equipment and dashboards', 'Movement and attacks')      # the groups that open the second and third columns
+
+
+def lettered(ident, letter, title, body):
+    """A page of signs at the back: an appendix like the others, made by the build and not by the manuscript."""
+    arms = [f'<div class="tarm {k}">{"<i class=kn></i><span></span>" if k == "l" else "<span></span><i class=kn></i>"}</div>' for k in 'lr']
+    return (f'<section class="chapter icons" id="{ident}"><div class="kicker">Appendix {letter}</div><div class="trow">{arms[0]}'
+            f'<h1 data-running="Appendix {letter}  \u00b7  {title}" data-bookmark="Appendix {letter}. {title}">{title}</h1>{arms[1]}</div>{body}</section>')
+
+
 def icon_reference(chapters):
-    """Back-matter page: every rules icon, with its name and the first section that uses it. The icons that only name
-    an enemy, a boss or a phantom are not repeated here: chapter 2 lists each beside its owner."""
+    """Every sign of the rules with its name and the section that explains it. The signs that only name an enemy, a boss
+    or a phantom are on the page that faces it (`enemy_icons`)."""
     first = {}
     for c in chapters:
         for img in c.soup.find_all('img', class_='icon'):
@@ -1232,38 +1260,35 @@ def icon_reference(chapters):
             sec = img.find_parent('div', class_='sec')
             h2 = sec.find('h2') if sec else None
             first.setdefault(slug, (h2.get('id') if h2 else c.id, (h2.find('span', class_='secnum').get_text() if h2 and h2.find('span', class_='secnum') else '')))
-    rows = []
+    rows = {}
     for slug, (tid, num) in first.items():
         key = slug if slug in ICON_NAMES else slug.split('-', 2)[2]
         if key not in ICON_NAMES: continue
         if key in ICON_HOME: num = ICON_HOME[key]; tid = 'sec-' + num.replace('.', '-')
-        rows.append((ICON_NAMES[key], slug, tid, num))
-    cells = []; second = {'Spawn node': 'ast-0010-secondary-spawn-node', 'Terrain node': 'ast-0018-secondary-terrain-node'}      # two signs, one meaning
-    for name, slug, tid, num in sorted(rows, key=lambda r: r[0].lower()):
-        if name in second:
-            pair = ''.join(f'<img class="two" src="build/icons/{q}.png" alt="{name} icon" style="left:{x}pt">' for q, x in ((slug, -7), (second[name], 10)))
-            cells.append(f'<div class="ik">{pair}<span>{name} <a class="xref" href="#{tid}">\u00a7{num}</a></span></div>'); continue
+        rows[ICON_NAMES[key]] = (slug, tid, num)
+    placed = [n for _, names in ICON_GROUPS for n in names]
+    if sorted(placed) != sorted(rows): raise SystemExit(f'icon_reference: in one list only: {sorted(set(placed) ^ set(rows))}')
+    second = {'Spawn node': 'ast-0010-secondary-spawn-node', 'Terrain node': 'ast-0018-secondary-terrain-node'}      # two signs, one meaning
+
+    def cell(name):
+        slug, tid, num = rows[name]; pics = ((slug, -6), (second[name], 13)) if name in second else ((slug, None),)
+        imgs = ''.join(f'<img{"" if x is None else " class=two"} src="build/icons/{q}.png" alt=""{"" if x is None else f""" style="left:{x}pt" """}>' for q, x in pics)
         ref = f' <a class="xref" href="#{tid}">\u00a7{num}</a>' if num else ''
-        cells.append(f'<div class="ik"><img src="build/icons/{slug}.png" alt="{name} icon"><span>{name}{ref}</span></div>')
-    rule = '<div class="ftrule"><i></i></div>'
-    return f'<section class="front" id="icon-reference"><h1 class="ft">Icon Reference</h1>{rule}<div class="ikgrid">{"".join(cells)}</div></section>'
+        return f'<li class="ek">{imgs}<span>{name}{ref}</span></li>'
+    body = ''.join(f'<div class="ekk{" nc" if t in ICON_COLUMNS else ""}"><h2 class="ekh">{t}</h2><ul class="ekl">{"".join(map(cell, names))}</ul></div>' for t, names in ICON_GROUPS)
+    return lettered('icon-reference', 'C', 'Icon Reference', f'<div class="ekgrid signs">{body}</div>')
 
 
 def back_cover(intro_md, legal=''):
-    """Closing page: the title, a painting, the Introduction's opening lines and its last one, and the fan-work
-    notice of the colophon, on the back-cover ground (warmed to the parchment by tools/make_layout_assets.py)."""
+    """Closing page: the dark scales of the front cover carried round, a painting, the Introduction's last line and the
+    fan-work notice of the colophon."""
     paras = [p.strip() for p in re.split(r'\n\s*\n', intro_md) if p.strip() and not p.startswith('#')]
     strip = lambda t: re.sub(r'\(see [^)]*\)', '', re.sub(r'[*_]', '', t)).replace('  ', ' ').replace(' .', '.').replace("'", '\u2019').strip()
     close = lambda t: re.sub(r'(\S+ \S+ \S+)$', r'<span class="xl">\1</span>', t)       # its last three words stay together
-    lead = ''.join(f'<p class="bc1">{close(strip(p))}</p>' for p in paras[:2])
-    last = close(strip(paras[-1])) if len(paras) > 2 else ''
-    art = TUNING.get('back_cover_art')
-    ornaments = ''.join(f'<i class="cn c{k}"></i>' for k in '1234')
-    pic = f'<div class="fr bcart"><img src="{art}" alt="{alt_for(art)}">{ornaments}</div>' if art and (ROOT / art).exists() else ''
-    head = ('<div class="bchead"><div class="b1">Dark Souls</div><div class="b2">The Board Game</div>'
-            '<div class="b3"><i></i></div></div>')
+    art = TUNING['back_cover_art']; ornaments = ''.join(f'<i class="cn c{k}"></i>' for k in '1234')
     foot = f'<div class="bcfoot">{close(strip(legal))}</div>' if legal else ''
-    return (f'<section class="backcover{" withart" if pic else ""}">{head}{pic}<div class="bc">{lead}<p class="bc2">{last}</p></div>{foot}</section>')
+    return (f'<section class="backcover"><div class="fr bcart"><img src="{art}" alt="{alt_for(art)}">{ornaments}</div>'
+            f'<p class="bc2">{close(strip(paras[-1]))}</p>{foot}</section>')
 
 
 # The book is set on the leaves of a tome (tools/make_layout_assets.py cuts them): a left-hand and a right-hand
@@ -1595,6 +1620,7 @@ def plan_whole(jobs, heads, all_ids, trace_file):
     logging.getLogger('weasyprint').setLevel(logging.ERROR)
     _PLAN.update(heads=heads, all_ids=all_ids)
     trace = []
+    if not jobs: return trace
     with mp.get_context('fork').Pool(min(len(jobs), mp.cpu_count() or 1), maxtasksperchild=1) as pool:
         for a, b, c in pool.map(_settle, jobs, chunksize=1): LOOSE.update(a); TIGHT.update(b); SNUG.update(c)
     with mp.get_context('fork').Pool(min(len(jobs), mp.cpu_count() or 1)) as pool:
@@ -1691,6 +1717,7 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
         return m.group(0)
     fore = re.sub(r'§(\d+)(?:\.(\d+))?|Appendix ([A-Z])\b', _fore_ref, fore)
     intro = chapter_file('01')
+    for c in chapters: quiet_icons(c.soup)
     tail = (icon_reference(chapters) + enemy_icons(chapters), (back_cover(intro.read_text(encoding='utf-8'), next((p for p in re.split(r'\n\s*\n', chapter_file('00').read_text(encoding='utf-8')) if p.strip().startswith('Based on')), '')) if intro else '')) if not only else ''
     if not only:            # the icons come before the quick reference, whose two pages then face each other at the end of the book
         icons, tail = tail
@@ -1891,13 +1918,21 @@ def finish(doc, pdf):
             else:
                 flat.append(r)
         toc['K'][:] = flat
+        # each chapter's entry holds a list of its own, one entry to a section
+        for entry in [by_ref.get(r if isinstance(r, bytes) else str(r).encode()) for r in flat]:
+            if entry is None or entry.get('S') != '/TOCI' or len(entry['K']) < 2: continue
+            subs = list(entry['K'])[1:]; sub = pydyf.Dictionary({'Type': '/StructElem', 'S': '/TOC', 'K': pydyf.Array([]), 'P': entry.reference}); pdf.add_object(sub)
+            for r in subs:
+                link = by_ref[r if isinstance(r, bytes) else str(r).encode()]
+                item = pydyf.Dictionary({'Type': '/StructElem', 'S': '/TOCI', 'K': pydyf.Array([link.reference]), 'P': sub.reference}); pdf.add_object(item); link['P'] = item.reference; sub['K'].append(item.reference)
+            entry['K'][1:] = [sub.reference]
     pdf.catalog['PageLayout'] = '/TwoPageRight'; pdf.catalog['PageMode'] = '/UseOutlines'
     doc.metadata.include_in_pdf(pdf, 'ua', 1, None, True)
 
 
 def link_names(chapters):
     """What a link leads to, in words: the description a screen reader gives, in place of the anchor's raw name."""
-    names = {'icon-reference': 'Icon Reference', 'enemy-icons': 'Enemy and Phantom Icons', 'contents': 'Contents'}
+    names = {'icon-reference': 'Appendix C, Icon Reference', 'enemy-icons': 'Appendix D, Enemy and Phantom Icons', 'contents': 'Contents'}
     for c in chapters:
         names[c.id] = f'{c.kicker}, {c.title}' if c.kicker else c.title
         for sid, num, title in c.sections: names[sid] = f'Section {num}, {title}' if num else title
@@ -1951,7 +1986,7 @@ def enemy_icons(chapters):
     two = next(c for c in chapters if c.num == '02').soup; sets = {k: [] for k in ENEMY_SETS}; groups = []
 
     def cell(img, name, slot='span'):
-        return f'<div class="ek"><img src="{img["src"]}" alt="{name} icon"><span>{name}</span></div>'
+        return f'<li class="ek"><img src="{img["src"]}" alt=""><span>{name}</span></li>'
     for li in two.find(id='sec-2-2').find_parent('div', class_='sec').find_all('li'):
         words = ' '.join(li.get_text().replace('\u00a0', ' ').replace('\u2019', "'").split()); imgs = li.find_all('img')
         m = re.match(r'\d+x ([^(]+?) \(', words); box = next((k for k in ENEMY_SETS if f'({k})' in words), None)
@@ -1962,10 +1997,23 @@ def enemy_icons(chapters):
     for k in ENEMY_SETS: groups.append((SET_NAMES.get(k, k).replace("'", '\u2019'), sets[k]))
     for h in two.find(id='sec-2-4').find_parent('div', class_='sec').find_all('h3'):
         ul = h.find_next('ul'); groups.append((h.get_text(), [cell(li.find('img'), ' '.join(li.get_text().split())) for li in ul.find_all('li')]))
-    rule = '<div class="ftrule"><i></i></div>'
-    # the first entry goes with its heading
-    body = ''.join(f'<div class="ekk{" nc" if t in ("Iron Keep", "Standard Summons") else ""}"><h2 class="ekh">{t}</h2>{c[0]}</div>{"".join(c[1:])}' for t, c in groups)
-    return f'<section class="front" id="enemy-icons"><h1 class="ft">Enemy and Phantom Icons</h1>{rule}<div class="ekgrid">{body}</div></section>'
+    body = ''.join(f'<div class="ekk{" nc" if t in ("Iron Keep", "Standard Summons") else ""}"><h2 class="ekh">{t}</h2><ul class="ekl">{"".join(c)}</ul></div>' for t, c in groups)
+    return lettered('enemy-icons', 'D', 'Enemy and Phantom Icons', f'<div class="ekgrid">{body}</div>')
+
+
+def quiet_icons(soup):
+    """An icon that stands beside its own name adds nothing for a reader who hears the page: "chest, chest icon". Such an
+    icon is given no alternative text, and tools/wp_patch.py leaves it out of the tags."""
+    said = lambda t: re.sub(r'[^a-z0-9 ]+', ' ', t.lower().replace('\u00a0', ' ').replace('\u2019', "'"))
+    for img in soup.find_all('img', class_='icon'):
+        block = img.find_parent(['p', 'li', 'td', 'th', 'h2', 'h3', 'div'])
+        if block is None or not img.get('alt'): continue
+        name = said(re.sub(r' icon$', '', img['alt'])).split()
+        before = ''.join(str(t) for t in reversed([t for t in img.find_all_previous(string=True, limit=8) if block in t.parents or t.parent is block]))
+        after = ''.join(str(t) for t in [t for t in img.find_all_next(string=True, limit=5) if block in t.parents or t.parent is block])
+        near = said(before)[-46:] + ' | ' + said(after)[:30]
+        if img.find_parent(id=re.compile('^box-sec-2-[24]')) is not None or all(re.search(r'\b' + re.escape(w[:5]), near) for w in name if w not in ('a', 'of', 'the', 'with', 'and')):
+            img['alt'] = ''
 
 
 def pagemap(doc):

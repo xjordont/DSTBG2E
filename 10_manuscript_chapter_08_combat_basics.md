@@ -8,7 +8,7 @@ A model is hit by an attack so long as the attack was in *range* and the model d
 
 ## 8.2 Enemy Data Cards
 
-Each enemy type has a *data card*. It gives what is needed to take that enemy's turn and to resolve a character's attack against it:
+Each enemy type has a *data card*, which gives:
 
 1. Name.
 2. *Threat* {{icon:ast-0026-threat-level}}. Enemies with higher threat take their turn first.
@@ -55,7 +55,7 @@ A boss is pushed only when another boss model moves onto its node. A character c
 
 ### Push-Attacks
 
-Push each model hit to the adjacent node most directly opposite the attacker.
+Push each model hit to the adjacent node most directly opposite the attacker, once for each push icon.
 
 - That node must be further from the attacker than the model's own. If several are equally opposite, the players choose one.
 - If the attacker is on the model's own node, the players choose any adjacent node it can enter.

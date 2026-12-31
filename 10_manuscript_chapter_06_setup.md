@@ -21,7 +21,7 @@ The last two sections are used later, when a boss has fallen and another waits (
 
 ## 6.2 Treasure Deck Setup
 
-The class, transposed and common treasure cards of every set the party owns are all used, except some reprints. Appendix A lists the treasure cards that are new in Tomb of Giants and Painted World of Ariamis. Every other treasure card of those two sets is a reprint: use it only if the party owns no earlier printing of the card, and never use two printings of one card.
+The class, transposed and common treasure cards of every set the party owns are all used, except some reprints. Appendix A lists the treasure cards that are new in Tomb of Giants and Painted World of Ariamis. Every other treasure card of those two sets is a reprint: use it only if the party owns no earlier printing of the card, and never use two printings of one card: choose one.
 
 Every treasure card is of one of six types. Sort them by the mark on the card.
 
@@ -92,12 +92,12 @@ The shops are restocked at no other time.
 
 ### Encounter Cards
 
-First settle which *encounter cards* are used. All those on the road to one boss come from one source.
+All the *encounter cards* on the road to one boss come from one source.
 
 - **Printed cards.** Use those of the mini-boss's set. If that set has no encounter cards of Levels 1 to 3, or is Tomb of Giants or Painted World of Ariamis, use those of the core set.
 - **A print-and-play deck.** Players who have such a deck and the enemies of its set may use it instead, and decide this at the start of setup. With the Black Knight or Gravelord Nito, it is the Tomb of Giants deck; with the Heavy Knight or Crossbreed Priscilla, the Painted World of Ariamis deck; with any other boss, either.
 
-The deck chosen supplies every level of the road. A print-and-play card and a printed card are never shuffled together.
+A print-and-play card and a printed card are never shuffled together.
 
 Then set out the cards.
 
@@ -110,7 +110,7 @@ Then set out the cards.
 
 ## 6.6 Setup After the Mini-Boss
 
-When the *mini-boss* has been defeated and the party has *rested* (see §16.5), set up the road to the *main-boss*.
+When the *mini-boss* has been defeated and the party has *rested* (see §16.5), set up the road to the *main-boss*. Its enemies are stronger (see §8.3).
 
 1. Return the used *encounter cards* to the box, and every *event card* that does not lie beside the *bonfire* tile to the deck of its level. Gather any *ambush cards* and shuffle them.
 2. Clear the remaining tokens from the encounter tiles. A treasure card left under a *chest* goes to the bottom of its deck.

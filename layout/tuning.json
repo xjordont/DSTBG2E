@@ -8,7 +8,7 @@
  ],
  "toc_no_sections": [
   "21",
-  "app-c"
+  "app-e"
  ],
  "figures": [
   {
@@ -361,18 +361,6 @@
    "alt": "A Necromancer, a stooped old man in rags with a severed head hanging from one hand."
   },
   {
-   "file": "assets/photography/ast-0138-expansion-miniature-silver-knight-spearman.png",
-   "asset": "AST-0138",
-   "at": "in",
-   "section": "sec-9-3",
-   "after_text": "A character attacked by an enemy must",
-   "class": "float",
-   "width": "50pt",
-   "label": "Silver Knight Spearman",
-   "tone": true,
-   "alt": "A knight with a shield and a long upright spear."
-  },
-  {
    "file": "assets/photography/ast-0138-expansion-miniature-falchion-skeleton.png",
    "asset": "AST-0138",
    "at": "in",
@@ -414,7 +402,7 @@
    "section": "sec-16-3",
    "after_text": "Each character attacked defends",
    "width": "252pt",
-   "caption": "<strong>A boss turn:</strong> that of the example, not of the card above. 1 The boss turns to face the adjacent node nearest its target, the Knight. 2 It moves; the Assassin stays on the node it leaves. 3 Its attack has a range of 1 and strikes the ringed nodes in its green arcs: the Knight is attacked, the Assassin is not.",
+   "caption": "<strong>A boss turn:</strong> that of the example, not of the card above. The small skull is the aggro token. 1 The boss turns to face the adjacent node nearest its target, the Knight. 2 It moves; the Assassin stays on the node it leaves. 3 Its attack has a range of 1 and strikes the ringed nodes in its green arcs: the Knight is attacked, the Assassin is not.",
    "alt": "Two tiles. Left: a boss at the bottom, with the Assassin on the back of its base, turns towards the Knight at the top and moves to the middle node. Right: the boss in the middle, its front and left arcs hatched green; the five nodes next to it in those arcs are ringed, the Knight's among them; the Assassin stands behind it."
   },
   {
@@ -847,13 +835,13 @@
      "file": "assets/photography/ast-0138-expansion-miniature-crystal-lizard.png",
      "alt": "A crystal lizard, low on its four legs, with crystals along its back.",
      "tone": true,
-     "width": "71pt",
+     "width": "96pt",
      "label": "A crystal lizard"
     },
     {
      "file": "assets/frames/ast-0207-enemy-card-crystal-lizard-scan.png",
      "alt": "The data card of the Crystal Lizard.",
-     "width": "61pt",
+     "width": "110pt",
      "label": "Its data card"
     }
    ]
@@ -898,7 +886,7 @@
    "after_text": "Return the used encounter cards",
    "width": "128pt",
    "class": "beside",
-   "caption": "<strong>A mega-boss’s game board</strong> with its Level 4 encounter side up: that of the Old Iron King. It has <em>spawn nodes</em> and <em>terrain nodes</em> like an encounter tile. For the boss, the board is turned over (see §17.18).",
+   "caption": "<strong>A mega-boss’s game board</strong> with its Level 4 encounter side up: that of the Old Iron King. It has <em>spawn nodes</em> and <em>terrain nodes</em> like an encounter tile. For the boss, the board is turned over (see §17.17).",
    "alt": "The Level 4 encounter side of the game board of the Old Iron King: a paved court with steps at the foot, lava at its sides, and red spawn nodes and purple terrain nodes."
   },
   {
@@ -915,10 +903,9 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-executioner-smough.png",
-     "alt": "The data card of Executioner Smough."
+     "alt": "The data card of Executioner Smough: threat 9, health 30, block 2, resist 2, behaviour deck of 5, heat-up point 0."
     }
-   ],
-   "after_text": "One main-boss, two models"
+   ]
   },
   {
    "name": "unit-ornstein",
@@ -934,7 +921,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-dragon-slayer-ornstein.png",
-     "alt": "The data card of Dragon Slayer Ornstein."
+     "alt": "The data card of Dragon Slayer Ornstein: threat 10, health 20, block 3, resist 3, behaviour deck of 5, heat-up point 0."
     }
    ]
   },
@@ -952,7 +939,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-gargoyle.png",
-     "alt": "The data card of the Gargoyle."
+     "alt": "The data card of the Gargoyle: threat 10, health 26, block 2, resist 1, behaviour deck of 4, heat-up point 12."
     }
    ]
   },
@@ -960,7 +947,7 @@
    "name": "unit-asylum-demon",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-3",
+   "section": "sec-17-4",
    "boss": true,
    "unit": 150,
    "row": [
@@ -970,7 +957,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-asylum-demon.png",
-     "alt": "The data card of the Asylum Demon."
+     "alt": "The data card of the Asylum Demon: threat 10, health 34, block 1, resist 1, behaviour deck of 4, heat-up point 16."
     }
    ]
   },
@@ -978,7 +965,7 @@
    "name": "unit-sif",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-4",
+   "section": "sec-17-3",
    "boss": true,
    "unit": 150,
    "row": [
@@ -988,7 +975,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-great-grey-wolf-sif.png",
-     "alt": "The data card of Great Grey Wolf Sif."
+     "alt": "The data card of Great Grey Wolf Sif: threat 10, health 36, block 2, resist 3, behaviour deck of 5, heat-up point 19."
     }
    ]
   },
@@ -1006,7 +993,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-artorias.png",
-     "alt": "The data card of Artorias."
+     "alt": "The data card of Artorias: threat 10, health 25, block 3, resist 3, behaviour deck of 5, heat-up point 15."
     }
    ]
   },
@@ -1024,7 +1011,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-smelter-demon.png",
-     "alt": "The data card of the Smelter Demon."
+     "alt": "The data card of the Smelter Demon: threat 10, health 22, block 4, resist 3, behaviour deck of 5, heat-up point 11."
     }
    ]
   },
@@ -1042,7 +1029,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-old-dragonslayer.png",
-     "alt": "The data card of the Old Dragonslayer."
+     "alt": "The data card of the Old Dragonslayer: threat 10, health 20, block 2, resist 2, behaviour deck of 4, heat-up point a dash."
     }
    ]
   },
@@ -1060,7 +1047,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-the-pursuer.png",
-     "alt": "The data card of the Pursuer."
+     "alt": "The data card of the Pursuer: threat 10, health 28, block 3, resist 2, behaviour deck of 8, heat-up point 12."
     }
    ]
   },
@@ -1078,7 +1065,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-gravelord-nito.png",
-     "alt": "The data card of Gravelord Nito."
+     "alt": "The data card of Gravelord Nito: threat 10, health 30, block 2, resist 2, behaviour deck of 5, heat-up point 15."
     }
    ]
   },
@@ -1086,7 +1073,7 @@
    "name": "unit-priscilla",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-10",
+   "section": "sec-17-12",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1096,7 +1083,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-crossbreed-priscilla.png",
-     "alt": "The data card of Crossbreed Priscilla."
+     "alt": "The data card of Crossbreed Priscilla: threat 10, health 40, block 2, resist 1, behaviour deck of 5, heat-up point 25."
     }
    ]
   },
@@ -1114,7 +1101,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-black-dragon-kalameet.png",
-     "alt": "The data card of Black Dragon Kalameet."
+     "alt": "The data card of Black Dragon Kalameet: threat 10, health 38, block 4, resist 3, behaviour deck of 6, heat-up point 22."
     }
    ]
   },
@@ -1122,7 +1109,7 @@
    "name": "unit-chariot",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-12",
+   "section": "sec-17-13",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1132,7 +1119,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-executioners-chariot-a-before-heat-up.png",
-     "alt": "The data card of the Executioner's Chariot."
+     "alt": "The data card of the Executioner's Chariot: threat 10, a deck of 4, and dashes for health, block and resist."
     }
    ]
   },
@@ -1140,7 +1127,7 @@
    "name": "unit-four-kings",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-13",
+   "section": "sec-17-14",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1150,7 +1137,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-four-kings.png",
-     "alt": "The data card of the Four Kings."
+     "alt": "The data card of the Four Kings: threat X, health 25, block 2, resist 2, behaviour deck of 4, heat-up point a dash."
     }
    ]
   },
@@ -1158,7 +1145,7 @@
    "name": "unit-gaping-dragon",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-14",
+   "section": "sec-17-18",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1168,7 +1155,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-gaping-dragon.png",
-     "alt": "The data card of the Gaping Dragon."
+     "alt": "The data card of the Gaping Dragon: threat 10, health 46, block 3, resist 2, behaviour deck of 6, heat-up point 26."
     }
    ]
   },
@@ -1176,7 +1163,7 @@
    "name": "unit-guardian-dragon",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-15",
+   "section": "sec-17-16",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1186,7 +1173,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-guardian-dragon.png",
-     "alt": "The data card of the Guardian Dragon."
+     "alt": "The data card of the Guardian Dragon: threat 10, health 44, block 3, resist 3, behaviour deck of 5, heat-up point 28."
     }
    ]
   },
@@ -1194,7 +1181,7 @@
    "name": "unit-last-giant",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-16",
+   "section": "sec-17-10",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1204,7 +1191,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-last-giant.png",
-     "alt": "The data card of the Last Giant."
+     "alt": "The data card of the Last Giant: threat 10, health 44, block 3, resist 3, behaviour deck of 6, heat-up point 18."
     }
    ]
   },
@@ -1212,7 +1199,7 @@
    "name": "unit-manus",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-17",
+   "section": "sec-17-19",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1222,7 +1209,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-manus.png",
-     "alt": "The data card of Manus, Father of the Abyss."
+     "alt": "The data card of Manus, Father of the Abyss: threat 10, health 48, block 3, resist 3, behaviour deck of 5, heat-up point 28."
     }
    ]
   },
@@ -1230,7 +1217,7 @@
    "name": "unit-old-iron-king",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-18",
+   "section": "sec-17-17",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1240,7 +1227,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-old-iron-king.png",
-     "alt": "The data card of the Old Iron King."
+     "alt": "The data card of the Old Iron King: threat 10, health 44, block 3, resist 3, behaviour deck of 6, heat-up point 22."
     }
    ]
   },
@@ -1248,7 +1235,7 @@
    "name": "unit-vordt",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-19",
+   "section": "sec-17-15",
    "boss": true,
    "unit": 150,
    "row": [
@@ -1258,7 +1245,7 @@
     },
     {
      "file": "assets/frames/ast-0201-boss-card-vordt.png",
-     "alt": "The data card of Vordt of the Boreal Valley."
+     "alt": "The data card of Vordt of the Boreal Valley: threat 10, health 42, block 3, resist 3, decks of 4 movement and 3 attack cards, heat-up points 28 and 14."
     }
    ]
   },
@@ -1266,21 +1253,51 @@
    "file": "assets/frames/ast-0201-boss-card-stray-demon.png",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-3",
+   "section": "sec-17-4",
    "after_text": "The Asylum Demon is a",
    "class": "float",
    "width": "92pt",
-   "alt": "The data card of the Stray Demon."
+   "alt": "The data card of the Stray Demon: threat 10, health 34, block 4, resist 3, behaviour deck of 6, heat-up point 16."
   },
   {
    "file": "assets/frames/ast-0201-boss-card-executioners-chariot-b-after-heat-up.png",
    "asset": "AST-0201",
    "at": "in",
-   "section": "sec-17-12",
+   "section": "sec-17-13",
    "after_text": "Chariot Crash",
    "class": "float",
    "width": "92pt",
-   "alt": "The other side of the data card of the Chariot: the Skeletal Horse."
+   "alt": "The other side of the data card of the Chariot: the Skeletal Horse: threat 10, health 24, block 3, resist 3, behaviour deck of 5."
+  },
+  {
+   "file": "assets/diagrams/ast-0210-boss-movement.svg",
+   "asset": "AST-0210",
+   "at": "in",
+   "section": "sec-16-2",
+   "after_text": "Onto a character",
+   "width": "252pt",
+   "caption": "<strong>A boss moves.</strong> The small skull is the aggro token. 1 Away: with its back arc turned to one of the ringed nodes, all equally far from the Knight, it steps backwards. 2 Towards: the Knight stands in its left arc before it turns. 3 So the Knight is placed on the left of its base.",
+   "alt": "Three tiles. 1: the boss faces the Knight at the left wall; the five nodes on its other sides are ringed, and an arrow leads backwards to the one at the right wall. 2: the boss at the foot faces right, the Knight on the node above it; a turning arrow and a straight one lead up to the Knight. 3: the boss stands on that node facing up, with the Knight on the left side of its base."
+  },
+  {
+   "file": "assets/diagrams/ast-0211-tokens-of-the-core-set.svg",
+   "asset": "AST-0211",
+   "at": "in",
+   "section": "sec-2-8",
+   "after_text": "6x Wound tokens",
+   "width": "252pt",
+   "alt": "Tokens of the core set. Wound tokens: small black discs with one, three and five skulls. Aggro: a glowing skull in a red ring. First activation: a golden disc. Chest: a wooden chest. Gravestone and barrel: round tokens that show each. Trap: two yellow spears in a ring. Fog gate: a long white strip."
+  },
+  {
+   "file": "assets/photography/ast-0209-game-tile-2017-encounter-set-up.png",
+   "asset": "AST-0209",
+   "at": "in",
+   "section": "ch-6",
+   "after_text": "The last two sections",
+   "width": "100pt",
+   "class": "beside",
+   "caption": "<strong>An encounter tile</strong> of the core set, set up. The characters stand on entry nodes at the foot, enemies on two spawn nodes; the four spear tokens are traps.",
+   "alt": "A printed encounter tile seen from above: a paved court with a flight of steps, doorways at the foot and at the right. Four character tokens stand on two nodes of the bottom wall, two enemies at the upper left, one at the lower right, a barrel at the lower left and four trap tokens between them."
   }
  ],
  "target_pages": 64,
@@ -1327,7 +1344,8 @@
    },
    "end_art": {
     "file": "assets/art/ast-0130-cover-explorers-art-only.jpg",
-    "w": 288
+    "w": 252,
+    "column": true
    }
   },
   "09": {
@@ -1369,9 +1387,10 @@
   },
   "14": {
    "header": {
-    "file": "assets/art/ast-0204-concept-crystal-lizard-on-dark.png",
+    "file": "assets/art/ast-0204-concept-crystal-lizard.png",
+    "unframed": true,
     "span": "full",
-    "max_h": 300
+    "max_h": 250
    }
   },
   "15": {
@@ -1381,7 +1400,7 @@
   },
   "16": {
    "header": {
-    "file": "assets/art/ast-0130-backcover-darkroot-artorias.jpg"
+    "file": "assets/art/ast-0129-env-artorias-crouched.png"
    },
    "end_art": {
     "file": "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png",
@@ -1391,10 +1410,11 @@
   },
   "17": {
    "header": {
-    "file": "assets/art/ast-0129-env-dancer-flaming-blade.png"
+    "file": "assets/art/ast-0156-four-kings-cover-art-only.jpg"
    },
    "end_art": {
-    "file": "assets/art/ast-0129-env-fortress-boulder-engine-2017.png"
+    "file": "assets/art/ast-0130-phantoms-procession-sketch.jpg",
+    "w": 520
    }
   },
   "18": {
@@ -1403,13 +1423,10 @@
    }
   },
   "19": {
-   "header": {
-    "file": "assets/art/ast-0129-env-kalameet-breath-and-knight.png"
-   },
    "end_art": {
     "file": "assets/art/ast-0130-chariot-rope-bridge-at-dusk.png",
-    "w": 288,
-    "min": 190
+    "w": 252,
+    "column": true
    }
   },
   "20": {
@@ -1425,14 +1442,17 @@
   "app-a": {
    "end_art": {
     "file": "assets/art/ast-0122-ruined-keep-over-graveyard-portrait.jpg",
-    "w": 288
+    "w": 252,
+    "column": true,
+    "next": true
    }
   },
   "app-b": {
    "end_art": {
     "file": "assets/art/ast-0129-concept-ruined-gate-with-roots-wide.jpg",
-    "w": 262,
-    "min": 170
+    "w": 252,
+    "min": 170,
+    "column": true
    }
   }
  },
@@ -2142,21 +2162,19 @@
   "end_min": 240,
   "force": {
    "sec-7-5": "page",
-   "sec-19-8": "column",
-   "sec-19-13": "column",
    "sec-15-2": "column",
    "sec-6-1": "column",
    "sec-17-2": "page",
-   "sec-17-3": "column",
-   "sec-17-4": "page",
-   "sec-17-6": "column",
-   "sec-17-8": "page",
-   "sec-17-10": "column",
-   "sec-17-12": "page",
+   "sec-17-4": "column",
+   "sec-17-5": "page",
+   "sec-17-7": "column",
+   "sec-17-9": "page",
+   "sec-17-11": "column",
    "sec-17-13": "page",
-   "sec-17-14": "column",
-   "sec-17-15": "page",
-   "sec-17-16": "column",
+   "sec-17-14": "page",
+   "sec-17-15": "column",
+   "sec-17-16": "page",
+   "sec-17-17": "column",
    "sec-17-18": "page",
    "sec-17-19": "column"
   }
@@ -2194,7 +2212,7 @@
   "app-a": "New Treasure Cards"
  },
  "quick_reference": {
-  "chapter": "app-c",
+  "chapter": "app-e",
   "break_after": 4,
   "rows": [
    [
@@ -2205,6 +2223,16 @@
     [
      "A Round",
      0.88
+    ]
+   ],
+   [
+    [
+     "An Enemy's Turn",
+     1
+    ],
+    [
+     "A Boss's Turn",
+     1
     ]
    ],
    [
@@ -2235,17 +2263,7 @@
      1
     ],
     [
-     "A Boss's Turn",
-     1
-    ]
-   ],
-   [
-    [
-     "Party Size",
-     1
-    ],
-    [
-     "Dice",
+     "A Boss Defeated",
      1
     ]
    ],
@@ -2261,26 +2279,32 @@
    ],
    [
     [
-     "A Rest at the Bonfire",
-     1
+     "Party Size",
+     1.1
     ],
     [
      "Rewards and Prices",
+     1.0
+    ]
+   ],
+   [
+    [
+     "A Rest at the Bonfire",
      1
     ]
    ]
   ],
   "columns": {
    "Defending": [
-    88,
-    118,
+    82,
+    158,
     null,
-    122
+    108
    ],
    "Conditions": [
-    92,
+    76,
     null,
-    172
+    150
    ]
   },
   "centred": [
@@ -2350,17 +2374,15 @@
   "env-gate-tower-2017": "A path between low walls leads to the small arched door of a tall stone tower, drawn in brown.",
   "concept-mimic": "A mimic: a tall, thin body on two legs with a treasure chest for its head, open on rows of teeth, a long tongue hanging out and one long arm raised over it.",
   "concept-crystal-lizard-on-dark": "A crystal lizard: a squat creature of brown rock with a great pale crystal on its back and smaller ones along its tail and legs.",
-  "env-fortress-boulder-engine-2017": "A great stone ball stands in the mouth of a dark hall, between iron machines."
+  "env-fortress-boulder-engine-2017": "A great stone ball stands in the mouth of a dark hall, between iron machines.",
+  "four-kings-cover-art-only": "One of the Four Kings: a helmed figure with a narrow horned crown and a sword, its robe torn into dark leaf-like strips that spread to both sides."
  },
  "keep_parts": [],
  "part_pages": {},
  "toc_entries": [
   "sec-7-5"
  ],
- "rule_heads": [
-  "Pillars of Woe",
-  "Wind Up"
- ],
+ "rule_heads": [],
  "set_apart": [
   "Some cards need a further rule."
  ],

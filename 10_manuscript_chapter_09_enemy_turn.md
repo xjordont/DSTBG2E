@@ -13,7 +13,7 @@ An enemy placed on the tile during the enemies' turns takes no turn until the en
 
 ## 9.2 Enemy Movement
 
-The movement icon {{icon:ast-0033-enemy-movement-composite-symbol}} shows how an enemy moves. Smaller icons around it modify the movement, so that different enemies move towards or away from characters in different patterns and at different speeds.
+The movement icon {{icon:ast-0033-enemy-movement-composite-symbol}} shows how an enemy moves. Smaller icons around it modify the movement.
 
 - An arrow pointing up moves the enemy towards the target character. An arrow pointing down moves it away from the target character.
 - The number in the arrow is how many *nodes* the enemy moves in that direction.
@@ -63,7 +63,7 @@ An attack on several characters is resolved for one character at a time. If the 
 
 ### Resurrect
 
-The Necromancer of Tomb of Giants shows the Resurrect icon {{icon:ast-0199-raise-skeleton}}. At the end of each of its turns, place a Skeleton Soldier on the enemy *spawn node* closest to the Necromancer; the players choose between nodes equally close. If all three Skeleton Soldier models are on the tile, nothing is placed. A Skeleton Soldier placed this way must be killed like any other before the encounter is *cleared*. A card of Gravelord Nito shows the same icon (see §17.9). The Black Hollow Mage's Raise Skeleton icon is explained with its boss (see §17.12).
+The Necromancer of Tomb of Giants shows the Resurrect icon {{icon:ast-0199-raise-skeleton}}. At the end of each of its turns, place a Skeleton Soldier on the enemy *spawn node* closest to the Necromancer; the players choose between nodes equally close. If all three Skeleton Soldier models are on the tile, nothing is placed. A Skeleton Soldier placed this way must be killed like any other before the encounter is *cleared*. A card of Gravelord Nito shows the same icon (see §17.9). The Black Hollow Mage's Raise Skeleton icon is explained with its boss (see §17.13).
 
 ## 9.4 Block and Resist
 
@@ -77,7 +77,7 @@ The Necromancer of Tomb of Giants shows the Resurrect icon {{icon:ast-0199-raise
 
 - A *dodge* costs one *stamina*.
 - Roll the dodge dice {{icon:ast-0062-dodge}} shown on the character's *equipped* cards against the attacker's *dodge difficulty*.
-- Before rolling, the character may spend two more stamina to add one die, even if their cards show none. A dodge is never rolled with more than four dice.
+- Before rolling, the character may add a single die for two more stamina, even if their cards show none. A dodge is never rolled with more than four dice.
 - Against a dodge difficulty of zero the dodge succeeds without a roll and needs no dodge dice.
 
 The dodge result is the number of dodge icons rolled. If it equals or exceeds the dodge difficulty, the attack does not hit.

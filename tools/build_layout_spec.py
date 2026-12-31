@@ -76,7 +76,7 @@ for row in [
     ('Table', 'Libre Caslon Text', '8.1 / 10.6 pt', 'header Cinzel SemiBold 6.5 pt capitals on a gold tint, between a heavy and a light rule'),
     ('Caption', 'Libre Caslon Text Italic', '8 / 10.3 pt', 'flush left, bold lead-in; beside the figure where the figure is narrower than the column'),
     ('Glossary', 'Libre Caslon Text', '8.5 / 11.6 pt', 'bold headword'),
-    ('Quick reference (Appendix C)', 'Libre Caslon Text', '8.25 / 10.45 pt', 'one page of framed panels across the measure; panel heads Cinzel Bold 9.6 pt on a gold bar, with their sections at the right'),
+    ('Quick reference (Appendix E)', 'Libre Caslon Text', '8.25 / 10.45 pt', 'one page of framed panels across the measure; panel heads Cinzel Bold 9.6 pt on a gold bar, with their sections at the right'),
     ('Running head', 'Cinzel SemiBold', '7.5 pt', 'the sections of the page at the outer edge (in the glossary its first and last term), the chapter at the fold; omitted on chapter openers'),
     ('Folio', 'Cinzel SemiBold', '8 pt', 'centred on a rule across the measure, knotted (AST-0075) at the outer end of the leaf'),
     ('Notes to tables', 'Libre Caslon Text', '8.9 pt', 'the book has no footnotes: a note is a sentence after its table'),
@@ -196,7 +196,7 @@ A('2. Foreword, with the colophon at the foot of the page.')
 A('3. Contents: three columns, chapter rows in the display face with hanging numbers, section rows beneath, page numbers on dotted leaders in a reserved right gutter.')
 A('4. Chapters 1 to 20.')
 A('5. Glossary (chapter 21), in the two-column flow at 8.5 pt.')
-A('6. Appendix A (New Treasure Cards and Boss Encounter Levels), Appendix B (Changes from the Printed Rules) and Appendix C (Quick Reference, one page).')
+A('6. Appendix A (New Treasure Cards and Boss Encounter Levels), Appendix B (Changes from the Printed Rules) and Appendix E (Quick Reference, one page).')
 A('7. Icon reference page.')
 A('')
 A('There is no separate index: the Glossary entries cite their owning sections, and every keyword in the text links to its entry.')

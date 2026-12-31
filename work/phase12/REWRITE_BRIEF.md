@@ -215,7 +215,7 @@ Use these headings exactly. A chapter owns the rules named after its sections. T
 
 **§16 Boss Turns** (910 words): 16.1 Overview · 16.2 Boss Movement and Symbols · 16.3 Boss Attacks · 16.4 Boss Aggro · 16.5 Boss Death. Owns: the boss's turn before each character's turn, boss movement symbols, boss aggro (two sentences), section 3.10 of this brief. Example: one boss turn. Characters defend against a boss as against an enemy (§9); do not restate §9.
 
-**§17 Boss Special Rules** (3,400 words): 17.1 Ornstein and Smough · 17.2 Twin Gargoyles · 17.3 Asylum Demon and Stray Demon · 17.4 Great Grey Wolf Sif · 17.5 Artorias · 17.6 Smelter Demon · 17.7 Old Dragonslayer · 17.8 Pursuer · 17.9 Gravelord Nito · 17.10 Crossbreed Priscilla · 17.11 Black Dragon Kalameet · 17.12 Executioner's Chariot · 17.13 The Four Kings · 17.14 Gaping Dragon · 17.15 Guardian Dragon · 17.16 The Last Giant · 17.17 Manus, Father of the Abyss · 17.18 Old Iron King · 17.19 Vordt of the Boreal Valley
+**§17 Boss Special Rules** (3,400 words): 17.1 Ornstein and Smough · 17.2 Twin Gargoyles · 17.3 Great Grey Wolf Sif · 17.4 Asylum Demon and Stray Demon · 17.5 Artorias · 17.6 Smelter Demon · 17.7 Old Dragonslayer · 17.8 Pursuer · 17.9 Gravelord Nito · 17.10 The Last Giant · 17.11 Black Dragon Kalameet · 17.12 Crossbreed Priscilla · 17.13 Executioner's Chariot · 17.14 The Four Kings · 17.15 Vordt of the Boreal Valley · 17.16 Guardian Dragon · 17.17 Old Iron King · 17.18 Gaping Dragon · 17.19 Manus, Father of the Abyss
 
 **§18 Campaign Play** (1,270 words): 18.1 Setup · 18.2 The Fog Gate · 18.3 Sparks · 18.4 Adding and Dropping Players · 18.5 Encounter Rewards · 18.6 The Bonfire · 18.7 Bonfire Ascetic · 18.8 Transposition. Owns: section 3.13 of this brief.
 

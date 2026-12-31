@@ -872,9 +872,6 @@ class Fight:
             return sum(need(x) for x in pick), pick
         if 'guard' in o:
             g = o['guard']; pick = [c] if g['who'] == 'self' else (self.live() if g['who'] == 'party' else live)
-            # a die lent "until the next character activation" is gone before any enemy acts unless this character is the
-            # last to act before the enemies do
-            if g['who'] == 'all' and not self.last_before_foes: return 0.0, pick
             return 0.45 * len(pick) * (0.6 if g['blk'] == '' or g['res'] == '' else 1.0), pick
         if 'gain_sta' in o: return (0.0 if barred(c) else 1.2 * self.pol.w_sta * min(o['gain_sta'], c.sta)), [c]
         if 'buff' in o:
@@ -892,10 +889,9 @@ class Fight:
                 x.dmg = max(0, x.dmg - self.mend(c, o['sup']['hp']))     # with an armour that adds one to any healing its wearer gives
                 if not (x.frost and r.frost == 'author'): x.sta = max(0, x.sta - o['sup']['sta'])
         elif 'guard' in o:
-            # a die lent "during the next enemy activation" (to its user, or to the party) lasts to the end of the next enemy
-            # phase; one lent "until the next character activation" (to all within range) goes when the next character acts
-            until = 'char' if o['guard']['who'] == 'all' else 'enemy'
-            for x in pick: x.guards.append((o['guard']['blk'], o['guard']['res'], until))
+            # a die lent "during the next enemy activation" or "until the next character activation" lasts until every
+            # enemy has taken its next turn (section 4.1 of the book)
+            for x in pick: x.guards.append((o['guard']['blk'], o['guard']['res'], 'enemy'))
         elif 'gain_sta' in o: c.sta = max(0, c.sta - o['gain_sta'])
         elif 'buff' in o: c.buff = o['buff']
         self.say('   ', c.name, 'uses', o['name'], 'on', [x.name for x in pick])
@@ -1016,7 +1012,6 @@ class Fight:
     def char_turn(self, c):
         r, pol, rng = self.r, self.pol, self.rng
         self.char_turns += 1; tr = c.traits
-        for x in self.party: x.guards = [g for g in x.guards if g[2] != 'char']     # a character activation begins
         c.buff = None; c.rolls = 0
         # stamina at the start of the turn: none under the manuscript's frostbite, one less under the 2022 rules
         barred = c.frost and r.frost == 'author'

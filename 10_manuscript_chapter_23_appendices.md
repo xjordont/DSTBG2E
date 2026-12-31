@@ -12,11 +12,11 @@ The four bosses of the same sets print no encounter levels on their *data cards*
 
 # Appendix B. Changes from the Printed Rules
 
-This appendix is for players who know the rulebook printed with the 2017 core set. It is a summary and is not itself a rule. The published cards are unchanged.
+This appendix is for players who know the rulebook printed with the 2017 core set. It is a summary, not a rule.
 
 ## The Round
 
-- Every enemy takes a turn, then every character, in any order the party chooses. Enemies no longer act before each character (see §7.5). A boss still does (see §16.1).
+- Every enemy takes a turn, then every character, in any order the party chooses. Only a boss still acts before each character (see §7.5, §16.1).
 - The *aggro* token passes to each character who deals damage (see §7.5).
 - Enemies gain health and damage with the number of characters, and twice as much once the *mini-boss* has fallen (see §8.3).
 
@@ -56,9 +56,9 @@ This appendix is for players who know the rulebook printed with the 2017 core se
 - Once the party has passed through the *fog gate*, it may go straight from the *bonfire* to the boss (see §15.1).
 - After each boss, a party of two or more fights a player versus player encounter (see §20).
 
-# Appendix C. Quick Reference
+# Appendix E. Quick Reference
 
-A summary for use at the table. The sections named hold the rules.
+The sections named hold the rules.
 
 ## Beginning an Encounter (see §7.5)
 
@@ -74,6 +74,13 @@ A summary for use at the table. The sections named hold the rules.
 
 A boss takes a turn before each character's turn; a *summon* and an *invader* take one after it (see §16.1, §12.1, §12.2).
 
+## An Enemy's Turn (see §9.1 to §9.3)
+
+1. Resolve the icons of its *data card* from left to right. Skip any that cannot be carried out.
+2. Movement {{icon:ast-0033-enemy-movement-composite-symbol}}: up is towards the target, down is away.
+3. Attack {{icon:ast-0037-enemy-attack-composite-symbol}}: skipped if the target is beyond the enemy's *range*.
+4. The target is the character with the *aggro* token {{icon:ast-0033-aggro-target-skull}} or the nearest {{icon:ast-0032-target-nearest-character}}. If tied: aggro token, then highest *threat*.
+
 ## A Character's Turn (see §10.1)
 
 1. Recover one *stamina*, then rearrange *equipped* cards and back-up cards.
@@ -84,8 +91,8 @@ A boss takes a turn before each character's turn; a *summon* and an *invader* ta
 ## Attacking (see §10.3 to §10.5)
 
 1. Pay the *stamina* and name an enemy within *range*.
-2. Roll the dice. *Luck* rerolls any or all of them, a weapon held in two hands one of them.
-3. Add any modifier and *stat scaling*, and one black die from a boss's *weak arc*.
+2. Roll the dice, with one black die more from a boss's *weak arc*. *Luck* rerolls any or all of them, a weapon held in two hands one of them.
+3. Add any modifier and *stat scaling*.
 4. Subtract the enemy's *block*, or its *resist* against a magical attack. Take the *aggro* token if damage was dealt.
 
 ## Defending (see §9.4 to §9.6)
@@ -96,18 +103,18 @@ A boss takes a turn before each character's turn; a *summon* and an *invader* ta
 | *Dodge* | 1 stamina; 2 more for an extra die | no hit; move one node | armour's dice only |
 | *Parry* | as a dodge | no hit; attacker *staggered*; *riposte* | full damage; staggered |
 
-A dodge or parry succeeds if its result is at least the *dodge difficulty*. A parry always needs at least 1.
+A dodge or parry succeeds if its result is at least the *dodge difficulty*; a parry needs at least 1. Parry with a left-slot card, on the attacker's node, never a boss, push or node attack.
 
 ## Conditions (see §8.5)
 
 | Condition | Effect | Removed |
 |---|---|---|
-| *Bleed* {{icon:ast-0063-bleed}} | the second token does three damage | then, or at the end of the encounter |
+| *Bleed* {{icon:ast-0063-bleed}} | the second token does three damage | then, or after the encounter |
 | *Poison* {{icon:ast-0065-poison}} | one damage for each token at the end of the turn | one token a turn |
 | *Frostbite* {{icon:ast-0064-frostbite}} | character: recovers no stamina and cannot take the *rest* action; enemy: each movement one *node* shorter | end of the turn |
-| *Stagger* {{icon:ast-0066-stagger}} | -1 to attack, block, resist and dodge (an enemy: dodge difficulty) | end of the turn |
+| *Stagger* {{icon:ast-0066-stagger}} | -1 to attack, block, resist and dodge (enemy: dodge difficulty) | end of the turn |
 | *Calamity* {{icon:ast-0196-calamity}} | -1 to block, resist and dodge | end of the encounter |
-| *Corrosion* {{icon:ast-0197-corrosion}} | -1 to block | when the character takes damage |
+| *Corrosion* {{icon:ast-0197-corrosion}} | -1 to block | when damage is taken |
 
 A frostbite or stagger token placed during the model's own turn stays until the end of its next turn.
 
@@ -133,16 +140,14 @@ A frostbite or stagger token placed during the model's own turn stays until the 
 | 3 | 2 | +2 | +1 |
 | 4 | 1 | +2 | +1 |
 
-Once the *mini-boss* has fallen, both additions are doubled; in a campaign they are not, but the *bonfire ascetic* adds +1 damage (see §18.7). Bosses, *mimics*, *invaders*, *summons* and *crystal lizards* are never scaled.
+Both additions double once the *mini-boss* has fallen, but not in a campaign (see §18.7). Bosses, *mimics*, *invaders*, *summons* and *crystal lizards* are never scaled.
 
-## Dice (see §2.7)
+## A Boss Defeated (see §16.5)
 
-| Die | Faces | Average |
-|---|---|---|
-| Black | 0, 1, 1, 1, 2, 2 | 1.17 |
-| Blue | 1, 1, 2, 2, 2, 3 | 1.83 |
-| Orange | 1, 2, 2, 3, 3, 4 | 2.50 |
-| Green (*dodge*) | 0, 0, 0, 1, 1, 1 | 0.50 |
+1. Take back dropped *souls* and gain six.
+2. A party of two or more fights a PvP encounter (see §20).
+3. The final boss: the players win.
+4. Otherwise, gain a *spark*. All are now *embered*. *Rest* without spending a spark, then set up the next stage.
 
 ## Death (see §7.1, §7.2, §7.5)
 
@@ -153,7 +158,7 @@ Once the *mini-boss* has fallen, both additions are doubled; in a campaign they 
 ## After a Cleared Encounter (see §7.5)
 
 1. Take back dropped *souls* and gain the reward.
-2. On a first clear, take the tile's treasure cards and open any *chest*. A *gravestone* shows one hidden card.
+2. On a first clear, take the tile's treasure cards and open any *chest*. A *gravestone* shows one hidden card. Mark the encounter card with a black cube.
 3. Remove all *stamina* cubes and *condition* tokens. Damage stays.
 4. Visit Andre, then go on to the next tile, or *rest* at the *bonfire* for a *spark*.
 
@@ -161,15 +166,16 @@ Once the *mini-boss* has fallen, both additions are doubled; in a campaign they 
 
 1. Return every character to play. Remove all damage, *stamina* and *hollow* cubes and *condition* tokens.
 2. Flip *luck*, *estus flask* and *heroic action* tokens to their ready sides.
-3. Pay for stats.
-4. *Reset* every encounter and set out again from the first tile, or through the *fog gate*. A *cleared* encounter may be skipped for one damage to each character.
+3. Pay for stats, then *reset* every encounter.
+4. Set out from the first tile, or through the *fog gate*. A *cleared* encounter may be skipped for one damage each.
 
 ## Rewards and Prices (see §7.6, §11.3, §11.4)
 
-| | Level 1 | Level 2 | Level 3 | Level 4 or boss |
+| | Level 1 | Level 2 | Level 3 | Level 4, boss |
 |---|---|---|---|---|
 | Souls, first clear | 3 | 4 | 5 | 6 |
 | Souls, later clear | 1 | 2 | 3 | - |
 
-- Stat tiers: 2, 4, 8 and 12 souls, during a rest at the bonfire only.
+- Stat tiers: 2, 4, 8, 12 souls, at a bonfire rest.
 - *Shop*: *tier one* 2 souls, *tier two* 4 souls; any card but *starting equipment* sells for 1.
+- Campaigns differ (see §18.5, §18.6).

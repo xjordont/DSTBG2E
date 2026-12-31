@@ -62,8 +62,8 @@ The *bonfire* is a safe haven in an otherwise treacherous world. Two strangers w
 
 | | Purchase cost | Sell value |
 |---|---|---|
-| Tier one card | 2 | 1 |
-| *Tier two* card | 4 | 1 |
+| Tier one shop | 2 | 1 |
+| *Tier two* shop | 4 | 1 |
 
 ## 11.5 Resuming Exploration
 

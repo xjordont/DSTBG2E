@@ -1,18 +1,18 @@
 # 17. Boss Special Rules
 
-This chapter gives only what a boss's data card and behaviour cards do not say (see §15.4, §15.5); a boss without an entry has no rule of its own. A deck named in an entry replaces the usual one. Its cards are drawn at random, the rest go back to the box, and every deck is shuffled unless its entry says otherwise.
+This chapter gives only what a boss's data card and behaviour cards do not say (see §15.4, §15.5); a boss without an entry is fought by its cards alone. The Dancer's shuffle leaves the discard pile out. A deck named in an entry replaces the usual one. Its cards are drawn at random, the rest go back to the box, and every deck is shuffled unless its entry says otherwise.
 
 ## 17.1 Ornstein and Smough
 
 **Setup.** The behaviour deck is the five paired cards. Beside it lie each model's five *heat-up* cards, as a pile of its own. Ornstein starts on the *main-boss* *spawn node* and Smough on the *mini-boss* spawn node.
 
-One main-boss, two models. Dragon Slayer Ornstein and Executioner Smough each have a *data card* and a health dial of their own.
+Dragon Slayer Ornstein and Executioner Smough each have a *data card* and a health dial of their own.
 
 - Each boss turn draws one card. Ornstein resolves the behaviour printed for Ornstein, then Smough the one printed for Smough. The *range*, the *dodge difficulty*, the *arcs* and the *weak arcs* {{icon:ast-0041-weak-boss-arc}} printed with a behaviour apply to its model alone.
 - A character's attack is made against one model. A character on a model's *node* stands in that model's arcs.
 - The boss is defeated when both models have fallen.
 
-Neither data card shows a heat-up point {{icon:ast-0030-heat-up-point}}. When the first model falls:
+Both data cards print a heat-up point {{icon:ast-0030-heat-up-point}} of 0. When the first model falls:
 
 1. Remove the model.
 2. Return the behaviour deck and its discard pile to the box.
@@ -29,15 +29,19 @@ Where a campaign *section* lists the Twin Gargoyles, two Gargoyles are fought on
 - The rewards of a defeated boss are given once, when the last Gargoyle falls (see §16.5).
 - If the encounter is *failed* or ended by a card, every Gargoyle is fought again.
 
-## 17.3 Asylum Demon and Stray Demon
+## 17.3 Great Grey Wolf Sif
+
+**Setup.** Limping Strike is neither a standard card nor a *heat-up* card. It lies beside the behaviour deck.
+
+When Sif's health falls to three or less, return the behaviour deck and its discard pile to the box. Limping Strike alone is now the deck: Sif draws and resolves it every turn until the encounter ends.
+
+## 17.4 Asylum Demon and Stray Demon
 
 The Asylum Demon is a *mini-boss* and the Stray Demon a *mega-boss*. One model serves for both.
 
 **Setup.** Both are fought on the mega-boss side of the Asylum Demon board. For the Asylum Demon that board takes the place of the mini-boss tile, with the *fog gate* on its doorway, and the model starts on the mega-boss *spawn node*. Place a pillar token on each of the four pillar *nodes*.
 
-### Pillars of Woe
-
-Pillars block movement: no model may enter a pillar's node or be *pushed* onto it.
+**Pillars of Woe.** Pillars block movement: no model may enter a pillar's node or be *pushed* onto it.
 
 When the Asylum Demon or the Stray Demon makes a physical attack with the area icon {{icon:ast-0038-area-attack-icon}}, check for pillar tokens within the area of the attack: within its *range* and in one of its attack *arcs* (see §16.3).
 
@@ -49,15 +53,7 @@ One attack may smash several pillars, and one character may be hit by several sh
 
 The node of a destroyed pillar is a *basic node* for the rest of the encounter.
 
-### Wind Up
-
-When the Wind Up icon {{icon:ast-0199-wind-up}} is resolved, each character may spend one *stamina* to move at once to an adjacent node. This movement counts as a *run*. The icon works the same on the cards of any other boss.
-
-## 17.4 Great Grey Wolf Sif
-
-**Setup.** Limping Strike is neither a standard card nor a *heat-up* card. It lies beside the behaviour deck.
-
-When Sif's health falls to three or less, return the behaviour deck and its discard pile to the box. Limping Strike alone is now the deck: Sif draws and resolves it every turn until the encounter ends.
+**Wind Up.** When the Wind Up icon {{icon:ast-0199-wind-up}} is resolved, each character may spend one *stamina* to move at once to an adjacent node. This movement counts as a *run*. The icon works the same on the cards of any other boss.
 
 ## 17.5 Artorias
 
@@ -94,13 +90,21 @@ The first three times it loses four or more health to a single attack, *bleed* d
 **Setup.** Two Skeleton Soldiers and one Giant Skeleton Soldier start on the *mini-boss* *spawn node* of the *main-boss* tile. They are scaled, but never doubled (see §8.3).
 
 - Before each character's turn, Nito takes a turn, and then each skeleton by *threat* (see §7.5).
-- **The Gravelord's Call.** When Nito heats up, return each of those three enemies that has been killed to the mini-boss spawn node, at full health.
 - When a card of Nito's shows the Resurrect icon {{icon:ast-0199-raise-skeleton}}, place a Skeleton Soldier on the mini-boss spawn node, unless all three models are on the tile.
 - The encounter ends when Nito is defeated.
 
-## 17.10 Crossbreed Priscilla
+**The Gravelord's Call.** When Nito heats up, return each of those three enemies that has been killed to the mini-boss spawn node, at full health.
 
-Priscilla begins its encounter invisible, and becomes invisible again each time its discard pile is turned over to renew its behaviour deck. It becomes visible the moment an attack damages it. While it is invisible, Snowblind applies: no attack gains the extra die for a *weak arc*.
+## 17.10 The Last Giant
+
+**Setup.** The behaviour deck is three standard cards and three Arm cards. Falling Slam and the five *heat-up* cards lie beside it.
+
+The Last Giant has a heat-up of its own. When its health first falls to its heat-up point {{icon:ast-0030-heat-up-point}} or below:
+
+1. Gather the behaviour deck and its discard pile.
+2. Remove the three Arm cards and return them to the box.
+3. Add Falling Slam and three heat-up cards taken at random.
+4. Shuffle the seven cards to form the new behaviour deck.
 
 ## 17.11 Black Dragon Kalameet
 
@@ -114,11 +118,15 @@ The Strafe icon {{icon:ast-0199-strafe}} is a magical {{icon:ast-0042-deal-magic
 
 A character on the landing node is attacked only if the card also marks that node.
 
-## 17.12 Executioner's Chariot
+## 17.12 Crossbreed Priscilla
+
+Priscilla begins its encounter invisible, and becomes invisible again each time its discard pile is turned over to renew its behaviour deck. It becomes visible the moment an attack damages it. While it is invisible, Snowblind applies: no attack gains the extra die for a *weak arc*.
+
+## 17.13 Executioner's Chariot
 
 The Chariot is a *mega-boss* fought in two parts, before and after its *heat-up*. Its two models, the skeletal horse and the chariot, share one *node*, move together and count as one boss model. They share one double-sided *data card* and one health dial.
 
-**Setup.**
+**Setup.** Before the encounter:
 
 - The track deck is Death Race 1 to 4, with 1 on top. It is never shuffled.
 - The heat-up deck is four standard cards and one heat-up card, shuffled together. It lies beside the board.
@@ -156,7 +164,7 @@ From then on the skeletal horse is fought as any boss, against the *block* and *
 1. The players choose one such enemy killed during the encounter.
 2. Place its model, with no wound tokens, on the enemy spawn node nearest to that Black Hollow Mage. The players choose between nodes that are equally near.
 
-## 17.13 The Four Kings
+## 17.14 The Four Kings
 
 **Setup.** The behaviour deck is four standard cards. Beside it lie the four second king, four third king and four fourth king cards, as three piles. King one starts on the *mega-boss* *spawn node*. The other three models wait beside the board.
 
@@ -177,15 +185,23 @@ The boss turn then goes on with the new deck. A Royal Summons does not wait for 
 
 If no king is in play at the start of a boss turn and no Royal Summons is due, draw the top card of the behaviour deck and discard it without effect. Each living character removes one damage cube, and the boss turn ends.
 
-## 17.14 Gaping Dragon
+## 17.15 Vordt of the Boreal Valley
 
-**Setup.** The behaviour deck is both Stomach Slam cards, one of the four Corrosive Ooze cards, which are the *heat-up* cards, and three standard cards. Beside it lie the other three Corrosive Ooze cards and, face up, Crawling Charge.
+**Setup.** Vordt has two behaviour decks: four standard movement cards and three standard attack cards. Beside each lie its two *heat-up* cards. Lay out Frostbreath, face down, the movement deck and the attack deck in that order from left to right.
 
-- When the Gaping Dragon heats up, one of the three Corrosive Ooze cards beside it joins the deck in the usual way (see §15.5).
-- Crawling Charge is never part of the behaviour deck. When the Crawl icon {{icon:ast-0199-crawl}} is resolved, the Gaping Dragon at once resolves every icon on Crawling Charge, from left to right, with the *range* and the *dodge difficulty* printed on that card. Its turn then ends: no further icon of the drawn behaviour card is resolved. The drawn card, and not Crawling Charge, still shows the *weak arcs*.
-- Corrosive Ooze inflicts *corrosion* {{icon:ast-0197-corrosion}} (see §8.5).
+**Vordt's turn.** Draw and resolve the top card of the movement deck, then the top card of the attack deck. The attack card shows the *weak arcs*.
 
-## 17.15 Guardian Dragon
+**Discards.** Each deck has a discard pile of its own. When a deck is empty as its card is due, turn its discard pile face down without shuffling.
+
+**Icy Blows.** A character who *blocks* or *resists* one of Vordt's attacks and prevents four or more damage gains a *frostbite* {{icon:ast-0064-frostbite}} token (see §8.5). The damage prevented is the attack value or the character's block or resist sum, whichever is lower. A character who dodges gains no token.
+
+**Heat-up.** Vordt's data card shows two heat-up points {{icon:ast-0030-heat-up-point}}. At the higher, gather the attack deck and its discard pile, add one heat-up attack card taken at random, and shuffle them as the new attack deck. At the lower, do the same for the movement deck with one heat-up movement card.
+
+**Frostbreath.** After each heat-up Vordt resolves Frostbreath once, at the start of its next turn, before it draws its movement card. Then turn Frostbreath face down again. It joins neither deck.
+
+**Courtyard of Lothric.** This Level 4 encounter shows a mimic beside a *spawn node*. It stands there from the start, set up by the first three steps of a mimic's fight (see §13), and takes a turn before each character's turn while the other enemies act as usual. It hides no treasure. The encounter is cleared when it and every other enemy have fallen.
+
+## 17.16 Guardian Dragon
 
 **Setup.** The four Fiery Breath cards form a Fiery Breath deck beside the behaviour deck.
 
@@ -202,29 +218,11 @@ If no king is in play at the start of a boss turn and no Royal Summons is due, d
 
 The Guardian Dragon stays on the cage node until one of its behaviour cards moves it.
 
-## 17.16 The Last Giant
-
-**Setup.** The behaviour deck is three standard cards and three Arm cards. Falling Slam and the five *heat-up* cards lie beside it.
-
-The Last Giant has a heat-up of its own. When its health first falls to its heat-up point {{icon:ast-0030-heat-up-point}} or below:
-
-1. Gather the behaviour deck and its discard pile.
-2. Remove the three Arm cards and return them to the box.
-3. Add Falling Slam and three heat-up cards taken at random.
-4. Shuffle the seven cards to form the new behaviour deck.
-
-## 17.17 Manus, Father of the Abyss
-
-- **Overextended.** At the end of each of Manus's turns, each character may spend one *stamina* to move to an adjacent *node*. This movement counts as a *run*.
-- An attack with the *shaft* icon {{icon:ast-0056-shaft}} does not target a character on Manus's own node (see §10.3), whichever *arc* that character stands in.
-- Manus has a *heat-up* of its own. When its health first falls to its heat-up point {{icon:ast-0030-heat-up-point}} or below, take two of its heat-up cards at random, without looking at them. Place one face down on top of the behaviour deck and the other beneath the discard pile. Do not shuffle. The first is the next card Manus draws; the second is the first card drawn after the discard pile is next turned over.
-
-## 17.18 Old Iron King
+## 17.17 Old Iron King
 
 **Setup.** The behaviour deck is the three Fire Beam cards and three standard cards. The six Blasted Nodes cards form a Beam deck beside it. The model starts on the Iron King node opposite the doorway.
 
 - The Old Iron King stands only on the three Iron King *nodes* of its board. The lava behind them holds no nodes and is a wall. A character on the Old Iron King's node cannot stand in its back *arc*.
-- **Old Iron Rage.** From its *heat-up* until the encounter ends, every Beam attack has +1 to the attack value and +1 to the *dodge difficulty*.
 
 **Beam.** The Beam icon {{icon:ast-0199-beam}} on the Fire Beam cards is a magical {{icon:ast-0042-deal-magical-damage}} marked-node attack (see §16.3). It uses the attack value and the dodge difficulty of the Fire Beam card. When it is resolved:
 
@@ -232,14 +230,19 @@ The Last Giant has a heat-up of its own. When its health first falls to its heat
 2. Place the Old Iron King's model on the Iron King node shown on the card, facing the centre of the board. The other models on that node are *pushed* off it.
 3. Attack every character on a node the card marks. A character pushed onto a marked node in step 2 is attacked.
 
-## 17.19 Vordt of the Boreal Valley
+**Old Iron Rage.** From its *heat-up* until the encounter ends, every Beam attack has +1 to the attack value and +1 to the *dodge difficulty*.
 
-**Setup.** Vordt has two behaviour decks: four standard movement cards and three standard attack cards. Beside each lie its two *heat-up* cards. Lay out Frostbreath, face down, the movement deck and the attack deck in that order from left to right.
+## 17.18 Gaping Dragon
 
-- **Vordt's turn.** Draw and resolve the top card of the movement deck, then the top card of the attack deck. The attack card shows the *weak arcs*.
-- **Discards.** Each deck has a discard pile of its own. When a deck is empty as its card is due, turn its discard pile face down without shuffling.
-- **Icy Blows.** A character who *blocks* or *resists* one of Vordt's attacks and prevents four or more damage gains a *frostbite* {{icon:ast-0064-frostbite}} token (see §8.5). The damage prevented is the attack value or the character's block or resist sum, whichever is lower. A character who dodges gains no token.
-- **Heat-up.** Vordt's data card shows two heat-up points {{icon:ast-0030-heat-up-point}}. At the higher, gather the attack deck and its discard pile, add one heat-up attack card taken at random, and shuffle them as the new attack deck. At the lower, do the same for the movement deck with one heat-up movement card.
-- **Frostbreath.** After each heat-up Vordt resolves Frostbreath once, at the start of its next turn, before it draws its movement card. Then turn Frostbreath face down again. It joins neither deck.
+**Setup.** The behaviour deck is both Stomach Slam cards, one of the four Corrosive Ooze cards (*corrosion* {{icon:ast-0197-corrosion}}, see §8.5), which are the *heat-up* cards, and three standard cards. Beside it lie the other three Corrosive Ooze cards and, face up, Crawling Charge.
 
-**Courtyard of Lothric.** This Level 4 encounter shows a mimic beside a *spawn node*. It stands there from the start, set up by the first three steps of a mimic's fight (see §13), and takes a turn before each character's turn while the other enemies act as usual. It hides no treasure. The encounter is cleared when it and every other enemy have fallen.
+- When the Gaping Dragon heats up, one of the three Corrosive Ooze cards beside it joins the deck in the usual way (see §15.5).
+- Crawling Charge is never part of the behaviour deck. When the Crawl icon {{icon:ast-0199-crawl}} is resolved, the Gaping Dragon at once resolves every icon on Crawling Charge, from left to right, with the *range* and the *dodge difficulty* printed on that card. Its turn then ends: no further icon of the drawn behaviour card is resolved. The drawn card, and not Crawling Charge, still shows the *weak arcs*.
+
+## 17.19 Manus, Father of the Abyss
+
+**Overextended.** At the end of each of Manus's turns, each character may spend one *stamina* to move to an adjacent *node*. This movement counts as a *run*.
+
+An attack with the *shaft* icon {{icon:ast-0056-shaft}} does not target a character on Manus's own node (see §10.3), whichever *arc* that character stands in.
+
+Manus has a *heat-up* of its own. When its health first falls to its heat-up point {{icon:ast-0030-heat-up-point}} or below, take two of its heat-up cards at random, without looking at them. Place one face down on top of the behaviour deck and the other beneath the discard pile. Do not shuffle. The first is the next card Manus draws; the second is the first card drawn after the discard pile is next turned over.

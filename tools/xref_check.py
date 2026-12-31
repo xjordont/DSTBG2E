@@ -7,7 +7,7 @@ import re, glob, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 brief = (ROOT / 'work/phase12/REWRITE_BRIEF.md').read_text(encoding='utf-8')
 mapblock = brief.split('## 4. Section map')[1].split('## 5.')[0]
-valid = {'Appendix A', 'Appendix B', 'Appendix C'} | {str(n) for n in range(1, 22)}   # every chapter number is a target
+valid = {'Appendix A', 'Appendix B', 'Appendix C', 'Appendix D', 'Appendix E'} | {str(n) for n in range(1, 22)}   # every chapter number is a target
 mapped = {}   # 'N.M' -> title from the brief; 'N' -> chapter title
 budget = {}   # file stem number ('00'..'23', 'glossary') -> word budget
 for ln in mapblock.splitlines():

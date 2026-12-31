@@ -36,11 +36,8 @@ After each character's turn, that character's player takes one *trap* token unse
 
 ## 20.3 Victory
 
-- Dying in PvP carries no penalty:
-  - *Souls* are not dropped.
-  - The *ember* token is not removed.
-  - *Hollow* cubes are not placed.
+- Dying in PvP carries no penalty: *souls* are not dropped.
 - The last character alive wins.
 - A win after any boss but the final boss gives the winner +1 to the attack value of every attack in later PvP encounters, and nowhere else.
 - The winner after the final boss is the champion of the game.
-- When the PvP encounter ends, return the *trap* tokens to the supply and put each character's cubes and tokens back as they stood when the boss fell. The steps that follow the boss's defeat then carry on.
+- When the PvP encounter ends, return the *trap* tokens to the supply. Each character takes back the cards they discarded. The steps that follow the boss's defeat then carry on.

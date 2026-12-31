@@ -1,10 +1,29 @@
 # 19. Campaigns
 
-Each entry gives the sets a campaign needs, any rules of its own and a table of its *sections*, played in order (see §18.1). The numbers under Encounters are encounter levels, in order from the *bonfire*. A name in brackets after a level is the *encounter card* placed on that tile, or the *invader* that joins it where the campaign says so. The Twin Gargoyles have a rule of their own (see §17.2).
+Every campaign needs the core set and the expansions named below. Each entry gives any rules of its own and a table of its *sections*, played in order (see §18.1). The numbers under Encounters are encounter levels, in order from the *bonfire*. A name in brackets after a level is the *encounter card* placed on that tile, or the *invader* that joins it where the campaign says so. The Twin Gargoyles have a rule of their own (see §17.2).
+
+| Campaign | Sections | Expansions needed |
+|---|---|---|
+| The First Journey | 3 | none; Black Dragon Kalameet adds a fourth section |
+| The Coiled Sword | 3 | none |
+| Ambush Lies Ahead | 3 | Phantoms |
+| The Gauntlet | 3 | Phantoms |
+| Facing the Abyss | 3 | Darkroot |
+| Demon Hunting | 5 | Asylum Demon |
+| Call of the Abyss | 5 | Darkroot, The Four Kings |
+| A Hollow Pursuit | 3 | Explorers |
+| The Undead Colosseum | 6 | Darkroot, Explorers, Vordt, Executioner's Chariot |
+| Into the Depths | 5 | Gaping Dragon; Darkroot if owned |
+| Playing with Fire | 3 | Iron Keep |
+| Big Game Hunting | 4 | Asylum Demon, The Last Giant, Manus |
+| Go Beyond Death | 4 | Explorers, Iron Keep, Old Iron King |
+| Footsteps of Giants | 5 | Darkroot, The Last Giant |
+| Treasures of the Ice Cave | 4 | Phantoms, Vordt |
+| Demons and Dragons | 5 | Asylum Demon, Guardian Dragon, Gaping Dragon, Black Dragon Kalameet |
 
 ## 19.1 The First Journey
 
-Needs the core set, and Sections One to Three use only its *encounter cards*. With the Black Dragon Kalameet expansion, Section Four is played as well. Its Level 3 encounters come from the Darkroot expansion if the party owns it.
+Sections One to Three use only the core set's *encounter cards*. With the Black Dragon Kalameet expansion, Section Four is played as well. Its Level 3 encounters come from the Darkroot expansion if the party owns it.
 
 | Section | Encounters | Boss |
 |---|---|---|
@@ -15,7 +34,7 @@ Needs the core set, and Sections One to Three use only its *encounter cards*. Wi
 
 ## 19.2 The Coiled Sword
 
-Needs the core set. Only its *encounter cards* are used.
+Only the core set's *encounter cards* are used.
 
 | Section | Encounters | Boss |
 |---|---|---|
@@ -25,7 +44,7 @@ Needs the core set. Only its *encounter cards* are used.
 
 ## 19.3 Ambush Lies Ahead
 
-Needs the core set and the Phantoms expansion. No *invader* tokens are placed. The invader in brackets joins that encounter the first time the party enters it and never again, whether it is *cleared* or *failed*.
+No *invader* tokens are placed. The invader in brackets joins that encounter the first time the party enters it and never again, whether it is *cleared* or *failed*.
 
 | Section | Encounters | Boss |
 |---|---|---|
@@ -35,7 +54,7 @@ Needs the core set and the Phantoms expansion. No *invader* tokens are placed. T
 
 ## 19.4 The Gauntlet
 
-Needs the core set and the Phantoms expansion. No *invader* tokens are placed. The invader in brackets joins that encounter every time the party enters it, until that invader is killed.
+No *invader* tokens are placed. The invader in brackets joins that encounter every time the party enters it, until that invader is killed.
 
 | Section | Encounters | Boss |
 |---|---|---|
@@ -45,7 +64,7 @@ Needs the core set and the Phantoms expansion. No *invader* tokens are placed. T
 
 ## 19.5 Facing the Abyss
 
-Needs the core set and the Darkroot expansion. Only Darkroot *encounter cards* are used.
+Only Darkroot *encounter cards* are used.
 
 | Section | Encounters | Boss |
 |---|---|---|
@@ -54,8 +73,6 @@ Needs the core set and the Darkroot expansion. Only Darkroot *encounter cards* a
 | Three: Royal Wood | 2, 3, 3, 3 | Artorias |
 
 ## 19.6 Demon Hunting
-
-Needs the core set and the Asylum Demon expansion.
 
 | Section | Encounters | Boss |
 |---|---|---|
@@ -67,8 +84,6 @@ Needs the core set and the Asylum Demon expansion.
 
 ## 19.7 Call of the Abyss
 
-Needs the core set, the Darkroot expansion and The Four Kings expansion.
-
 | Section | Encounters | Boss |
 |---|---|---|
 | One: Undead Parish | 1, 1, 2, 2 | Titanite Demon |
@@ -79,7 +94,7 @@ Needs the core set, the Darkroot expansion and The Four Kings expansion.
 
 ## 19.8 A Hollow Pursuit
 
-Needs the core set and the Explorers expansion. The *chest* in Gallery of the Hidden Warrior is a Voracious Mimic: no *ambush card* is dealt to that tile, and the *mimic* is fought each time the party opens the chest (see §13). Section Two ends when the mimic is killed.
+The *chest* in Gallery of the Hidden Warrior is a Voracious Mimic: no *ambush card* is dealt to that tile, and the *mimic* is fought each time the party opens the chest (see §13). Section Two ends when the mimic is killed.
 
 | Section | Encounters | Boss |
 |---|---|---|
@@ -88,8 +103,6 @@ Needs the core set and the Explorers expansion. The *chest* in Gallery of the Hi
 | Three: Threshold Bridge | 2, 3, 3, 3 | Pursuer |
 
 ## 19.9 The Undead Colosseum
-
-Needs the core set and the Darkroot, Explorers, Vordt of the Boreal Valley and Executioner's Chariot expansions.
 
 - The Level 1 to 3 encounter decks combine the core set, Darkroot and Explorers. The Level 4 deck combines the Level 4 cards of both *mega-boss* expansions, and each Level 4 encounter is fought on the game board its card belongs to.
 - The six named encounters are Executioner's Chariot *encounter cards*.
@@ -107,7 +120,7 @@ Needs the core set and the Darkroot, Explorers, Vordt of the Boreal Valley and E
 
 ## 19.10 Into the Depths
 
-Needs the core set and the Gaping Dragon expansion, and uses the Darkroot expansion if the party owns it. Without Darkroot, the Dancer of the Boreal Valley replaces Artorias, Sewers of Lordran replaces Darkened Chamber, and the Level 1 to 3 encounter decks use the core set alone.
+Without Darkroot, the Dancer of the Boreal Valley replaces Artorias, Sewers of Lordran replaces Darkened Chamber, and the Level 1 to 3 encounter decks use the core set alone.
 
 | Section | Encounters | Boss |
 |---|---|---|
@@ -119,8 +132,6 @@ Needs the core set and the Gaping Dragon expansion, and uses the Darkroot expans
 
 ## 19.11 Playing with Fire
 
-Needs the core set and the Iron Keep expansion.
-
 | Section | Encounters | Boss |
 |---|---|---|
 | One: Poison Pool | 1, 1, 2, 2, 3 (Smoking Gallery) | None |
@@ -128,8 +139,6 @@ Needs the core set and the Iron Keep expansion.
 | Three: Ironhearth Hall | 2, 3, 3, 3 | Sir Alonne |
 
 ## 19.12 Big Game Hunting
-
-Needs the core set, the Asylum Demon expansion, The Last Giant expansion and the Manus, Father of the Abyss expansion.
 
 - When Section One ends, each character gains 16 *souls* on top of the boss reward.
 - The party then plays Sections Two A, Two B and Two C in the order it chooses. The players win when all three have ended.
@@ -143,7 +152,7 @@ Needs the core set, the Asylum Demon expansion, The Last Giant expansion and the
 
 ## 19.13 Go Beyond Death
 
-Needs the core set and the Explorers, Iron Keep and Old Iron King expansions. Fortress Gates and Blazing Furnace each show an *invader*, which a party without the Phantoms expansion leaves out. The Level 1 to 3 encounter decks combine the core set, Explorers and Iron Keep.
+Fortress Gates and Blazing Furnace each show an *invader*, which a party without the Phantoms expansion leaves out. The Level 1 to 3 encounter decks combine the core set, Explorers and Iron Keep.
 
 | Section | Encounters | Boss |
 |---|---|---|
@@ -154,7 +163,7 @@ Needs the core set and the Explorers, Iron Keep and Old Iron King expansions. Fo
 
 ## 19.14 Footsteps of Giants
 
-Needs the core set, the Darkroot expansion and The Last Giant expansion. The Level 1 to 3 encounter decks combine the core set and Darkroot. Return to the box every Level 2 and Level 3 *encounter card* that shows none of these enemies: Large Hollow Soldier, Sentinel, Mushroom Parent, Stone Knight, Stone Guardian.
+The Level 1 to 3 encounter decks combine the core set and Darkroot. Return to the box every Level 2 and Level 3 *encounter card* that shows none of these enemies: Large Hollow Soldier, Sentinel, Mushroom Parent, Stone Knight, Stone Guardian.
 
 | Section | Encounters | Boss |
 |---|---|---|
@@ -166,7 +175,7 @@ Needs the core set, the Darkroot expansion and The Last Giant expansion. The Lev
 
 ## 19.15 Treasures of the Ice Cave
 
-Needs the core set and the Phantoms and Vordt of the Boreal Valley expansions. The Level 1 to 3 encounter decks use the core set alone. No *invader* tokens are placed. Two encounters each have two invaders.
+The Level 1 to 3 encounter decks use the core set alone. No *invader* tokens are placed. Two encounters each have two invaders.
 
 - Both invaders join the encounter every time the party enters it, until both are killed in one visit.
 - An encounter *cleared* before both are killed is fought again, the Level 4 encounter included, and cannot be skipped.
@@ -183,7 +192,7 @@ Needs the core set and the Phantoms and Vordt of the Boreal Valley expansions. T
 
 ## 19.16 Demons and Dragons
 
-Needs the core set and the Asylum Demon, Guardian Dragon, Gaping Dragon and Black Dragon Kalameet expansions. The Level 1 to 3 encounter decks use the core set alone. The Level 4 deck combines the Level 4 cards of the four expansions. Each Level 4 encounter is fought on the game board its card belongs to, and each *mega-boss* on its own.
+The Level 1 to 3 encounter decks use the core set alone. The Level 4 deck combines the Level 4 cards of the four expansions. Each Level 4 encounter is fought on the game board its card belongs to, and each *mega-boss* on its own.
 
 - Encounters pay no *souls*. Bosses and *invaders* pay as in any campaign (see §18.5).
 - Clearing a Level 4 encounter gives one *spark*, never above the maximum.

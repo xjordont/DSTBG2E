@@ -44,7 +44,7 @@
 
 ### Encounter Start
 
-The party fights the encounters in order, from the tile closest to the *bonfire* towards the boss tile. It may skip one that it has *cleared* before, as set out below. To begin an encounter:
+The party fights the encounters in order, from the tile closest to the *bonfire* towards the boss tile. It may skip one that it has *cleared* before. To begin an encounter:
 
 1. The characters enter the tile by placing their models on its *entry nodes* (see §5.1). No more than three characters may start on the same *node*.
 2. Reveal the tile's *encounter card*. With the Phantoms expansion, flip the tile's *invader* token first (see §12.2).
@@ -169,6 +169,6 @@ Some cards need a further rule.
 - **Patches** (The Great Deceiver) sells the Red Tearstone Ring, Divine Blessing, Great Heal Excerpt and the Horsehoof Ring, and the three Masks once his card allows.
 - **Treasure.** The expansion's treasure cards never enter a treasure deck or the *shop*. An inactive boss is one the party did not choose.
 - **Hollowing.** A Hollowing card leaves each character's endurance bar no more than the number of spaces it names. A hollow character already has only eight, so only Hollowing III takes one more. Only one applies at a time. A Purging Stone removes that limit, and every hollow cube, from the character who uses it.
-- **Reparations** is fought by the rules of player versus player (see §20.2). Dying in it carries no penalty: when it ends, put each character's cubes and tokens back as they stood before it. The encounter is then cleared.
+- **Reparations** is fought by the rules of player versus player (see §20.2). Dying in it carries no penalty: when it ends, put each character's cards, cubes and tokens back as they stood before it. The encounter is then cleared.
 - **Wrong Turn.** Draw the mini-boss from those the party did not choose. It is fought as a boss beside the enemies left, but its fall is not the defeat of a boss (see §16.5). The encounter is cleared when it and every enemy have fallen, and the card then gives its reward.
 - **Hidden Wall.** Shuffle the spare *ambush card* with those still face down beside other tiles and deal one to each of the three chests. Afterwards shuffle them all and deal those tiles their cards again.

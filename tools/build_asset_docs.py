@@ -175,19 +175,24 @@ for boss,src in [('The Four Kings','DS-Four-Kings-Rules-web.pdf'),('Gaping Drago
 # ---- G11 figures drawn for this book (tools/make_diagrams.py; appended last so that no existing Asset ID moves)
 import make_diagrams
 NAMELESS={'AST-0184':'The parts of an enemy data card','AST-0185':'The parts of a boss data card','AST-0186':'The parts of a behaviour card'}
-_first=len(entries)+1
-for i,f in enumerate(make_diagrams.table()):
-    assert f['ast']==f'AST-{_first+i:04d}', (f['ast'],_first+i)
+def drawn(f):
+    assert f['ast']==f'AST-{len(entries)+1:04d}', (f['ast'],len(entries)+1)
     entries.append(dict(id=f['ast'],name=f"Drawn figure {f['figure']}: {f['caption'].split('**')[1].rstrip('.,') if f['caption'] else NAMELESS[f['ast']]}",type='drawn figure',
          src='drawn for this book by tools/make_diagrams.py',page='—',region='—',dims=f"{f['width'][:-2]}×{f['height'][:-2]} pt (vector)",format='svg',
          method='drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)',file=f['file'],
          placement=f"beside the rule it shows, §{f['section']}",notes=f"Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: {f['alt']}",
          lic='drawn for this book; the icons and photographs in it are '+AUTH,status='drawn',designated=True))
+_late=('AST-0210','AST-0211')   # drawn after the pictures of G12 were found
+for f in make_diagrams.table():
+    if f['ast'] not in _late: drawn(f)
 # ---- G12 pictures found for version 12 (work/extraction_records_v12.json; appended last so that no existing Asset ID moves)
 for name,typ in [('Calamity icon and token','icon'),('Corrosion icon and token','icon'),('Distract icon','icon'),('Special icons of the boss behaviour cards','icon'),('Discard icon of the event cards','icon'),
  ('Boss data cards of chapter 17','frame'),('Boss miniatures of chapter 17','photography'),('Concept painting of a mimic','art'),('Concept painting of a crystal lizard','art'),('Spark dial, assembled','photography'),
- ('Herald dashboard, larger scan','photography'),('Card scans, larger than the pictures of the rulebooks','frame')]:
+ ('Herald dashboard, larger scan','photography'),('Card scans, larger than the pictures of the rulebooks','frame'),
+ ('Tokens of the core set, 2017 edition','photography'),('Encounter tile set up, 2017 edition','photography')]:
     todo(name,typ,'see the sub-entries','—','—','beside the rule it shows','')
+for f in make_diagrams.table():
+    if f['ast'] in _late: drawn(f)
 # ---- renumber & rename
 n=0
 for e in entries:
@@ -312,7 +317,7 @@ _ART='a closing painting weighed for the book; another of the same scene or a st
 LEFT_OUT={**{f'assets/photography/ast-{b}-game-board-{side}-side.png':_ENC for b in ('0159-last-giant','0160-manus','0162-vordt') for side in ('encounter','boss')},
  'assets/photography/ast-0117-mega-boss-board-kalameet-forest.png':_ENC,
  'assets/frames/ast-0088-behaviour-card-sword-slam.png':'the behaviour card read out in §16.3 (AST-0194) shows the same parts with their numbers',
- 'assets/art/ast-0130-phantoms-procession-sketch.jpg':'a sketch, unfinished beside the paintings of the book','assets/art/ast-0130-chariot-warrior-against-skeletons.png':'a screen picture, not a painting',
+ 'assets/art/ast-0130-chariot-warrior-against-skeletons.png':'a screen picture, not a painting',
  'assets/art/ast-0130-chariot-rope-bridge-at-dusk.png':_ART,'assets/art/ast-0122-ruined-keep-over-graveyard-wide-2017.jpg':_ART}
 for _f in list(EMBEDDED)+list(LEFT_OUT): assert os.path.exists(_f), _f
 def within(f): return f'set on its own nowhere; it is part of the drawn figure {EMBEDDED[f]}' if f in EMBEDDED else LEFT_OUT.get(f)

@@ -9,10 +9,15 @@
  - build/icons/*.png : each icon in assets/icons trimmed to its inked bounds, so that inline icons share a
    consistent optical height
 Derivatives are regenerated on demand and are not tracked; they are recorded in 22_asset_extraction_log.md."""
-import pathlib
+import os, pathlib
 from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'build'
+
+
+def whole(im, path):
+    """Written beside its place and then moved into it, so that a chapter built at the same time never reads half a file."""
+    part = path.with_name(f'.{os.getpid()}-{path.name}'); im.save(part); os.replace(part, path)
 
 
 def lava():
@@ -130,7 +135,7 @@ def icons():
             im = im.crop(box)
         if im.height > 160:   # 160 px is ample for a 10 pt inline icon at 600 dpi
             im = im.resize((max(1, round(im.width * 160 / im.height)), 160), Image.LANCZOS)
-        im.save(OUT / 'icons' / p.name); n += 1
+        whole(im, OUT / 'icons' / p.name); n += 1
     return n
 
 
@@ -280,7 +285,7 @@ def figures():
             im = Image.merge('RGBA', [c.point(lambda v: round(255 * (v / 255) ** f['lift'])) for c in im.split()[:3]] + [im.getchannel('A')])
         if f.get('rotate'):     # a component photographed upside down
             im = im.rotate(-f['rotate'], expand=True)
-        im.save(OUT / 'fig' / name); made[name] = recipe; n += 1
+        whole(im, OUT / 'fig' / name); made[name] = recipe; n += 1
     book.write_text(json.dumps(made, indent=0), encoding='utf-8')
     return n
 
