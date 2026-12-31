@@ -244,7 +244,7 @@ table.camp th { letter-spacing: 0.02em; padding-top: 2.6pt; padding-bottom: 2.1p
 table.camp th:nth-child(2), table.camp td:nth-child(2) { padding-left: 6pt; }
 table.camp th:nth-child(3), table.camp td:nth-child(3) { padding-left: 7pt; padding-right: 4.5pt; }
 table.finder { table-layout: fixed; } table.finder th:nth-child(1) { width: 170pt; } table.finder th:nth-child(2) { width: 62pt; } table.finder td { padding-top: 1.9pt; padding-bottom: 1.9pt; white-space: normal; } table.finder a { color: inherit; font-weight: 700; }
-.enc { display: block; white-space: nowrap; } .enc.more { padding-left: 8.4pt; }
+.enc { white-space: nowrap; }
 p.tablenote { font-style: italic; font-size: 8.2pt; margin-top: 2pt; }
 
 /* ---------- figures ---------- */
@@ -297,8 +297,8 @@ figure.bytable .fc + .fc { margin-left: 3.5pt; }
 .float .fc + .fc { margin-left: 7pt; }
 .frow .pc, figure > .pc { height: auto; margin-top: 3pt; letter-spacing: 0.06em; }
 /* the list of the eleven numbers stands whole beside the card it explains */
-#fig-equipment-kinds + p, #fig-crystal-lizard { break-before: column; }
-#fig-crystal-lizard { margin-top: 0; }
+#fig-equipment-kinds + p { break-before: column; }
+.ch14 li { break-inside: avoid; }
 figure.legend figcaption { columns: 2; column-gap: 12pt; text-align: left; }
 
 /* ---------- glossary and F.A.Q. ---------- */

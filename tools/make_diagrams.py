@@ -733,10 +733,42 @@ def trap_tokens():
     return f
 
 
+def named_card(f, im, x0, y0, w, parts, name):
+    """A card with its parts named at its sides: point (as fractions of the card), side, height of the name, lines of the name."""
+    h = w * im.height / im.width; f.image(rounded(im), x0, y0, w, h)
+    for (px, py), side, at, words in parts:
+        X, Y = x0 + px * w, y0 + py * h; e = 1 if side == 'R' else -1; x, y = (x0 + w + 5 if e > 0 else x0 - 5), y0 + at * h
+        f.line(x, y, X, Y, IVORY, 2.2, cap='round'); f.line(x, y, X, Y, RUBRIC, .9, cap='round'); f.circle(X, Y, 1.5, RUBRIC, IVORY, .5)
+        for j, t in enumerate(words): f.text(x + 2.5 * e, y + 2.5 + (j - (len(words) - 1) / 2) * 8.4, t, 7, RUBRIC, 600, 'start' if e > 0 else 'end')
+    f.text(x0 + w / 2, y0 + h + 12, name, 8, INK, 700); return y0 + h + 12
+
+
+def event_cards():
+    """7.8: the face of an event card and of a trap card of the Events Expansion II (print-and-play file), their parts named."""
+    w = 150; f = Fig(252, 2 * w * 1.4 + 46); x = 51; get = lambda n: Image.open(PHOTO / f'ast-0217-{n}.png').convert('RGB')
+    y = named_card(f, get('event-card-emboldened-regiment'), x, 1, w, [((.065, .10), 'L', .10, ['Level']), ((.94, .10), 'R', .10, ['Set', 'symbol']), ((.94, .235), 'R', .235, ['Discard', 'icon']), ((.90, .87), 'R', .87, ['Effect'])], 'An event card')
+    named_card(f, get('trap-card-howling-tempest'), x, y + 16, w, [((.055, .10), 'L', .10, ['Trap', 'icon']), ((.94, .10), 'R', .10, ['Set', 'symbol']), ((.19, .28), 'L', .28, ['Marked', 'node']), ((.815, .28), 'R', .28, ['Node not', 'marked']),
+        ((.115, .822), 'L', .805, ['Level']), ((.15, .876), 'L', .885, ['Damage']), ((.89, .822), 'R', .80, ['Dodge', 'difficulty']), ((.87, .945), 'R', .935, ['Condition'])], 'A trap card')
+    return f
+
+
+def class_emblem():
+    """6.1: the emblem of a class, on its dashboard and on a card of its starting equipment (Tomb of Giants set)."""
+    f = Fig(252, 98); d = Image.open(PHOTO / 'ast-0135-character-dashboard-whole-cleric-large.png').convert('RGB').crop((100, 0, 700, 238)); m = Image.open(PHOTO / 'ast-0218-starting-equipment-card-mace.png').convert('RGB')
+    w, h = 164, 164 * 238 / 600; y = 15; f.image(rounded(d), 1, y, w, h); W = 63; H = W * m.height / m.width; X = 251 - W; f.image(rounded(m), X, 1.5, W, H)
+    a, b = (1 + w * 44 / 600, y + h * 191 / 238), (X + W * .845, 1.5 + H * .102); r, q = 11.6, 7.6; Y = y + h + 14
+    for c, k in ((IVORY, 2.6), (RUBRIC, 1.2)):
+        f.circle(*a, r, 'none', c, k); f.circle(*b, q, 'none', c, k)
+    P = [(a[0], a[1] + r), (a[0], Y), (X - 9, Y), (X - 9, b[1]), (b[0] - q, b[1])]
+    for c, k in ((IVORY, 2.6), (RUBRIC, 1.1)):
+        for u, v in zip(P, P[1:]): f.line(*u, *v, c, k, cap='round')
+    return f
+
+
 def special_boards():
-    """15.3: the boss sides of the four boards whose nodes chapter 17 names, node for node as they are printed
+    """15.7: the boss sides of the four boards whose nodes chapter 17 names, node for node as they are printed
     (ast-0117, ast-0158, ast-0161, ast-0163): seven staggered rows, the doorway at the foot."""
-    W, gap, S = 122.5, 10, 92; f = Fig(4 * W + 3 * gap, S + 23); num = 'Libre Caslon Text'; u = S / 8
+    W, gap, S = 122.5, 10, 92; f = Fig(4 * W + 3 * gap, S + 27); num = 'Libre Caslon Text'; u = S / 8
     full = [(c, r) for r in range(7) for c in range(7) if c % 2 == r % 2]; corners = [(0, 0), (6, 0), (0, 6), (6, 6)]; need(len(full) == 25, 'F37')
     king = [n for n in full if n not in ((2, 0), (4, 0), (0, 2), (6, 2), (0, 4), (6, 4))]
     boards = (('Asylum Demon', full, [(1, 1), (5, 1), (1, 5), (5, 5)], 'The four pillar nodes.'), ('Guardian Dragon', full, corners, 'The four cage nodes.'),
@@ -1201,7 +1233,7 @@ FIGURES = [
      'The encounter card The Forgotten beside its tile. Two Hollow Soldiers stand on the primary spawn node, a Silver Knight Greatbowman at the secondary, a barrel at the primary terrain node; the secondary terrain node is empty. Four trap tokens lie on basic nodes. The four characters stand in pairs on two nodes of the bottom wall.'),
     ('F6', 169, 'push-attack', '8.4', 'The model stays where it is', '', push_attack, '**A push-attack.** Left: the Knight is pushed to the node directly opposite the enemy. Right: no node lies directly opposite; two are equally opposite, and the players choose.',
      'Two tiles. Left: an enemy at the left wall attacks the Knight on the middle node; a dashed arrow shows the Knight pushed on to the node at the right wall. Right: an enemy attacks the Knight, who stands near the right wall; two dashed arrows lead to the two corner-side nodes behind the Knight, of which either may be chosen.'),
-    ('F7', 170, 'push-move', '8.4', 'Push each character on the node it enters', 'beside', push_move, '**A push-move.** The Knight holds the *aggro* token. 1 The enemy pushes the Assassin off its own node. 2 It moves towards the Knight. 3 It pushes the Knight off the node it enters.',
+    ('F7', 170, 'push-move', '8.4', 'Push each character on the node it enters', 'beside', push_move, '**A push-move.** The Knight holds the *aggro* token. 1 The Assassin is pushed off the enemy\'s node. 2 It moves towards the Knight. 3 It pushes the Knight off the node it enters.',
      'A tile. 1: the Assassin is pushed off the enemy\'s node to the node below. 2: the enemy moves right onto the node of the Knight, who holds the aggro token. 3: the Knight is pushed to the next node on the right.'),
     ('F8', 171, 'attack-icon-anatomy', '9.3', 'A *condition* icon', 'beside', attack_icon, '**An attack icon.** 1 Target. 2 Attack value, on crossed swords for a physical attack. 3 Node attack. 4 Push.',
      'An attack icon: a black shield with the value 4 on crossed swords, and round it a ring for the nearest character, the node attack icon and the push icon, numbered 1 to 4.'),
@@ -1257,7 +1289,11 @@ FIGURES = [
      'Six numbered pictures of a tile with a boss and the Knight. 1 Away: the boss in the middle faces the Knight at the left wall; the five nodes further away are ringed and an arrow leads backwards to the one at the right wall. 2 Towards: the boss at the right wall turns to the left and moves to the middle node, the adjacent one nearest the Knight at the left wall. 3 Onto a node: the boss at the foot, which faced right, turns up and moves onto the Knight\'s node; the Knight is on the left side of its base. 4 Turn: the boss has turned from the top to the right; the Knight on its base has not moved and is in its left arc. 5 Rotate: the boss has turned from the top to the foot; the Knight on the node above it is in its back arc. 6 Leap: the boss is placed on the Knight\'s node with its facing unchanged and the Knight is pushed to an adjacent node.'),
     ('F38', 215, 'trap-tokens', '5.5', 'When a character moves or is pushed', '', trap_tokens, '',
      'Three round trap tokens. Face down: two yellow spears in a glowing ring on stone. Blank: bare stone. Sprung: a wall with two white discs on it, a 2 beside a sword for the damage at the left and a 2 beside a rolling figure for the dodge difficulty at the right.'),
-    ('F37', 214, 'special-boss-boards', '15.3', 'A boss is placed on', '', special_boards, '**The nodes that chapter 17 names,** on the boss sides of their boards. The doorway is at the foot.',
+    ('F39', 219, 'event-and-trap-cards', '7.8', '', '', event_cards, '',
+     'Two cards of the Events Expansion II with their parts named. The event card Emboldened Regiment: the level at the upper left, the set symbol at the upper right, the discard icon below it, and the effect in a panel at the foot. The trap card Howling Tempest: the trap icon at the upper left, the set symbol at the upper right, thirteen nodes of which six are marked with orange spikes, and at the foot, for each of three levels, the damage on a sword, the dodge difficulty and the frostbite icon.'),
+    ('F40', 220, 'class-emblem', '6.1', '', '', class_emblem, '',
+     'Two pictures joined by a red line. The head of the Cleric\u2019s dashboard, with a small mace on a white disc beside the name; and the starting equipment card Mace, with the same mace on a white disc in its upper right corner.'),
+    ('F37', 214, 'special-boss-boards', '15.7', '', '', special_boards, '**The nodes that chapter 17 names,** on the boss sides of their boards. The doorway is at the foot.',
      'Four plans of game boards of seven staggered rows of nodes, each with its doorway at the foot. Asylum Demon: the pillar nodes are the four one step in from each corner along the diagonals. Guardian Dragon: the cage nodes are the four corner nodes. Old Iron King: the Iron King nodes are the middle node of the second row, opposite the doorway, and the outer nodes of the middle row; the first row has only its corner nodes, and the third and fifth rows only their two inner nodes. Executioner\'s Chariot: a wall fills the centre.'),
     ('F34', 211, 'tokens-of-the-core-set', '2.8', '', 'end', token_plate, '**Tokens, tiles and cards.** All are of the core set but the *mega-boss* board and the enemy data card.',
      'Four rows of pieces. First: wound tokens, small black discs with one, three and five skulls; soul tokens, black discs with a white flame and the numbers 1, 3, 5 and 8; aggro, a glowing skull in a red ring; the four round tokens of a character, heroic action, luck, estus flask and ember; a black, a red and a white cube. Second: chest; gravestone and barrel, round tokens that show each; trap, two yellow spears in a ring; fog gate, a long white strip; bleed, poison, frostbite and stagger, black six-sided tokens; first activation, a golden disc. Third: the spark dial, a bonfire with a number in its window; the bonfire tile; an encounter tile with tokens on it; the mini-boss tile; and the forest board of Black Dragon Kalameet. Fourth: the encounter card Demon Ruins, the treasure card Shortsword, the data cards of the Skeleton Soldier and the Dancer of the Boreal Valley, and the behaviour card Blade Dance.'),

@@ -18,4 +18,4 @@ Terms set in italics are defined in the glossary (see §21). An example stands i
 
 ### Printing at Home
 
-To print the book on white paper, hide the layer named Parchment in the PDF reader (Adobe Acrobat Reader and Firefox can) and leave out the dark pages, which hold no rules: 1, 5, 21, 40, 54, 62 and 72.
+To print the book on white paper, hide the layer named Parchment in the PDF reader (Adobe Acrobat Reader and Firefox can) and leave out the dark pages, which hold no rules: 1, 5, 21, 40, 54, 62 and 72. When printing on both sides, put blank pages in their place.

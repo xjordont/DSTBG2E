@@ -835,37 +835,19 @@ class Chapter:
                     name = r[0].get_text(strip=True); r[0].clear(); r[0]['class'] = 'lab'; r[1]['class'] = 'num'
                     a = soup.new_tag('a', href=f'#sec-{self.label}-{i}'); a['class'] = 'xref'; a.string = f'{self.label}.{i}\u2002{name}'; r[0].append(a)
             if heads == ['Section', 'Encounters', 'Boss']:       # the campaign tables share one grid
-                lists = [r[1] for r in body if len(r) > 1]
-                # the widths: the list as wide as its longest line, the names of sections and bosses by what they hold
-                longest = lambda k: max(max(text_width(x.strip()) for x in re.split(r'(?<=,) (?=\d)|(?= (?:and|with) )|(?<=Hidden) ', r[k].get_text()) if x.strip()) if k == 1 and '(' in r[k].get_text() else text_width(r[k].get_text().strip()) for r in body)
-                need_ = [longest(0) * 1.06 + 9, max(longest(1) + 16, 62), max(longest(2) + 14, 40)]; spare = 252 - need_[1]
-                if sum(need_) > 252:                             # too long for one line each: the two names share what is left in the way that takes the fewest lines
-                    def turns(text, room):
-                        n, x = 1, 0
-                        for w_ in text.split():
-                            k_ = text_width(w_ + ' ') * 1.03
-                            if x and x + k_ > room + 2: n, x = n + 1, 0
-                            x += k_
-                        return n
-                    def depth(a): return sum(max(len(re.split(r'(?<=,) (?=\d)', r[1].get_text())) if '(' in r[1].get_text() else 1, turns(r[0].get_text(), a - 5), turns(r[2].get_text(), spare - a - 12)) for r in body)
-                    word_ = lambda k, pad: int(max(text_width(w_) for r in body for w_ in r[k].get_text().split()) * 1.03 + pad) + 1
-                    a = min(range(word_(0, 6), int(spare) - word_(2, 13)), key=lambda a: (depth(a), abs(a - spare * need_[0] / (need_[0] + need_[2])))); need_ = [a, need_[1], spare - a]
-                else: need_[2] = 252 - need_[0] - need_[1]
+                need_ = [66, 122, 64] if any('(' in r[1].get_text() for r in body) else [93, 61, 98]      # one grid with named encounters, one without
                 cg = soup.new_tag('colgroup')
                 for w_ in need_: k_ = soup.new_tag('col'); k_['style'] = f'width:{w_:.1f}pt'; cg.append(k_)
                 t.insert(0, cg)
                 t['class'] = ([t['class']] if isinstance(t.get('class'), str) else (t.get('class') or [])) + ['camp']
-                for c in lists:                                  # a cell with a name in it: each encounter has a line of its own
+                for r in body:                                   # the levels run on in one line; an entry with a name in it is kept whole where it can be
+                    c = r[1]
                     if '(' not in c.get_text() or c.find(True): continue
                     items = re.split(r'(?<=,) (?=\d)', c.get_text().strip()); c.clear()
                     for i, it in enumerate(items):
-                        # an entry too long for a line goes on under its name, not under its level
-                        first = True
-                        for part in re.split(r' (?=(?:and|with) )', it.replace('(Gallery of the Hidden', '(Gallery of the\nHidden')):
-                            for part in part.split('\n'):
-                                if i or not first: c.append(' ')
-                                if i < len(items) - 1 and part.endswith(','): part = part[:-1]      # the line ends the entry
-                                sp = soup.new_tag('span'); sp['class'] = ['enc'] + ([] if first else ['more']); sp.string = part; c.append(sp); first = False
+                        if i: c.append(' ')
+                        if text_width(it) * 1.03 > need_[1] - 10: c.append(it.replace(' (', '\u00a0('))
+                        else: sp = soup.new_tag('span'); sp['class'] = ['enc']; sp.string = it; c.append(sp)
                 for c in t.find_all('td'):
                     if 'nw' in (c.get('class') or []): c['class'] = [k for k in c['class'] if k != 'nw']
                 before = t.find_previous_sibling()               # a campaign of two or three lines goes with its table

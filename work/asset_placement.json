@@ -23,9 +23,6 @@
  "assets/art/ast-0128-ashen-one-key-art.jpg": [
   "frontispiece, chapter 7"
  ],
- "assets/art/ast-0129-concept-flooded-cavern-light-shaft.jpg": [
-  "closing painting, chapter 7"
- ],
  "assets/art/ast-0129-concept-misty-ruins-panorama.png": [
   "frontispiece, chapter 1"
  ],
@@ -50,7 +47,7 @@
  "assets/art/ast-0130-backcover-phantoms-red-invader.jpg": [
   "part-4"
  ],
- "assets/art/ast-0130-cover-darkroot-art-only.jpg": [
+ "assets/art/ast-0130-cover-characters-art-only.jpg": [
   "part-2"
  ],
  "assets/art/ast-0130-cover-explorers-art-only.jpg": [
@@ -74,13 +71,13 @@
  "assets/art/ast-0130-phantoms-shanty-town-in-the-murk.jpg": [
   "frontispiece, chapter 12"
  ],
- "assets/art/ast-0162-vordt-cover-art-only.jpg": [
+ "assets/art/ast-0162-vordt-on-dim-ground.jpg": [
   "frontispiece, chapter 15"
  ],
- "assets/art/ast-0203-concept-mimic.png": [
+ "assets/art/ast-0203-concept-mimic-on-dim-ground.jpg": [
   "frontispiece, chapter 13"
  ],
- "assets/art/ast-0204-concept-crystal-lizard-on-dark.png": [
+ "assets/art/ast-0204-concept-crystal-lizard-wide.jpg": [
   "frontispiece, chapter 14"
  ],
  "assets/diagrams/ast-0091-equipment-card-anatomy-2022.png": [
@@ -196,6 +193,12 @@
  ],
  "assets/diagrams/ast-0215-trap-tokens.svg": [
   "figure, §5.5"
+ ],
+ "assets/diagrams/ast-0219-event-and-trap-cards.svg": [
+  "figure, §7.8"
+ ],
+ "assets/diagrams/ast-0220-class-emblem.svg": [
+  "figure, chapter 6"
  ],
  "assets/frames/ast-0086-equipment-card-carthus-flame-arc.png": [
   "figure, §6.2"
@@ -1023,9 +1026,6 @@
  ],
  "assets/photography/ast-0136-dice-set.png": [
   "figure, §2.7"
- ],
- "assets/photography/ast-0137-character-set-cleric.png": [
-  "figure, chapter 6"
  ],
  "assets/photography/ast-0138-expansion-miniature-character-cleric.png": [
   "figure, chapter 2"

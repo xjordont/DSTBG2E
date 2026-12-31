@@ -211,7 +211,7 @@ Use these headings exactly. A chapter owns the rules named after its sections. T
 
 **§13 Mimics** (565 words; no numbered sections). **§14 Crystal Lizards** (230 words; no numbered sections).
 
-**§15 Boss Encounters** (1,145 words): 15.1 The Fog Gate · 15.2 Overview · 15.3 Boss Tiles · 15.4 Boss Data Cards · 15.5 Boss Behaviour Cards · 15.6 Arcs and Defence. Owns: the fog gate, how a boss encounter is set up (four sentences, in 15.2), boss cards, heat-up, arcs. Example: one for arcs.
+**§15 Boss Encounters** (1,145 words): 15.1 The Fog Gate · 15.2 Overview · 15.3 Boss Tiles · 15.4 Boss Data Cards · 15.5 Boss Behaviour Cards · 15.6 Arcs and Defence · 15.7 Boards with Nodes of Their Own (added for version 12). Owns: the fog gate, how a boss encounter is set up (four sentences, in 15.2), boss cards, heat-up, arcs. Example: one for arcs.
 
 **§16 Boss Turns** (910 words): 16.1 Overview · 16.2 Boss Movement and Symbols · 16.3 Boss Attacks · 16.4 Boss Aggro · 16.5 Boss Death. Owns: the boss's turn before each character's turn, boss movement symbols, boss aggro (two sentences), section 3.10 of this brief. Example: one boss turn. Characters defend against a boss as against an enemy (§9); do not restate §9.
 

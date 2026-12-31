@@ -414,7 +414,7 @@
    "after_text": "Push each character on the node it enters",
    "width": "160pt",
    "class": "beside",
-   "caption": "<strong>A push-move.</strong> The Knight holds the <em>aggro</em> token. 1 The enemy pushes the Assassin off its own node. 2 It moves towards the Knight. 3 It pushes the Knight off the node it enters.",
+   "caption": "<strong>A push-move.</strong> The Knight holds the <em>aggro</em> token. 1 The Assassin is pushed off the enemy's node. 2 It moves towards the Knight. 3 It pushes the Knight off the node it enters.",
    "alt": "A tile. 1: the Assassin is pushed off the enemy's node to the node below. 2: the enemy moves right onto the node of the Knight, who holds the aggro token. 3: the Knight is pushed to the next node on the right."
   },
   {
@@ -919,7 +919,7 @@
     {
      "file": "assets/frames/ast-0207-enemy-card-crystal-lizard-scan.png",
      "alt": "The data card of the Crystal Lizard, a creature of rock with a great pale crystal on its back.",
-     "width": "214pt",
+     "width": "150pt",
      "label": "The data card"
     }
    ]
@@ -1371,10 +1371,10 @@
    "file": "assets/diagrams/ast-0214-special-boss-boards.svg",
    "asset": "AST-0214",
    "width": "520pt",
-   "caption": "<strong>Boards with nodes of their own.</strong> The boss sides of four game boards. Chapter 17 gives the rules of the marked nodes.",
+   "caption": "<strong>The nodes that chapter 17 names,</strong> marked on the boss sides of their boards. The doorway is at the foot.",
    "alt": "Four plans of game boards of seven staggered rows of nodes, each with its doorway at the foot. Asylum Demon: the pillar nodes are the four one step in from each corner along the diagonals. Guardian Dragon: the cage nodes are the four corner nodes. Old Iron King: the Iron King nodes are the middle node of the second row, opposite the doorway, and the outer nodes of the middle row; the first row has only its corner nodes, and the third and fifth rows only their two inner nodes. Executioner's Chariot: a wall fills the centre.",
-   "at": "foot",
-   "section": "sec-15-6"
+   "at": "end",
+   "chapter": "15"
   },
   {
    "file": "assets/diagrams/ast-0211-tokens-of-the-core-set.svg",
@@ -1393,37 +1393,37 @@
    "row": [
     {
      "file": "assets/photography/ast-0157-gaping-dragon-game-board-encounter-side.png",
-     "width": "72pt",
+     "width": "66pt",
      "label": "Gaping Dragon",
      "alt": "The Level 4 encounter side of a game board: a sunken court with low walls, printed with nodes."
     },
     {
      "file": "assets/photography/ast-0158-guardian-dragon-game-board-encounter-side.png",
-     "width": "72pt",
+     "width": "66pt",
      "label": "Guardian Dragon",
      "alt": "The Level 4 encounter side of a game board: brown rock crossed by plank bridges, printed with nodes."
     },
     {
      "file": "assets/photography/ast-0159-last-giant-game-board-encounter-side.png",
-     "width": "72pt",
+     "width": "66pt",
      "label": "The Last Giant",
      "alt": "The Level 4 encounter side of a game board: a red forest floor with bare trees, printed with nodes."
     },
     {
      "file": "assets/photography/ast-0160-manus-game-board-encounter-side.png",
-     "width": "72pt",
+     "width": "66pt",
      "label": "Manus",
      "alt": "The Level 4 encounter side of a game board: a pale blue pool in the dark, printed with nodes."
     },
     {
      "file": "assets/photography/ast-0162-vordt-game-board-encounter-side.png",
-     "width": "72pt",
+     "width": "66pt",
      "label": "Vordt",
      "alt": "The Level 4 encounter side of a game board: broad stone steps, printed with nodes."
     },
     {
      "file": "assets/photography/ast-0163-asylum-demon-game-board-encounter-side.png",
-     "width": "72pt",
+     "width": "66pt",
      "label": "Asylum Demon",
      "alt": "The Level 4 encounter side of a game board: a snowy court among ruined walls, printed with nodes."
     }
@@ -1456,7 +1456,7 @@
    "asset": "AST-0138",
    "at": "in",
    "section": "sec-19-15",
-   "after_text": "The section ends when the encounter",
+   "after_text": "Section Encounters Boss One: Glacial",
    "row": [
     {
      "file": "assets/photography/ast-0138-expansion-miniature-invader-melinda-the-butcher.png",
@@ -1473,16 +1473,23 @@
    ]
   },
   {
-   "file": "assets/photography/ast-0137-character-set-cleric.png",
-   "asset": "AST-0137",
+   "file": "assets/diagrams/ast-0220-class-emblem.svg",
+   "asset": "AST-0220",
    "at": "in",
    "section": "ch-6",
    "after_text": "The last two sections",
-   "width": "112pt",
-   "class": "beside",
-   "caption": "<strong>A dashboard and its cards.</strong> The Cleric’s starting equipment bears the emblem of the Cleric’s dashboard (Tomb of Giants set).",
-   "alt": "The Cleric's dashboard with cards of the starting equipment fanned over it: a card back and the Mace; above them the emblem of the class, a mace on a white disc.",
-   "lift": 0.62
+   "width": "206pt",
+   "caption": "<strong>One emblem</strong> marks the Cleric’s dashboard and the cards of the Cleric’s starting equipment (Tomb of Giants set).",
+   "alt": "Two pictures joined by a red line. The head of the Cleric’s dashboard, with a small mace on a white disc beside the name; and the starting equipment card Mace, with the same mace on a white disc in its upper right corner."
+  },
+  {
+   "file": "assets/diagrams/ast-0219-event-and-trap-cards.svg",
+   "asset": "AST-0219",
+   "at": "in",
+   "section": "sec-7-8",
+   "after_text": "Hidden Wall.",
+   "width": "252pt",
+   "alt": "Two cards of the Events Expansion II with their parts named. The event card Emboldened Regiment: the level at the upper left, the set symbol at the upper right, the discard icon below it, and the effect in a panel at the foot. The trap card Howling Tempest: the trap icon at the upper left, the set symbol at the upper right, thirteen nodes of which six are marked with orange spikes, and at the foot, for each of three levels, the damage on a sword, the dodge difficulty and the frostbite icon."
   },
   {
    "file": "assets/diagrams/ast-0172-boss-turn.svg",
@@ -1555,19 +1562,19 @@
      "tone": true
     },
     {
-     "file": "assets/photography/ast-0213-core-miniature-large-hollow-soldier.png",
-     "width": "48pt",
-     "label": "Large Hollow Soldier",
-     "alt": "A tall, bare-headed hollow who holds a great axe across his body.",
-     "lw": 56,
-     "tone": true
-    },
-    {
      "file": "assets/photography/ast-0213-core-miniature-silver-knight-swordsman.png",
      "width": "36pt",
      "label": "Silver Knight Swordsman",
      "alt": "A knight in a horned helm with a sword and a great engraved shield.",
      "lw": 62,
+     "tone": true
+    },
+    {
+     "file": "assets/photography/ast-0213-core-miniature-large-hollow-soldier.png",
+     "width": "48pt",
+     "label": "Large Hollow Soldier",
+     "alt": "A tall, bare-headed hollow who holds a great axe across his body.",
+     "lw": 56,
      "tone": true
     },
     {
@@ -1747,11 +1754,6 @@
   "07": {
    "header": {
     "file": "assets/art/ast-0128-ashen-one-key-art.jpg"
-   },
-   "end_art": {
-    "file": "assets/art/ast-0129-concept-flooded-cavern-light-shaft.jpg",
-    "w": 252,
-    "column": true
    }
   },
   "08": {
@@ -1798,17 +1800,18 @@
   },
   "13": {
    "header": {
-    "file": "assets/art/ast-0203-concept-mimic.png"
+    "file": "assets/art/ast-0203-concept-mimic-on-dim-ground.jpg"
    }
   },
   "14": {
    "header": {
-    "file": "assets/art/ast-0204-concept-crystal-lizard-on-dark.png"
+    "file": "assets/art/ast-0204-concept-crystal-lizard-wide.jpg",
+    "span": "full"
    }
   },
   "15": {
    "header": {
-    "file": "assets/art/ast-0162-vordt-cover-art-only.jpg"
+    "file": "assets/art/ast-0162-vordt-on-dim-ground.jpg"
    }
   },
   "16": {},
@@ -2554,7 +2557,7 @@
   "max_blank": 140,
   "max_blank_for": {
    "sec-9-5": 170,
-   "sec-15-6": 170,
+   "sec-15-6": 40,
    "sec-4-3": 60,
     "sec-7-5": 60
   },
@@ -2563,7 +2566,6 @@
   "cost_split": 160,
   "end_min": 240,
   "force": {
-   "sec-15-6": "page",
     "sec-19-14": "page",
     "sec-19-3": "page",
     "app-a-boss-encounter-levels": "column",
@@ -2739,7 +2741,7 @@
   "iron-keep-throne-in-fire-clouds": "An empty stone throne among red clouds of smoke.",
   "kalameet-over-lone-knight": "A black dragon hangs in a yellow sky above a lone knight on a hill.",
   "tomb-colossus-and-lone-knight": "Many long arms with blades rise from a great wheeled throne above a lone knight in the water.",
-  "vordt-cover-art-only": "Vordt, an armoured beast white with frost, crouches over his mace on black.",
+  "vordt-on-dim-ground": "Vordt, an armoured beast white with frost, crouches over his mace on black.",
   "vordt-art-vordt-on-black": "Vordt, an armoured beast white with frost, crouches over his mace in the dark.",
   "concept-stone-bridge-and-city": "The dark arch of a stone bridge over water, a city in the haze beyond.",
   "anor-londo-spires-at-sunset": "The spires, buttresses and arches of Anor Londo in the red light of sunset.",
@@ -2784,8 +2786,8 @@
   "concept-flooded-cavern-light-shaft": "A shaft of amber light falls into a dark cavern flooded with pale green water; a dead tree lies across it.",
   "backcover-darkroot-artorias": "Artorias crouches on a black ground, his greatsword over his shoulder, his blue cloak trailing in ribbons.",
   "env-gate-tower-2017": "A path between low walls leads to the small arched door of a tall stone tower, drawn in brown.",
-  "concept-mimic": "A mimic: a tall, thin body on two legs with a treasure chest for its head, open on rows of teeth, a long tongue hanging out and one long arm raised over it.",
-  "concept-crystal-lizard-on-dark": "A crystal lizard: a squat creature of brown rock with a great pale crystal on its back and smaller ones along its tail and legs.",
+  "concept-mimic-on-dim-ground": "A mimic: a tall, thin body on two legs with a treasure chest for its head, open on rows of teeth, a long tongue hanging out and one long arm raised over it.",
+  "concept-crystal-lizard-wide": "A crystal lizard: a squat creature of brown rock with a great pale crystal on its back and smaller ones along its tail and legs.",
   "env-fortress-boulder-engine-2017": "A great stone ball stands in the mouth of a dark hall, between iron machines.",
   "four-kings-cover-art-only": "One of the Four Kings: a helmed figure with a narrow horned crown and a sword, its robe torn into dark leaf-like strips that spread to both sides.",
   "env-artorias-crouched": "A knight in a blue cloak and a helm with a long dark plume crouches in a ruined hall, a greatsword across his knee.",
@@ -2843,9 +2845,9 @@
     "13",
     "14"
    ],
-   "art": "assets/art/ast-0130-cover-darkroot-art-only.jpg",
-   "shade": 420,
-   "alt": "A lone knight walks into a dark wood over still water."
+   "art": "assets/art/ast-0130-cover-characters-art-only.jpg",
+   "shade": 430,
+   "alt": "A hooded traveller in fur and leather, a round shield on the back."
   },
   {
    "title": "Bosses",

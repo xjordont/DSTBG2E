@@ -94,3 +94,7 @@ When a character attacks a boss, the *behaviour card* the boss resolved most rec
 An attack gains one black die only, however many weak arcs the character is in.
 
 *Example.* The Herald stands on the node the boss faces, the Knight straight behind the boss, in the back arc. The Assassin's node lies on the line between the front arc and the left arc, so the Assassin is in both. The last behaviour card marks the left and back arcs as weak. The Knight and the Assassin each add one black die to an attack on the boss. The Herald adds none.
+
+## 15.7 Boards with Nodes of Their Own
+
+The boss sides of four game boards have nodes with rules of their own (see §17).
