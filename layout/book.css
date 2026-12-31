@@ -360,13 +360,14 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 
 /* ---------- icon reference and back cover ---------- */
 .ikgrid { columns: 2; column-gap: 40pt; margin: 8pt 34pt 0 34pt; }
-.ik { break-inside: avoid; display: block; position: relative; padding: 3.3pt 0 3.3pt 34pt; min-height: 12pt; margin: 0 0 1.5pt 0; font-size: 9.4pt; line-height: 12pt; text-align: left; border-bottom: 0.4pt solid rgba(35,31,32,0.14); }
-.ik img { position: absolute; left: 2pt; top: 1.2pt; height: 16.4pt; width: 23pt; object-fit: contain; }
+.ik { break-inside: avoid; display: block; position: relative; padding: 2.4pt 0 2.4pt 34pt; min-height: 12pt; margin: 0 0 1.1pt 0; font-size: 9.4pt; line-height: 12pt; text-align: left; border-bottom: 0.4pt solid rgba(35,31,32,0.14); }
+.ik img { position: absolute; left: 2pt; top: 0.6pt; height: 15.6pt; width: 23pt; object-fit: contain; }
 .ik img.two { width: 16pt; }
-.ekgrid { columns: 3; column-gap: 18pt; margin: 8pt 0 0 0; }
+.ekgrid { columns: 3; column-fill: auto; column-gap: 18pt; margin: 8pt 0 0 0; }
 .ekk { break-inside: avoid; }
 .ekh { bookmark-level: none; font: 600 9.4pt/1.2 "Cinzel"; letter-spacing: 0.04em; color: #5a4416; margin: 9pt 0 3pt 0; padding-bottom: 2pt; border-bottom: 0.6pt solid #b9a36a; }
-.ekgrid > .ekk:first-child .ekh { margin-top: 0; }
+.ekk.nc { break-before: column; }
+.ekgrid > .ekk:first-child .ekh, .ekk.nc .ekh { margin-top: 0; }
 .ek { break-inside: avoid; position: relative; padding: 4.2pt 0 4.2pt 31pt; min-height: 12.4pt; font-size: 9pt; line-height: 12pt; text-align: left; }
 .ek img { position: absolute; left: 3pt; top: 0.6pt; height: 19.6pt; width: 23pt; object-fit: contain; }
 .ik span { display: block; text-align: left; }
@@ -399,8 +400,8 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .qbar { display: flex; justify-content: space-between; align-items: center; background: #e6d8ae; border-bottom: 0.6pt solid #7a622b; padding: 2.8pt 8pt 2.2pt 8pt; }
 .qbar h2 { font: 700 9.6pt/1.2 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; margin: 0; padding: 0; border: none; string-set: none; }
 .qbar h2::after { content: none; }
-.qref { font: 400 7.6pt/1.4 "Libre Caslon Text"; color: #6b531d; }
-.qref a.xref { color: #6b531d; }
+.qref { font: 400 7.6pt/1.4 "Libre Caslon Text"; color: #574312; }
+.qref a.xref { color: #574312; }
 .qbody { padding: 4pt 8pt 3.5pt 8pt; }
 .qbody p { text-align: left; hyphens: manual; margin: 4pt 0; }
 .qbody > p:first-child { margin-top: 0; }

@@ -261,7 +261,7 @@ _subs = [
     ("        # Ignore anonymous blocks created for table cells.\n", "        # Ignore anonymous blocks created for table cells.\n        if tag == 'TD' and box.element.get('scope') == 'row':\n            tag = 'TH'\n"),
     ("cell.element_tag == 'th'", "(cell.element_tag == 'th' or cell.element.get('scope') == 'row')"),
     ("cell.element_tag == 'td'", "cell.element_tag == 'td' and cell.element.get('scope') != 'row'"),
-    ("    tag = _get_pdf_tag(element_tag)\n", "    tag = _get_pdf_tag(element_tag)\n    if tag == 'Div' and box.element.get('class') in ('toc', 'tc'):\n        tag = {'toc': 'TOC', 'tc': 'TOCI'}[box.element.get('class')]\n"
+    ("    tag = _get_pdf_tag(element_tag)\n", "    tag = _get_pdf_tag(element_tag)\n    if tag == 'Div' and box.element.get('class') in ('toc', 'tc', 'tc long'):\n        tag = {'toc': 'TOC', 'tc': 'TOCI', 'tc long': 'TOCI'}[box.element.get('class')]\n"
      "    if tag in _ONCE and box.element is not None and _OWNER.get(id(parent)) is box.element:\n        tag = 'NonStruct'\n"),
     ("        'P': parent.reference,\n    })\n    pdf.add_object(element)\n", "        'P': parent.reference,\n    })\n    pdf.add_object(element)\n    if box.element is not None:\n        _OWNER[id(element)] = box.element; _KEEP.append(element)\n"),
     ("            'BBox': pydyf.Array((x1, y1, x2, y2)),\n", "            'BBox': pydyf.Array((round(x1 * .75, 2), round(PAGE_HEIGHT - y2 * .75, 2), round(x2 * .75, 2), round(PAGE_HEIGHT - y1 * .75, 2))),\n"),

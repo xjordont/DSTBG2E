@@ -1953,18 +1953,18 @@ def enemy_icons(chapters):
     def cell(img, name, slot='span'):
         return f'<div class="ek"><img src="{img["src"]}" alt="{name} icon"><span>{name}</span></div>'
     for li in two.find(id='sec-2-2').find_parent('div', class_='sec').find_all('li'):
-        m = re.match(r'\d+x ([^(]+?) \(([^:;)]+)', ' '.join(li.get_text().split()).replace('\u00a0', ' ')); imgs = li.find_all('img')
-        if not m or not imgs: raise SystemExit(f'enemy_icons: not understood: {li.get_text()}')
-        name, box = m.groups()
-        box = next((k for k in ENEMY_SETS if box == k), None) or next(k for k in reversed(ENEMY_SETS) if f'({k})' in li.get_text())
+        words = ' '.join(li.get_text().replace('\u00a0', ' ').replace('\u2019', "'").split()); imgs = li.find_all('img')
+        m = re.match(r'\d+x ([^(]+?) \(', words); box = next((k for k in ENEMY_SETS if f'({k})' in words), None)
+        if not m or not imgs or not box: raise SystemExit(f'enemy_icons: not understood: {li.get_text()}')
+        name = m.group(1)
         sets[box].append(cell(imgs[0], name.replace("'", '\u2019')))
         if len(imgs) > 1: sets[box].append(cell(imgs[1], 'Phalanx'))
-    for k in ENEMY_SETS: groups.append((SET_NAMES.get(k, k), sets[k]))
+    for k in ENEMY_SETS: groups.append((SET_NAMES.get(k, k).replace("'", '\u2019'), sets[k]))
     for h in two.find(id='sec-2-4').find_parent('div', class_='sec').find_all('h3'):
         ul = h.find_next('ul'); groups.append((h.get_text(), [cell(li.find('img'), ' '.join(li.get_text().split())) for li in ul.find_all('li')]))
     rule = '<div class="ftrule"><i></i></div>'
     # the first entry goes with its heading
-    body = ''.join(f'<div class="ekk"><h2 class="ekh">{t}</h2>{c[0]}</div>{"".join(c[1:])}' for t, c in groups)
+    body = ''.join(f'<div class="ekk{" nc" if t in ("Iron Keep", "Standard Summons") else ""}"><h2 class="ekh">{t}</h2>{c[0]}</div>{"".join(c[1:])}' for t, c in groups)
     return f'<section class="front" id="enemy-icons"><h1 class="ft">Enemy and Phantom Icons</h1>{rule}<div class="ekgrid">{body}</div></section>'
 
 

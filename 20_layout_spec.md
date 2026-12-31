@@ -83,7 +83,7 @@ Book-specific derivatives: gold accent `#c9ad6a` (cover rule), dark gold `#7a622
 
 ## 5. Iconography
 
-The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/icons/`). Icons are set inline at 1.12 em high, aligned 0.22 em below the baseline, trimmed to their inked bounds (`tools/make_layout_assets.py`). All are placed on the parchment ground; no dark-ground variants are needed because banners carry text only. 105 icons are used in the chapters; the others appear only on the icon reference page.
+The icon set is the 2022 symbol key extracted in Phase 0 (154 icons, `assets/icons/`). Icons are set inline at 1.12 em high, aligned 0.22 em below the baseline, trimmed to their inked bounds (`tools/make_layout_assets.py`). All are placed on the parchment ground; no dark-ground variants are needed because banners carry text only. 126 icons are used in the chapters; the others appear only on the icon reference page.
 
 | Asset ID | Icon | Meaning | Uses | Chapters |
 |---|---|---|---|---|
@@ -110,7 +110,7 @@ The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/ico
 | AST-0026 | `ast-0026-threat-level` | Threat level | 2 | 08, 15 |
 | AST-0027 | `ast-0027-behaviour-deck-size` | Behaviour deck size | 4 | 12, 13, 15 |
 | AST-0028 | `ast-0028-block-resist-shield` | Block / Resist shield (enemy statistics) | 3 | 08, 12, 15 |
-| AST-0029 | `ast-0029-starting-health` | Starting Health | 9 | 08, 12, 13, 15, 17 |
+| AST-0029 | `ast-0029-starting-health` | Starting Health | 8 | 08, 12, 13, 15, 17 |
 | AST-0030 | `ast-0030-heat-up-point` | Heat Up Point | 10 | 12, 15, 17 |
 | AST-0031 | `ast-0031-push-with-damage-satellite-glyph` | Push-with-damage satellite glyph (push crest with value) | 1 | 09 |
 | AST-0032 | `ast-0032-target-nearest-character` | Target: nearest character (ring glyph) | 1 | 09 |
@@ -125,7 +125,7 @@ The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/ico
 | AST-0039 | `ast-0039-neutral-boss-arc` | Neutral boss arc | 1 | 16 |
 | AST-0040 | `ast-0040-attack-boss-arc` | Attack boss arc | 1 | 16 |
 | AST-0041 | `ast-0041-weak-boss-arc` | Weak boss arc | 3 | 15, 16, 17 |
-| AST-0042 | `ast-0042-deal-magical-damage` | Deal magical damage (enemy attack star) | 2 | 09, 17 |
+| AST-0042 | `ast-0042-deal-magical-damage` | Deal magical damage (enemy attack star) | 4 | 09, 17 |
 | AST-0043 | `ast-0043-one-handed-weapon` | One-handed weapon | 3 | 03, 04, 10 |
 | AST-0044 | `ast-0044-weapon-upgrade` | Weapon upgrade | 2 | 04, 11 |
 | AST-0045 | `ast-0045-two-handed-weapon` | Two-handed weapon | 3 | 03, 04, 10 |
@@ -146,16 +146,18 @@ The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/ico
 | AST-0060 | `ast-0060-attack-range` | Attack range | 4 | 04, 08, 10, 15 |
 | AST-0061 | `ast-0061-repeat-behaviour-or-attack` | Repeat behaviour or attack | 4 | 09, 10, 15, 16 |
 | AST-0062 | `ast-0062-dodge` | Dodge | 6 | 02, 04, 08, 09, 15 |
-| AST-0063 | `ast-0063-bleed` | Bleed | 4 | 02, 08, 09, 10 |
-| AST-0064 | `ast-0064-frostbite` | Frostbite | 4 | 02, 08, 09, 10 |
-| AST-0065 | `ast-0065-poison` | Poison | 4 | 02, 08, 09, 10 |
-| AST-0066 | `ast-0066-stagger` | Stagger | 7 | 02, 03, 08, 09, 10, 17 |
+| AST-0063 | `ast-0063-bleed` | Bleed | 5 | 02, 08, 09, 10, 23 |
+| AST-0064 | `ast-0064-frostbite` | Frostbite | 6 | 02, 08, 09, 10, 17, 23 |
+| AST-0065 | `ast-0065-poison` | Poison | 5 | 02, 08, 09, 10, 23 |
+| AST-0066 | `ast-0066-stagger` | Stagger | 8 | 02, 03, 08, 09, 10, 17, 23 |
 | AST-0067 | `ast-0067-enemy-icon-2017-crossbow-hollow` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 0 | reference page only |
 | AST-0067 | `ast-0067-enemy-icon-2017-hollow-soldier` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 0 | reference page only |
 | AST-0067 | `ast-0067-enemy-icon-2017-large-hollow-soldier` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 0 | reference page only |
 | AST-0067 | `ast-0067-enemy-icon-2017-sentinel` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 0 | reference page only |
 | AST-0067 | `ast-0067-enemy-icon-2017-silver-knight-greatbowman` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 0 | reference page only |
 | AST-0067 | `ast-0067-enemy-icon-2017-silver-knight-swordsman` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 0 | reference page only |
+| AST-0067 | `ast-0067-enemy-icon-chariot-black-hollow-mage` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-chariot-falchion-skeleton` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
 | AST-0067 | `ast-0067-enemy-icon-core-crossbow-hollow` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
 | AST-0067 | `ast-0067-enemy-icon-core-hollow-soldier` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
 | AST-0067 | `ast-0067-enemy-icon-core-large-hollow-soldier` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
@@ -169,6 +171,14 @@ The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/ico
 | AST-0067 | `ast-0067-enemy-icon-darkroot-shears-scarecrow` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
 | AST-0067 | `ast-0067-enemy-icon-darkroot-stone-guardian` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
 | AST-0067 | `ast-0067-enemy-icon-darkroot-stone-knight` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-explorers-firebomb-hollow` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-explorers-mimic` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-explorers-silver-knight-spearman` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-ironkeep-alonne-bow-knight` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-ironkeep-alonne-knight-captain` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-ironkeep-alonne-sword-knight` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
+| AST-0067 | `ast-0067-enemy-icon-ironkeep-crystal-lizard` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 2 | 02, 14 |
+| AST-0067 | `ast-0067-enemy-icon-ironkeep-ironclad-soldier` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
 | AST-0067 | `ast-0067-enemy-icon-pwa-bonewheel-skeleton` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
 | AST-0067 | `ast-0067-enemy-icon-pwa-crow-demon` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
 | AST-0067 | `ast-0067-enemy-icon-pwa-engorged-zombie` | 2017-edition enemy icons: Hollow Soldier, Crossbow Hollow, Large Hollo | 1 | 02 |
@@ -218,6 +228,19 @@ The icon set is the 2022 symbol key extracted in Phase 0 (131 icons, `assets/ico
 | AST-0072 | `ast-0072-phantom-token-cracked-red-eye-orb` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
 | AST-0072 | `ast-0072-phantom-token-red-eye-orb` | Invader and Summon token icons (Phantoms): 14 invader portraits + 10 s | 0 | reference page only |
 | AST-0136 | `ast-0136-green-dice` | Dice photography (black, blue, orange, green) | 2 | 02, 04 |
+| AST-0196 | `ast-0196-calamity` | Calamity icon and token | 3 | 02, 08, 23 |
+| AST-0196 | `ast-0196-calamity-token` | Calamity icon and token | 0 | reference page only |
+| AST-0197 | `ast-0197-corrosion` | Corrosion icon and token | 4 | 02, 08, 17, 23 |
+| AST-0197 | `ast-0197-corrosion-token` | Corrosion icon and token | 0 | reference page only |
+| AST-0198 | `ast-0198-distract` | Distract icon | 1 | 12 |
+| AST-0199 | `ast-0199-beam` | Special icons of the boss behaviour cards | 1 | 17 |
+| AST-0199 | `ast-0199-bonus-behaviour` | Special icons of the boss behaviour cards | 1 | 17 |
+| AST-0199 | `ast-0199-crawl` | Special icons of the boss behaviour cards | 1 | 17 |
+| AST-0199 | `ast-0199-inferno` | Special icons of the boss behaviour cards | 1 | 17 |
+| AST-0199 | `ast-0199-raise-skeleton` | Special icons of the boss behaviour cards | 3 | 09, 17 |
+| AST-0199 | `ast-0199-strafe` | Special icons of the boss behaviour cards | 1 | 17 |
+| AST-0199 | `ast-0199-wind-up` | Special icons of the boss behaviour cards | 1 | 17 |
+| AST-0200 | `ast-0200-discard` | Discard icon of the event cards | 1 | 07 |
 
 ## 6. Asset placement
 
@@ -243,20 +266,23 @@ Figures placed (from `layout/tuning.json`):
 |---|---|---|---|
 | AST-0189 | top of chapter 03 | 415pt | A character dashboard, the Herald's. The numbers are those of the list in §3.1. |
 | AST-0188 | top of chapter 06 | 512pt | The table set up for four characters and a mini-boss. The numbers are the steps of the list below. Each encoun |
-| AST-0091 | in §4.1 | 142pt | An equipment card. The second attack option (7) costs three stamina and rolls two black dice. The sign beside  |
-| AST-0086 | in §4.1 | 70pt | One-handed |
-| AST-0086 | in §4.1 | 70pt | Two-handed |
-| AST-0086 | in §4.1 | 70pt | Armour |
-| AST-0086 | in §4.2 | 70pt | Weapon upgrade |
-| AST-0086 | in §4.2 | 70pt | Armour upgrade |
+| AST-0091 | in §4.1 | 130pt | An equipment card. The second attack option (7) costs three stamina and rolls two black dice. The sign beside  |
+| AST-0207 | in §4.1 | 62pt | One-handed |
+| AST-0207 | in §4.1 | 62pt | Two-handed |
+| AST-0207 | in §4.1 | 62pt | Armour |
+| AST-0207 | in §4.2 | 62pt | Weapon upgrade |
+| AST-0207 | in §4.2 | 62pt | Armour upgrade |
+| AST-0207 | in §4.3 | 62pt | Sorcery |
+| AST-0207 | in §4.3 | 62pt | Pyromancy |
+| AST-0207 | in §4.3 | 62pt | Miracle |
 | AST-0095 | in §9.2 | 100pt | A movement icon with every part it may have; no card shows them all. 1 Target. 2 Nodes moved towards the targe |
 | AST-0164 | in §5.2 | 160pt | Adjacent nodes. Every marked node is adjacent to the character's node, the one two rows below included. |
 | AST-0165 | in §5.4 | 160pt | Range. The number on each node is its range from the Assassin. The Assassin's own node is at range 0. |
 | AST-0166 | in §3.4 | 252pt | The endurance bar. Above: four stamina cubes, five damage cubes and one free space. Below: a hollow character, |
 | AST-0167 | in §6.5 | 132pt | The road to the mini-boss. The bonfire tile, encounter tiles 1 to 4 and the mini-boss tile. The arrow is the o |
-| AST-0087 | in §6.5 | 56pt | Level 1 |
-| AST-0087 | in §6.5 | 56pt | Level 2, trapped |
-| AST-0087 | in §6.5 | 56pt | Level 3 |
+| AST-0207 | in §6.5 | 56pt | Level 1 |
+| AST-0207 | in §6.5 | 56pt | Level 2, trapped |
+| AST-0207 | in §6.5 | 56pt | Level 3 |
 | AST-0187 | in §6.6 | 246pt | The road to the main-boss. The bonfire tile, the four encounter tiles and the two boss tiles joined as one. Th |
 | AST-0168 | in §7.5 | 252pt | An encounter set up. Rows 1 to 4 of the card name four nodes and what goes there: two Hollow Soldiers, a Silve |
 | AST-0169 | in §8.4 | 252pt | A push-attack. Left: the Knight is pushed to the node directly opposite the enemy. Right: no node lies directl |
@@ -300,7 +326,7 @@ Figures placed (from `layout/tuning.json`):
 | AST-0132 | in §5.5 | 26pt | A gravestone model. |
 | AST-0132 | in §5.5 | 40pt | A barrel model, roped and draped with cloth. |
 | AST-0132 | in §5.5 | 72pt | A closed treasure chest model. |
-| AST-0132 | in §7.4 | 64pt | Spark dial |
+| AST-0205 | in §7.4 | 78pt | Spark dial |
 | AST-0132 | in §7.6 | 150pt | Soul tokens of value 1, 3, 5 and 8 |
 | AST-0138 | in §9.1 | 44pt | Ironclad Soldier |
 | AST-0138 | in §12.1 | 60pt | Solaire of Astora |
@@ -309,35 +335,53 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | in chapter 13 | 59.6pt | A mimic at rest |
 | AST-0138 | in chapter 13 | 48.7pt | A mimic revealed |
 | AST-0138 | in chapter 14 | 71pt | A crystal lizard |
-| AST-0088 | in chapter 14 | 61pt | Its data card |
-| AST-0138 | in §17.6 |  | The Pursuer. |
-| AST-0163 | in §17.3 |  | The Asylum Demon and its board. The model starts on the red node. The four nodes with a dark sign are the pill |
-| AST-0163 | in §17.3 |  | The Asylum Demon and its board. The model starts on the red node. The four nodes with a dark sign are the pill |
-| AST-0138 | in §17.9 |  | The Chariot and its board. The two models start on the red node at the upper right. The four red nodes in the  |
-| AST-0117 | in §17.9 |  | The Chariot and its board. The two models start on the red node at the upper right. The four red nodes in the  |
-| AST-0156 | in §17.10 |  | One king and the board. Every king arrives on the red node. The board is shown lighter than it is printed. Its |
-| AST-0156 | in §17.10 |  | One king and the board. Every king arrives on the red node. The board is shown lighter than it is printed. Its |
-| AST-0157 | in §17.10 |  | The Gaping Dragon and its board. The model starts on the red node. Its decks: see §17.1. |
-| AST-0157 | in §17.10 |  | The Gaping Dragon and its board. The model starts on the red node. Its decks: see §17.1. |
-| AST-0158 | in §17.10 |  | The Guardian Dragon and its board. The model starts on the red node in the upper half. The red corner nodes ar |
-| AST-0158 | in §17.10 |  | The Guardian Dragon and its board. The model starts on the red node in the upper half. The red corner nodes ar |
-| AST-0161 | in §17.10 |  | The Old Iron King and its board. The three red nodes are the Iron King nodes. The model starts on the upper on |
-| AST-0161 | in §17.10 |  | The Old Iron King and its board. The three red nodes are the Iron King nodes. The model starts on the upper on |
-| AST-0159 | in §17.10 |  | The Last Giant. Its decks: see §17.1. |
-| AST-0160 | in §17.10 |  | Manus. |
-| AST-0162 | in §17.10 |  | Vordt. Its decks: see §17.1. |
-| AST-0138 | in §17.4 |  | Great Grey Wolf Sif and its data card. Its decks: see §17.1. |
-| AST-0088 | in §17.4 |  | Great Grey Wolf Sif and its data card. Its decks: see §17.1. |
-| AST-0138 | in §17.4 |  | Artorias and its data card. |
-| AST-0088 | in §17.4 |  | Artorias and its data card. |
-| AST-0138 | in §17.5 |  | The Smelter Demon. |
-| AST-0138 | in §17.8 |  | Black Dragon Kalameet. Its decks: see §17.1. |
-| AST-0131 | in §17.7 |  | Gravelord Nito and its data card. |
-| AST-0088 | in §17.7 |  | Gravelord Nito and its data card. |
+| AST-0207 | in chapter 14 | 61pt | Its data card |
 | AST-0193 | in §9.3 | 132.8pt | A card read out. The Hollow Soldier of the example. 1 It moves one node towards the nearest character. 2 It th |
 | AST-0194 | in §16.3 | 132.8pt | A behaviour card read out. 1 A push-move, one node towards the nearest character. 2 An area attack: physical,  |
 | AST-0195 | in §6.2 | 252pt | The marks. The class emblem and the boss are examples. |
 | AST-0161 | in §6.7 | 128pt | A mega-boss’s game board with its Level 4 encounter side up: that of the Old Iron King. It has spawn nodes and |
+| AST-0202 | in §17.1 |  | Executioner Smough, an immense round-bodied knight with a great hammer. |
+| AST-0201 | in §17.1 |  | The data card of Executioner Smough. |
+| AST-0202 | in §17.1 |  | Dragon Slayer Ornstein, a slender knight in a lion helm with a long plume, a spear held upright, one arm point |
+| AST-0201 | in §17.1 |  | The data card of Dragon Slayer Ornstein. |
+| AST-0202 | in §17.2 |  | A Gargoyle, winged and horned, with an axe, a round shield and a tail that ends in an axe blade. |
+| AST-0201 | in §17.2 |  | The data card of the Gargoyle. |
+| AST-0202 | in §17.3 |  | The Asylum Demon, fat and horned, with a huge hammer. |
+| AST-0201 | in §17.3 |  | The data card of the Asylum Demon. |
+| AST-0202 | in §17.4 |  | Sif, a great wolf with a greatsword in its jaws. |
+| AST-0201 | in §17.4 |  | The data card of Great Grey Wolf Sif. |
+| AST-0202 | in §17.5 |  | Artorias, a knight in a striding pose with a greatsword held behind him. |
+| AST-0201 | in §17.5 |  | The data card of Artorias. |
+| AST-0202 | in §17.6 |  | The Smelter Demon, a heavy armoured giant with a long sword held out level. |
+| AST-0201 | in §17.6 |  | The data card of the Smelter Demon. |
+| AST-0202 | in §17.7 |  | The model of Dragon Slayer Ornstein, a slender knight in a lion helm with a long plume, a spear held upright. |
+| AST-0201 | in §17.7 |  | The data card of the Old Dragonslayer. |
+| AST-0202 | in §17.8 |  | The Pursuer, a knight in mid-leap above rubble, with a large shield and a broad sword. |
+| AST-0201 | in §17.8 |  | The data card of the Pursuer. |
+| AST-0202 | in §17.9 |  | Gravelord Nito, a great heap of bones in a ragged shroud, with a long curved blade. |
+| AST-0201 | in §17.9 |  | The data card of Gravelord Nito. |
+| AST-0202 | in §17.10 |  | Crossbreed Priscilla, tall in a long robe, leaning on a great scythe. |
+| AST-0201 | in §17.10 |  | The data card of Crossbreed Priscilla. |
+| AST-0202 | in §17.11 |  | Black Dragon Kalameet on all fours, wings raised, long horns swept back. |
+| AST-0201 | in §17.11 |  | The data card of Black Dragon Kalameet. |
+| AST-0202 | in §17.12 |  | The Executioner's Chariot: a maned skeletal horse drawing a two-wheeled chariot with its rider. |
+| AST-0201 | in §17.12 |  | The data card of the Executioner's Chariot. |
+| AST-0202 | in §17.13 |  | One of the Four Kings: a crowned figure in a cloak of ragged spines, a branching sword in one hand. |
+| AST-0201 | in §17.13 |  | The data card of the Four Kings. |
+| AST-0202 | in §17.14 |  | The Gaping Dragon, crouched low with four ragged wings and a ribbed maw down its body. |
+| AST-0201 | in §17.14 |  | The data card of the Gaping Dragon. |
+| AST-0202 | in §17.15 |  | The Guardian Dragon, its long neck stretched forward and its jaws open. |
+| AST-0201 | in §17.15 |  | The data card of the Guardian Dragon. |
+| AST-0202 | in §17.16 |  | The Last Giant, tall and gaunt, pierced with swords and stakes. |
+| AST-0201 | in §17.16 |  | The data card of the Last Giant. |
+| AST-0202 | in §17.17 |  | Manus, horned and hunched, a staff in one hand and the other a huge claw. |
+| AST-0201 | in §17.17 |  | The data card of Manus, Father of the Abyss. |
+| AST-0202 | in §17.18 |  | The Old Iron King, a horned demon rising from the ground with wide wings. |
+| AST-0201 | in §17.18 |  | The data card of the Old Iron King. |
+| AST-0202 | in §17.19 |  | Vordt, an armoured beast on all fours with a mace. |
+| AST-0201 | in §17.19 |  | The data card of Vordt of the Boreal Valley. |
+| AST-0201 | in §17.3 | 92pt | The data card of the Stray Demon. |
+| AST-0201 | in §17.12 | 92pt | The other side of the data card of the Chariot: the Skeletal Horse. |
 
 Frontispiece of the book: AST-0123 `anor-londo-spires-at-sunset`, whole, above the credits on page 2 (tuning key `frontispiece`). It is not one of the closing paintings.
 
@@ -355,17 +399,17 @@ Frontispieces: every chapter opens with a painting shown whole (from `layout/tun
 | Chapter 10 | AST-0130 | `chariot-warrior-against-skeletons` | in the column, 202.1 pt high |
 | Chapter 11 | AST-0130 | `chariot-knight-by-bonfire` | in the column, 427.9 pt high |
 | Chapter 12 | AST-0130 | `phantoms-shanty-town-in-the-murk` | in the column, 324.4 pt high |
-| Chapter 13 | AST-0129 | `env-sealed-door-of-light` | in the column, 252.6 pt high |
-| Chapter 14 | AST-0129 | `concept-flooded-cavern-light-shaft` | in the column, 485.9 pt high |
+| Chapter 13 | AST-0203 | `concept-mimic` | in the column, 275.1 pt high |
+| Chapter 14 | AST-0204 | `concept-crystal-lizard-on-dark` | across the measure, 297.1 pt high |
 | Chapter 15 | AST-0130 | `kalameet-over-lone-knight` | in the column, 425.7 pt high |
 | Chapter 16 | AST-0130 | `backcover-darkroot-artorias` | in the column, 366.5 pt high |
-| Chapter 17 | AST-0162 | `vordt-art-vordt-on-black` | in the column, 276.4 pt high |
+| Chapter 17 | AST-0129 | `env-dancer-flaming-blade` | in the column, 179.4 pt high |
 | Chapter 18 | AST-0129 | `concept-stone-bridge-and-city` | in the column, 236.1 pt high |
 | Chapter 19 | AST-0129 | `env-kalameet-breath-and-knight` | in the column, 187.2 pt high |
 | Chapter 20 | AST-0130 | `phantoms-knight-among-blue-spirits` | in the column, 142.4 pt high |
 | Chapter 21 | AST-0125 | `ruined-cathedral-interior` | in the column, 373.1 pt high |
 
-Closing paintings: chapter 4 AST-0130 `kalameet-overgrown-forest-gate`; chapter 7 AST-0121 `tomb-cavern-with-skull-pillar`; chapter 8 AST-0130 `cover-explorers-art-only`; chapter 16 AST-0130 `iron-keep-throne-in-fire-clouds`; chapter 19 AST-0130 `chariot-rope-bridge-at-dusk`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`; Appendix B AST-0129 `concept-ruined-gate-with-roots-wide`. One is placed only where its chapter ends with 240 pt or more free (or the `min` of its entry) and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
+Closing paintings: chapter 4 AST-0130 `kalameet-overgrown-forest-gate`; chapter 7 AST-0121 `tomb-cavern-with-skull-pillar`; chapter 8 AST-0130 `cover-explorers-art-only`; chapter 16 AST-0130 `iron-keep-throne-in-fire-clouds`; chapter 17 AST-0129 `env-fortress-boulder-engine-2017`; chapter 19 AST-0130 `chariot-rope-bridge-at-dusk`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`; Appendix B AST-0129 `concept-ruined-gate-with-roots-wide`. One is placed only where its chapter ends with 240 pt or more free (or the `min` of its entry) and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
 
 Foot galleries in this build: none (the section named starts the page after the gallery). Their pictures come from the chapter's `foot` pool, or its gallery pool where it has none, and are not shown again at the chapter's end.
 

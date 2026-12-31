@@ -184,8 +184,11 @@ for _img in _soup.find_all('img'):
 for _el in _soup.find_all(style=True):
     for _u in re.findall(r"url\(['\"]?([^'\")]+)", _el['style']):
         _pics.setdefault(_u.rsplit('/', 1)[-1], []).append('header')
-_twice = {k: v for k, v in _pics.items() if len(v) > 1}
-add(not _twice, 'No picture is shown twice', f'{len(_pics)} pictures; repeated {dict(list(_twice.items())[:6])}')
+# one model that serves two bosses is shown beside each (tuning `shared_models`: the file, the sections, the reason); it may
+# stand there and nowhere else, and any other repeat fails
+_shared = json.loads((ROOT / 'layout/tuning.json').read_text(encoding='utf-8')).get('shared_models', {})
+_twice = {k: v for k, v in _pics.items() if len(v) > 1 and not (k in _shared and len(v) == len(_shared[k]['sections']))}
+add(not _twice, 'No picture is shown twice', f'{len(_pics)} pictures; repeated {dict(list(_twice.items())[:6])}; one model for two bosses {[(k, v["why"]) for k, v in _shared.items()]}')
 
 # 9b table rows: no body row stands alone at the foot or head of a column when its table breaks
 rows = {}

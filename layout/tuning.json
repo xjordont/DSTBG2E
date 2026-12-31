@@ -2366,5 +2366,14 @@
  ],
  "no_rule": [],
  "air": {},
- "column_at": {}
+ "column_at": {},
+ "shared_models": {
+  "ast-0202-boss-model-dragon-slayer-ornstein.png": {
+   "sections": [
+    "sec-17-1",
+    "sec-17-7"
+   ],
+   "why": "the Old Dragonslayer is played with the Dragon Slayer Ornstein model (§2.3)"
+  }
+ }
 }
