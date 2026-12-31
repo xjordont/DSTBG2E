@@ -149,7 +149,7 @@ A reset encounter that has been cleared before carries a black cube on its encou
 
 The Events Expansion II (see §2.6) is in play if the party owns it. Its cards are used as printed, but for five whose text is changed in the print-and-play file kept with this book: Fatal Gaffe, Propitious Cartographer, Reinforcements, Undead Settlement and Vitiated Boon.
 
-- Reveal the event card beside an encounter card each time the party enters that tile, and resolve it as its text says. Its effect lasts for that encounter unless the card gives another end.
+- Reveal a tile's event card each time the party enters the tile, and resolve it as its text says. It lasts for that encounter unless the card gives another end.
 - Read a node diagram with the foot of the card towards the entry nodes. Enemies that a card adds without naming a node go on spawn nodes the players choose.
 - Discard and replace a card that calls for an invader or a *mimic* if the party lacks the Phantoms or the Explorers expansion.
 
@@ -157,8 +157,8 @@ When the encounters are reset:
 
 1. Gather every revealed event card.
 2. Set aside each card with the discard icon {{icon:ast-0200-discard}} until a boss is defeated.
-3. Shuffle the others back into the decks of their levels.
-4. Deal a new card face down to each encounter whose card was revealed and that has never been cleared. A cleared encounter has no event card.
+3. Shuffle the others into the decks of their levels.
+4. Deal a new card face down to each encounter whose card was revealed, unless it has ever been *cleared*.
 
 Some cards need a further rule.
 

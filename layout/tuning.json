@@ -160,7 +160,7 @@
    "asset": "AST-0207",
    "at": "in",
    "section": "sec-4-3",
-   "after_text": "Every spell is a sorcery",
+   "after_text": "Between encounters, spells may move",
    "row": [
     {
      "file": "assets/frames/ast-0207-spell-card-soul-arrow-scan.png",
@@ -2155,7 +2155,8 @@
   "max_blank": 140,
   "max_blank_for": {
    "sec-9-5": 170,
-   "sec-15-6": 170
+   "sec-15-6": 170,
+   "sec-4-3": 60
   },
   "max_band": 340,
   "cost_page": 110,
