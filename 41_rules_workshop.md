@@ -4402,7 +4402,7 @@ Four fresh reviewers read the finished book without the working notes. New playe
 
 | Question | Ruling, and why |
 |---|---|
-| "until the next character activation" on a printed card (§4.1) | It lasts until every enemy has acted. It is what the card is worth in the original round, where the enemies act between two characters. The simulator had it so for some cards only; now all. |
+| "until the next character activation" on a printed card (§4.1) | It lasts until every enemy has acted. It is what the card is worth in the original round, where the enemies act between two characters. The simulator had it otherwise and was changed. Only Magic Barrier and Sacred Oath print it, and the simulated players never chose either, so the win rates did not move by a game: what the reading is worth is not measured. |
 | "stamina gained" on a printed card | The same as stamina recovered. |
 | Several push icons on one attack (§8.4) | One push for each icon. |
 | The Dancer's shuffle at each turn | The discard pile stays out. Shuffled in, the party loses 80.9, 23.0, 9.4 and 7.2 per cent of its fights with one, two, three and four, against 72.5, 11.7, 4.4 and 3.2. |

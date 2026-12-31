@@ -103,10 +103,8 @@ Each *mini-boss*, *main-boss* and *mega-boss* has a model, a health dial, a *dat
 *Phantoms* are the *summons* and *invaders* of the Phantoms expansion. Each has a *data card* and *behaviour cards*.
 
 - 10x Summon models, 10x Summon data cards, 40x Summon behaviour cards and 1x Summon health dial
-- 11x Invader models, 12x Invader data cards, 64x Invader behaviour cards, 12x Invader treasure cards and 1x Invader health dial
+- 11x Invader models (Longfinger Kirk and Kirk, Knight of Thorns share one), 12x Invader data cards, 64x Invader behaviour cards, 12x Invader treasure cards and 1x Invader health dial
 - 6x Standard invader tokens, 6x Advanced invader tokens and 3x Blank invader tokens
-
-One model serves both Longfinger Kirk and Kirk, Knight of Thorns.
 
 ### Standard Summons
 
@@ -182,7 +180,7 @@ All dice are in the core set.
 - 2x Orange dice {{icon:ast-0055-orange-dice}}
 - 4x Green dice {{icon:ast-0136-green-dice}}
 
-If a roll needs more dice of a colour than there are, roll some of them a second time and count both results.
+If a roll needs more dice of a colour than there are, roll some of them a second time and count both results. On a green die the dodge icon {{icon:ast-0062-dodge}} counts as 1 and a blank face as 0.
 
 | Die | Faces | Average |
 |---|---|---|
@@ -190,8 +188,6 @@ If a roll needs more dice of a colour than there are, roll some of them a second
 | Blue | 1, 1, 2, 2, 2, 3 | 1.83 |
 | Orange | 1, 2, 2, 3, 3, 4 | 2.50 |
 | Green (*dodge*) | 0, 0, 0, 1, 1, 1 | 0.50 |
-
-On a green die a blank face counts as 0 and a face with the dodge icon {{icon:ast-0062-dodge}} as 1.
 
 ## 2.8 Tokens and Terrain Elements
 
