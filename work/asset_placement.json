@@ -38,6 +38,9 @@
  "assets/art/ast-0129-env-burning-town-below-castle.png": [
   "frontispiece, chapter 9"
  ],
+ "assets/art/ast-0129-env-kalameet-breath-and-knight.png": [
+  "closing painting, chapter 19"
+ ],
  "assets/art/ast-0129-env-white-city-spires-2017.png": [
   "frontispiece, chapter 5"
  ],
@@ -50,14 +53,23 @@
  "assets/art/ast-0130-cover-characters-hood-in-shadow.jpg": [
   "part-2"
  ],
+ "assets/art/ast-0130-cover-darkroot-art-only.jpg": [
+  "closing painting, chapter 8"
+ ],
  "assets/art/ast-0130-cover-phantoms-invader-toned.jpg": [
   "part-5"
+ ],
+ "assets/art/ast-0130-darkroot-artorias-concept-front-and-back.jpg": [
+  "closing painting, chapter 16"
  ],
  "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png": [
   "frontispiece, chapter 18"
  ],
- "assets/art/ast-0130-kalameet-over-lone-knight-faded.png": [
+ "assets/art/ast-0130-kalameet-over-lone-knight.jpg": [
   "back cover"
+ ],
+ "assets/art/ast-0130-kalameet-overgrown-forest-gate-plain.jpg": [
+  "closing painting, chapter 11"
  ],
  "assets/art/ast-0130-phantoms-knight-among-blue-spirits.jpg": [
   "frontispiece, chapter 20"
@@ -76,12 +88,6 @@
  ],
  "assets/art/ast-0160-manus-cover-art-only.jpg": [
   "closing painting, chapter 15"
- ],
- "assets/art/ast-0162-vordt-on-dim-ground.jpg": [
-  "frontispiece, chapter 15"
- ],
- "assets/art/ast-0163-asylum-demon-cover-art-only.jpg": [
-  "closing painting, chapter 16"
  ],
  "assets/art/ast-0203-concept-mimic-on-dim-ground.jpg": [
   "frontispiece, chapter 13"
@@ -1021,17 +1027,11 @@
  "assets/photography/ast-0132-token-terrain-barrels-render.png": [
   "figure, §5.5"
  ],
- "assets/photography/ast-0132-token-terrain-bonfire-render.png": [
-  "gallery, end of chapter 11"
- ],
  "assets/photography/ast-0132-token-terrain-gravestone-render.png": [
   "figure, §5.5"
  ],
  "assets/photography/ast-0132-token-terrain-treasure-chest-render.png": [
   "figure, §5.5"
- ],
- "assets/photography/ast-0133-game-tile-bonfire-2017.png": [
-  "gallery, end of chapter 11"
  ],
  "assets/photography/ast-0136-dice-set.png": [
   "figure, §2.7"

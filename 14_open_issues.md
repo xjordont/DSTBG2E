@@ -1,5 +1,7 @@
 # 14 — Open Issues (Class A)
 
+> **Status on 2027-01-01 (version 13): no rule is open.** The author ruled on the open issues of version 12 (section 53 of `41_rules_workshop.md`): printed components work as printed, and unclear terms on cards nobody here has seen are not ruled on. The facts listed under version 12 below are still not confirmed from a component. None stops play. One more: the starting equipment of the expansions is counted as 45 cards in §2.5, and the list of §2.1 comes to 46; the share of the Painted World was inferred.
+
 > **Status on 2026-12-31 (version 12): no rule is open.** Still not confirmed from a component: how the 18 terrain models of the Explorers set divide between chests, gravestones and barrels (one of each was inferred for each token); what "Explosive Crit heroic ability" on the Great Swamp Ring and "Party bonus" on the Sunlight Straight Sword refer to; whether "movement range" on the Horsehoof Ring and Ameliorated Resolve means the walk, the run or both; the printed text of the Manus Catalyst, the Shield Crossbow, the Sunless City treasure and six dashboards of the Characters set, of which no scan was found. None stops play. What is not perfect in the pages is in section 52 of `41_rules_workshop.md`.
 
 > **Status on 2026-12-29 (version 11): no rule is open.** What the material cannot confirm, and what is not perfect in the pages, is listed in section 51.4 of `41_rules_workshop.md`.

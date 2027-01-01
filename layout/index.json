@@ -1,5 +1,5 @@
 {
- "why": "Entries of the Index that the build cannot draw from the glossary, the boss list of chapter 2 and the headings of chapters 17 and 19. The references are sections (4.1), chapters (13) or the anchors of sub-headings.",
+ "why": "Entries of the Index that the build cannot draw from the glossary, the boss list of chapter 2 and the headings of chapters 17 and 19. The references are sections (4.1), sections with the words to find in them (7.8|Yuria), chapters (13) or the anchors of sub-headings.",
  "extra": {
   "Activation": [
    "sec-4-1-card-wording"
@@ -14,8 +14,12 @@
   "Arc": [
    "15.6"
   ],
-  "Attack roll": [
+  "Attack": [
+   "9.3",
    "10.3"
+  ],
+  "Attack roll": [
+   "10.3|Roll the dice shown"
   ],
   "Boss tiles": [
    "15.3"
@@ -26,7 +30,7 @@
   "Boss, movement of a": [
    "16.2"
   ],
-  "Boss, set-up of a": [
+  "Boss, setup of a": [
    "15.2"
   ],
   "Campaign play": [
@@ -35,7 +39,7 @@
   "Card wording": [
    "sec-4-1-card-wording"
   ],
-  "Character set-up": [
+  "Character setup": [
    "6.1"
   ],
   "Damage": [
@@ -50,6 +54,10 @@
   ],
   "Dice": [
    "2.7"
+  ],
+  "Encounter card": [
+   "2.6",
+   "sec-6-5-encounter-cards"
   ],
   "Encounter, end of an": [
    "sec-7-5-encounter-resolution"
@@ -85,8 +93,13 @@
    "7.1"
   ],
   "Magical damage": [
-   "9.3",
-   "10.3"
+   "9.3|magical attack",
+   "10.3|magical damage icon"
+  ],
+  "Movement": [
+   "5.2",
+   "9.2",
+   "10.2"
   ],
   "Necromancer": [
    "9.3"
@@ -95,7 +108,7 @@
    "8.3"
   ],
   "Patches": [
-   "sec-7-8-card-rulings"
+   "7.8|Patches"
   ],
   "Phalanx": [
    "8.2"
@@ -120,8 +133,12 @@
   "Selling cards": [
    "sec-11-4-shop-rules"
   ],
-  "Set-up of the game": [
+  "Setup of the game": [
    "6"
+  ],
+  "Shop": [
+   "6.3",
+   "11.4"
   ],
   "Solo play": [
    "6.1",
@@ -164,7 +181,7 @@
    "8.2"
   ],
   "Yuria": [
-   "sec-7-8-card-rulings"
+   "7.8|Yuria"
   ]
  }
 }

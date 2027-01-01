@@ -1,14 +1,24 @@
 # 30 — PDF Production Notes (Class A)
 
-How the book in `31_final_dark_souls_the_board_game_second_edition_v12.pdf` is made, what was substituted, what the automated QA covers, and what a printer or a designer still has to do. Everything here can be repeated from the repository with the commands in §2.
+How the book in `31_final_dark_souls_the_board_game_second_edition_v13.pdf` is made, what was substituted, what the automated QA covers, and what a printer or a designer still has to do. Everything here can be repeated from the repository with the commands in §2.
 
 ## 1. What was built
 
 | File | Ground | Images | Size | Use |
 |---|---|---|---|---|
-| `31_final_dark_souls_the_board_game_second_edition_v12.pdf` | the leaves of a tome (parchment pages cut from AST-0141 and AST-0140), full colour | 300 ppi at most at placed size; pictures as JPEG, drawn figures as vectors | 25 MB | reading on screen and printing |
+| `31_final_dark_souls_the_board_game_second_edition_v13.pdf` | the leaves of a tome (parchment pages cut from AST-0141 and AST-0140), full colour | 300 ppi at most at placed size; pictures as JPEG, drawn figures as vectors | 25 MB | reading on screen and printing |
 
-There is one edition, for screen and for print: 72 pages, US Letter (612 x 792 pt), two columns of 252 pt, in full colour on the parchment ground. Internal links (contents, cross-references, glossary keywords, icon reference) and PDF bookmarks are live. Versions 1 to 7 also came as a second file on a white ground for printing; the author retired it on 2026-12-14 (section 46 of `41_rules_workshop.md`), and the file of version 7 was rebuilt as the single edition, with the same text and pagination and its pictures at up to 300 ppi.
+There is one edition, for screen and for print: 78 pages, US Letter (612 x 792 pt), two columns of 252 pt, in full colour on the parchment ground. Internal links (contents, cross-references, glossary keywords, icon reference) and PDF bookmarks are live. Versions 1 to 7 also came as a second file on a white ground for printing; the author retired it on 2026-12-14 (section 46 of `41_rules_workshop.md`), and the file of version 7 was rebuilt as the single edition, with the same text and pagination and its pictures at up to 300 ppi.
+
+Version 13 (2027-01-01) carries the author's rulings on the open issues and recomposes the pages; section 53 of `41_rules_workshop.md` says what changed. For the build it means:
+
+- **The text is 9.4 on 12.9 points** and the book 78 pages. The Glossary, the Index and Appendix A fill five pages, so that the icon pages and the Quick Reference each stay a facing pair.
+- **The Index** is made by `book_index()` from the glossary, the boss list, the heads of chapters 17 and 19 and `layout/index.json`. An entry there is a list of sections, or `section|words`: the number printed is the page of the paragraph, step or table row that holds the term, not of the section's head.
+- **Paintings stand in two widths**, the column and the measure. `band()` sets a painting that is not broad enough for its place: cut round a line (`keep`, the least share of its height that may be kept, and `y`), or whole on a ground of its own edge colour that darkens to the sides. `back_page()` sets the back cover in the same way. Both write to `build/fig/…-band.jpg`, which `tools/mark_asset_placement.py` traces to its source. `painting: true` in `figures` puts a painting in a column after a named paragraph; `fill: true` on a chapter's painting carries its ground to the width of the column.
+- **`wide_sections`** may be `"all"`: the head and the whole short text of a section lie across the page, over the figure that closes the chapter (§15.7).
+- **`between: true`** on a figure sets it between a sentence and the list it introduces (the boss data card of §15.4).
+- **Campaign tables** stand on two grids: one for the three whose encounters name invaders (`camp_wide` in the tuning file), one for the rest.
+- **Captions beside a figure** hang from its head.
 
 Version 12 (2026-12-31) answers the author's list on version 11; section 52 of `41_rules_workshop.md` says what changed. For the build it means:
 
@@ -22,7 +32,7 @@ Version 12 (2026-12-31) answers the author's list on version 11; section 52 of `
 - **An opening that holds rules** (chapters 2, 19 and 20) is set in roman, not in the italic of the other openings.
 - **A figure may stand across the foot of a page** (`at: "foot"` with `section`): it closes the page before a section that `section_starts.force` sends to a new one. None does at present: the four special boards of §15.7 are the figure that ends chapter 15.
 - **Cards** are given the rounded corners of the printed ones by `cut_round()` when they are placed; the pictures in `assets/frames/` are not changed.
-- **Campaign tables** (chapter 19) each have widths of their own, found by `camp_widths()`: those that give the fewest lines. The levels run on in one line, which may break only after a name in brackets.
+- **Campaign tables** (chapter 19): the widths are found by `camp_widths()`, those that give the fewest lines. The levels run on in one line, which may break only after a name in brackets.
 - **The list of entries** that opens chapter 17 is made by `entry_index()` from the heads of the chapter.
 - **Rulings box.** `cardrules across` sets the rulings on cards across the page in two inner columns at the end of chapter 7.
 - **Bookmarks** are nested: parts, chapters, sections, sub-heads.
@@ -128,18 +138,18 @@ Fonts are cut from the variable OFL files by `tools/make_fonts.py`, which also r
 | No overflow boxes | no text outside the side margins; all fonts embedded; no fallback typeface | pass |
 | No orphan headings | no heading within 34 pt of a column foot | pass |
 | No widow rows in tables | no body row alone at the head or foot of a column where a table breaks (32 tables, none broken) | pass |
-| All cross-references resolve | 1,726 internal links, none dangling; `tools/xref_check.py` reports 0 broken references in the manuscript | pass |
-| Page count within 10% of target | 72 pages against a target of 72 (the target follows the text: it was 130 for the 77,500 words of version 2) | pass |
+| All cross-references resolve | 1,944 internal links, none dangling; `tools/xref_check.py` reports 0 broken references in the manuscript | pass |
+| Page count within 10% of target | 78 pages against a target of 78 (the target follows the text: it was 130 for the 77,500 words of version 2) | pass |
 | Style report at zero | `13_style_enforcement_report.md`: 0 violations | pass |
 | No external citation | no rulebook, edition, publisher, or page citation in the PDF text (the colophon's nominative statement is the one permitted mention; Appendix B names "the 2017 rulebook" once, to say whom it is for, and cites no page of it) | pass |
 | Every extracted asset present | see below | pass, with the deviation stated below |
-| (added) completeness | all 1,073 manuscript passages are found in the PDF text | pass |
+| (added) completeness | all 1,072 manuscript passages are found in the PDF text | pass |
 | (added) privacy | no purchaser watermark, name, or e-mail address in the PDF text | pass |
 | (added) no repeats | no painting, miniature, board, or card is shown twice | pass |
 
-**Deviation on "every extracted asset is present".** 681 asset files are extracted or drawn. 332 are placed in the book. 349 are not, and each carries a reason in the manifest's placement column: earlier-edition and unused icons, images of components these rules do not use, alternates and details of a picture that is placed, card faces and paintings for which the layout had no room, source diagrams that carry source text, reference frames, type specimens, spare ornaments and textures. QA checks both directions: everything marked `placed` is in the book, and everything extracted but not placed says why.
+**Deviation on "every extracted asset is present".** 682 asset files are extracted or drawn. 331 are placed in the book. 351 are not, and each carries a reason in the manifest's placement column: earlier-edition and unused icons, images of components these rules do not use, alternates and details of a picture that is placed, card faces and paintings for which the layout had no room, source diagrams that carry source text, reference frames, type specimens, spare ornaments and textures. QA checks both directions: everything marked `placed` is in the book, and everything extracted but not placed says why.
 
-Informational results (not failures): 28 columns end more than 60 pt short in mid-chapter (several of them only by the test's own tolerance, where a painting runs to the foot), where a table, an example box, a kept list, or a kept heading would not fit, or where a section starts the next column and the room was too small for a picture; measured line length is 55 characters (median).
+Informational results (not failures): 29 columns end more than 60 pt short in mid-chapter (several of them only by the test's own tolerance, where a painting runs to the foot), where a table, an example box, a kept list, or a kept heading would not fit, or where a section starts the next column and the room was too small for a picture; measured line length is 52 characters (median).
 
 An independent page-by-page review followed the automated QA of the first version 3 build. It found the body typesetting sound (no text clipped, overlapping or outside the margins; the contents accurate; running heads and folios consistent) and reported two errors and a number of layout faults: the numbered lists beside the enemy and boss data cards no longer matched the call-outs on the cards, one chapter opening was nearly empty, five pictures appeared twice in different crops or files, and several chapter ends were bare. Each was mended and the book rebuilt; the findings and what was done about each are in section 39.4 of `41_rules_workshop.md`. (The reviews of version 2 are `work/phase3/pdf_review_v2.md` and `work/phase3/pdf_review_v2_final.md`; that of version 1 is `work/phase2c/pdf_review.md`.)
 
@@ -147,7 +157,7 @@ An independent page-by-page review followed the automated QA of the first versio
 
 - **Colour.** The files are sRGB. A press needs conversion to its CMYK profile; the palette's CMYK values in `20_layout_spec.md` §4 are the targets for the ink and gold tones. Rich black text will convert to four-colour black unless the conversion maps `#231f20` to K only.
 - **Bleed.** The cover and back cover are drawn to the trim with no bleed, and there are no crop marks. For trimmed printing, add 0.125 in of bleed to the first and last pages.
-- **Image resolution.** The source PDFs are web exports. Measured at placed size, of the 79 larger pictures between the covers 53 are 300 ppi or better, 14 are between 200 and 299 and 12 are between 150 and 199. None is below 150. Some scans of cards and the dashboard are soft in the source itself. Higher-resolution originals would drop in under the same file names.
+- **Image resolution.** The source PDFs are web exports. Measured at placed size, of the 39 pictures between the covers that take more than 20,000 square points, 10 are 300 ppi or better, 12 are between 200 and 299 and 12 between 150 and 199. Four are below 150: the painting of page 6 (136), that of page 36 (129), and the two cards drawn large to be read part by part, on pages 45 (99) and 49 (135), of which no better scan is in the repository (the 900-pixel file of the Dancer's card is the same scan enlarged, with a moiré). Some scans of cards and the dashboard are soft in the source itself. Higher-resolution originals would drop in under the same file names.
 - **Fonts.** Embedded as subsets. Both are OFL.
 - **PDF standard.** Tagged PDF 1.7, PDF/UA-1, not PDF/X. WeasyPrint can write PDF/A; a PDF/X file needs a prepress tool.
 
@@ -172,4 +182,4 @@ A designer who prefers InDesign can work from the same sources without further q
 
 ## 8. Versioning
 
-The file name carries the version. Version 1 (99 pages) was the book before the final rulings; it is in the repository history. Version 2 was the book of the first final rulings (124 pages); it is in the repository history too. Version 3 (68 pages) was the book of the rules as finalised in section 38; it is in the repository history. Version 4 (70 pages) was the book after the review of section 42; it is in the repository history. Version 5 (70 pages) was the book after the reviews of section 43; it is in the repository history. Version 6 (70 pages) was version 5 with the icons of section 44; it is in the repository history. Version 7 (70 pages) was version 6 in the look of section 45, and from section 46 the only edition; it is in the repository history. Version 8 (70 pages) was version 7 with its paintings reframed (section 47); it is in the repository history. Version 9 (64 pages) was the same text in the design of section 48; it is in the repository history. Version 10 (64 pages) was version 9 after the final review of section 49; it is in the repository history. Version 11 (64 pages) was the book of the frozen rules in a new art direction (sections 50 and 51); it is in the repository history. Version 12 (72 pages) is the finished book (section 52). A later build with changed content is saved as `_v13` and the change recorded in `41_rules_workshop.md`; a rebuild with unchanged content replaces the file of the same version.
+The file name carries the version. Version 1 (99 pages) was the book before the final rulings; it is in the repository history. Version 2 was the book of the first final rulings (124 pages); it is in the repository history too. Version 3 (68 pages) was the book of the rules as finalised in section 38; it is in the repository history. Version 4 (70 pages) was the book after the review of section 42; it is in the repository history. Version 5 (70 pages) was the book after the reviews of section 43; it is in the repository history. Version 6 (70 pages) was version 5 with the icons of section 44; it is in the repository history. Version 7 (70 pages) was version 6 in the look of section 45, and from section 46 the only edition; it is in the repository history. Version 8 (70 pages) was version 7 with its paintings reframed (section 47); it is in the repository history. Version 9 (64 pages) was the same text in the design of section 48; it is in the repository history. Version 10 (64 pages) was version 9 after the final review of section 49; it is in the repository history. Version 11 (64 pages) was the book of the frozen rules in a new art direction (sections 50 and 51); it is in the repository history. Version 12 (72 pages) was the book of the author's second list (section 52); it is in the repository history. Version 13 (78 pages) is the finished book (section 53). A later build with changed content is saved as `_v14` and the change recorded in `41_rules_workshop.md`; a rebuild with unchanged content replaces the file of the same version.

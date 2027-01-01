@@ -761,11 +761,16 @@
 <circle cx="53.67" cy="53.67" r="6.8" fill="none" stroke="#7a622b" stroke-width="0.4"/>
 <text x="50.57" y="56.77" font-family="Cinzel" font-weight="700" font-size="8.63" fill="#231f20">A</text>
 <text x="92" y="29.73" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Herald</text>
+<rect x="90.5" y="128.97" width="31.28" height="7.3" fill="#dcbf9a" rx="1.2"/>
 <text x="92" y="135.07" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Knight</text>
+<rect x="8.41" y="49.97" width="35.75" height="7.3" fill="#dcbf9a" rx="1.2"/>
 <text x="9.91" y="56.07" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Assassin</text>
 <text x="67.82" y="12" font-family="Cinzel" font-weight="700" font-size="7" letter-spacing="0.2" fill="#231f20">Front</text>
+<rect x="57.03" y="145.9" width="45.93" height="7.3" fill="#dcbf9a" rx="1.2"/>
 <text x="58.53" y="152" font-family="Cinzel" font-weight="700" font-size="7" letter-spacing="0.2" fill="#231f20">Back: weak</text>
+<rect x="17.48" y="88.5" width="21.7" height="7.3" fill="#dcbf9a" rx="1.2"/>
 <text x="18.98" y="94.6" font-family="Cinzel" font-weight="700" font-size="7" letter-spacing="0.2" fill="#231f20">Left:</text>
+<rect x="16.9" y="96.9" width="22.86" height="7.3" fill="#dcbf9a" rx="1.2"/>
 <text x="18.4" y="103" font-family="Cinzel" font-weight="700" font-size="7" letter-spacing="0.2" fill="#231f20">weak</text>
 <text x="121.28" y="94.6" font-family="Cinzel" font-weight="700" font-size="7" letter-spacing="0.2" fill="#231f20">Right</text>
 </svg>

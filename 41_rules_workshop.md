@@ -4478,3 +4478,78 @@ What was done between them: a new front cover and back-cover picture; five part 
 - One recipe for most chapter openings; type a little small on paper; no subject index.
 
 Suggestions not taken: a "your first game" box (ruled out by the author); an automatic print state for the Parchment layer, which was tried and removed because PDF/UA-1 forbids it; one grid for all campaign tables, which the seventh designer had asked us to give up; models of the Assassin and the Warrior in chapter 9, which stand in chapter 2 already.
+
+
+## 53. The author's rulings on the open issues, and version 13 (2027-01-01)
+
+The author was given the open issues of version 12, each with the house rule, the printed rule and the draft, and ruled on them. This section overrides 50 to 52 where they differ.
+
+### 53.1 The rulings
+
+The principle: **err on the side of the printed components working as printed.** Rule only where a rule is needed, and keep it simple.
+
+| Question | Ruling, and what changed |
+|---|---|
+| The Dancer's shuffle (§17.1) | Her data card is played as it is printed: a heat-up card that is drawn and resolved is followed by a shuffle of the behaviour deck. Not at every turn, as 52.3 had it. The simulator plays it so (`dancer=True` in the rules of this book). |
+| The aggro token (§7.5) | As in version 12. Nothing was added for bleed, traps or poison. |
+| The ember card (§4.4) | No longer an exception to its own text. The text takes effect when the card is discarded. §4.1 and the Foreword lose the exception with it. |
+| Ties with no consequence (§7.5, §9.2, §20.1) | Three tie-breakers taken out. The players decide, as they do wherever the book is silent. |
+| Treasures of the Ice Cave (§19.15) | Two rules fewer. The invaders do not vanish when a character dies, so the encounter is cleared when both are dead, and the usual rules do the rest. |
+| Printed terms on cards the author has not seen ("Explosive Crit heroic ability", "Party bonus") | Not ruled on. The book says that a card is followed where it differs. |
+
+**The Twin Gargoyles (§17.3) are changed.** Version 12 had the characters go from the first Gargoyle to the second with their cubes as they were. The card fights one Gargoyle, and nothing printed asks for two in a row without a breath. Now the characters recover between the two as after any cleared encounter (§7.5): stamina and conditions go, damage stays, a dead character comes back hollow on a survivor's node, and deaths are counted afresh. The turn ends when the first Gargoyle falls, so that nobody strikes the second in the same breath. The model returns without tokens and faces as it did at the start; play goes on in the same order. The rule needs no new procedure. It brings The First Journey into the range of the standard game for two or more characters; for one it changes nothing, and 48 % is at the lower edge:
+
+| Characters | without the recovery | with it |
+|---|---|---|
+| 1 (one Gargoyle; nothing changes) | 48 % | 48 % |
+| 2 | 46 % | 53 % |
+| 3 | 53 % | 62 % |
+| 4 | 62 % | 65 % |
+
+(600 campaigns each, ± 4.) The end of the turn is in the simulator and comes into force at every fall, but it changed no result: the simulated players never had an attack left at that moment. It is there for the table, where they might. `twins_recover` in `tools/sim/campaign.py` is the switch, on by default, with its own tests.
+
+Kept as they were, with the reasons of section 52: one push for each push icon (§8.4), the node attack (§9.3), Nito's Resurrect on the mini-boss spawn node (§17.10), stamina for each attack against a heated Gargoyle (§17.3), one Gargoyle for a character alone, and the cards discarded in PvP that come back (§20.3).
+
+### 53.2 The pages
+
+- **Larger type.** The text is 9.4 on 12.9 points, tables and captions in proportion. The book grew from 72 pages to 78.
+- **Columns run on.** Sections no longer wait for a new page where that left a hole. Most of the short columns named in 52.8 are gone; a boss or a campaign still stands whole where it can.
+- **An Index** of one page, made by the build from the glossary, the boss list, the headings of chapters 17 and 19 and `layout/index.json`. It names rules, bosses and campaigns; the enemies have Appendix D. It stands between the Glossary and Appendix A, so that the icons and the quick reference each open on a spread.
+- **Two figures drawn again**, a round and a boss round played out (§10.6, §16.6), larger and with their words beside each picture.
+- **The pages of chapters 6, 11, 15, 16, 17 and 19 composed again** after the first review of this version: the boss tiles and the six boss movements larger, every miniature and data card of chapter 17 at one size, two grids for all the campaign tables, a painting for the end of chapters 11, 16 and 19.
+- **More art**, at the ends of chapters 6, 7, 8, 10, 11, 15, 16 and 19, each picture on the subject of its chapter. Chapter 4 gives up its painting for the cards it explains.
+
+### 53.3 Win rates
+
+Skill 1.0, 1,200 games a cell, ± 3 %:
+
+| Characters | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Core set alone | 66 % | 55 % | 60 % | 57 % |
+| Every set | 55 % | 55 % | 64 % | 64 % |
+
+All eight are within the 50 to 70 % of the brief. Players who err in one decision in ten (skill 0.9, 600 games, ± 4 %) win 56, 32, 40 and 40 % with the core set and 44, 39, 41 and 46 % with every set. Output and commands: `work/phase15/sim_final.txt`. What the simulator does not model is as 52 says: the mega-bosses, Level 4, summons and the event cards.
+
+### 53.4 Checks and reviews
+
+- **Accuracy**, by a reader who had seen none of these notes: no blocker. Every figure, contents entry, index entry and reference agreed. Three gaps in the new §17.3 (whose turn it is, where a returning character stands, the tokens on the model) and two loose glossary entries (corrosion, dodge difficulty) were mended.
+- **Design**, three rounds, each after the last round's faults were mended: 7.5, 8 and 8. The last two were by fresh reviewers, with no blocker, no wrong label and no clipped or overlapping text. After the last round the faults it proved were mended: a strip of boots below the fade of page 22 and a seam in the flame of page 5 (both made by this version), an arrow that stopped short of the main-boss (§6.6), the red scale marker in the painting of page 38, pale summon miniatures, a stray speck in the ring icon, grey remnants in two enemy icons, tight table columns, and headings too close to what stood above them. The book was not scored again: the brief stops at three rounds. **The goal of 9 is not met**, and the reviewer held 8.5 to be the most that layout can reach with this art.
+- Simulator tests (327 checks), style, cross-references, word budget, PDF QA and PDF/UA-1 (veraPDF) pass.
+
+**Declined, with the reason**
+
+| Finding | Reason |
+|---|---|
+| Board maps beside the Guardian Dragon and the Old Iron King | The author's ruling: a boss of chapter 17 has its miniature and its data card, and no more. The maps are in §15.7. |
+| Larger data cards in chapter 17, or larger only on pages 53 and 57 | The book would grow, or the entries would differ in size, which the round before had named as a fault. The card itself is on the table in play. |
+| The Hollow Soldier beside Dodge and Parry | No picture is shown twice, and it stands on page 7. |
+| The Index after the appendices | It keeps the icons and the quick reference on facing pages. |
+
+### 53.5 Still imperfect
+
+- The art is by many hands, and some of it is soft. Four pictures are under 150 ppi: pages 6, 36, 45 and 49. No better scan is in the repository.
+- Pages 53, 57 and 63 end short, since a boss or a campaign is kept whole.
+- The First Journey for a character alone is won 48 % of the time (± 4 %), at the lower edge.
+- No one has read the book through with a screen reader. The tags pass the checker.
+- Not confirmed from components: the split of the terrain models, the Great Swamp Ring, the "Party bonus" of the Sunlight Straight Sword, the wording "movement range", six cards and dashboards never seen, and the number of starting equipment cards of the Painted World (the table of §2.5 gives a total, the list of §2.1 one card more).
+

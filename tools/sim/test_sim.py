@@ -1556,16 +1556,28 @@ _opt = CA.CAMPAIGN; _tk = dict(ready2=-9, ready3=-9, reserve=1, skill=1.0, count
 check('campaign: a character adventuring alone fights one Gargoyle, a larger party two (17.2); the rule can be switched off for a test, and no other boss is doubled',
       [CA.fight_class(CA.TWINS, n, _opt) is CA.Twins for n in (1, 2, 3, 4)] == [False, True, True, True] and CA.fight_class(CA.TWINS, 1, dict(_opt, lone_gargoyle=False)) is CA.Twins
       and CA.fight_class('Titanite Demon', 4, _opt) is E.Fight)
-def gargoyles(n):
-    """Wounds that end the first boss fight of the campaign, as (Gargoyles felled, whether the characters kept their cubes, whether the second began at full health and unheated)."""
-    party = [Char(k, _r50c) for k in CORE4[:n]]; f = CA.fight_class(CA.TWINS, n, _opt)(party, _r50c, random.Random(3), boss='Gargoyle', policy=E.Policy(evade=0.0)); g = f.foes[0]; felled = 0; whole = True
+def gargoyles(n, recover=True):
+    """Wounds that end the first boss fight of the campaign, as (Gargoyles felled, whether the characters kept their damage and lost their stamina cubes (all of them kept without the recovery), whether the second began at full health and unheated, whether a character who died in the first fight stood up hollow for the second)."""
+    party = [Char(k, _r50c) for k in CORE4[:n]]; f = CA.fight_class(CA.TWINS, n, _opt)(party, _r50c, random.Random(3), boss='Gargoyle', policy=E.Policy(evade=0.0)); f.recover = recover; g = f.foes[0]; felled = 0; whole = True
     for c in party: c.dmg, c.sta = 3, 2
+    if n > 1: party[-1].alive = False
     while felled < 5:
         g.hp = min(g.hp, g.card['heatup']); f.check_heat(g); g.hp = 0; f.check_heat(g); felled += 1
         if g.hp <= 0: break
         whole &= g.hp == g.max == E.BOSSES['Gargoyle']['hp'] and not g.heated and len(g.deck) == g.card['deck'] and not any(c['heatup'] for c in g.deck)
-    return felled, all((c.dmg, c.sta) == (3, 2) for c in party), whole
-check('campaign: the second Gargoyle comes with full health, a new deck and its own heat-up point, and the characters keep their cubes', [gargoyles(n) for n in (1, 2, 4)] == [(1, True, True), (2, True, True), (2, True, True)], [gargoyles(n) for n in (1, 2, 4)])
+    up = party[-1]; stood = n > 1 and up.alive and up.hollow and (up.dmg, up.sta) == (0, 0); stay = party[:-1] if n > 1 else party
+    return felled, all((c.dmg, c.sta) == ((3, 0) if recover and n > 1 else (3, 2)) for c in stay), whole, stood
+check('campaign: the second Gargoyle comes with full health, a new deck and its own heat-up point; the characters recover as after a cleared encounter (17.3, 7.5): stamina gone, damage kept, the dead back and hollow',
+      [gargoyles(n) for n in (1, 2, 4)] == [(1, True, True, False), (2, True, True, True), (2, True, True, True)] and gargoyles(2, False) == (2, True, True, False), [gargoyles(n) for n in (1, 2, 4)] + [gargoyles(2, False)])
+check('campaign: the recovery between the Gargoyles is a rule of the campaign, set by default', CA.CAMPAIGN['twins_recover'] is True)
+def felling(recover):
+    """Attacks made in the turn that fells the first Gargoyle, and whether the second is there, whole, for the next turn."""
+    c = Char('Warrior', _r50c); f = CA.fight_class(CA.TWINS, 2, _opt)([c, Char('Knight', _r50c)], _r50c, random.Random(3), boss='Gargoyle', policy=E.Policy(evade=0.0)); f.recover = recover
+    g = f.foes[0]; c.node = g.node; g.hp = 1; g.heated = True; g.armor = 0; n = [0]; at = f.strike
+    def count(*a, **k): n[0] += 1; return at(*a, **k)
+    f.strike = count; f.char_turn(c)
+    return f.left, n[0], g.hp == g.max, f.foes_alive() == [g], c.sta
+check('campaign: the turn ends when the first Gargoyle falls, and the second is there for the next (17.3)', felling(True) == (0, 1, True, True, 0), felling(True))
 _cg = [(n, CA.play(n, SETTLED_CORE, sd, Table(**_tk), dict(asc=1), _opt)) for n in (1, 2, 4) for sd in range(12)]
 check('campaign: every campaign ends, won after three sections or lost at a named place, and no party rests more often than its sparks allow',
       all((x['win'] and x['done'] == 3 and x['lost_pos'] is None) or (not x['win'] and x['lost_pos'] is not None) for _, x in _cg) and all(x['rests'] <= _r50c.sparks(n) + 2 for n, x in _cg) and any(x['win'] for _, x in _cg),

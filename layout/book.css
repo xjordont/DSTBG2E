@@ -94,6 +94,8 @@ img.icon { height: 1.28em; width: auto; vertical-align: -0.29em; margin: 0 0.05e
 .widerow { display: flex; justify-content: space-between; margin: 0 0 7pt 0; }
 .widerow > figure { flex: none; width: 252pt; margin: 0; }
 .intro p { text-align: center; hyphens: manual; }
+.ch02 .intro, .ch19 .intro { max-width: none; margin-left: 0; }        /* more than two lines: set from the left, as the text is */
+.ch02 .intro p, .ch19 .intro p { text-align: left; }
 .flow { columns: 2; column-gap: 16pt; }
 .flow.single { columns: 1; max-width: 392pt; margin: 4pt auto 0 auto; font-size: 10pt; line-height: 14pt; }
 .flow.ref { columns: 1; }
@@ -240,14 +242,14 @@ tbody tr:last-child td { border-bottom: 0.8pt solid #231f20; }
 td.num, th.num { text-align: center; }
 td.nw { white-space: nowrap; }
 td:first-child, th:first-child { hyphens: manual; }
-/* the campaign tables: each has the widths its own names need (tools/build_pdf.py); where an encounter is named, each has a line of its own */
+/* the campaign tables stand on two grids, one where encounters are named and one where they are not (tools/build_pdf.py); where an encounter is named, each has a line of its own */
 table.spells { table-layout: fixed; } table.spells td { white-space: normal; }
 table.spells th:nth-child(1) { width: 46pt; } table.spells th:nth-child(2) { width: 47pt; }
 table.camp { table-layout: fixed; }
-table.camp th, table.camp td { white-space: normal; padding: 4.6pt 0 4.6pt 4pt; }
+table.camp th, table.camp td { white-space: normal; padding: 3.5pt 0 3.5pt 4pt; }
 table.camp th { letter-spacing: 0.02em; padding-top: 2.6pt; padding-bottom: 2.1pt; }
 table.camp th:nth-child(2), table.camp td:nth-child(2) { padding-left: 6pt; }
-table.camp th:nth-child(3), table.camp td:nth-child(3) { padding-left: 5pt; padding-right: 1pt; }
+table.camp th:nth-child(3), table.camp td:nth-child(3) { padding-left: 5pt; padding-right: 3.4pt; }
 table.finder { table-layout: fixed; } table.finder th:nth-child(1) { width: 170pt; } table.finder th:nth-child(2) { width: 62pt; } table.finder td { padding-top: 4.4pt; padding-bottom: 4.4pt; white-space: normal; } table.finder a { color: inherit; font-weight: 700; }
 .enc { white-space: nowrap; }
 p.tablenote { font-style: italic; font-size: 8.7pt; margin-top: 2pt; }
@@ -277,10 +279,10 @@ figcaption .cstep { font-style: normal; } figcaption .cstep em { font-style: ita
 .unit.plain .upan { background: none; outline: none; }
 .udr { flex: none; }
 .ubd { flex: none; }      /* a card, its corners cut round */
-/* beside: a tile plan with its caption at its right, standing on one foot line */
-figure.beside { display: flex; align-items: flex-end; }
+/* beside: a tile plan with its caption at its right, hung from one head line */
+figure.beside { display: flex; align-items: flex-start; }
 figure.beside > img { flex: none; }
-figure.beside > figcaption { flex: 1; margin: 0 0 3pt 10pt; }
+figure.beside > figcaption { flex: 1; margin: 1pt 0 0 10pt; }
 /* a boss shown without a board: its panel takes the whole measure and holds the name at its foot */
 figure.beside.solo { background: var(--tint); outline: 0.5pt solid var(--rule); }
 figure.beside.solo > .upan { background: none; outline: none; }
@@ -352,11 +354,11 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .colophon p + p { margin-top: 5pt; }
 .colophon .ftrule { margin: 0 auto 14pt auto; }
 .foreword { margin-top: 118pt; }
-.toc { columns: 3; column-gap: 15pt; margin-top: 4pt; font-size: 7.8pt; line-height: 9.9pt; }
+.toc { columns: 3; column-gap: 15pt; margin-top: 4pt; font-size: 8.3pt; line-height: 10.7pt; }
 .toc .tc { break-inside: avoid; margin: 0 0 4.2pt 0; }
 /* a long list of sections runs on into the next column, but not from its head, nor a section from the first of its bosses */
 .toc .long { break-inside: auto; } .toc .long .tch, .toc .long .ts:has(+ .tb) { break-after: avoid; }
-.toc .tch { font: 600 7.5pt/1.25 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; display: block; position: relative; padding-right: 15pt; padding-left: 15pt; text-indent: 0; margin-bottom: 1.2pt; }
+.toc .tch { font: 600 7.9pt/1.25 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; display: block; position: relative; padding-right: 15pt; padding-left: 15pt; text-indent: 0; margin-bottom: 1.2pt; }
 .toc .tch .tn { position: absolute; left: 0; top: 0; width: 15pt; color: #5a4416; }
 /* (the number stands in a box of its own: a hanging indent made with text-indent would shorten the leader by that much) */
 .toc .ts { display: block; position: relative; padding: 0 15pt 0 24pt; text-align: left; }
@@ -387,16 +389,16 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 .ekl > li.ek { break-inside: avoid; list-style: none; position: relative; margin: 0; padding: 5.7pt 0 5.7pt 31pt; min-height: 12.4pt; font-size: 9pt; line-height: 12pt; text-align: left; }
 .ekl > li.ek:first-child { break-before: avoid; }
 .ekl > li.ek::before { content: none; }
-.ek img { position: absolute; left: 3pt; top: 2.1pt; height: 19.6pt; width: 23pt; object-fit: contain; }
-.signs .ek img { height: 17.6pt; top: 2.9pt; }
+.ek img { position: absolute; left: 1pt; top: 1.1pt; height: 21.4pt; width: 26pt; object-fit: contain; }
+.signs .ekl > li.ek { padding-top: 4.8pt; padding-bottom: 4.8pt; }
+.signs .ek img { left: 3pt; width: 23pt; height: 17.6pt; top: 2pt; }
 .signs .ek img.two { width: 13pt; }
 .ek span { display: block; }
 @page backcover { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-center { content: none; background: none } }
 .backcover { page: backcover; break-before: page; width: 8.5in; height: 11in; position: relative; color: #f4f2ea;
   background: #070605; }
-.backcover .fr.bcart { position: absolute; left: 2.1in; width: 4.3in; top: 0.35in; outline: none; }
-.backcover .bcart .cn { display: none; }
-.backcover .bcart img { width: 100%; height: auto; }
+.backcover .bcart { position: absolute; left: 0; top: 0; width: 8.5in; height: 11in; }
+.backcover .bcart img { display: block; width: 8.5in; height: 11in; }
 .backcover .bc2 { position: absolute; left: 1.6in; right: 1.6in; top: 7.6in; font: 600 13pt/20pt "Cinzel"; letter-spacing: 0.1em; text-align: center; color: #e3c987; hyphens: manual; }
 .backcover .bc3 { position: absolute; left: 1.6in; right: 1.6in; top: 8.55in; font: 400 9.6pt/14.4pt "Libre Caslon Text"; text-align: center; color: #f4f2ea; hyphens: manual; }
 .backcover .bcfoot { position: absolute; left: 1.9in; right: 1.9in; bottom: 0.72in; font: 400 7.4pt/10.4pt "Libre Caslon Text"; text-align: center; color: rgba(244,242,234,0.82); hyphens: manual; }
@@ -438,7 +440,7 @@ p.faq-q .ql, p.faq-a .ql { font: 700 7.4pt "Caslon Figures", "Cinzel"; color: #7
 @page part { margin: 0; background: #0b0b0b; @top-left { content: none } @top-right { content: none } @bottom-center { content: none; background: none } }
 .part { page: part; break-before: page; width: 8.56in; height: 11in; position: relative; overflow: hidden; background: #0b0b0b; color: #f4f2ea; string-set: chapter "", section ""; }
 .part .pa { position: absolute; display: block; }
-.part .pshade { position: absolute; left: 0; width: 612pt; height: 130pt; background: linear-gradient(to bottom, rgba(11,11,11,0), rgba(11,11,11,1)); }
+.part .pshade { position: absolute; left: 0; width: 612pt; height: 792pt; background: linear-gradient(to bottom, rgba(11,11,11,0), rgba(11,11,11,1) 130pt); }      /* and dark from there to the foot */
 .part .pfoot { position: absolute; left: 66pt; width: 480pt; bottom: 48pt; text-align: center; }
 .part .pk { font: 600 9pt/12pt "Caslon Figures", "Cinzel"; letter-spacing: 0.2em; padding-left: 0.2em; text-transform: uppercase; color: #c9ad6a; text-align: center; }
 .part h1 { font: 700 30pt/1.15 "Caslon Figures", "Cinzel"; letter-spacing: 0.04em; margin: 3pt 0 0 0; color: #f4f2ea; bookmark-level: 1; bookmark-state: closed; bookmark-label: attr(data-bookmark); string-set: chapter "", section ""; }
@@ -462,3 +464,11 @@ td img.cmark { display: block; width: 23pt; height: 23pt; margin: 0 auto; }
 .entryindex li { margin: 0; padding: 0 0 0 18.5pt; text-indent: -18.5pt; break-inside: avoid; white-space: nowrap; text-align: left; }
 .entryindex li::before { content: none; }
 .entryindex a { color: inherit; } .entryindex .ixn { display: inline-block; width: 18.5pt; text-indent: 0; color: #7a2a1c; font-weight: 700; }
+
+/* the list of new treasure cards: two columns within its column */
+#app-a .sec > ul { columns: 2; column-gap: 10pt; }
+#app-a .sec > ul > li { text-align: left; }
+#app-a .flow { column-fill: auto; }        /* the table stays with its list; the painting has the second column */
+#app-a .sec > ul > li { margin-top: 0; }
+.ch17 .widehead > h2 { margin-top: 15pt; }
+.ch19 .tablewrap:has(> table.finder) { margin-bottom: 9pt; }

@@ -259,6 +259,7 @@ def figures():
     book = OUT / 'fig/recipes.json'; made = json.loads(book.read_text(encoding='utf-8')) if book.exists() else {}
     tool = hashlib.sha1(pathlib.Path(__file__).read_bytes()).hexdigest()
     for f in [x for e in tun.get('figures', []) for x in (e.get('row') or [e])]:
+        if f.get('painting'): continue          # a painting is placed from its own file
         if f['file'].endswith('.svg'):
             import shutil
             shutil.copyfile(ROOT / f['file'], OUT / 'fig' / pathlib.Path(f['file']).name); n += 1

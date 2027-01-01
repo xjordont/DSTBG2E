@@ -6,7 +6,7 @@ This chapter gives only what a boss's data card and behaviour cards do not say (
 
 ## 17.1 Dancer of the Boreal Valley
 
-Her *data card* is played as printed: after a *heat-up* card is drawn and resolved, shuffle the behaviour deck. The discard pile is left as it is.
+The *data card* is played as printed: after a *heat-up* card is drawn and resolved, shuffle the behaviour deck. The discard pile is left as it is.
 
 ## 17.2 Ornstein and Smough
 
@@ -29,8 +29,9 @@ Both data cards print a heat-up point {{icon:ast-0030-heat-up-point}} of 0. When
 
 Where a campaign *section* lists the Twin Gargoyles, two Gargoyles are fought one after the other as one *mini-boss* encounter; a character adventuring alone fights only one. The one model and health dial serve for both.
 
-- When the first of two Gargoyles falls, return its model to the *spawn node*, set the dial to its starting health {{icon:ast-0029-starting-health}} and build a new behaviour deck. Play goes on in the same order.
-- A character on the spawn node is *pushed* off it; the others keep their nodes. All keep their cubes and tokens, and a dead character stays out.
+- When the first of two Gargoyles falls, the turn ends. The characters recover as after a *cleared* encounter, one who died returning on a survivor's *node*, and deaths are counted afresh (see §7.5).
+- Return the model, without tokens, to the *spawn node*, facing as at the start, set the dial to its starting health {{icon:ast-0029-starting-health}} and build a new behaviour deck. Play goes on in the same order.
+- A character on the spawn node is *pushed* off it.
 - Each Gargoyle heats up at its own *heat-up* point. The *stamina* its data card then adds is paid for each attack.
 - The rewards of a defeated boss are given once, when the last Gargoyle falls (see §16.5).
 - If the encounter is *failed* or ended by a card, every Gargoyle is fought again.
@@ -176,14 +177,14 @@ From then on the skeletal horse is fought as any boss, against the *block* and *
 
 The Four Kings are one mega-boss with four models, the kings numbered one to four, which enter the encounter one at a time. Each king has a health dial of its own, and the identifier token on a model's base shows which dial that is. The Four Kings never heat up.
 
-- Each boss turn draws one behaviour card, and every king in play resolves the whole card, in numerical order.
+- Each boss turn draws one behaviour card, and every king in play resolves it, in numerical order.
 - A character's attack is made against one king, as for Ornstein and Smough (see §17.2).
 - A king whose health dial reaches zero is removed from the board. The boss is defeated when all four kings have fallen.
 
 **Royal Summons.** The first three times the behaviour deck is empty at the start of a boss turn, the next king arrives. Do this in place of turning the discard pile over:
 
 1. Place the next king in numerical order on the mega-boss spawn node, facing as a boss faces at the start of its encounter, and set its health dial to its starting health {{icon:ast-0029-starting-health}}. The models already on that *node* are *pushed* off it.
-2. Turn the discard pile face down, remove one of its cards at random without looking at it, and return that card to the box.
+2. Turn the discard pile face down, remove one of its cards at random, unseen, and return it to the box.
 3. Add two cards, taken at random and unseen, from the pile of the king just placed.
 4. Shuffle these cards to form the new behaviour deck.
 

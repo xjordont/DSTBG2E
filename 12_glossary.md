@@ -40,7 +40,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Condition.** A lasting effect, most often of an attack, shown by a token on a character's dashboard or an enemy's base (see §8.5).
 
-**Corrosion.** {{icon:ast-0197-corrosion}} A condition of the Gaping Dragon expansion that weakens a character's block rolls until that character next takes damage (see §8.5).
+**Corrosion.** {{icon:ast-0197-corrosion}} A condition of the Gaping Dragon expansion that weakens a model's block until it takes damage (see §8.5).
 
 **Crystal lizard.** An Iron Keep enemy that never attacks, flees the characters and gives Titanite to the character who kills it (see §14).
 
@@ -48,7 +48,7 @@ Terms set in *italics* in this book are listed here with the section that gives 
 
 **Dodge.** {{icon:ast-0062-dodge}} A defence that costs stamina: dodge dice are rolled against a dodge difficulty to avoid an attack altogether (see §9.5).
 
-**Dodge difficulty.** The number on a data card, behaviour card or trap token that a dodge or parry roll must reach (see §9.5, §9.6).
+**Dodge difficulty.** The number on a data card, behaviour card, trap card or trap token that a dodge or parry roll must reach (see §9.5, §9.6).
 
 **Drink estus.** The major action by which a character flips a ready estus flask token to remove their damage cubes (see §10.1).
 

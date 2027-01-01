@@ -218,6 +218,8 @@ def in_book(path):
     name = path.rsplit('/', 1)[-1]
     if path in used_text or f'build/icons/{name}' in used_text or f'build/fig/{name}' in used_text:
         return True
+    if f'build/fig/{name.rsplit(".", 1)[0]}-band.jpg' in used_text:     # a painting set across its place by band() or back_page(), from this file
+        return True
     if 'ast-0143' in name and 'build/tex/back.jpg' in used_text:          # the back-cover ground, its panel warmed
         return True
     if 'ast-0142' in name and 'lava_scales_clean' in used_text:        # the cover field is a logo-free crop of AST-0142

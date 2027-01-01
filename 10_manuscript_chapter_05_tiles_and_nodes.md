@@ -12,7 +12,7 @@ Every tile except the *bonfire* tile is printed with a number of circular symbol
 
 The *mini-boss* tile has a mini-boss spawn node and the *main-boss* tile a main-boss spawn node, where each boss starts its encounter.
 
-Models move onto an empty spawn node or terrain node as onto a basic node.
+Models move onto a spawn node, or a terrain node without terrain, as onto a basic node.
 
 ## 5.2 Movement
 

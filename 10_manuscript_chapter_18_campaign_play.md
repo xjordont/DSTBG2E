@@ -34,7 +34,7 @@ A section ends when its last boss is defeated or, if it lists no boss, when its 
 2. The party *rests* without spending a *spark*.
 3. Clear the old tiles as after the mini-boss (see §6.6), but shuffle the used encounter cards back into their decks. Every tile may be drawn again.
 4. Restock the *shop* (see §18.6).
-5. Lay out the next section by steps 3 and 4 of the setup above and deal its treasure cards, *event cards* and *ambush cards* as at setup (see §6.5).
+5. Lay out the next section by steps 3 and 4 of the setup above, set up its boss and deal its treasure cards, *event cards* and *ambush cards* as at setup (see §6.5).
 
 The characters keep their stats, treasure cards and *souls*, and the spark dial stays as it stands. To stop between sessions, note all of these, the shop, the *legendary treasure* on offer (see §18.8) and whether the *bonfire ascetic* is burnt. The rest of §6.6 and §6.7 is not used.
 

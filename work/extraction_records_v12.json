@@ -1912,12 +1912,12 @@
   "page": "—",
   "bbox_pt": null,
   "image_object": null,
-  "method": "edges run into the black of the page; nothing else changed",
+  "method": "edges run into the black of the page; nothing else changed; the flame at the left sinks through orange into the dark",
   "file": "assets/art/ast-0124-black-knight-on-black.jpg",
   "format": "jpg",
   "dims": "936×1384 px",
   "has_alpha": false,
-  "bytes": 160514,
+  "bytes": 233857,
   "notes": ""
  },
  {
@@ -2139,6 +2139,23 @@
   "dims": "934×875 px",
   "has_alpha": false,
   "bytes": 91031,
+  "notes": ""
+ },
+ {
+  "id": "AST-0130.94",
+  "parent": "AST-0130",
+  "name": "Overgrown forest gate, without the red scale marker",
+  "type": "art",
+  "src": "ast-0130-kalameet-overgrown-forest-gate.jpg",
+  "page": "—",
+  "bbox_pt": null,
+  "image_object": null,
+  "method": "the flat red figure that marks the scale in the concept sketch painted out of the doorway; nothing else changed",
+  "file": "assets/art/ast-0130-kalameet-overgrown-forest-gate-plain.jpg",
+  "format": "jpg",
+  "dims": "1402×1542 px",
+  "has_alpha": false,
+  "bytes": 747654,
   "notes": ""
  }
 ]

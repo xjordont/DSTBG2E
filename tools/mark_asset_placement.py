@@ -29,6 +29,8 @@ def source_of(path):
     if p.startswith('build/icons/'):
         return f'assets/icons/{name}'
     if p.startswith('build/fig/'):
+        if name.endswith('-band.jpg'):       # a painting set across the measure by the build
+            return next((f'assets/art/{q.name}' for q in sorted((ROOT / 'assets/art').glob(name[:-9] + '.*'))), None)
         # a figure is a prepared copy of the source file that layout/tuning.json configures for it
         if name in FIGURE_SOURCES:
             return FIGURE_SOURCES[name]

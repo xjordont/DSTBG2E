@@ -44,14 +44,19 @@ CAMPAIGN = dict(
     lone_gargoyle=True,                             # 17.2: a character adventuring alone fights one Gargoyle, not two
     ascetic=16, ascetic_dmg=1,                      # 18.7: its price, and what it adds to the damage of enemies
     plan='probe',                                   # the section (0, 1 or 2) from which the ascetic is burnt, null for never; 'probe' tries all four
-    twins_recover=False,                            # a test, not a rule: the characters recover between the two Gargoyles as after a cleared encounter
+    twins_recover=True,                             # 17.3: the characters recover between the two Gargoyles as after a cleared encounter, and deaths are counted afresh
 )
 
 
 class Twins(Fight):
     """17.2: when the first Gargoyle falls the second takes its place on the spawn node: full health, a new behaviour deck and a
-    heat-up point of its own. The characters keep their cubes and tokens, and a dead character stays out."""
-    left = 1; recover = False
+    heat-up point of its own. The turn ends there, the characters recover as after a cleared encounter (7.5) and deaths are counted afresh."""
+    left = 1; recover = False; acting = cut = False
+
+    def foes_alive(self): return [] if self.cut else super().foes_alive()      # nothing more is done in the turn that felled the first
+
+    def char_turn(self, c):
+        self.acting = True; super().char_turn(c); self.acting = self.cut = False
 
     def check_heat(self, f):
         if f.hp > 0 or not self.left: return super().check_heat(f)
@@ -59,6 +64,7 @@ class Twins(Fight):
         f.hp = f.max; f.heated = False; f.stagger = f.frost = f.bleed = f.fresh = False; f.poison = 0; f.seen = set(); f.node = EN.IDX[(2, 0)]
         std = [c for c in f.card['cards'] if not c['heatup']]; self.rng.shuffle(std); f.deck = std[:f.card['deck']]; f.discard = []
         if not self.recover: return
+        self.cut = self.acting
         for c in self.party:
             c.sta = 0; c.stagger = c.frost = c.bleed = False; c.poison = 0
             if not c.alive and not c.hollow: c.alive = True; c.hollow = True; c.dmg = 0

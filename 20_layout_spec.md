@@ -270,16 +270,14 @@ Figures placed (from `layout/tuning.json`):
 
 | Asset | Position | Width | Caption |
 |---|---|---|---|
-| AST-0086 | in §6.2 | 56pt | Common |
-| AST-0086 | in §6.2 | 56pt | Transposed |
-| AST-0086 | in §6.2 | 56pt | Legendary |
-| AST-0086 | in §6.2 | 56pt | Boss |
-| AST-0138 | in §8.4 |  | The Stone Guardian has a push-move of value 4 and a push-attack of value 5. |
-| AST-0088 | in §8.4 |  | The Stone Guardian has a push-move of value 4 and a push-attack of value 5. |
+| AST-0086 | in §6.2 | 66pt | Legendary |
+| AST-0086 | in §6.2 | 66pt | Boss |
+| AST-0086 | in §6.2 | 66pt | Common |
+| AST-0086 | in §6.2 | 66pt | Transposed |
 | AST-0088 | in §8.5 | 72pt | Data card: stagger |
 | AST-0088 | in §8.5 | 72pt | Behaviour card: stagger |
 | AST-0088 | in §8.5 | 72pt | Behaviour card: poison |
-| AST-0189 | top of chapter 03 | 470pt | A character dashboard, the Herald's, and its parts. |
+| AST-0189 | top of chapter 03 | 500pt | A character dashboard, the Herald's, and its parts. |
 | AST-0188 | top of chapter 06 | 520pt | The table set up for the Herald, the Warrior and a mini-boss. The numbers are the steps of the list below. |
 | AST-0091 | in §4.1 | 130pt | An equipment card. The second attack option (7) costs three stamina and rolls two black dice. The sign beside  |
 | AST-0207 | in §4.1 | 62pt | One-handed |
@@ -295,21 +293,23 @@ Figures placed (from `layout/tuning.json`):
 | AST-0165 | in §5.4 | 160pt | Range. The number on each node is its range from the Assassin. The Assassin's own node is at range 0. |
 | AST-0166 | in §3.4 | 252pt | The endurance bar. Above: four stamina cubes, five damage cubes and one free space. Below: a hollow character, |
 | AST-0167 | in §6.5 | 132pt | The road to the mini-boss. The bonfire tile, encounter tiles 1 to 4 and the mini-boss tile. The arrow is the o |
-| AST-0207 | in §6.5 | 56pt | Level 1 |
-| AST-0207 | in §6.5 | 56pt | Level 2, trapped |
-| AST-0207 | in §6.5 | 56pt | Level 3 |
+| AST-0207 | in §6.5 | 50pt | Level 1 |
+| AST-0207 | in §6.5 | 50pt | Level 2, trapped |
+| AST-0207 | in §6.5 | 50pt | Level 3 |
 | AST-0187 | in §6.6 | 246pt | The road to the main-boss. The bonfire tile, the four encounter tiles and the two boss tiles joined as one. Th |
 | AST-0168 | in §7.5 | 252pt | An encounter set up. Rows a to d of the card name four nodes and what goes there: two Hollow Soldiers, a Silve |
 | AST-0169 | in §8.4 | 252pt | A push-attack. Left: the Knight is pushed to the node directly opposite the enemy. Right: no node lies directl |
 | AST-0170 | in §8.4 | 160pt | A push-move. The Knight holds the aggro token. 1 The Assassin is pushed off the enemy's node. 2 It moves towar |
+| AST-0138 | in §8.4 |  | The Stone Guardian has a push-move of value 4 and a push-attack of value 5. |
+| AST-0088 | in §8.4 |  | The Stone Guardian has a push-move of value 4 and a push-attack of value 5. |
 | AST-0171 | in §9.3 | 130pt | An attack icon. 1 Target. 2 Attack value, on crossed swords for a physical attack. 3 Node attack. 4 Push. |
 | AST-0131 | in §9.3 | 60pt | Necromancer |
 | AST-0138 | in §9.5 | 80pt | Falchion Skeleton |
 | AST-0138 | in §9.6 | 66pt | Firebomb Hollow |
 | AST-0086 | in §10.3 | 69pt | The Dragonslayer Spear. The yellow disc marks magical damage. All three attack options have it, and the shaft  |
-| AST-0192 | in §15.6 | 160pt | The arcs turn with the boss. Here it faces along a diagonal. |
-| AST-0173 | in §15.6 | 160pt | Boss arcs. The boss faces along a column of nodes. The left and back arcs are weak, as in the example. The Ass |
-| AST-0174 | in §15.6 | 160pt | Round the boss. Three nodes of movement. 1 The Knight steps onto the boss's node and keeps the back arc. 2 The |
+| AST-0192 | in §15.6 | 166pt | The arcs turn with the boss. Here it faces along a diagonal. |
+| AST-0173 | in §15.6 | 166pt | Boss arcs. The boss faces along a column of nodes. The left and back arcs are weak, as in the example. The Ass |
+| AST-0174 | in §15.6 | 140pt | Round the boss. Three nodes of movement. 1 The Knight steps onto the boss's node and keeps the back arc. 2 The |
 | AST-0175 | in §7.5 | 252pt | A round of an encounter, above, and of a boss encounter, below. |
 | AST-0176 | in §9.4 | 252pt | A block. An attack of 5 against three block dice. The two highest count. |
 | AST-0190 | in §9.5 | 252pt | A dodge. Two green dice against a dodge difficulty of 1: one dodge icon is enough. |
@@ -323,8 +323,8 @@ Figures placed (from `layout/tuning.json`):
 | AST-0183 | in §15.5 | 252pt | Heating up. One heat-up card joins the deck and its discard pile. |
 | AST-0131 | in §8.2 |  | A Skeleton Soldier and its data card. The red splash is bleed (see §8.5). |
 | AST-0184 | in §8.2 |  | A Skeleton Soldier and its data card. The red splash is bleed (see §8.5). |
-| AST-0185 | in §15.4 | 128pt | A boss data card, the Dancer of the Boreal Valley, with eleven numbered parts: name, threat, starting health,  |
-| AST-0186 | in §15.5 | 128pt | The boss behaviour card Blade Dance with seven numbered parts: name, attack range, dodge difficulty, heat-up s |
+| AST-0185 | in §15.4 | 222pt | A boss data card, the Dancer of the Boreal Valley, with eleven numbered parts: name, threat, starting health,  |
+| AST-0186 | in §15.5 | 138pt | The boss behaviour card Blade Dance with seven numbered parts: name, attack range, dodge difficulty, heat-up s |
 | AST-0136 | in §2.7 | 84pt | The dice: five black, four blue, two orange and four green. |
 | AST-0138 | in §2.4 | 37pt | Horace |
 | AST-0138 | in §2.4 | 41pt | Sword Master |
@@ -334,9 +334,9 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | in §2.4 | 29pt | Jeremiah |
 | AST-0138 | in §2.4 | 44pt | Chester |
 | AST-0138 | in §2.4 | 50pt | Sharron |
-| AST-0089 | in §2.6 | 56pt | Encounter |
-| AST-0089 | in §2.6 | 56pt | Event |
-| AST-0089 | in §2.6 | 56pt | Treasure |
+| AST-0089 | in §2.6 | 46pt | Encounter |
+| AST-0089 | in §2.6 | 46pt | Event |
+| AST-0089 | in §2.6 | 46pt | Treasure |
 | AST-0132 | in §5.5 | 26pt | A gravestone model. |
 | AST-0132 | in §5.5 | 40pt | A barrel model, roped and draped with cloth. |
 | AST-0132 | in §5.5 | 72pt | A closed treasure chest model. |
@@ -351,7 +351,7 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | in chapter 13 | 48.7pt | A mimic revealed |
 | AST-0207 | in chapter 14 | 150pt | The data card |
 | AST-0193 | in §9.3 | 132.8pt | A card read out. The Hollow Soldier of the example. 1 It moves one node towards the nearest character. 2 It th |
-| AST-0194 | in §16.3 | 122.8pt | A behaviour card read out. 1 A push-move, one node towards the nearest character. 2 An area attack: physical,  |
+| AST-0194 | in §16.3 | 165pt | A behaviour card read out. 1 A push-move, one node towards the nearest character. 2 An area attack: physical,  |
 | AST-0161 | in §6.7 | 128pt | A mega-boss’s game board with its Level 4 encounter side up: that of the Old Iron King. It has spawn nodes and |
 | AST-0202 | in §17.1 |  | The Dancer of the Boreal Valley, tall and stooped in a veil and a barred helm, a curved sword in each hand. |
 | AST-0201 | in §17.1 |  | The data card of the Dancer of the Boreal Valley: threat 10, health 34, block 2, resist 2, behaviour deck of 5 |
@@ -445,13 +445,12 @@ Frontispieces: every chapter opens with a painting shown whole (from `layout/tun
 | Chapter 11 | AST-0121 | `knight-resting-at-bonfire-wide-2017` | in the column, 293.1 pt high |
 | Chapter 12 | AST-0130 | `phantoms-shanty-town-in-the-murk-lifted` | in the column, 324.4 pt high |
 | Chapter 13 | AST-0203 | `concept-mimic-on-dim-ground` | in the column, 200.0 pt high |
-| Chapter 14 | AST-0204 | `concept-crystal-lizard-wide` | across the measure, 230.0 pt high |
-| Chapter 15 | AST-0162 | `vordt-on-dim-ground` | in the column, 225.4 pt high |
+| Chapter 14 | AST-0204 | `concept-crystal-lizard-wide` | across the measure, 180.0 pt high |
 | Chapter 18 | AST-0130 | `iron-keep-throne-in-fire-clouds` | in the column, 127.2 pt high |
 | Chapter 20 | AST-0130 | `phantoms-knight-among-blue-spirits` | in the column, 142.4 pt high |
 | Chapter 21 | AST-0125 | `ruined-cathedral-interior` | in the column, 373.1 pt high |
 
-Closing paintings: chapter 6 AST-0158 `guardian-dragon-cover-art-only`; chapter 7 AST-0121 `tomb-cavern-with-skull-pillar`; chapter 8 AST-0130 `cover-explorers-art-only`; chapter 10 AST-0129 `concept-stone-bridge-and-city-lifted`; chapter 15 AST-0160 `manus-cover-art-only`; chapter 16 AST-0163 `asylum-demon-cover-art-only`; chapter 17 AST-0130 `phantoms-procession-graded`; chapter 19 AST-0129 `env-kalameet-breath-and-knight`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`; Appendix B AST-0129 `concept-ruined-gate-with-roots-plain`. One is placed only where its chapter ends with 240 pt or more free (or the `min` of its entry) and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
+Closing paintings: chapter 6 AST-0158 `guardian-dragon-cover-art-only`; chapter 7 AST-0121 `tomb-cavern-with-skull-pillar`; chapter 8 AST-0130 `cover-darkroot-art-only`; chapter 10 AST-0129 `concept-stone-bridge-and-city-lifted`; chapter 11 AST-0130 `kalameet-overgrown-forest-gate-plain`; chapter 15 AST-0160 `manus-cover-art-only`; chapter 16 AST-0130 `darkroot-artorias-concept-front-and-back`; chapter 17 AST-0130 `phantoms-procession-graded`; chapter 19 AST-0129 `env-kalameet-breath-and-knight`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`; Appendix B AST-0129 `concept-ruined-gate-with-roots-plain`. One is placed only where its chapter ends with 240 pt or more free (or the `min` of its entry) and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
 
 Foot galleries in this build: none (the section named starts the page after the gallery). Their pictures come from the chapter's `foot` pool, or its gallery pool where it has none, and are not shown again at the chapter's end.
 
@@ -459,7 +458,6 @@ Chapter-end galleries: where the last page of a chapter has 114 pt or more of em
 
 | Chapter | Gallery pool (in order; the build places as many as fit) |
 |---|---|
-| Chapter 11 | AST-0133 `game-tile-bonfire-2017`, AST-0132 `token-terrain-bonfire-render` |
 | Chapter 12 | AST-0138 `expansion-miniature-invader-kirk-knight-of-thorns`, AST-0138 `expansion-miniature-invader-paladin-leeroy`, AST-0138 `expansion-miniature-invader-maldron-the-assassin` |
 
 ## 7. Tables

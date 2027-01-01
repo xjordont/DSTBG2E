@@ -7,7 +7,7 @@ During a boss encounter the boss takes a turn before each character's turn. The 
 Resolve each boss turn as follows.
 
 1. If no cards remain in the behaviour deck, flip the discard pile face down without shuffling it to renew the deck.
-2. Draw the top card of the behaviour deck.
+2. Heat up the boss if it is due (see §15.5), then draw the top card of the behaviour deck.
 3. Resolve each icon on the *behaviour card* from left to right.
 4. Place the card face up on the discard pile. The boss's turn ends.
 

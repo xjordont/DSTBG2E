@@ -173,7 +173,7 @@ A frostbite or stagger token placed during the model's own turn stays until the 
 2. Place the characters on the *entry nodes* and the boss on its *spawn node*, facing them.
 3. Set its health dial and give out the *aggro* token.
 
-## A Boss's Turn (see §16.1, §17)
+## A Boss's Turn (see §15.5, §16.1)
 
 1. If the behaviour deck is empty, turn the discard pile face down without shuffling.
 2. If the boss's health has reached its *heat-up* point, shuffle one heat-up card into the deck and discard pile, once.
