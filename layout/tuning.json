@@ -415,7 +415,7 @@
    "at": "in",
    "section": "sec-8-4",
    "after_text": "Push each character on the node it enters",
-   "unit": 98,
+   "unit": 128,
    "row": [
     {
      "file": "assets/photography/ast-0138-expansion-miniature-stone-guardian.png",
@@ -427,7 +427,7 @@
      "alt": "The data card of the Stone Guardian. The push icon stands beside its movement, with the number 4, and beside its attack of 5."
     }
    ],
-   "caption": "<b>The Stone Guardian</b> has a push-move of value 4 and a push-attack of value 5."
+   "caption": "<b>The Stone Guardian</b> has a push-attack of value 5 and a push-move of value 4."
   },
   {
    "file": "assets/diagrams/ast-0171-attack-icon-anatomy.svg",
@@ -635,7 +635,7 @@
    "asset": "AST-0184",
    "at": "in",
    "section": "sec-8-2",
-   "unit": 150,
+   "unit": 128,
    "row": [
     {
      "file": "assets/photography/ast-0131-miniature-skeleton-soldier.png",
@@ -657,8 +657,8 @@
    "at": "in",
    "section": "sec-15-4",
    "after_text": "A boss data card holds",
-   "width": "222pt",
-   "alt": "A boss data card, the Dancer of the Boreal Valley, with eleven numbered parts: name, threat, starting health, boss type icon, behaviour deck size, block, resist, heat-up point, special ability, set symbol, and at the lower left three discs with the numbers 0, 2 and 2, for encounters of Levels 1, 2 and 3.",
+   "width": "252pt",
+   "alt": "A boss data card, the Pursuer, with eleven numbered parts: name, threat, starting health, boss type icon, behaviour deck size, block, resist, heat-up point, special ability, set symbol, and at the lower left three discs with the numbers 0, 1 and 3, for encounters of Levels 1, 2 and 3.",
    "between": true
   },
   {
@@ -937,7 +937,7 @@
     {
      "file": "assets/frames/ast-0207-enemy-card-crystal-lizard-scan.png",
      "alt": "The data card of the Crystal Lizard, a creature of rock with a great pale crystal on its back.",
-     "width": "150pt",
+     "width": "176pt",
      "label": "The data card"
     }
    ]
@@ -959,7 +959,7 @@
    "at": "in",
    "section": "sec-16-3",
    "after_text": "An attack without the area icon",
-   "width": "165pt",
+   "width": "146pt",
    "caption": "<strong>A behaviour card read out.</strong> 1 A push-move, one node towards the nearest character. 2 An area attack: physical, value 6. 3 It strikes the front arc, in green; the left arc, in red, is weak. 4 A hit staggers. 5 Range 1. 6 Dodge difficulty 1.",
    "alt": "The boss behaviour card Overhead Cleave of Artorias. Six of its parts are numbered: the movement icon with a push icon, a 1 and a ring; the attack icon with a 6 on crossed swords and the area icon; the arc diagram, its front arc green, its left arc red and the other two black; the stagger icon; the range of 1 and the dodge difficulty of 1."
   },
@@ -1596,7 +1596,7 @@
    "asset": "AST-0207",
    "at": "in",
    "section": "sec-2-5",
-   "after_text": "In all, 519 treasure cards",
+   "after_text": "In all, 520 treasure cards",
    "row": [
     {
      "file": "assets/frames/ast-0086-equipment-card-hand-axe.png",
@@ -1659,8 +1659,11 @@
  "heroes": {
   "01": {
    "header": {
-    "file": "assets/art/ast-0129-concept-misty-ruins-panorama.png",
-    "span": "full"
+    "file": "assets/art/ast-0126-tomb-colossus-and-lone-knight-lifted.jpg",
+    "span": "full",
+    "max_h": 240,
+    "keep": 0.35,
+    "y": 1
    }
   },
   "02": {},
@@ -1715,11 +1718,11 @@
     "y": 0.02
    },
    "end_art": {
-    "file": "assets/art/ast-0129-concept-stone-bridge-and-city-lifted.jpg",
+    "file": "assets/art/ast-0162-vordt-on-dim-ground.jpg",
     "w": 520,
     "min": 140,
-    "keep": 0.4,
-    "y": 0.05
+    "keep": 0.35,
+    "y": 0.78
    }
   },
   "11": {
@@ -1769,11 +1772,11 @@
   },
   "16": {
    "end_art": {
-    "file": "assets/art/ast-0130-darkroot-artorias-concept-front-and-back.jpg",
+    "file": "assets/art/ast-0156-four-kings-cover-art-only.jpg",
     "w": 520,
     "min": 130,
     "keep": 0.2,
-    "y": 0.04
+    "y": 0.03
    }
   },
   "17": {
@@ -2731,8 +2734,7 @@
   "env-sealed-door-of-light": "A tall stone door at the end of a walled path, a line of white light between its leaves.",
   "iron-keep-throne-in-fire-clouds": "An empty stone throne among red clouds of smoke.",
   "kalameet-over-lone-knight": "A black dragon, its wings folded about it, hangs in a yellow sky over dark hills.",
-  "tomb-colossus-and-lone-knight": "Many long arms with blades rise from a great wheeled throne above a lone knight in the water.",
-  "vordt-on-dim-ground": "Vordt, an armoured beast white with frost, crouches over his mace on black.",
+  "vordt-on-dim-ground": "A huge beast in frozen armour crouches over its mace, its helm a mask of ribbed iron.",
   "vordt-art-vordt-on-black": "Vordt, an armoured beast white with frost, crouches over his mace in the dark.",
   "concept-stone-bridge-and-city-lifted": "A great stone bridge over dark water, with the towers of a city behind it.",
   "anor-londo-spires-at-sunset": "The spires, buttresses and arches of Anor Londo in the red light of sunset.",
@@ -2789,7 +2791,9 @@
   "asylum-demon-cover-art-only": "The Asylum Demon, a broad horned giant with bared teeth, holds a great hammer.",
   "cover-darkroot-art-only": "A knight in armour stands in shallow water in a dark forest.",
   "darkroot-artorias-concept-front-and-back": "Artorias in two studies, from the front and from behind: a ragged hood and cloak over blackened armour, a great sword on his shoulder.",
-  "kalameet-overgrown-forest-gate-plain": "A tall gate of carved wood overgrown with leaves deep in a dark forest, its doorway open and black."
+  "kalameet-overgrown-forest-gate-plain": "A tall gate of carved wood overgrown with leaves deep in a dark forest, its doorway open and black.",
+  "cover-iron-keep-art-only": "A lone figure stands before a great fire-lit hall, where a column of flame rises from the floor.",
+  "tomb-colossus-and-lone-knight-lifted": "An armoured knight with a shield stands in black water before a great ship of war with wheels and rigging."
  },
  "keep_parts": [],
  "part_pages": {},
@@ -2882,5 +2886,47 @@
   "sec-19-3",
   "sec-19-4",
   "sec-19-15"
- ]
+ ],
+ "foot_art": {
+  "sec-15-3": {
+   "file": "assets/art/ast-0129-env-dancer-flaming-blade.png",
+   "h": 178,
+   "keep": 0.5
+  },
+  "sec-17-7": {
+   "file": "assets/art/ast-0130-cover-iron-keep-art-only.jpg",
+   "h": 146,
+   "keep": 0.4,
+   "y": 0.75
+  },
+  "sec-17-17": {
+   "file": "assets/art/ast-0129-concept-misty-ruins-panorama.png",
+   "h": 130,
+   "keep": 0.5,
+   "y": 0.4
+  },
+  "sec-17-18": {
+   "file": "assets/art/ast-0130-chariot-rope-bridge-at-dusk.png",
+   "h": 198,
+   "keep": 0.5
+  },
+  "sec-19-5": {
+   "file": "assets/art/ast-0129-env-artorias-crouched.png",
+   "h": 92,
+   "keep": 0.3,
+   "y": 0.03
+  },
+  "sec-19-8": {
+   "file": "assets/art/ast-0130-cover-explorers-art-only.jpg",
+   "h": 122,
+   "keep": 0.4,
+   "y": 0.4
+  },
+  "sec-17-9": {
+   "file": "assets/art/ast-0129-concept-stone-bridge-and-city-lifted.jpg",
+   "h": 102,
+   "keep": 0.3,
+   "y": 0.05
+  }
+ }
 }

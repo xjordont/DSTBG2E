@@ -776,18 +776,18 @@ def event_cards():
 
 def class_emblem():
     """6.1: the emblem of a class, on its dashboard and on a card of its starting equipment (Tomb of Giants set)."""
-    f = Fig(252, 98); d = Image.open(PHOTO / 'ast-0135-character-dashboard-whole-cleric-large.png').convert('RGB').crop((100, 0, 700, 238)); m = Image.open(PHOTO / 'ast-0218-starting-equipment-card-mace.png').convert('RGB')
-    w, h = 164, 164 * 238 / 600; y = 15; f.image(rounded(d), 1, y, w, h); W = 63; H = W * m.height / m.width; X = 251 - W; f.image(rounded(m), X, 1.5, W, H)
-    a, b = (1 + w * 44 / 600, y + h * 191 / 238), (X + W * .845, 1.5 + H * .102); r, q = 11.6, 7.6; Y = y + h + 14
+    f = Fig(252, 104); d = Image.open(PHOTO / 'ast-0135-character-dashboard-whole-cleric-large.png').convert('RGB').crop((100, 0, 700, 238)); m = Image.open(PHOTO / 'ast-0218-starting-equipment-card-mace.png').convert('RGB')
+    w, h = 164, 164 * 238 / 600; y = 15; f.image(rounded(d), 1, y, w, h); W = 63; H = W * m.height / m.width; X = 241 - W; f.image(rounded(m), X, 1.5, W, H)      # the line comes in from the right: it crosses nothing printed
+    a, b = (1 + w * 44 / 600, y + h * 191 / 238), (X + W * .845, 1.5 + H * .102); r, q = 11.6, 7.6; Y = 1.5 + H + 5.5
     for c, k in ((IVORY, 2.6), (RUBRIC, 1.2)):
         f.circle(*a, r, 'none', c, k); f.circle(*b, q, 'none', c, k)
-    P = [(a[0], a[1] + r), (a[0], Y), (X - 9, Y), (X - 9, b[1]), (b[0] - q, b[1])]
+    P = [(a[0], a[1] + r), (a[0], Y), (X + W + 7, Y), (X + W + 7, b[1]), (b[0] + q, b[1])]
     for c, k in ((IVORY, 2.6), (RUBRIC, 1.1)):
         for u, v in zip(P, P[1:]): f.line(*u, *v, c, k, cap='round')
     return f
 
 
-def special_boards(S=92):
+def special_boards(S=122):
     """15.7: the boss sides of the four boards whose nodes chapter 17 names, node for node as they are printed
     (ast-0117, ast-0158, ast-0161, ast-0163): seven staggered rows, the doorway at the foot."""
     W, gap = 122.5, 10; f = Fig(4 * W + 3 * gap, S + 27); num = 'Libre Caslon Text'; u = S / 8
@@ -909,11 +909,11 @@ def rounded(im, share=.045):
     im.putalpha(m.resize(im.size, Image.LANCZOS)); return im
 
 
-def numbered_card(name, w, parts):
+def numbered_card(name, w, parts, r=5.9, ppi=300):
     """A printed card with its parts numbered outside it: each number stands level with its part, or a little above
     it, and a thin red line runs from it to the part. parts: number, side (T, L, R), height of the number,
     point (all as fractions of the card)."""
-    im = rounded(Image.open(ROOT / 'assets/frames' / name)); h = w * im.height / im.width; m, r = 14.4, 5.9; f = Fig(w + 2 * m, h + m + 1); f.image(im, m, m, w, h)
+    im = rounded(Image.open(ROOT / 'assets/frames' / name)); h = w * im.height / im.width; m = r * 2.44; f = Fig(w + 2 * m, h + m + 1); f.image(im, m, m, w, h, ppi)
     for n, side, at, (px, py) in parts:
         X, Y = m + px * w, m + py * h; x, y = {'T': (X, r + .6), 'L': (r + .6, m + at * h), 'R': (w + 2 * m - r - .6, m + at * h)}[side]
         L = math.hypot(X - x, Y - y); x0, y0 = x + (X - x) * r / L, y + (Y - y) * r / L
@@ -928,8 +928,8 @@ def enemy_card():
 
 def boss_card():
     """15.4: the eleven parts of its list."""
-    return numbered_card('ast-0088-boss-card-dancer-of-the-boreal-valley-2017.png', 102, [(1, 'T', 0, (.5, .04)), (2, 'L', .085, (.045, .085)), (3, 'R', .085, (.955, .085)), (4, 'L', .295, (.045, .295)), (5, 'L', .505, (.045, .505)),
-        (6, 'L', .4, (.4, .465)), (7, 'R', .4, (.6, .465)), (8, 'R', .505, (.955, .505)), (9, 'L', .66, (.075, .66)), (10, 'R', .908, (.955, .908)), (11, 'L', .908, (.045, .908))])
+    return numbered_card('ast-0201-boss-card-the-pursuer.png', 102, [(1, 'T', 0, (.5, .04)), (2, 'L', .085, (.045, .085)), (3, 'R', .085, (.955, .085)), (4, 'L', .295, (.045, .295)), (5, 'L', .505, (.045, .505)),
+        (6, 'L', .4, (.4, .465)), (7, 'R', .4, (.6, .465)), (8, 'R', .505, (.955, .505)), (9, 'L', .66, (.075, .66)), (10, 'R', .908, (.955, .908)), (11, 'L', .908, (.045, .908))], r=3.9, ppi=620)        # drawn twice as large in the book, where a badge is then as large as on the other cards
 
 
 def behaviour_card():
@@ -1134,7 +1134,7 @@ def table_set_up():
 
 def boss_steps():
     """16.2: six movements of a boss, each on a tile of its own with its rule in short beside it."""
-    S, r, W, gap, H = 92, 8.8, 252, 16, 100; f = Fig(2 * W + gap, 3 * H - 7); num = 'Libre Caslon Text'; T = []
+    S, r, W, gap, H = 92, 8.8, 252, 16, 100; f = Fig(2 * W + gap, 3 * H - 5.5); num = 'Libre Caslon Text'; T = []
     heads = ('Away', 'Towards', 'Onto a node', 'Turn', 'Rotate', 'Leap')
     words = ('Its back arc turns to an adjacent node furthest from the Knight, any one ringed. It steps back into it.',
              'It turns to face the adjacent node closest to the Knight, then moves forwards into it.',

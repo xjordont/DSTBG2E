@@ -300,8 +300,8 @@ Figures placed (from `layout/tuning.json`):
 | AST-0168 | in §7.5 | 252pt | An encounter set up. Rows a to d of the card name four nodes and what goes there: two Hollow Soldiers, a Silve |
 | AST-0169 | in §8.4 | 252pt | A push-attack. Left: the Knight is pushed to the node directly opposite the enemy. Right: no node lies directl |
 | AST-0170 | in §8.4 | 160pt | A push-move. The Knight holds the aggro token. 1 The Assassin is pushed off the enemy's node. 2 It moves towar |
-| AST-0138 | in §8.4 |  | The Stone Guardian has a push-move of value 4 and a push-attack of value 5. |
-| AST-0088 | in §8.4 |  | The Stone Guardian has a push-move of value 4 and a push-attack of value 5. |
+| AST-0138 | in §8.4 |  | The Stone Guardian has a push-attack of value 5 and a push-move of value 4. |
+| AST-0088 | in §8.4 |  | The Stone Guardian has a push-attack of value 5 and a push-move of value 4. |
 | AST-0171 | in §9.3 | 130pt | An attack icon. 1 Target. 2 Attack value, on crossed swords for a physical attack. 3 Node attack. 4 Push. |
 | AST-0131 | in §9.3 | 60pt | Necromancer |
 | AST-0138 | in §9.5 | 80pt | Falchion Skeleton |
@@ -323,7 +323,7 @@ Figures placed (from `layout/tuning.json`):
 | AST-0183 | in §15.5 | 252pt | Heating up. One heat-up card joins the deck and its discard pile. |
 | AST-0131 | in §8.2 |  | A Skeleton Soldier and its data card. The red splash is bleed (see §8.5). |
 | AST-0184 | in §8.2 |  | A Skeleton Soldier and its data card. The red splash is bleed (see §8.5). |
-| AST-0185 | in §15.4 | 222pt | A boss data card, the Dancer of the Boreal Valley, with eleven numbered parts: name, threat, starting health,  |
+| AST-0185 | in §15.4 | 252pt | A boss data card, the Pursuer, with eleven numbered parts: name, threat, starting health, boss type icon, beha |
 | AST-0186 | in §15.5 | 138pt | The boss behaviour card Blade Dance with seven numbered parts: name, attack range, dodge difficulty, heat-up s |
 | AST-0136 | in §2.7 | 84pt | The dice: five black, four blue, two orange and four green. |
 | AST-0138 | in §2.4 | 37pt | Horace |
@@ -349,9 +349,9 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | in §12.1 | 59pt | Siegward of Catarina |
 | AST-0138 | in chapter 13 | 59.6pt | A mimic at rest |
 | AST-0138 | in chapter 13 | 48.7pt | A mimic revealed |
-| AST-0207 | in chapter 14 | 150pt | The data card |
+| AST-0207 | in chapter 14 | 176pt | The data card |
 | AST-0193 | in §9.3 | 132.8pt | A card read out. The Hollow Soldier of the example. 1 It moves one node towards the nearest character. 2 It th |
-| AST-0194 | in §16.3 | 165pt | A behaviour card read out. 1 A push-move, one node towards the nearest character. 2 An area attack: physical,  |
+| AST-0194 | in §16.3 | 146pt | A behaviour card read out. 1 A push-move, one node towards the nearest character. 2 An area attack: physical,  |
 | AST-0161 | in §6.7 | 128pt | A mega-boss’s game board with its Level 4 encounter side up: that of the Old Iron King. It has spawn nodes and |
 | AST-0202 | in §17.1 |  | The Dancer of the Boreal Valley, tall and stooped in a veil and a barred helm, a curved sword in each hand. |
 | AST-0201 | in §17.1 |  | The data card of the Dancer of the Boreal Valley: threat 10, health 34, block 2, resist 2, behaviour deck of 5 |
@@ -436,7 +436,7 @@ Frontispieces: every chapter opens with a painting shown whole (from `layout/tun
 
 | Opener | Asset | Painting | Set at |
 |---|---|---|---|
-| Chapter 1 | AST-0129 | `concept-misty-ruins-panorama` | across the measure, 240.5 pt high |
+| Chapter 1 | AST-0126 | `tomb-colossus-and-lone-knight-lifted` | across the measure, 240.0 pt high |
 | Chapter 5 | AST-0129 | `env-white-city-spires-2017` | in the column, 179.4 pt high |
 | Chapter 7 | AST-0128 | `ashen-one-key-art` | in the column, 315.0 pt high |
 | Chapter 8 | AST-0127 | `knight-kneeling-in-dark-forest-lifted` | in the column, 372.9 pt high |
@@ -450,7 +450,7 @@ Frontispieces: every chapter opens with a painting shown whole (from `layout/tun
 | Chapter 20 | AST-0130 | `phantoms-knight-among-blue-spirits` | in the column, 142.4 pt high |
 | Chapter 21 | AST-0125 | `ruined-cathedral-interior` | in the column, 373.1 pt high |
 
-Closing paintings: chapter 6 AST-0158 `guardian-dragon-cover-art-only`; chapter 7 AST-0121 `tomb-cavern-with-skull-pillar`; chapter 8 AST-0130 `cover-darkroot-art-only`; chapter 10 AST-0129 `concept-stone-bridge-and-city-lifted`; chapter 11 AST-0130 `kalameet-overgrown-forest-gate-plain`; chapter 15 AST-0160 `manus-cover-art-only`; chapter 16 AST-0130 `darkroot-artorias-concept-front-and-back`; chapter 17 AST-0130 `phantoms-procession-graded`; chapter 19 AST-0129 `env-kalameet-breath-and-knight`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`; Appendix B AST-0129 `concept-ruined-gate-with-roots-plain`. One is placed only where its chapter ends with 240 pt or more free (or the `min` of its entry) and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
+Closing paintings: chapter 6 AST-0158 `guardian-dragon-cover-art-only`; chapter 7 AST-0121 `tomb-cavern-with-skull-pillar`; chapter 8 AST-0130 `cover-darkroot-art-only`; chapter 10 AST-0162 `vordt-on-dim-ground`; chapter 11 AST-0130 `kalameet-overgrown-forest-gate-plain`; chapter 15 AST-0160 `manus-cover-art-only`; chapter 16 AST-0156 `four-kings-cover-art-only`; chapter 17 AST-0130 `phantoms-procession-graded`; chapter 19 AST-0129 `env-kalameet-breath-and-knight`; Appendix A AST-0122 `ruined-keep-over-graveyard-portrait`; Appendix B AST-0129 `concept-ruined-gate-with-roots-plain`. One is placed only where its chapter ends with 240 pt or more free (or the `min` of its entry) and has no component gallery there; `work/asset_placement.json` lists those placed in this build.
 
 Foot galleries in this build: none (the section named starts the page after the gallery). Their pictures come from the chapter's `foot` pool, or its gallery pool where it has none, and are not shown again at the chapter's end.
 

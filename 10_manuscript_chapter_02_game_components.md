@@ -146,13 +146,13 @@ Each *mini-boss*, *main-boss* and *mega-boss* has a model, a health dial, a *dat
 
 | Treasure cards | Core | Expansions |
 |---|---|---|
-| *Starting equipment* | 13 | 45 |
+| *Starting equipment* | 13 | 46 |
 | Class-specific treasure (*class treasure* and *transposed treasure*) | 40 | 120 |
 | *Common treasure* | 60 | 145 |
 | *Legendary treasure* | 10 | 20 |
 | *Boss treasure* | 18 | 48 |
 
-In all, 519 treasure cards. The table does not count the 12x *Invader* treasure cards (Phantoms), the 3x Titanite Scale cards (Iron Keep) or the 14x Treasure cards of the Events Expansion II. *Ember* cards are common treasure.
+In all, 520 treasure cards. The table does not count the 12x *Invader* treasure cards (Phantoms), the 3x Titanite Scale cards (Iron Keep) or the 14x Treasure cards of the Events Expansion II. *Ember* cards are common treasure.
 
 ## 2.6 Encounter, Event and Ambush Cards
 

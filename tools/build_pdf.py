@@ -650,6 +650,10 @@ class Chapter:
                     h3.insert_after(fig)
                 else:
                     UNPLACED.add(fig['id'])
+            art = TUNING.get('foot_art', {}).get(sid)      # a painting that fills the foot of a column left short by a section kept whole
+            if art:
+                h = float(art['h']); im = soup.new_tag('img', src=band(art['file'], COL_W, h, art), alt=alt_for(art['file'], art)); im['style'] = f'width:{COL_W:.1f}pt;height:{h:.1f}pt'
+                box = soup.new_tag('div', id=f'footart-{sid}'); box['class'] = ['endart', 'incol']; box['style'] = f"margin-top:{art.get('space', 14)}pt"; box.append(framed(soup, im, COL_W, h)); d.append(box)
             for want in TUNING.get('part_pages', {}).get(sid, []):
                 # a sub-section that opens a page: what stands before it ends in two level columns
                 h3 = next((h for h in d.find_all('h3') if plain(h.get_text()) == plain(want)), None)

@@ -1,0 +1,32 @@
+The First Journey, a character adventuring alone. Command: python3 tools/sim/campaign.py campaign --chars 1 --games N --mods ...
+(base: the rules of version 13; souls6, souls9: so many souls when a section begins; spark1: one more spark at the start and at most; refill: the rule of 18.3)
+campaign base n=1 won 45.9% +/-2.0  turns 337  fights 13.6 (repeats 0.0)  rests 5.1  tiles rushed 13.2
+     policy: refight up to Level 0, reserve 1, ready -2.0/-0.5, ascetic from section index None (best probe score by ascetic plan {'None': 0.57, '0': 0.51, '1': 0.51, '2': 0.51}); burnt in 0% of games; 0.03 transpositions a game
+     section reached and won: One 81%  Two 73%  Three 46%
+     campaign ends at: One: T1 0% T2 0% T3 13% boss 6%; Two: T1 0% T2 0% T3 1% T4 1% boss 5%; Three: T1 0% T2 0% T3 3% T4 4% T5 5% boss 15%
+     boss fights lost: Gargoyle (17.2) 24% of 2527, Titanite Demon 19% of 2167, Ornstein & Smough 39% of 1808
+     turns a section, campaigns won: 118 / 91 / 169
+campaign souls6 n=1 won 49.9% +/-2.0  turns 327  fights 13.8 (repeats 0.0)  rests 5.1  tiles rushed 12.9
+     policy: refight up to Level 0, reserve 1, ready -2.0/-0.5, ascetic from section index None (best probe score by ascetic plan {'None': 0.63, '0': 0.37, '1': 0.37, '2': 0.4}); burnt in 0% of games; 0.09 transpositions a game
+     section reached and won: One 81%  Two 77%  Three 50%
+     campaign ends at: One: T1 0% T2 0% T3 13% boss 6%; Two: T1 0% T2 0% T3 0% T4 0% boss 3%; Three: T1 0% T2 0% T3 2% T4 4% T5 5% boss 16%
+     boss fights lost: Gargoyle (17.2) 24% of 2527, Titanite Demon 15% of 2172, Ornstein & Smough 38% of 1938
+     turns a section, campaigns won: 122 / 79 / 160
+campaign spark1 n=1 won 51.2% +/-2.4  turns 358  fights 14.4 (repeats 0.0)  rests 6.1  tiles rushed 16.3
+     policy: refight up to Level 0, reserve 1, ready -2.0/-0.5, ascetic from section index None (best probe score by ascetic plan {'None': 0.65, '0': 0.59, '1': 0.59, '2': 0.6}); burnt in 0% of games; 0.03 transpositions a game
+     section reached and won: One 83%  Two 78%  Three 51%
+     campaign ends at: One: T1 0% T2 0% T3 12% boss 5%; Two: T1 0% T2 0% T3 1% T4 1% boss 3%; Three: T1 0% T2 0% T3 2% T4 3% T5 5% boss 17%
+     boss fights lost: Gargoyle (17.2) 25% of 1775, Titanite Demon 16% of 1502, Ornstein & Smough 41% of 1380
+     turns a section, campaigns won: 121 / 91 / 166
+campaign souls9 n=1 won 48.6% +/-2.4  turns 319  fights 13.7 (repeats 0.0)  rests 5.2  tiles rushed 12.7
+     policy: refight up to Level 0, reserve 1, ready -1.0/0.5, ascetic from section index None (best probe score by ascetic plan {'None': 0.64, '0': 0.34, '1': 0.34, '2': 0.45}); burnt in 0% of games; 0.12 transpositions a game
+     section reached and won: One 81%  Two 78%  Three 49%
+     campaign ends at: One: T1 0% T2 0% T3 13% boss 7%; Two: T1 0% T2 0% T3 0% T4 0% boss 2%; Three: T1 0% T2 0% T3 2% T4 5% T5 6% boss 16%
+     boss fights lost: Gargoyle (17.2) 23% of 1667, Titanite Demon 13% of 1423, Ornstein & Smough 38% of 1263
+     turns a section, campaigns won: 121 / 75 / 155
+campaign refill n=1 won 54.5% +/-2.0  turns 352  fights 14.1 (repeats 0.0)  rests 6.4  tiles rushed 17.7
+     policy: refight up to Level 0, reserve 1, ready -2.0/-0.5, ascetic from section index None (best probe score by ascetic plan {'None': 0.67, '0': 0.59, '1': 0.59, '2': 0.6}); burnt in 0% of games; 0.05 transpositions a game
+     section reached and won: One 81%  Two 78%  Three 54%
+     campaign ends at: One: T1 0% T2 0% T3 13% boss 6%; Two: T1 0% T2 0% T3 0% T4 0% boss 1%; Three: T1 0% T2 0% T3 1% T4 2% T5 4% boss 17%
+     boss fights lost: Gargoyle (17.2) 24% of 2527, Titanite Demon 15% of 2211, Ornstein & Smough 41% of 2226
+     turns a section, campaigns won: 124 / 92 / 166

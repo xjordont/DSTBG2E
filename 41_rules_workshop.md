@@ -4553,3 +4553,48 @@ All eight are within the 50 to 70 % of the brief. Players who err in one decisio
 - No one has read the book through with a screen reader. The tags pass the checker.
 - Not confirmed from components: the split of the terrain models, the Great Swamp Ring, the "Party bonus" of the Sunlight Straight Sword, the wording "movement range", six cards and dashboards never seen, and the number of starting equipment cards of the Painted World (the table of §2.5 gives a total, the list of §2.1 one card more).
 
+
+## 54. Version 14: what version 13 left imperfect (2027-01-01)
+
+The author's instruction was to fix the imperfections reported with version 13 (53.5). Each was taken in turn.
+
+### 54.1 The lone character's campaign
+
+Measured again over more games, the First Journey was won by a lone character 46 % of the time (2,400 games, ± 2 %), not 48. Five remedies were played (`work/phase16/solo_campaign.txt`):
+
+| Remedy, for a character adventuring alone | Won | Verdict |
+|---|---|---|
+| None (version 13) | 45.9 % ± 2.0 | below the range |
+| Six souls when each later section begins | 49.9 % ± 2.0 | too little |
+| Nine souls | 48.6 % ± 2.4 | no better than six |
+| One more spark, at the start and at most | 51.2 % ± 2.4 | at the edge, and another number to remember |
+| **Every section starts with the full number of sparks** | **54.5 % ± 2.0** | **adopted, §18.3** |
+
+Souls do not help, since the games are lost for want of sparks at the last boss. The rule is ten words, needs no bookkeeping and touches no other party. §18.1, where the dial "stays as it stands", points to it. The simulator has two more checks (329), one of them that a party of two plays the same games with the rule as without it.
+
+### 54.2 Pictures
+
+- **The four soft pictures.** Page 6 opens on the lone knight before the colossus (271 ppi), page 36 closes on Vordt (243 ppi) and page 45 explains the Pursuer's data card, a true 900-pixel scan shown at its full 300 ppi, in place of the Dancer's of 267. The card of page 49 has no better scan; it is drawn smaller, at 153 ppi.
+- **A mark nobody had seen.** Fifteen of the 23 boss data cards carried the language flag of the website the scans came from, in the lower right corner. It is not printed on the cards. It is taken off, and the printed design under it restored from its own mirror image (`work/phase16/clean_card_flags.py`); the Iron Keep symbol, which is not quite symmetrical, was completed by the small clean scan of the same card. No word or value was touched. The card of the crystal lizard carried the same flag and was mended the same way; no other card shown in the book has one.
+
+### 54.3 Short pages
+
+The columns that a boss or a campaign kept whole leaves short on pages 44, 53, 57 and 63 each end on a painting, all at 165 ppi or more. In chapter 17 they are places, not bosses, by the author's ruling that a boss has its miniature and its card and no more.
+
+### 54.4 Read aloud
+
+`tools/read_aloud.py` writes out the book as a screen reader says it. It found a fault that the PDF/UA checker does not test: the last word of a line ran into the first of the next ("behaviour cardinstead") in the text of nearly every page, since a patch of the build had stopped taking effect. It is mended, the dots of the Contents are no longer part of the text at all, and copying and searching across line ends work better for it.
+
+### 54.5 Facts
+
+- **Terrain models (Explorers): settled.** The core set has four chests, five gravestones and eight barrels; with the bonfire that is 18, the number in the box, and retailers' lists name those four kinds as what the models replace.
+- **Starting equipment: 46 for the expansions**, and 520 treasure cards in all (§2.5). The booklet of the Characters expansion counts 23 cards for its six characters, which needs both Sellsword Twinblades; the same three characters of the Painted World then have 11, not 10. The Painted World's own contents page was not found: a page on the web under its name is that of Tomb of Giants.
+- **Not found anywhere:** the printed text of the Great Swamp Ring, the "Party bonus" of the Sunlight Straight Sword and the sense of "movement range". The author ruled that unclear terms on cards nobody here has seen need no rule (53), and none is made.
+
+### 54.6 The review
+
+A designer who had seen none of the notes looked at every page of the finished build: **8.3 of 10**, no blocker; earlier scores were 7.5, 8 and 8. Mended from the list: the ruined gate shown twice (pages 57 and 73), the line that crossed the title of the Mace (page 17), the small plans of the four boards (page 47, a third larger), the character sheet on flat grey (page 50, now the Four Kings), the flag on the lizard's card (page 42), the clipped edge on page 48 and the large badges of page 45.
+
+Tried and refused: the data cards of chapter 17 a fifth larger. The chapter grows from eight pages to twelve, four of them half empty. The card itself lies on the table, and the chapter says only what the card does not.
+
+Left as they are: some columns end short where a list or a table is kept whole; the diagram of the heat-up stands over the page turn from its steps (pages 45 and 46); two differences of weight and height under half a point. In the reviewer's judgement the book would stand at 8.7 with every fault mended, and more would need commissioned art of one hand and spreads composed one by one.

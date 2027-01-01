@@ -1580,8 +1580,16 @@ def felling(recover):
 check('campaign: the turn ends when the first Gargoyle falls, and the second is there for the next (17.3)', felling(True) == (0, 1, True, True, 0), felling(True))
 _cg = [(n, CA.play(n, SETTLED_CORE, sd, Table(**_tk), dict(asc=1), _opt)) for n in (1, 2, 4) for sd in range(12)]
 check('campaign: every campaign ends, won after three sections or lost at a named place, and no party rests more often than its sparks allow',
-      all((x['win'] and x['done'] == 3 and x['lost_pos'] is None) or (not x['win'] and x['lost_pos'] is not None) for _, x in _cg) and all(x['rests'] <= _r50c.sparks(n) + 2 for n, x in _cg) and any(x['win'] for _, x in _cg),
+      all((x['win'] and x['done'] == 3 and x['lost_pos'] is None) or (not x['win'] and x['lost_pos'] is not None) for _, x in _cg) and all(x['rests'] <= (3 * _r50c.sparks(1) if n == 1 else _r50c.sparks(n) + 2) for n, x in _cg) and any(x['win'] for _, x in _cg),
       (sum(x['win'] for _, x in _cg), len(_cg)))
+
+def sparks_used(refill, n=1):
+    """The most rests any campaign of `n` characters took, sections won together, over the same games with and without the rule of 18.3."""
+    got = [CA.play(n, SETTLED_CORE, sd, Table(**_tk), dict(asc=None), dict(_opt, solo_refill=refill)) for sd in range(40)]
+    return max(x['rests'] for x in got), sum(x['done'] for x in got)
+_s0, _s1 = sparks_used(False), sparks_used(True)
+check('campaign: a character adventuring alone starts every section with its full sparks (18.3): it may rest more often in all, and gets no less far', CA.CAMPAIGN['solo_refill'] is True and _s1[0] > _s0[0] and _s1[0] <= 3 * _r50c.sparks(1) and _s1[1] >= _s0[1], (_s0, _s1))
+check('campaign: the full sparks are for a character alone; two play the same games with the rule or without it', sparks_used(False, 2) == sparks_used(True, 2))
 
 # ---------------------------------------------------------------- section 50, the open question of 10.1: swapping equipment during an encounter
 _fr, _sr = RU.make(dict(SETTLED_CORE, swap='free')), RU.make(dict(SETTLED_CORE, swap='start')); _fe = RU.make(dict(_SP['settled'][1], swap='free'))

@@ -42,6 +42,8 @@ CAMPAIGN = dict(
     tiers=(4, 8, 16, 24),                           # 18.6: the cost of each stat tier
     fog=False,                                      # 18.2: no shortcut
     lone_gargoyle=True,                             # 17.2: a character adventuring alone fights one Gargoyle, not two
+    solo_refill=True,                               # 18.3: a character adventuring alone starts every section with its full number of sparks
+    solo_again=0, solo_sparks=0,                    # tests, not rules: souls a character alone gains when a section begins; sparks added to its maximum
     ascetic=16, ascetic_dmg=1,                      # 18.7: its price, and what it adds to the damage of enemies
     plan='probe',                                   # the section (0, 1 or 2) from which the ascetic is burnt, null for never; 'probe' tries all four
     twins_recover=True,                             # 17.3: the characters recover between the two Gargoyles as after a cleared encounter, and deaths are counted afresh
@@ -89,7 +91,7 @@ def play(n, spec, seed, t, plan, opt):
     burnt_r = r if std else r.but(atk=lambda k, a=r.atk: a(k) + opt['ascetic_dmg'])       # ordinary enemies once the ascetic is burnt
     party = [Char(c, r) for c in classes]; eco = Economy(party, r, rng)
     for c in party: c.dropped = {}; c.lost = False; c.souls = r.solo_souls if n == 1 else 0
-    top = sparks = r.sparks(n); burnt = None; loot = []; legends = []; used = []
+    top = sparks = r.sparks(n) + (opt['solo_sparks'] if opt and n == 1 else 0); burnt = None; loot = []; legends = []; used = []
     eco.spend(levels=False)
     out = dict(win=False, lost_pos=None, turns=0, fights=0, rests=0, rushed=0, done=0, classes=classes, burnt=None, trans=0, sec=[], repeats=0,
                boss_try=collections.Counter(), boss_lost=collections.Counter())
@@ -201,13 +203,14 @@ def play(n, spec, seed, t, plan, opt):
         # ---- the end of the section
         out['done'] = sec + 1; out['sec'].append(out['turns'] - t0)
         if sec == len(sections) - 1: break
-        sparks = sparks + 1 if std else min(top, sparks + 1)
+        sparks = sparks + 1 if std else top if n == 1 and opt['solo_refill'] else min(top, sparks + 1)
         for c in party: c.ember = True
         return_dropped(party)
         if std: rest(sec, free=True); eco.after_mini_boss(); continue
         got = rng.choice(loot_of(boss)); fits = [f for f in (eco.fit(c, got) for c in party) if f]
         if any(f[0] > 0.8 for f in fits): eco.give([got])       # a boss card worth wearing is worn; another is kept to transpose
         else: loot.append(got)
+        if n == 1: party[0].souls += opt['solo_again']
         rest(sec + 1, free=True); eco.shop1 += eco.stock(eco.t1, eco.shop1)
         if burnt is not None: eco.shop2 += eco.stock(eco.t2, eco.shop2)
     out['win'] = True; return out

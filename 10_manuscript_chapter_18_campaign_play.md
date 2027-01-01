@@ -36,7 +36,7 @@ A section ends when its last boss is defeated or, if it lists no boss, when its 
 4. Restock the *shop* (see §18.6).
 5. Lay out the next section by steps 3 and 4 of the setup above, set up its boss and deal its treasure cards, *event cards* and *ambush cards* as at setup (see §6.5).
 
-The characters keep their stats, treasure cards and *souls*, and the spark dial stays as it stands. To stop between sessions, note all of these, the shop, the *legendary treasure* on offer (see §18.8) and whether the *bonfire ascetic* is burnt. The rest of §6.6 and §6.7 is not used.
+The characters keep their stats, treasure cards and *souls*, and the spark dial stays as it stands (but see §18.3). To stop between sessions, note all of these, the shop, the *legendary treasure* on offer (see §18.8) and whether the *bonfire ascetic* is burnt. The rest of §6.6 and §6.7 is not used.
 
 After the defeat of a boss that is not the last of its section, carry out only steps 1, 4 and 5 of §16.5, with the same rewards. The characters then recover as after a cleared encounter (see §7.5) and the party plays on.
 
@@ -46,7 +46,7 @@ In a campaign the *fog gate* gives no shortcut to the boss. The fog gate token i
 
 ## 18.3 Sparks
 
-The party starts with *sparks* as in the standard game (see §7.4). That number is also the most it may hold.
+The party starts with *sparks* as in the standard game (see §7.4). That number is also the most it may hold. A character adventuring alone starts every *section* with it.
 
 Sparks are gained as in the standard game and when a player leaves (see §18.4), never above the maximum. They cannot be bought. The party *rests* without spending a spark only when a *section* ends (see §18.1).
 
@@ -75,7 +75,7 @@ A *cleared* Level 4 encounter is not fought again. The party passes its board at
 ### Encounter Treasure Rewards
 
 - Treasure cards for tiles and *chests* {{icon:ast-0009-treasure-chest}} come from the *tier one* deck until the *bonfire ascetic* is burnt (see §18.7).
-- A defeated boss gives the party one of its own *boss treasure* cards, drawn at random, together with its souls.
+- A defeated boss gives the party one of its own *boss treasure* cards, drawn at random, with its souls.
 
 ## 18.6 The Bonfire
 

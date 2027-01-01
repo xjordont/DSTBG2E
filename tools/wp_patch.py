@@ -277,6 +277,16 @@ if all(a in _src for a, _ in _subs):
     import weasyprint.document as _wdoc, weasyprint.pdf.stream as _wstream
     _draw_page, _marked_flow = _wdoc.draw_page, _wstream.Stream.marked
 
+    _handle_leader = winline.handle_leader
+
+    def _handle_leader_unread(context, line, containing_block):
+        _handle_leader(context, line, containing_block)
+        for box in line.descendants():                     # the dots of the Contents are drawn, and not read
+            if getattr(box, 'is_leader', False):
+                box.in_margin = True
+                for b in box.descendants(): b.in_margin = True
+    winline.handle_leader = _handle_leader_unread
+
     def _draw_page_marked(page, stream):
         for box in page.children:
             if isinstance(box, wboxes.MarginBox):
@@ -297,7 +307,7 @@ import weasyprint.draw.text as wtext
 _src = inspect.getsource(wtext)
 _old = "    # Draw text.\n    stream.show_text(string)\n"
 if _old in _src:
-    _src = _src.replace(_old, """    if getattr(textbox, 'goes_on', False) and string.endswith('>'):
+    _src = _src.replace(_old, """    if getattr(textbox, 'goes_on', False) and '>' in string:
         space = next((g for g, u in font.to_unicode.items() if u == ' '), None)
         if space is not None:
             string += f'<{space:04x}>'
@@ -316,10 +326,13 @@ if _old in _src:
     _inline_level = wdraw.draw_inline_level
 
     def _with_line_ends(stream, page, box, *args, **kwargs):
-        if isinstance(box, wboxes.LineBox) and getattr(box, 'resume_at', None) is not None:
-            last = box
-            while isinstance(last, (wboxes.LineBox, wboxes.InlineBox)) and last.children: last = last.children[-1]
-            if isinstance(last, wboxes.TextBox) and last.text and last.text[-1] not in ' -\u2010\u2011\u2013\u2014/': last.goes_on = True
+        if isinstance(box, wboxes.LineBox):
+            # the last word of the line, whatever empty boxes a break or a collapsed space leaves after it; the last line of a
+            # block too, for the parts of a caption are blocks of one element and would be joined as lines are
+            words = [b for b in box.descendants() if isinstance(b, wboxes.TextBox) and b.text]; last = words[-1] if words else None
+            for one, two in zip(words, words[1:]):         # a box that holds nothing but a space (before an icon) is not drawn at all
+                if not two.text.strip() and one.text[-1] != ' ': one.goes_on = True
+            if last is not None and last.text[-1] not in ' -\u2010\u2011\u2013\u2014/': last.goes_on = True
         return _inline_level(stream, page, box, *args, **kwargs)
     wdraw.draw_inline_level = _with_line_ends
     wdraw.draw_text = wtext.draw_text
@@ -350,7 +363,7 @@ if not hasattr(wtags, '_plain_box_tree'):
     def _richer_box_tree(box, parent, *args):
         real = box._box if isinstance(box, AbsolutePlaceholder) else box
         name = None if real.element is None else getattr(real, 'element_tag', None)
-        if _silent(real): return
+        if _silent(real) or getattr(real, 'is_leader', False): return
         for el in wtags._plain_box_tree(box, parent, *args):
             _seen[el.reference] = el; kind = el['S']
             if name in ('ul', 'ol') and kind == '/L':          # a list says how it is numbered

@@ -9154,12 +9154,12 @@
   "src": "DS-TG-Rulebook-Compressed_compressed.pdf",
   "page": 15,
   "region": "~x 55\u2013585, y 150\u2013790 pt",
-  "dims": "1 file; 2131 px on the long side",
+  "dims": "2 files; 2131 px on the long side",
   "format": "png",
-  "method": "Phase 3 (tools/extract_phase3.py): see the sub-entries, one per file",
+  "method": "Phase 2B and Phase 3 and version 12 (tools/extract_phase2b.py, tools/extract_phase3.py): see the sub-entries, one per file",
   "file": null,
   "placement": "cover and chapter art: candidates listed in layout/art_candidates.json",
-  "notes": "Phase 3 extraction, one file per subject from DS-TG-Rulebook-Compressed_compressed.pdf p.15. Phase 0 note: FromSoftware / Bandai Namco concept or key art reproduced under SFG's licence. Held, not extracted, in Phase 0. Provenance confirmed by the author, 2026-11-11.",
+  "notes": "Phase 2B and Phase 3 and version 12 extraction, one file per subject from DS-TG-Rulebook-Compressed_compressed.pdf p.15; ast-0126-tomb-colossus-and-lone-knight.jpg p.\u2014. Phase 0 note: FromSoftware / Bandai Namco concept or key art reproduced under SFG's licence. Held, not extracted, in Phase 0. Provenance confirmed by the author, 2026-11-11.",
   "lic": "authorised under owner's rights assertion",
   "status": "extracted",
   "designated": true,
@@ -9207,13 +9207,30 @@
      "baked": null,
      "kind": "painting"
     }
+   },
+   {
+    "id": "AST-0126.2",
+    "parent": "AST-0126",
+    "name": "Lone knight before the colossus, middle tones lifted",
+    "type": "art",
+    "src": "ast-0126-tomb-colossus-and-lone-knight.jpg",
+    "page": "\u2014",
+    "bbox_pt": null,
+    "image_object": null,
+    "method": "middle tones lifted (gamma 0.78); nothing else changed",
+    "file": "assets/art/ast-0126-tomb-colossus-and-lone-knight-lifted.jpg",
+    "format": "jpg",
+    "dims": "1958\u00d72131 px",
+    "has_alpha": false,
+    "bytes": 824371,
+    "notes": ""
    }
   ],
   "review": [],
   "p2b": null,
   "p0_notes": "FromSoftware / Bandai Namco concept or key art reproduced under SFG's licence. Not extracted.",
-  "files_note": "assets/art/ast-0126-tomb-colossus-and-lone-knight.jpg (sub-entry AST-0126.1)",
-  "p2b_note": "Phase 3 extraction, one file per subject from DS-TG-Rulebook-Compressed_compressed.pdf p.15.",
+  "files_note": "assets/art/ast-0126-*.jpg (2 files, listed as sub-entries AST-0126.1 to AST-0126.2)",
+  "p2b_note": "Phase 2B and Phase 3 and version 12 extraction, one file per subject from DS-TG-Rulebook-Compressed_compressed.pdf p.15; ast-0126-tomb-colossus-and-lone-knight.jpg p.\u2014.",
   "cleared": true
  },
  {
@@ -20157,7 +20174,7 @@
   "src": "drawn for this book by tools/make_diagrams.py",
   "page": "\u2014",
   "region": "\u2014",
-  "dims": "120.8\u00d7144 pt (vector)",
+  "dims": "120.79\u00d7144 pt (vector)",
   "format": "svg",
   "method": "drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)",
   "file": "assets/diagrams/ast-0184-enemy-data-card.svg",
@@ -20178,7 +20195,7 @@
   "src": "drawn for this book by tools/make_diagrams.py",
   "page": "\u2014",
   "region": "\u2014",
-  "dims": "130.8\u00d7157.51 pt (vector)",
+  "dims": "121.03\u00d7152.98 pt (vector)",
   "format": "svg",
   "method": "drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)",
   "file": "assets/diagrams/ast-0185-boss-data-card.svg",
@@ -20199,7 +20216,7 @@
   "src": "drawn for this book by tools/make_diagrams.py",
   "page": "\u2014",
   "region": "\u2014",
-  "dims": "128.8\u00d7154.73 pt (vector)",
+  "dims": "128.79\u00d7154.72 pt (vector)",
   "format": "svg",
   "method": "drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)",
   "file": "assets/diagrams/ast-0186-behaviour-card.svg",
@@ -20346,7 +20363,7 @@
   "src": "drawn for this book by tools/make_diagrams.py",
   "page": "\u2014",
   "region": "\u2014",
-  "dims": "132.8\u00d7160.3 pt (vector)",
+  "dims": "132.79\u00d7160.29 pt (vector)",
   "format": "svg",
   "method": "drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)",
   "file": "assets/diagrams/ast-0193-hollow-soldier-card-read.svg",
@@ -20367,7 +20384,7 @@
   "src": "drawn for this book by tools/make_diagrams.py",
   "page": "\u2014",
   "region": "\u2014",
-  "dims": "122.8\u00d7146.68 pt (vector)",
+  "dims": "122.79\u00d7146.68 pt (vector)",
   "format": "svg",
   "method": "drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)",
   "file": "assets/diagrams/ast-0194-overhead-cleave-card-read.svg",
@@ -20901,8 +20918,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 1621673,
-    "notes": "A composite of printings of the publisher. Wording and values are those of the printed card."
+    "bytes": 1647365,
+    "notes": "A composite of printings of the publisher. Wording and values are those of the printed card. The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.3",
@@ -20918,8 +20935,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 1370757,
-    "notes": ""
+    "bytes": 1394882,
+    "notes": "The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.4",
@@ -20986,8 +21003,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 1283117,
-    "notes": "A composite of printings of the publisher. Wording and values are those of the printed card."
+    "bytes": 1329028,
+    "notes": "A composite of printings of the publisher. Wording and values are those of the printed card. The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.8",
@@ -21003,8 +21020,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 1384373,
-    "notes": "A composite of printings of the publisher. Wording and values are those of the printed card."
+    "bytes": 1426466,
+    "notes": "A composite of printings of the publisher. Wording and values are those of the printed card. The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.9",
@@ -21020,8 +21037,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 1715032,
-    "notes": ""
+    "bytes": 1742141,
+    "notes": "The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.10",
@@ -21037,8 +21054,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 1783336,
-    "notes": ""
+    "bytes": 1814229,
+    "notes": "The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.11",
@@ -21105,8 +21122,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 1518294,
-    "notes": ""
+    "bytes": 1550019,
+    "notes": "The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.15",
@@ -21122,8 +21139,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 1361149,
-    "notes": ""
+    "bytes": 1387384,
+    "notes": "The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.16",
@@ -21139,8 +21156,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 1794604,
-    "notes": ""
+    "bytes": 1824791,
+    "notes": "The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.17",
@@ -21156,8 +21173,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 1356379,
-    "notes": ""
+    "bytes": 1389410,
+    "notes": "The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.18",
@@ -21173,8 +21190,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 1670728,
-    "notes": "A composite of printings of the publisher. Wording and values are those of the printed card."
+    "bytes": 1705239,
+    "notes": "A composite of printings of the publisher. Wording and values are those of the printed card. The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.19",
@@ -21190,8 +21207,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 1462503,
-    "notes": ""
+    "bytes": 1498010,
+    "notes": "The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.20",
@@ -21207,8 +21224,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 1620535,
-    "notes": ""
+    "bytes": 1643864,
+    "notes": "The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.21",
@@ -21224,8 +21241,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 2530846,
-    "notes": ""
+    "bytes": 2603326,
+    "notes": "The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.22",
@@ -21241,8 +21258,8 @@
     "format": "png",
     "dims": "900\u00d71257 px",
     "has_alpha": true,
-    "bytes": 1945109,
-    "notes": ""
+    "bytes": 1968804,
+    "notes": "The language flag of the scans\u2019 website was taken off; the printed design under it is its own mirror image (work/phase16/clean_card_flags.py)."
    },
    {
     "id": "AST-0201.23",
@@ -21951,7 +21968,7 @@
     "dims": "738\u00d71039 px",
     "has_alpha": false,
     "bytes": 1171739,
-    "notes": ""
+    "notes": "the language flag of the scans' website, not printed on the card, taken off (work/phase16/clean_card_flags.py)"
    },
    {
     "id": "AST-0207.5",
@@ -22238,7 +22255,7 @@
   "src": "drawn for this book by tools/make_diagrams.py",
   "page": "\u2014",
   "region": "\u2014",
-  "dims": "520\u00d7293 pt (vector)",
+  "dims": "520\u00d7294.5 pt (vector)",
   "format": "svg",
   "method": "drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)",
   "file": "assets/diagrams/ast-0210-boss-movement.svg",
@@ -22513,7 +22530,7 @@
   "src": "drawn for this book by tools/make_diagrams.py",
   "page": "\u2014",
   "region": "\u2014",
-  "dims": "520\u00d7119 pt (vector)",
+  "dims": "520\u00d7149 pt (vector)",
   "format": "svg",
   "method": "drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)",
   "file": "assets/diagrams/ast-0214-special-boss-boards.svg",
@@ -22753,7 +22770,7 @@
   "src": "drawn for this book by tools/make_diagrams.py",
   "page": "\u2014",
   "region": "\u2014",
-  "dims": "252\u00d798 pt (vector)",
+  "dims": "252\u00d7104 pt (vector)",
   "format": "svg",
   "method": "drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)",
   "file": "assets/diagrams/ast-0220-class-emblem.svg",
