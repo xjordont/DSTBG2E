@@ -508,7 +508,8 @@ class Fight:
 
     def afflict(self, t, fx, by=None):
         """Conditions placed on an enemy or boss by a character's attack that hit it, under the ruleset's condition rules.
-        Bleed damage set off by the attack counts as damage dealt by the attacker `by` (the manuscript, 8.5)."""
+        Bleed damage set off by the attack counts as damage dealt by the attacker `by`; under the
+        settled rules it does not move the aggro token, as no damage from a condition does (7.5)."""
         r = self.r
         for e in fx:
             if t.hp <= 0: return
@@ -518,7 +519,7 @@ class Fight:
                     t.bleed = False; self.hurt(t, 3)
                     if by is not None:
                         self.dealt[by] = self.dealt.get(by, 0) + 3
-                        if r.aggro == 'last' or (r.aggro == 'most' and self.is_boss): self.aggro = by
+                        if getattr(r, 'burst_aggro', True) and (r.aggro == 'last' or (r.aggro == 'most' and self.is_boss)): self.aggro = by
                 else: t.bleed = True
             elif e == 'poison': t.poison = t.poison + 1 if r.poison == 'stack' else 1
             elif e == 'frostbite': t.frost = True
@@ -673,6 +674,10 @@ class Fight:
             known = card['name'] in f.seen; f.seen.add(card['name'])
             f.weak = rng.random() < (self.WEAK_KNOWN if known else self.WEAK)
             self.resolve(f, card, known)
+            # the Dancer's data card: after a heat-up card is drawn and resolved, her behaviour deck is shuffled; the discard pile
+            # is no part of it. The order of the cards still in the deck is no longer known
+            if card.get('heatup') and getattr(r, 'dancer', False) and f.name.startswith('Dancer'):
+                f.seen -= {c['name'] for c in f.deck}; rng.shuffle(f.deck)
         # the book, 17.7: a card of Nito's with the Resurrect icon places a Skeleton Soldier on the mini-boss spawn node
         # at the end of his turn, unless all three models are on the tile
         if card.get('resurrect') and getattr(r, 'nito_hand', False) and f.hp > 0 and self.live() and not self.failed():

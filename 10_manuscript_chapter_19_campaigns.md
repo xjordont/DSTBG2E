@@ -177,11 +177,9 @@ The Level 1 to 3 encounter decks combine the core set and Darkroot. Return to th
 
 The Level 1 to 3 encounter decks use the core set alone. No *invader* tokens are placed. Two encounters each have two invaders.
 
-- Both invaders join the encounter every time the party enters it, until both are killed in one visit.
-- An encounter *cleared* before both are killed, the Level 4 encounter included, cannot be skipped: the party must *rest* and fight it again, and loses if it has no *spark* to spend.
+- Both invaders join the encounter every time the party enters it, until it is *cleared*. They do not vanish when a character dies, so the encounter is cleared only when both are dead.
 - The second invader is placed on a *node* adjacent to the first, chosen by the players. Each has its own behaviour deck and takes a turn after each character's turn, in the order the players choose. A spare health dial records the second's health.
 - The *souls* and treasure cards of both are given when the second is killed.
-- The section ends when the encounter is cleared with both invaders killed.
 
 | Section | Encounters | Boss |
 |---|---|---|

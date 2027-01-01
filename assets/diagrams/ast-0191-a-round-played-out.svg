@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520pt" height="188pt" viewBox="0 0 520 188"><title>A round played out</title>
-<circle cx="5.4" cy="5.6" r="5.2" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="3.92" y="8.15" font-family="Libre Caslon Text" font-weight="700" font-size="6.59" fill="#fbf6e8">1</text>
-<text x="14" y="8.4" font-family="Cinzel" font-weight="700" font-size="8" letter-spacing="0.2" fill="#7a2616">The start</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520pt" height="398pt" viewBox="0 0 520 398"><title>A round played out</title>
+<g transform="translate(-0.83,-0.2) scale(1.3)">
 <rect x="5.25" y="14" width="112" height="112" fill="#dccda6"/>
 <rect x="8.25" y="17" width="106" height="106" fill="none" stroke="#c6b485" stroke-width="0.5"/>
 <rect x="5.25" y="14" width="112" height="112" fill="none" stroke="#3a322b" stroke-width="1.4"/>
@@ -79,14 +77,16 @@
 <line x1="93.25" y1="107.33" x2="89.52" y2="107.33" stroke="#8a6a1c" stroke-width="0.55"/>
 <line x1="94.81" y1="103.56" x2="92.17" y2="100.92" stroke="#8a6a1c" stroke-width="0.55"/>
 <circle cx="98.58" cy="107.33" r="3.73" fill="#f3ead2" stroke="#8a6a1c" stroke-width="1.1"/>
-<text x="9.17" y="162" font-family="Libre Caslon Text" font-weight="400" font-size="7.8" fill="#231f20">A Hollow Soldier stands one</text>
-<text x="9.56" y="172" font-family="Libre Caslon Text" font-weight="400" font-size="7.8" fill="#231f20">node from the Assassin, two</text>
-<text x="0.83" y="182" font-family="Libre Caslon Text" font-weight="400" font-size="7.8" fill="#231f20">from the Warrior. It has 2 health.</text>
-<line x1="118.5" y1="70" x2="133.28" y2="70" stroke="#231f20" stroke-width="1.4"/>
-<polygon points="136.5,70 131.9,72.12 132.91,70 131.9,67.88" fill="#231f20"/>
-<circle cx="137.9" cy="5.6" r="5.2" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="136.03" y="7.94" font-family="Libre Caslon Text" font-weight="700" font-size="6.32" fill="#fbf6e8">2</text>
-<text x="146.5" y="8.4" font-family="Cinzel" font-weight="700" font-size="8" letter-spacing="0.2" fill="#7a2616">The enemy’s turn</text>
+</g>
+<circle cx="11" cy="7.4" r="5.6" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
+<text x="9.4" y="10.14" font-family="Libre Caslon Text" font-weight="700" font-size="7.1" fill="#fbf6e8">1</text>
+<text x="21" y="10.6" font-family="Cinzel" font-weight="700" font-size="9.1" letter-spacing="0.2" fill="#7a2616">The start</text>
+<text x="161.6" y="26" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">A Hollow Soldier</text>
+<text x="161.6" y="37.8" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">stands one node from</text>
+<text x="161.6" y="49.6" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">the Assassin, two</text>
+<text x="161.6" y="61.4" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">from the Warrior. It</text>
+<text x="161.6" y="73.2" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">has 2 health.</text>
+<g transform="translate(92.92,-0.2) scale(1.3)">
 <rect x="137.75" y="14" width="112" height="112" fill="#dccda6"/>
 <rect x="140.75" y="17" width="106" height="106" fill="none" stroke="#c6b485" stroke-width="0.5"/>
 <rect x="137.75" y="14" width="112" height="112" fill="none" stroke="#3a322b" stroke-width="1.4"/>
@@ -151,14 +151,16 @@
 <line x1="225.75" y1="107.33" x2="222.02" y2="107.33" stroke="#8a6a1c" stroke-width="0.55"/>
 <line x1="227.31" y1="103.56" x2="224.67" y2="100.92" stroke="#8a6a1c" stroke-width="0.55"/>
 <circle cx="231.08" cy="107.33" r="3.73" fill="#f3ead2" stroke="#8a6a1c" stroke-width="1.1"/>
-<text x="137.83" y="162" font-family="Libre Caslon Text" font-weight="400" font-size="7.8" fill="#231f20">It moves one node and attacks</text>
-<text x="147.24" y="172" font-family="Libre Caslon Text" font-weight="400" font-size="7.8" fill="#231f20">for 5. The Assassin pays a</text>
-<text x="134.87" y="182" font-family="Libre Caslon Text" font-weight="400" font-size="7.8" fill="#231f20">stamina, dodges and steps away.</text>
-<line x1="251" y1="70" x2="265.78" y2="70" stroke="#231f20" stroke-width="1.4"/>
-<polygon points="269,70 264.4,72.12 265.41,70 264.4,67.88" fill="#231f20"/>
-<circle cx="270.4" cy="5.6" r="5.2" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="268.56" y="8.08" font-family="Libre Caslon Text" font-weight="700" font-size="6.51" fill="#fbf6e8">3</text>
-<text x="279" y="8.4" font-family="Cinzel" font-weight="700" font-size="8" letter-spacing="0.2" fill="#7a2616">The Warrior moves</text>
+</g>
+<circle cx="277" cy="7.4" r="5.6" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
+<text x="274.99" y="9.92" font-family="Libre Caslon Text" font-weight="700" font-size="6.81" fill="#fbf6e8">2</text>
+<text x="287" y="10.6" font-family="Cinzel" font-weight="700" font-size="9.1" letter-spacing="0.2" fill="#7a2616">The enemy’s turn</text>
+<text x="427.6" y="26" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">It moves one node</text>
+<text x="427.6" y="37.8" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">and attacks for 5.</text>
+<text x="427.6" y="49.6" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">The Assassin pays</text>
+<text x="427.6" y="61.4" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">a stamina, dodges</text>
+<text x="427.6" y="73.2" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">and steps away.</text>
+<g transform="translate(-345.32,201.8) scale(1.3)">
 <rect x="270.25" y="14" width="112" height="112" fill="#dccda6"/>
 <rect x="273.25" y="17" width="106" height="106" fill="none" stroke="#c6b485" stroke-width="0.5"/>
 <rect x="270.25" y="14" width="112" height="112" fill="none" stroke="#3a322b" stroke-width="1.4"/>
@@ -217,13 +219,15 @@
 <line x1="358.25" y1="107.33" x2="354.52" y2="107.33" stroke="#8a6a1c" stroke-width="0.55"/>
 <line x1="359.81" y1="103.56" x2="357.17" y2="100.92" stroke="#8a6a1c" stroke-width="0.55"/>
 <circle cx="363.58" cy="107.33" r="3.73" fill="#f3ead2" stroke="#8a6a1c" stroke-width="1.1"/>
-<text x="265.8" y="162" font-family="Libre Caslon Text" font-weight="400" font-size="7.8" fill="#231f20">The Warrior walks one node and</text>
-<text x="273.3" y="172" font-family="Libre Caslon Text" font-weight="400" font-size="7.8" fill="#231f20">runs one more for a stamina.</text>
-<line x1="383.5" y1="70" x2="398.28" y2="70" stroke="#231f20" stroke-width="1.4"/>
-<polygon points="401.5,70 396.9,72.12 397.91,70 396.9,67.88" fill="#231f20"/>
-<circle cx="402.9" cy="5.6" r="5.2" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="400.95" y="8.15" font-family="Libre Caslon Text" font-weight="700" font-size="6.59" fill="#fbf6e8">4</text>
-<text x="411.5" y="8.4" font-family="Cinzel" font-weight="700" font-size="8" letter-spacing="0.2" fill="#7a2616">The Warrior attacks</text>
+</g>
+<circle cx="11" cy="209.4" r="5.6" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
+<text x="9.02" y="212.07" font-family="Libre Caslon Text" font-weight="700" font-size="7.01" fill="#fbf6e8">3</text>
+<text x="21" y="212.6" font-family="Cinzel" font-weight="700" font-size="9.1" letter-spacing="0.2" fill="#7a2616">The Warrior moves</text>
+<text x="161.6" y="228" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">The Warrior walks</text>
+<text x="161.6" y="239.8" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">one node and</text>
+<text x="161.6" y="251.6" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">runs one more for</text>
+<text x="161.6" y="263.4" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">a stamina.</text>
+<g transform="translate(-251.58,201.8) scale(1.3)">
 <rect x="402.75" y="14" width="112" height="112" fill="#dccda6"/>
 <rect x="405.75" y="17" width="106" height="106" fill="none" stroke="#c6b485" stroke-width="0.5"/>
 <rect x="402.75" y="14" width="112" height="112" fill="none" stroke="#3a322b" stroke-width="1.4"/>
@@ -296,9 +300,16 @@
 <line x1="490.75" y1="107.33" x2="487.02" y2="107.33" stroke="#8a6a1c" stroke-width="0.55"/>
 <line x1="492.31" y1="103.56" x2="489.67" y2="100.92" stroke="#8a6a1c" stroke-width="0.55"/>
 <circle cx="496.08" cy="107.33" r="3.73" fill="#f3ead2" stroke="#8a6a1c" stroke-width="1.1"/>
-<text x="404.44" y="162" font-family="Libre Caslon Text" font-weight="400" font-size="7.8" fill="#231f20">The Battle Axe, in two hands,</text>
-<text x="399.93" y="172" font-family="Libre Caslon Text" font-weight="400" font-size="7.8" fill="#231f20">rolls 4 after a reroll. The Soldier</text>
-<text x="403.51" y="182" font-family="Libre Caslon Text" font-weight="400" font-size="7.8" fill="#231f20">dies: the encounter is cleared.</text>
+</g>
+<circle cx="277" cy="209.4" r="5.6" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
+<text x="274.89" y="212.14" font-family="Libre Caslon Text" font-weight="700" font-size="7.1" fill="#fbf6e8">4</text>
+<text x="287" y="212.6" font-family="Cinzel" font-weight="700" font-size="9.1" letter-spacing="0.2" fill="#7a2616">The Warrior attacks</text>
+<text x="427.6" y="228" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">The Battle Axe, in</text>
+<text x="427.6" y="239.8" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">two hands, rolls 4</text>
+<text x="427.6" y="251.6" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">after a reroll. The</text>
+<text x="427.6" y="263.4" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">Soldier dies: the</text>
+<text x="427.6" y="275.2" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">encounter is cleared.</text>
+<g transform="translate(-0.83,-0.2) scale(1.3)">
 <circle cx="42.58" cy="51.33" r="7.4" fill="#231f20" stroke="#fbf6e8" stroke-width="0.7"/>
 <g transform="translate(42.58,51.78) scale(0.740)"><path d="M-5,-1 C-5,-7.4 5,-7.4 5,-1 L5,4 L2,7 L1,2 L-1,2 L-2,7 L-5,4 Z" fill="#fbf6e8"/><path d="M-3.6,-1 L-0.8,0.2 L-0.8,1.2 L-3.6,0.6 Z M3.6,-1 L0.8,0.2 L0.8,1.2 L3.6,0.6 Z" fill="#231f20"/></g>
 <circle cx="42.58" cy="88.67" r="7.4" fill="#fbf6e8" stroke="#231f20" stroke-width="1"/>
@@ -315,6 +326,8 @@
 <circle cx="75" cy="140" r="4.8" fill="none" stroke="#7a622b" stroke-width="0.4"/>
 <text x="71.89" y="142.25" font-family="Cinzel" font-weight="700" font-size="6.45" fill="#231f20">W</text>
 <text x="84" y="142.5" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Warrior</text>
+</g>
+<g transform="translate(92.92,-0.2) scale(1.3)">
 <circle cx="175.08" cy="51.33" r="3.73" fill="#f3ead2" stroke="#8a6a1c" stroke-width="1.1"/>
 <circle cx="231.08" cy="70" r="7.4" fill="#fbf6e8" stroke="#231f20" stroke-width="1"/>
 <circle cx="231.08" cy="70" r="5.8" fill="none" stroke="#7a622b" stroke-width="0.4"/>
@@ -349,6 +362,8 @@
 <path d="M222.5,135.4 l6.4,2.8 l-6.4,2.8 M222.5,144 h6.4" fill="none" stroke="#231f20" stroke-width="1.2"/>
 <circle cx="239.5" cy="140" r="7.6" fill="#fbf6e8" stroke="#231f20" stroke-width="0.9"/>
 <text x="237.54" y="143.6" font-family="Libre Caslon Text" font-weight="400" font-size="9.31" fill="#231f20">1</text>
+</g>
+<g transform="translate(-345.32,201.8) scale(1.3)">
 <circle cx="326.25" cy="107.33" r="7.4" fill="#fbf6e8" stroke="#231f20" stroke-width="1"/>
 <circle cx="326.25" cy="107.33" r="5.8" fill="none" stroke="#7a622b" stroke-width="0.4"/>
 <text x="323.52" y="110.07" font-family="Cinzel" font-weight="700" font-size="7.61" fill="#231f20">A</text>
@@ -372,6 +387,8 @@
 <rect x="290.25" y="134" width="12" height="12" fill="#2a2627" rx="1" stroke="#000000" stroke-width="0.8"/>
 <text x="294.2" y="142.48" font-family="Cinzel" font-weight="700" font-size="7.09" fill="#fbf6e8">S</text>
 <text x="306.25" y="142.5" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">One stamina</text>
+</g>
+<g transform="translate(-251.58,201.8) scale(1.3)">
 <circle cx="458.75" cy="107.33" r="7.4" fill="#fbf6e8" stroke="#231f20" stroke-width="1"/>
 <circle cx="458.75" cy="107.33" r="5.8" fill="none" stroke="#7a622b" stroke-width="0.4"/>
 <text x="456.02" y="110.07" font-family="Cinzel" font-weight="700" font-size="7.61" fill="#231f20">A</text>
@@ -401,4 +418,5 @@
 <rect x="473.5" y="141.1" width="4.6" height="1.2" fill="#231f20"/>
 <text x="480.9" y="143.5" font-family="Libre Caslon Text" font-weight="700" font-size="9.2" fill="#b5371f">3</text>
 <text x="488.1" y="142.5" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#b5371f">Wounds</text>
+</g>
 </svg>

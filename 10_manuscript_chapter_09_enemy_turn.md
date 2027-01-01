@@ -21,7 +21,7 @@ The movement icon {{icon:ast-0033-enemy-movement-composite-symbol}} shows how an
 
 Movement follows these rules.
 
-- **Nearest character.** Find the nearest character, counted as *range* is (see §5.4), at the start of the movement, not at each node. If several are tied, the target is the one with the aggro token or, if none of them holds it, the one with the highest *threat*. The players settle a further tie.
+- **Nearest character.** Find the nearest character, counted as *range* is (see §5.4), at the start of the movement, not at each node. If several are tied, the target is the one with the aggro token or, if none of them holds it, the one with the highest *threat*.
 - **Choice of node.** An enemy takes the shortest way to its target through nodes it may enter (see §5.5), and does not move if there is none. When two nodes take it equally close to where it is going, the players choose which it enters.
 - **Already there.** An enemy does not move towards a character whose node it shares, unless the movement is a *push-move*: that one first clears the enemy's own node (see §8.4).
 - **Moving away.** Each node the enemy enters must be further from the character than the node it leaves. If there is none, it stays.

@@ -11,86 +11,87 @@
   "app-e"
  ],
  "figures": [
+  {
+   "name": "treasure-marked",
+   "asset": "AST-0086",
+   "at": "in",
+   "section": "sec-6-2",
+   "after_text": "Every treasure card is of one of six types",
+   "row": [
     {
-      "name": "treasure-marked",
-      "asset": "AST-0086",
-      "at": "in",
-      "section": "sec-6-2",
-      "after_text": "The class emblem shows",
-      "row": [
-        {
-          "file": "assets/frames/ast-0086-equipment-card-morning-star-2017.png",
-          "width": "56pt",
-          "label": "Common",
-          "alt": "The common treasure card Morning Star: a chest at the upper right."
-        },
-        {
-          "file": "assets/frames/ast-0086-equipment-card-carthus-flame-arc.png",
-          "width": "56pt",
-          "label": "Transposed",
-          "alt": "The transposed treasure card Carthus Flame Arc: a chest with a blue light above it and a class emblem."
-        },
-        {
-          "file": "assets/frames/ast-0086-equipment-card-dark-sword.png",
-          "width": "56pt",
-          "label": "Legendary",
-          "alt": "The legendary treasure card Dark Sword: a chest with an orange light below it."
-        },
-        {
-          "file": "assets/frames/ast-0086-equipment-card-greatsword-of-artorias.png",
-          "width": "56pt",
-          "label": "Boss",
-          "alt": "The boss treasure card Greatsword of Artorias: the head of a boss with an orange light below it."
-        }
-      ]
+     "file": "assets/frames/ast-0086-equipment-card-morning-star-2017.png",
+     "width": "56pt",
+     "label": "Common",
+     "alt": "The common treasure card Morning Star: a chest at the upper right."
     },
     {
-      "name": "unit-stone-guardian",
-      "asset": "AST-0088",
-      "at": "in",
-      "section": "sec-8-4",
-      "after_text": "A boss is pushed only when",
-      "unit": 116,
-      "row": [
-        {
-          "file": "assets/photography/ast-0138-expansion-miniature-stone-guardian.png",
-          "alt": "A giant in stone armour with a great axe.",
-          "tone": true
-        },
-        {
-          "file": "assets/frames/ast-0088-enemy-card-stone-guardian.png",
-          "alt": "The data card of the Stone Guardian. The push icon stands beside its movement, with the number 4, and beside its attack of 5."
-        }
-      ],
-      "caption": "<b>The Stone Guardian</b> has a push-move of value 4 and a push-attack of value 5."
+     "file": "assets/frames/ast-0086-equipment-card-carthus-flame-arc.png",
+     "width": "56pt",
+     "label": "Transposed",
+     "alt": "The transposed treasure card Carthus Flame Arc: a chest with a blue light above it and a class emblem."
     },
     {
-      "name": "conditions-on-cards",
-      "asset": "AST-0088",
-      "at": "end",
-      "chapter": "08",
-      "title": "Conditions on the Cards",
-      "row": [
-        {
-          "file": "assets/frames/ast-0088-enemy-card-mushroom-parent.png",
-          "width": "78pt",
-          "label": "Data card: stagger",
-          "alt": "The data card of the Mushroom Parent. A grey arrow, the stagger icon, stands beside its push-move."
-        },
-        {
-          "file": "assets/frames/ast-0088-behaviour-card-sword-slam.png",
-          "width": "78pt",
-          "label": "Behaviour card: stagger",
-          "alt": "The behaviour card Sword Slam. The stagger icon stands beside its attack."
-        },
-        {
-          "file": "assets/frames/ast-0088-behaviour-card-deaths-embrace.png",
-          "width": "78pt",
-          "label": "Behaviour card: poison",
-          "alt": "The behaviour card Death’s Embrace. A green drop, the poison icon, stands beside its attack."
-        }
-      ]
+     "file": "assets/frames/ast-0086-equipment-card-dark-sword.png",
+     "width": "56pt",
+     "label": "Legendary",
+     "alt": "The legendary treasure card Dark Sword: a chest with an orange light below it."
     },
+    {
+     "file": "assets/frames/ast-0086-equipment-card-greatsword-of-artorias.png",
+     "width": "56pt",
+     "label": "Boss",
+     "alt": "The boss treasure card Greatsword of Artorias: the head of a boss with an orange light below it."
+    }
+   ]
+  },
+  {
+   "name": "unit-stone-guardian",
+   "asset": "AST-0088",
+   "at": "in",
+   "section": "sec-8-4",
+   "after_text": "A boss is pushed only when",
+   "unit": 98,
+   "row": [
+    {
+     "file": "assets/photography/ast-0138-expansion-miniature-stone-guardian.png",
+     "alt": "A giant in stone armour with a great axe.",
+     "tone": true
+    },
+    {
+     "file": "assets/frames/ast-0088-enemy-card-stone-guardian.png",
+     "alt": "The data card of the Stone Guardian. The push icon stands beside its movement, with the number 4, and beside its attack of 5."
+    }
+   ],
+   "caption": "<b>The Stone Guardian</b> has a push-move of value 4 and a push-attack of value 5."
+  },
+  {
+   "name": "conditions-on-cards",
+   "asset": "AST-0088",
+   "at": "in",
+   "title": "Conditions on the Cards",
+   "row": [
+    {
+     "file": "assets/frames/ast-0088-enemy-card-mushroom-parent.png",
+     "width": "72pt",
+     "label": "Data card: stagger",
+     "alt": "The data card of the Mushroom Parent. A grey arrow, the stagger icon, stands beside its push-move."
+    },
+    {
+     "file": "assets/frames/ast-0088-behaviour-card-sword-slam.png",
+     "width": "72pt",
+     "label": "Behaviour card: stagger",
+     "alt": "The behaviour card Sword Slam. The stagger icon stands beside its attack."
+    },
+    {
+     "file": "assets/frames/ast-0088-behaviour-card-deaths-embrace.png",
+     "width": "72pt",
+     "label": "Behaviour card: poison",
+     "alt": "The behaviour card Death’s Embrace. A green drop, the poison icon, stands beside its attack."
+    }
+   ],
+   "section": "sec-8-5",
+   "after_text": "A corrosion token stays until"
+  },
   {
    "file": "assets/diagrams/ast-0189-character-dashboard.svg",
    "asset": "AST-0189",
@@ -107,7 +108,7 @@
    "chapter": "06",
    "width": "520pt",
    "caption": "<strong>The table set up</strong> for the Herald, the Warrior and a mini-boss. The numbers are the steps of the list below.",
-   "alt": "A plan of the whole table. In the middle the road of six tiles, from the bonfire tile at the upper left, where four characters stand, to the mini-boss tile at the lower right, on which lie the model, on the node farthest from the fog gate, and the data card; by each of the four encounter tiles an encounter card with two treasure cards on it. At the left the shop, face up: three weapons, three armour cards, two shields, two upgrades, two spells and four ember cards; below it the tier one and tier two treasure decks and the spark dial. At the right the mini-boss's behaviour deck, heat-up cards and health dial; above, set aside, the main-boss, the boss treasure and the legendary treasure. Along the foot four dashboards, for the Assassin, the Herald, the Knight and the Warrior. The Herald has a card in the back-up slot; the others have none. A key names the four tokens: heroic action, luck, estus flask and ember."
+   "alt": "A plan of the whole table for two characters. In the middle the road of six tiles, three rows of two, with arrows in the order of play: from the bonfire tile at the upper left, where the two characters stand, by four encounter tiles to the mini-boss tile at the lower right, behind the fog gate, on which lie the mini-boss's model and data card. Beside each encounter tile an encounter card, face down, two of Level 1 and two of Level 2, each with two treasure cards on it. At the left the tier one shop: weapons, armour, shields, upgrades, spells and ember cards; below it the tier one and tier two treasure decks and the spark dial at 3. At the right, set aside, the main-boss, its boss treasure and the legendary treasure; below them the mini-boss's behaviour deck, heat-up cards and health dial. Along the foot the dashboards of the Herald and the Warrior, with a card in the armour slot and in each weapon slot; the Herald has a fourth in the back-up slot. A key names the heroic action, luck and estus flask tokens on the dashboard, the ember token beside it, and the white stat cubes on the base tier."
   },
   {
    "file": "assets/diagrams/ast-0091-equipment-card-anatomy-2022.png",
@@ -192,7 +193,7 @@
    "asset": "AST-0207",
    "at": "in",
    "section": "sec-4-1",
-   "after_text": "Each equipment card shows the following",
+   "after_text": "Equipment cards are the weapons",
    "row": [
     {
      "file": "assets/frames/ast-0207-equipment-card-shortsword-2017-scan.png",
@@ -219,7 +220,7 @@
    "asset": "AST-0207",
    "at": "in",
    "section": "sec-4-2",
-   "after_text": "Upgrade cards enhance equipment",
+   "after_text": "Upgrades are fitted to equipment only",
    "row": [
     {
      "file": "assets/frames/ast-0207-equipment-card-titanite-shard-2017-scan.png",
@@ -391,7 +392,7 @@
    "asset": "AST-0168",
    "at": "in",
    "section": "sec-7-5",
-   "after_text": "Place the aggro token on the character",
+   "after_text": "The party fights the encounters in order",
    "width": "252pt",
    "caption": "<strong>An encounter set up.</strong> Rows a to d of the card name four nodes and what goes there: two Hollow Soldiers, a Silver Knight Greatbowman, a barrel; a blank disc is empty. The spears mean traps: a face-down token (?) on each <em>basic node</em> away from the walls with doorways.",
    "alt": "The encounter card The Forgotten beside its tile. Two Hollow Soldiers stand on the primary spawn node, a Silver Knight Greatbowman at the secondary, a barrel at the primary terrain node; the secondary terrain node is empty. Four trap tokens lie on basic nodes. The four characters stand in pairs on two nodes of the bottom wall."
@@ -928,7 +929,7 @@
    "asset": "AST-0193",
    "at": "in",
    "section": "sec-9-3",
-   "after_text": "An attack on several characters",
+   "after_text": "The attack icon",
    "width": "132.8pt",
    "class": "beside",
    "caption": "<strong>A card read out.</strong> The Hollow Soldier of the example. 1 It moves one node towards the nearest character. 2 It then attacks the nearest character: physical, value 4. 3 The target must be on its node: range 0. 4 One dodge icon avoids the attack.",
@@ -1145,7 +1146,7 @@
    "at": "in",
    "section": "sec-17-10",
    "boss": true,
-   "unit": 150,
+   "unit": 128,
    "row": [
     {
      "file": "assets/photography/ast-0202-boss-model-gravelord-nito.png",
@@ -1163,7 +1164,7 @@
    "at": "in",
    "section": "sec-17-13",
    "boss": true,
-   "unit": 150,
+   "unit": 128,
    "row": [
     {
      "file": "assets/photography/ast-0202-boss-model-crossbreed-priscilla.png",
@@ -1181,7 +1182,7 @@
    "at": "in",
    "section": "sec-17-12",
    "boss": true,
-   "unit": 150,
+   "unit": 128,
    "row": [
     {
      "file": "assets/photography/ast-0202-boss-model-black-dragon-kalameet.png",
@@ -1217,7 +1218,7 @@
    "at": "in",
    "section": "sec-17-15",
    "boss": true,
-   "unit": 150,
+   "unit": 128,
    "row": [
     {
      "file": "assets/photography/ast-0202-boss-model-four-kings.png",
@@ -1271,7 +1272,7 @@
    "at": "in",
    "section": "sec-17-11",
    "boss": true,
-   "unit": 150,
+   "unit": 128,
    "row": [
     {
      "file": "assets/photography/ast-0202-boss-model-last-giant.png",
@@ -1325,7 +1326,7 @@
    "at": "in",
    "section": "sec-17-16",
    "boss": true,
-   "unit": 150,
+   "unit": 128,
    "row": [
     {
      "file": "assets/photography/ast-0202-boss-model-vordt.png",
@@ -1385,48 +1386,6 @@
    "caption": "<strong>Tokens, tiles and cards.</strong> All are of the core set but the mega-boss board and the enemy data card."
   },
   {
-   "name": "invaders-of-the-gauntlet",
-   "asset": "AST-0138",
-   "at": "in",
-   "section": "sec-19-4",
-   "after_text": "Section Encounters Boss One: Invader",
-   "row": [
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-invader-armorer-dennis.png",
-     "width": "94pt",
-     "label": "Armorer Dennis",
-     "alt": "An armoured invader with a long sword and a tall kite shield."
-    },
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-invader-brylex.png",
-     "width": "120pt",
-     "label": "Invader Brylex",
-     "alt": "An invader in a pointed hat who thrusts a barbed greatsword forward."
-    }
-   ]
-  },
-  {
-   "name": "invaders-of-the-ice-cave",
-   "asset": "AST-0138",
-   "at": "in",
-   "section": "sec-19-15",
-   "after_text": "The section ends when the encounter",
-   "row": [
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-invader-melinda-the-butcher.png",
-     "width": "62pt",
-     "label": "Melinda the Butcher",
-     "alt": "A hooded invader with a broad axe over her shoulder."
-    },
-    {
-     "file": "assets/photography/ast-0138-expansion-miniature-invader-oliver-the-collector.png",
-     "width": "98pt",
-     "label": "Oliver the Collector",
-     "alt": "An invader in a horned helm with a spiked club in one hand and a sword raised in the other."
-    }
-   ]
-  },
-  {
    "file": "assets/diagrams/ast-0220-class-emblem.svg",
    "asset": "AST-0220",
    "at": "in",
@@ -1441,7 +1400,7 @@
    "asset": "AST-0219",
    "at": "in",
    "section": "sec-7-8",
-   "after_text": "Hidden Wall.",
+   "after_text": "Shuffle the card back into the trap deck",
    "width": "252pt",
    "alt": "Two cards of the Events Expansion II with their parts named. The event card Emboldened Regiment: the level at the upper left, the set symbol at the upper right, the discard icon below it, and the effect in a panel at the foot. The trap card Howling Tempest: the trap icon at the upper left, the set symbol at the upper right, thirteen nodes of which six are marked with orange spikes, and at the foot, for each of three levels, the damage on a sword, the dodge difficulty and the frostbite icon."
   },
@@ -1622,31 +1581,31 @@
    "section": "sec-2-5",
    "after_text": "In all, 519 treasure cards",
    "row": [
-        {
-          "file": "assets/frames/ast-0086-equipment-card-hand-axe.png",
-          "width": "56pt",
-          "label": "Hand Axe",
-          "alt": "The starting equipment card Hand Axe."
-        },
-        {
-          "file": "assets/frames/ast-0086-equipment-card-winged-spear.png",
-          "width": "56pt",
-          "label": "Winged Spear",
-          "alt": "The treasure card Winged Spear, a two-handed weapon."
-        },
-        {
-          "file": "assets/frames/ast-0086-equipment-card-chloranthy-ring.png",
-          "width": "56pt",
-          "label": "Chloranthy Ring",
-          "alt": "The treasure card Chloranthy Ring, an armour upgrade."
-        },
-        {
-          "file": "assets/frames/ast-0086-equipment-card-ember.png",
-          "width": "56pt",
-          "label": "Ember",
-          "alt": "The ember card."
-        }
-      ]
+    {
+     "file": "assets/frames/ast-0086-equipment-card-hand-axe.png",
+     "width": "56pt",
+     "label": "Hand Axe",
+     "alt": "The starting equipment card Hand Axe."
+    },
+    {
+     "file": "assets/frames/ast-0086-equipment-card-winged-spear.png",
+     "width": "56pt",
+     "label": "Winged Spear",
+     "alt": "The treasure card Winged Spear, a two-handed weapon."
+    },
+    {
+     "file": "assets/frames/ast-0086-equipment-card-chloranthy-ring.png",
+     "width": "56pt",
+     "label": "Chloranthy Ring",
+     "alt": "The treasure card Chloranthy Ring, an armour upgrade."
+    },
+    {
+     "file": "assets/frames/ast-0086-equipment-card-ember.png",
+     "width": "56pt",
+     "label": "Ember",
+     "alt": "The ember card."
+    }
+   ]
   },
   {
    "name": "boss-models",
@@ -1679,7 +1638,7 @@
    ]
   }
  ],
- "target_pages": 72,
+ "target_pages": 78,
  "heroes": {
   "01": {
    "header": {
@@ -1689,24 +1648,26 @@
   },
   "02": {},
   "03": {},
-  "04": {
-   "header": {
-    "file": "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png"
-   },
-   "end_art": {
-    "file": "assets/art/ast-0130-kalameet-overgrown-forest-gate.jpg",
-    "w": 288
-   }
-  },
+  "04": {},
   "05": {
    "header": {
     "file": "assets/art/ast-0129-env-white-city-spires-2017.png"
    }
   },
-  "06": {},
+  "06": {
+   "end_art": {
+    "file": "assets/art/ast-0158-guardian-dragon-cover-art-only.jpg",
+    "w": 520
+   }
+  },
   "07": {
    "header": {
     "file": "assets/art/ast-0128-ashen-one-key-art.jpg"
+   },
+   "end_art": {
+    "file": "assets/art/ast-0121-tomb-cavern-with-skull-pillar.jpg",
+    "w": 520,
+    "min": 150
    }
   },
   "08": {
@@ -1715,8 +1676,8 @@
    },
    "end_art": {
     "file": "assets/art/ast-0130-cover-explorers-art-only.jpg",
-    "w": 252,
-    "column": true
+    "w": 288,
+    "min": 150
    }
   },
   "09": {
@@ -1726,7 +1687,14 @@
   },
   "10": {
    "header": {
-    "file": "assets/art/ast-0130-phantoms-ruined-castle-on-cliff.jpg"
+    "file": "assets/art/ast-0130-phantoms-ruined-castle-on-cliff.jpg",
+    "span": "full",
+    "max_h": 290
+   },
+   "end_art": {
+    "file": "assets/art/ast-0129-concept-stone-bridge-and-city-lifted.jpg",
+    "w": 520,
+    "min": 200
    }
   },
   "11": {
@@ -1753,7 +1721,8 @@
   },
   "13": {
    "header": {
-    "file": "assets/art/ast-0203-concept-mimic-on-dim-ground.jpg"
+    "file": "assets/art/ast-0203-concept-mimic-on-dim-ground.jpg",
+    "max_h": 200
    }
   },
   "14": {
@@ -1765,9 +1734,20 @@
   "15": {
    "header": {
     "file": "assets/art/ast-0162-vordt-on-dim-ground.jpg"
+   },
+   "end_art": {
+    "file": "assets/art/ast-0160-manus-cover-art-only.jpg",
+    "w": 520,
+    "min": 200
    }
   },
-  "16": {},
+  "16": {
+   "end_art": {
+    "file": "assets/art/ast-0163-asylum-demon-cover-art-only.jpg",
+    "w": 520,
+    "min": 200
+   }
+  },
   "17": {
    "end_art": {
     "file": "assets/art/ast-0130-phantoms-procession-graded.jpg",
@@ -1776,7 +1756,7 @@
   },
   "18": {
    "header": {
-    "file": "assets/art/ast-0129-concept-stone-bridge-and-city-lifted.jpg"
+    "file": "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png"
    }
   },
   "19": {
@@ -2509,19 +2489,32 @@
   "mode": "whole",
   "max_blank": 140,
   "max_blank_for": {
-   "sec-9-5": 170,
+   "sec-9-5": -1,
    "sec-15-6": 40,
-   "sec-4-3": 60,
-    "sec-7-5": 60
+   "sec-4-3": -1,
+   "sec-7-5": 60,
+   "sec-2-4": -1,
+   "sec-9-6": -1,
+   "sec-10-3": -1,
+   "sec-10-2": -1,
+   "sec-2-6": -1,
+   "sec-2-7": -1,
+   "sec-4-4": -1,
+   "sec-9-4": -1,
+   "sec-18-8": -1,
+   "sec-18-7": -1,
+   "sec-18-6": -1,
+   "sec-17-11": -1,
+   "sec-17-13": -1,
+   "sec-17-16": -1,
+   "sec-17-12": -1
   },
   "max_band": 340,
   "cost_page": 110,
   "cost_split": 160,
   "end_min": 240,
   "force": {
-    "sec-19-14": "page",
-    "sec-19-3": "page",
-    "app-a-boss-encounter-levels": "column",
+   "sec-19-3": "page",
    "sec-6-1": "column",
    "sec-17-1": "column",
    "sec-17-3": "page",
@@ -2529,14 +2522,13 @@
    "sec-17-6": "page",
    "sec-17-8": "column",
    "sec-17-10": "page",
-   "sec-17-12": "column",
    "sec-17-14": "page",
    "sec-17-15": "page",
-   "sec-17-16": "column",
    "sec-17-17": "page",
    "sec-17-18": "column",
    "sec-17-19": "page",
-   "sec-17-20": "column"
+   "sec-17-20": "column",
+   "sec-6-3": "page"
   }
  },
  "frontispiece": {
@@ -2565,12 +2557,15 @@
  },
  "gallery_rotate": {},
  "wide_sections": {
-  "sec-17-2": ["fig-unit-ornstein", "fig-unit-smough"]
+  "sec-17-2": [
+   "fig-unit-ornstein",
+   "fig-unit-smough"
+  ]
  },
  "no_endmark": [
-  "ch-10",
+  "ch-02",
   "ch-13",
-  "ch-16"
+  "ch-2"
  ],
  "title_breaks": {
   "app-a": "New Treasure Cards"
@@ -2702,7 +2697,7 @@
   "tomb-colossus-and-lone-knight": "Many long arms with blades rise from a great wheeled throne above a lone knight in the water.",
   "vordt-on-dim-ground": "Vordt, an armoured beast white with frost, crouches over his mace on black.",
   "vordt-art-vordt-on-black": "Vordt, an armoured beast white with frost, crouches over his mace in the dark.",
-  "concept-stone-bridge-and-city-lifted": "The dark arch of a stone bridge over water, a city in the haze beyond.",
+  "concept-stone-bridge-and-city-lifted": "A great stone bridge over dark water, with the towers of a city behind it.",
   "anor-londo-spires-at-sunset": "The spires, buttresses and arches of Anor Londo in the red light of sunset.",
   "phantoms-knight-among-blue-spirits": "A knight in silhouette, seen from behind, among glowing blue spirits.",
   "ruined-cathedral-interior": "The inside of a ruined cathedral, light falling through its broken dome.",
@@ -2752,7 +2747,10 @@
   "env-artorias-crouched": "A knight in a blue cloak and a helm with a long dark plume crouches in a ruined hall, a greatsword across his knee.",
   "concept-crystal-lizard": "A crystal lizard: a squat creature with a rough stone hide and a cluster of great pale crystals growing from its back.",
   "phantoms-procession-graded": "A robed giant with a sword stands in a ruined hall in the rain as a band of figures passes below.",
-  "gaping-dragon-cover-art-only": "The Gaping Dragon bears down, a crown of teeth and horns against a pale sky."
+  "gaping-dragon-cover-art-only": "The Gaping Dragon bears down, a crown of teeth and horns against a pale sky.",
+  "guardian-dragon-cover-art-only": "The Guardian Dragon crouches with its head low, fire in its mouth and its wings raised.",
+  "manus-cover-art-only": "Manus, Father of the Abyss, with great curved horns set with red eyes.",
+  "asylum-demon-cover-art-only": "The Asylum Demon, a broad horned giant with bared teeth, holds a great hammer."
  },
  "keep_parts": [],
  "part_pages": {},
@@ -2760,9 +2758,7 @@
   "sec-7-5"
  ],
  "rule_heads": [],
- "set_apart": [
-  
- ],
+ "set_apart": [],
  "no_rule": [],
  "air": {},
  "column_at": {},

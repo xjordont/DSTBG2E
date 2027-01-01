@@ -5,6 +5,9 @@
  "assets/art/ast-0121-knight-resting-at-bonfire-wide-2017.jpg": [
   "frontispiece, chapter 11"
  ],
+ "assets/art/ast-0121-tomb-cavern-with-skull-pillar.jpg": [
+  "closing painting, chapter 7"
+ ],
  "assets/art/ast-0122-ruined-keep-over-graveyard-portrait.jpg": [
   "closing painting, Appendix A"
  ],
@@ -30,7 +33,7 @@
   "closing painting, Appendix B"
  ],
  "assets/art/ast-0129-concept-stone-bridge-and-city-lifted.jpg": [
-  "frontispiece, chapter 18"
+  "closing painting, chapter 10"
  ],
  "assets/art/ast-0129-env-burning-town-below-castle.png": [
   "frontispiece, chapter 9"
@@ -47,14 +50,11 @@
  "assets/art/ast-0130-cover-characters-hood-in-shadow.jpg": [
   "part-2"
  ],
- "assets/art/ast-0130-cover-explorers-art-only.jpg": [
-  "closing painting, chapter 8"
- ],
  "assets/art/ast-0130-cover-phantoms-invader-toned.jpg": [
   "part-5"
  ],
  "assets/art/ast-0130-iron-keep-throne-in-fire-clouds.png": [
-  "frontispiece, chapter 4"
+  "frontispiece, chapter 18"
  ],
  "assets/art/ast-0130-kalameet-over-lone-knight-faded.png": [
   "back cover"
@@ -71,8 +71,17 @@
  "assets/art/ast-0130-phantoms-shanty-town-in-the-murk-lifted.jpg": [
   "frontispiece, chapter 12"
  ],
+ "assets/art/ast-0158-guardian-dragon-cover-art-only.jpg": [
+  "closing painting, chapter 6"
+ ],
+ "assets/art/ast-0160-manus-cover-art-only.jpg": [
+  "closing painting, chapter 15"
+ ],
  "assets/art/ast-0162-vordt-on-dim-ground.jpg": [
   "frontispiece, chapter 15"
+ ],
+ "assets/art/ast-0163-asylum-demon-cover-art-only.jpg": [
+  "closing painting, chapter 16"
  ],
  "assets/art/ast-0203-concept-mimic-on-dim-ground.jpg": [
   "frontispiece, chapter 13"
@@ -228,13 +237,13 @@
   "figure, §2.5"
  ],
  "assets/frames/ast-0088-behaviour-card-deaths-embrace.png": [
-  "figure, chapter 8"
+  "figure, §8.5"
  ],
  "assets/frames/ast-0088-behaviour-card-sword-slam.png": [
-  "figure, chapter 8"
+  "figure, §8.5"
  ],
  "assets/frames/ast-0088-enemy-card-mushroom-parent.png": [
-  "figure, chapter 8"
+  "figure, §8.5"
  ],
  "assets/frames/ast-0088-enemy-card-stone-guardian.png": [
   "figure, §8.4"
@@ -1051,12 +1060,6 @@
  "assets/photography/ast-0138-expansion-miniature-firebomb-hollow.png": [
   "figure, §9.6"
  ],
- "assets/photography/ast-0138-expansion-miniature-invader-armorer-dennis.png": [
-  "figure, §19.4"
- ],
- "assets/photography/ast-0138-expansion-miniature-invader-brylex.png": [
-  "figure, §19.4"
- ],
  "assets/photography/ast-0138-expansion-miniature-invader-fencer-sharron.png": [
   "figure, §2.4"
  ],
@@ -1071,12 +1074,6 @@
  ],
  "assets/photography/ast-0138-expansion-miniature-invader-marvelous-chester.png": [
   "figure, §2.4"
- ],
- "assets/photography/ast-0138-expansion-miniature-invader-melinda-the-butcher.png": [
-  "figure, §19.15"
- ],
- "assets/photography/ast-0138-expansion-miniature-invader-oliver-the-collector.png": [
-  "figure, §19.15"
  ],
  "assets/photography/ast-0138-expansion-miniature-invader-paladin-leeroy.png": [
   "gallery, end of chapter 12"

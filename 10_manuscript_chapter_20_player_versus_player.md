@@ -7,7 +7,7 @@ After each boss is defeated (*mini-boss*, *main-boss* and *mega-boss*), a player
 - Remove all enemy models and *trap* tokens from the boss tile.
 - A character who is dead or *lost* when the boss falls, a *summon* and an *invader* are left out of PvP.
 - Restore each character taking part as a *rest* at the *bonfire* restores them (see §11.2).
-- Each character's model is placed on a corner *node* of the boss tile, one to a corner. The characters choose their corners in ascending *threat* order. A die roll settles each tie, here and in the order of turns. Where a corner node may not be entered, the nearest node that may is used.
+- Each character's model is placed on a corner *node* of the boss tile, one to a corner. The characters choose their corners in ascending *threat* order. Where a corner node may not be entered, the nearest node that may is used.
 - The *aggro* token is not used.
 
 ## 20.2 The Fight

@@ -668,6 +668,27 @@ def lines(t, width, size, weight=400, fam='Libre Caslon Text', ls=0):
     return wrap(w)
 
 
+class Panels:
+    """Four pictures of one tile, two and two, each a part of the figure drawn k times as large, its words at its right in the
+    size of the text. The parts are drawn as if in one row, W and a gap apart; `at(i)` opens the group that puts part i in its
+    place, and `end()` closes it."""
+    def __init__(s, f, W, gap, S, top, deep, k=1.3, col=266):
+        s.f, s.W, s.gap, s.S, s.top, s.k, s.col, s.H = f, W, gap, S, top, k, col, 20 + k * deep
+
+    def at(s, i):
+        x, y = i % 2 * s.col + 6, i // 2 * s.H + 18
+        s.f.add(f'<g transform="translate({n2(x - s.k * (i * (s.W + s.gap) + (s.W - s.S) / 2))},{n2(y - s.k * s.top)}) scale({s.k})">')
+
+    def end(s): s.f.add('</g>')
+
+    def words(s, i, head, t):
+        keep = list(s.f.words); x, y = i % 2 * s.col + 6, i // 2 * s.H
+        s.f.badge(x + 5, y + 7.4, i + 1, 5.6, None)
+        s.f.text(x + 15, y + 10.6, head, 9.1, RUBRIC, 700, 'start'); a = x + s.k * s.S + 10
+        for j, l in enumerate(lines(t, s.col - 12 - s.k * s.S - 17, 8.8)): s.f.text(a, y + 26 + j * 11.8, l, 8.8, INK, 400, 'start', 'Libre Caslon Text', 0)
+        s.f.words = keep
+
+
 def round_played_out():
     """One whole round of a party of two, from the examples of 9.3, 9.5 and 10.3: the enemy's turn, then the Warrior's."""
     soldier, assassin, warrior, way, aside = (1, 1), (1, 3), (4, 2), (3, 3), (2, 4)
@@ -677,7 +698,7 @@ def round_played_out():
     need(d[assassin] <= card_move, 'F28: the Soldier reaches the Assassin'); need(aside in adjacent(assassin) and sum(dodges) >= hard, 'F28, 9.5')
     need(way in adjacent(warrior) and assassin in adjacent(way) and ranges(warrior)[assassin] == 2 and way != aside, 'F28, 10.1: one node walked, one run')
     need(wounds == 3 and wounds >= health, 'F28, 10.3'); need((health, value) == (2, 5), 'F28, 8.3')
-    W, gap, S, r, top = 122.5, 10, 112, 7.4, 14; f = Fig(4 * W + 3 * gap, 188); num = 'Libre Caslon Text'
+    W, gap, S, r, top = 122.5, 10, 112, 7.4, 14; f = Fig(520, 404); P4 = Panels(f, W, gap, S, top, 140); f.h = 2 * P4.H - 6; num = 'Libre Caslon Text'
     heads = ('The start', 'The enemy\u2019s turn', 'The Warrior moves', 'The Warrior attacks')
     words = (f'A Hollow Soldier stands one node from the Assassin, two from the Warrior. It has {health} health.',
              f'It moves one node and attacks for {value}. The Assassin pays a stamina, dodges and steps away.',
@@ -685,20 +706,17 @@ def round_played_out():
              f'The Battle Axe, in two hands, rolls {sum(roll)} after a reroll. The Soldier dies: the encounter is cleared.')
     held = ({soldier: r, assassin: r, warrior: r}, {soldier: 0, assassin: 0, warrior: r, aside: r}, {assassin: 0, warrior: 0, way: 0, aside: r}, {assassin: 0, aside: r}); T = []
     for i in range(4):
-        x = i * (W + gap); f.badge(x + 5.4, 5.6, i + 1, 5.2, None); f.text(x + 14, 8.4, heads[i], 8, RUBRIC, 700, 'start')
-        T.append(Tile(f, x + (W - S) / 2, top, S, held=held[i]))
-        for k, l in enumerate(lines(words[i], W + 6, 7.8)): f.text(x + W / 2, 162 + k * 10, l, 7.8, INK, 400, 'middle', num, 0)
-        if i < 3: f.arrow((x + W - 4, top + S / 2), (x + W + gap + 4, top + S / 2), case=None, head=4.6, w=1.4)
+        x = i * (W + gap); P4.at(i); T.append(Tile(f, x + (W - S) / 2, top, S, held=held[i])); P4.end(); P4.words(i, heads[i], words[i])
     m = top + S + 14
 
     def die(x, fill, n=None, s=18.4):
         hex_die(f, x, m, s, fill)
         if n is not None: f.glyph(x, m - .7, str(n), 7.2, IVORY, 400, num)
     # 1: who stands where
-    t = T[0]; f.enemy(*t.at(soldier), r)
+    P4.at(0); t = T[0]; f.enemy(*t.at(soldier), r)
     for x, n, c, name in ((8, assassin, 'A', 'Assassin'), (74, warrior, 'W', 'Warrior')): f.character(*t.at(n), r, c); f.character(x + 1, m, 6.4, c); f.text(x + 10, m + 2.5, name, anchor='start')
     # 2: the move, the attack, the dodge
-    t = T[1]; X, Y = t.at(assassin); t.node(soldier); f.character(*t.at(warrior), r, 'W'); g, e = (X - 6.6, Y + 4), (X + 6.4, Y - 4.4)
+    P4.end(); P4.at(1); t = T[1]; X, Y = t.at(assassin); t.node(soldier); f.character(*t.at(warrior), r, 'W'); g, e = (X - 6.6, Y + 4), (X + 6.4, Y - 4.4)
     f.arrow(t.at(soldier), e, 5, 9); f.circle(*g, r, 'none', INK, .7, ' stroke-dasharray="1.8 1.5"'); f.enemy(*e, r); f.arrow(g, t.at(aside), r + 1.2, r + 1.6, w=1.4, head=5); f.character(*t.at(aside), r, 'A')
     x = W + gap; attack_value(f, x + 13, m, 23, value); cube(f, x + 39, m, 12, 'S'); sign = redrawn('ast-0062-dodge')
     for dx, n in zip((60, 78.6), dodges):
@@ -706,17 +724,17 @@ def round_played_out():
         if n: k = 10.4 / sign.width; f.image(tint(sign, IVORY), x + dx - 5.2, m - .7 - sign.height * k / 2, 10.4, sign.height * k, 600)
     f.add(f'<path d="M{n2(x + 90)},{n2(m - 4.6)} l6.4,2.8 l-6.4,2.8 M{n2(x + 90)},{n2(m + 4)} h6.4" fill="none" stroke="{INK}" stroke-width="1.2"/>'); f.circle(x + 107, m, 7.6, IVORY, INK, .9); f.glyph(x + 107, m, str(hard), 7.2, INK, 400, num)
     # 3: a walk and a run
-    t = T[2]; X, Y = t.at(assassin); w, v = t.at(warrior), t.at(way); f.character(*t.at(aside), r, 'A'); f.enemy(X - 7.6, Y, r); f.character(X + 8, Y, r, 'W')
+    P4.end(); P4.at(2); t = T[2]; X, Y = t.at(assassin); w, v = t.at(warrior), t.at(way); f.character(*t.at(aside), r, 'A'); f.enemy(X - 7.6, Y, r); f.character(X + 8, Y, r, 'W')
     t.node(warrior); t.node(way); f.arrow(w, v, 5, 5); f.arrow(v, (X + 8, Y), 5, r + 1.6); f.text(v[0] + 7, v[1] + 4.6, 'Walk', anchor='start'); f.text((X + 8 + r + v[0] - 3) / 2, Y - 5.6, 'Run')
     x = 2 * (W + gap); cube(f, x + W / 2 - 30, m, 12, 'S'); f.text(x + W / 2 - 20, m + 2.5, 'One stamina', anchor='start')
     # 4: the blow
-    t = T[3]; X, Y = t.at(assassin); f.character(*t.at(aside), r, 'A'); f.character(X + 8, Y, r, 'W'); f.enemy(X - 7.6, Y, r)
+    P4.end(); P4.at(3); t = T[3]; X, Y = t.at(assassin); f.character(*t.at(aside), r, 'A'); f.character(X + 8, Y, r, 'W'); f.enemy(X - 7.6, Y, r)
     for c, sw in ((TILE, 3.4), (RED, 1.7)):
         for k in (-1, 1): f.line(X - 7.6 - 8 * k, Y - 8, X - 7.6 + 8 * k, Y + 8, c, sw)
     x = 3 * (W + gap) - 1; die(x + 8.6, INK, roll[0], 17); die(x + 25.6, INK, roll[1], 17)
     f.rect(x + 37, m - .6, 4.6, 1.2, INK); f.glyph(x + 46.4, m, str(block_), 7.2, INK, 400, num); f.text(x + 50.4, m + 2.5, 'Block', anchor='start')
     for yy in (-1.7, 1.7): f.rect(x + 77, m + yy - .6, 4.6, 1.2, INK)
-    f.glyph(x + 87, m, str(wounds), 7.2, RED, 700, num); f.text(x + 91.6, m + 2.5, 'Wounds', fill=RED, anchor='start')
+    f.glyph(x + 87, m, str(wounds), 7.2, RED, 700, num); f.text(x + 91.6, m + 2.5, 'Wounds', fill=RED, anchor='start'); P4.end()
     return f
 
 
@@ -795,7 +813,7 @@ def boss_round_played_out():
     need(arcs(mid, knight, knight) == {'front'} and arcs(mid, knight, assassin) == {'left'} and assassin in adjacent(mid) and knight in adjacent(mid), 'F9, 15.6')
     struck = [n for n in NODES if ranges(mid)[n] == 1 and 'front' in arcs(mid, knight, n)]; need(sorted(struck) == [(1, 1), (2, 0), (3, 1)], 'F9, 16.3 Area attack')
     health, heat, block_, value, roll, mod = 16, 15, 3, 6, (2, 2, 1), -1; total = sum(roll) + mod; wounds = total - block_; need((total, wounds, health - wounds) == (4, 1, heat), 'F9, 10.3, 15.5')       # cards.json Artorias; gear.json Estoc, bb-1, and the black die of a weak arc
-    W, gap, S, r, top, R = 122.5, 10, 112, 7.4, 14, 13; f = Fig(4 * W + 3 * gap, 208); num = 'Libre Caslon Text'; face_ = bearing(mid, knight)
+    W, gap, S, r, top, R = 122.5, 10, 112, 7.4, 14, 13; f = Fig(520, 420); P4 = Panels(f, W, gap, S, top, 145); f.h = 2 * P4.H - 6; num = 'Libre Caslon Text'; face_ = bearing(mid, knight)
     heads = ('The start', 'The boss moves', 'The boss attacks', 'The Assassin\u2019s turn')
     words = ('The Knight and the Assassin are both two nodes away. The Knight holds the aggro token and so is the target.', 'Artorias turns to face the adjacent node nearest the Knight and moves into it.',
              'The front arc is struck, to a range of 1. The Knight defends against 6; if hit, the Knight is staggered. The Assassin stands in the left arc and is not attacked.',
@@ -804,10 +822,7 @@ def boss_round_played_out():
 
     def under(t): hatch(f, wedge(t, 'front')); dots(f, wedge(t, 'left'))
     for i in range(4):
-        x = i * (W + gap); f.badge(x + 5.4, 5.6, i + 1, 5.2, None); f.text(x + 14, 8.4, heads[i], 8, RUBRIC, 700, 'start')
-        T.append(Tile(f, x + (W - S) / 2, top, S, held=held[i], **({'under': under} if i > 1 else {})))
-        for k, l in enumerate(lines(words[i], W - 2, 7.6)): f.text(x + W / 2, 161 + k * 9.6, l, 7.6, INK, 400, 'middle', num, 0)
-        if i < 3: f.arrow((x + W - 4, top + S / 2), (x + W + gap + 4, top + S / 2), case=None, head=4.6, w=1.4)
+        x = i * (W + gap); P4.at(i); T.append(Tile(f, x + (W - S) / 2, top, S, held=held[i], **({'under': under} if i > 1 else {}))); P4.end(); P4.words(i, heads[i], words[i])
     m = top + S + 14
 
     def two(t, aggro='K'):
@@ -815,15 +830,15 @@ def boss_round_played_out():
             if c == 'A' and aggro == 'A': continue
             f.character(*t.at(n), r, c)
         if aggro == 'K': K = t.at(knight); f.aggro(K[0] - 16, K[1], 10, TILE)
-    t = T[0]; f.boss(*t.at(start), R, 270, crown=True); two(t)
+    P4.at(0); t = T[0]; f.boss(*t.at(start), R, 270, crown=True); two(t)
     for x, c, name in ((14, 'K', 'Knight'), (70, 'A', 'Assassin')): f.character(x, m, 6.4, c); f.text(x + 10, m + 2.5, name, anchor='start')
-    t = T[1]; B, Q = t.at(start), t.at(mid); f.circle(*B, R, 'none', INK, .7, ' stroke-dasharray="1.8 1.5"'); f.arrow(B, Q, R + .6, R + 9, w=1.4, head=5); f.boss(*Q, R, face_, crown=True); two(t); f.turn(*B, R + 4.6, -82, -14, w=1.2, head=4.4)
+    P4.end(); P4.at(1); t = T[1]; B, Q = t.at(start), t.at(mid); f.circle(*B, R, 'none', INK, .7, ' stroke-dasharray="1.8 1.5"'); f.arrow(B, Q, R + .6, R + 9, w=1.4, head=5); f.boss(*Q, R, face_, crown=True); two(t); f.turn(*B, R + 4.6, -82, -14, w=1.2, head=4.4)
     f.text(W + gap + W / 2, m + 2.5, 'Overhead Cleave')
-    t = T[2]; t.dividers(0)
+    P4.end(); P4.at(2); t = T[2]; t.dividers(0)
     for n in struck:
         if n != knight: t.struck(n)
     f.boss(*t.at(mid), R, face_, crown=True); K = t.at(knight); f.circle(*K, 9.4, IVORY, GREEN, 2); two(t); x = 2 * (W + gap); attack_value(f, x + 44, m, 23, value); condition(f, 'Stagger', x + 78, m, 18)
-    t = T[3]; t.dividers(0); X, Y = t.at(mid); f.boss(X, Y, R, face_, crown=True); f.character(*t.at(knight), r, 'K'); f.circle(X - R - 1, Y, r + .8, IVORY); f.character(X - R - 1, Y, r, 'A')
+    P4.end(); P4.at(3); t = T[3]; t.dividers(0); X, Y = t.at(mid); f.boss(X, Y, R, face_, crown=True); f.character(*t.at(knight), r, 'K'); f.circle(X - R - 1, Y, r + .8, IVORY); f.character(X - R - 1, Y, r, 'A')
     t.node(assassin); f.arrow(t.at(assassin), (X - R - 1, Y), 4.6, r + 1, w=1.4, head=4.4); f.aggro(X - R - 1, Y + 15, 10, TILE); x = 3 * (W + gap) - 1
 
     def die(x, n, s=16): hex_die(f, x, m, s, INK); f.glyph(x, m - .7, str(n), 7, IVORY, 400, num)
@@ -831,7 +846,7 @@ def boss_round_played_out():
     for dx, n in zip((9, 24, 39), roll): die(x + dx, n, 14.6)
     minus = lambda x_, y_: f.rect(x_, y_ - .6, 4.6, 1.2, INK); equal = lambda x_, y_: [f.rect(x_, y_ + d - .6, 4.6, 1.2, INK) for d in (-1.7, 1.7)]
     minus(x + 50.4, m); f.glyph(x + 59.6, m, '1', 7.2, INK, 400, num); minus(x + 65, m); f.glyph(x + 74.2, m, str(block_), 7.2, INK, 400, num); f.text(x + 79, m + 2.5, 'Block', anchor='start')
-    equal(x + 65, k); f.glyph(x + 74.2, k, str(wounds), 7.2, RED, 700, num); f.text(x + 79, k + 2.5, 'Wound', fill=RED, anchor='start'); need(sum(roll) - 1 - block_ == wounds, '16.6: the sum')
+    equal(x + 65, k); f.glyph(x + 74.2, k, str(wounds), 7.2, RED, 700, num); f.text(x + 79, k + 2.5, 'Wound', fill=RED, anchor='start'); need(sum(roll) - 1 - block_ == wounds, '16.6: the sum'); P4.end()
     return f
 
 
@@ -1149,7 +1164,7 @@ def token_plate():
     """2.8: the pieces of the core set by which play is marked, over the full measure: tokens and cubes, then dial and tiles.
     The round tokens are cut from the photograph of AST-0132.6, three more from the component page of the 2017 rulebook
     (AST-0208); the dial, the tiles and the mega-boss board are AST-0205, 0133, 0209, 0098 and 0157."""
-    A = Image.open(PHOTO / 'ast-0132-token-array-souls-wounds-conditions-terrain.png').convert('RGBA'); f = Fig(520, 358)
+    A = Image.open(PHOTO / 'ast-0132-token-array-souls-wounds-conditions-terrain.png').convert('RGBA'); f = Fig(520, 330)
     pic = lambda n: Image.open(PHOTO / f'ast-0208-token-{n}-2017.png').convert('RGB')
 
     def disc(im):
@@ -1168,7 +1183,7 @@ def token_plate():
     im = pic('fog-gate'); w = 58; h = w * im.height / im.width; f.image(im, 219 - w / 2, y - h / 2, w, h); f.rect(219 - w / 2, y - h / 2, w, h, 'none', INK, .6); f.text(219, low, 'Fog gate')
     for x, n in ((286, 'Bleed'), (330, 'Poison'), (377, 'Frostbite'), (425, 'Stagger')): condition(f, n, x, y, 25); f.text(x, low, n)
     f.image(disc(pic('first-activation')), 486 - 13.5, y - 13.5, 27, 27); f.text(486, low, 'First activation')
-    top, H = 104, 98; low = 213; x = 0
+    top, H = 104, 88; low = 203; x = 0
     im = Image.open(PHOTO / 'ast-0205-token-spark-dial-assembled.png').convert('RGBA'); D = 80; f.image(im, x, top + (H - D) / 2, D, D * im.height / im.width); f.text(x + D / 2, low, 'Spark dial')
     boss = Image.open(OUT / 'ast-0098-boss-behaviour-card-anatomy-2022.png').convert('RGB'); W, h = boss.size; boss = boss.crop((round(W * .091), round(h * .139), round(W * .910), round(h * .891)))
     boss = boss.crop((boss.width // 2, 0, boss.width, boss.height)).rotate(-90, expand=True)
@@ -1177,7 +1192,7 @@ def token_plate():
     gap = (520 - 80 - 4 * H) / 4; x = 80 + gap
     for im, n in things: w = H * im.width / im.height; f.image(im, x, top, w, H); f.rect(x, top, w, H, 'none', WALL, .8); f.text(x + w / 2, low, n); x += H + gap
     # the kinds of card
-    top, H, low = 230, 116, 357; F = ROOT / 'assets/frames'
+    top, H, low = 218, 100, 329; F = ROOT / 'assets/frames'
     cards = [(rounded(Image.open(F / n).convert('RGBA')), t) for n, t in (('ast-0207-encounter-card-demon-ruins-2017-scan.png', 'Encounter card'), ('ast-0207-equipment-card-shortsword-2017-scan.png', 'Treasure card'), ('ast-0088-enemy-card-skeleton-soldier.png', 'Enemy data card'),
              ('ast-0201-boss-card-dancer-of-the-boreal-valley.png', 'Boss data card'), ('ast-0088-behaviour-card-blade-dance-2017.png', 'Behaviour card'))]
     ws = [H * im.width / im.height for im, _ in cards]; gap = (520 - sum(ws)) / 5; x = gap / 2

@@ -920,6 +920,11 @@ k_, w_ = Char('Knight', RG), Char('Warrior', RG); (k_, w_), f = duel(None, RG, p
 f.strike(k_, foe, dict(k_.options['R'][0], dice='', mod=0, fx=['bleed']))
 check('bleed damage set off by an attack that did no damage of its own is the attacker\'s: it is counted and the aggro token follows',
       foe.hp == 47 and f.dealt.get(k_) == 3 and f.aggro is k_, (foe.hp, f.dealt.get(k_), f.aggro.name))
+_rb = RG.but(burst_aggro=False); k_, w_ = Char('Knight', _rb), Char('Warrior', _rb); (k_, w_), f = duel(None, _rb, party=[k_, w_], enemies=['Sentinel']); foe = f.foes[0]; foe.bleed = True; f.aggro = w_; f.dealt = {}
+f.strike(k_, foe, dict(k_.options['R'][0], dice='', mod=0, fx=['bleed'])); _b1 = (foe.hp, f.aggro is w_); foe.bleed = True
+f.strike(k_, foe, dict(k_.options['R'][0], dice='', mod=foe.armor + 1, fx=['bleed']))
+check('7.5: under the settled rules a bleed burst alone leaves the aggro token where it is; an attack that does damage moves it, burst or no burst',
+      _b1 == (47, True) and f.aggro is k_, (_b1, f.aggro.name))
 def parry_cost(armour, rules=RG, dice=1):
     out = set()
     for sd in range(60):
@@ -1661,6 +1666,22 @@ for _rr in (_rh, _off):
     _count.append((len(_hand), _seen, [(x.max, x.atk_bonus, x.node) for x in _fh.foes if x.name == 'Skeleton Soldier' and x not in _fh.escort]))
 check("17.7: one card of Nito's raises a Skeleton Soldier, scaled once, on the mini-boss spawn node, and never a fourth; earlier rulesets leave the icon out",
       _count[0] == (1, [3, 3], [(E.ENEMIES['Skeleton Soldier']['hp'] + 2, 1, E.IDX[(0, 0)])]) and _count[1][1] == [2, 2], _count)
+
+# The Dancer's data card: after a heat-up card is drawn and resolved her behaviour deck is shuffled, the discard pile left out
+def dancer(rules, heat):
+    """(the discard pile untouched, the same cards still in the deck, how many orders of the deck 40 such turns give)"""
+    orders = set(); whole = kept = True
+    for sd in range(40):
+        fd = E.Fight([Char(c, rules) for c in ('Knight', 'Warrior', 'Herald')], rules, random.Random(sd), boss='Dancer of the Boreal Valley'); d = fd.foes[0]
+        std = [c for c in d.card['cards'] if not c['heatup']]; hot = d.heat_cards[0]
+        d.deck = [hot if heat else std[4]] + std[:3]; d.discard = [std[3]]; d.seen = {c['name'] for c in std}; drawn = d.deck[0]
+        for c in fd.party: c.dmg = 0; c.node = E.IDX[(4, 0)]
+        fd.boss_turn(d); orders.add(tuple(c['name'] for c in d.deck)); whole &= d.discard == [std[3], drawn]
+        kept &= sorted(c['name'] for c in d.deck) == sorted(c['name'] for c in std[:3]) and (not heat or not rules.dancer or not d.seen & {c['name'] for c in d.deck})
+    return whole, kept, len(orders)
+_dn = [dancer(_r50, True), dancer(_r50, False), dancer(_r50.but(dancer=False), True)]
+check("the Dancer's deck is shuffled after each heat-up card she resolves, as her data card says, without the discard pile; not after another card, nor under earlier rulesets",
+      _dn[0][:2] == _dn[1][:2] == _dn[2][:2] == (True, True) and _dn[0][2] == 6 and _dn[1][2] == _dn[2][2] == 1, _dn)
 
 # ---------------------------------------------------------------- the printed cards, read from scans on 30 December 2026
 _gold = CARDS['Covetous Gold Serpent Ring']

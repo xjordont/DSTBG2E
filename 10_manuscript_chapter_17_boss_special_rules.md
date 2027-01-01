@@ -6,7 +6,7 @@ This chapter gives only what a boss's data card and behaviour cards do not say (
 
 ## 17.1 Dancer of the Boreal Valley
 
-The shuffle on the *data card* leaves the discard pile out.
+Her *data card* is played as printed: after a *heat-up* card is drawn and resolved, shuffle the behaviour deck. The discard pile is left as it is.
 
 ## 17.2 Ornstein and Smough
 

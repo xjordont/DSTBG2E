@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520pt" height="208pt" viewBox="0 0 520 208"><title>Boss turn</title>
-<circle cx="5.4" cy="5.6" r="5.2" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="3.92" y="8.15" font-family="Libre Caslon Text" font-weight="700" font-size="6.59" fill="#fbf6e8">1</text>
-<text x="14" y="8.4" font-family="Cinzel" font-weight="700" font-size="8" letter-spacing="0.2" fill="#7a2616">The start</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520pt" height="411pt" viewBox="0 0 520 411"><title>Boss turn</title>
+<g transform="translate(-0.83,-0.2) scale(1.3)">
 <rect x="5.25" y="14" width="112" height="112" fill="#dccda6"/>
 <rect x="8.25" y="17" width="106" height="106" fill="none" stroke="#c6b485" stroke-width="0.5"/>
 <rect x="5.25" y="14" width="112" height="112" fill="none" stroke="#3a322b" stroke-width="1.4"/>
@@ -79,15 +77,17 @@
 <line x1="93.25" y1="107.33" x2="89.52" y2="107.33" stroke="#8a6a1c" stroke-width="0.55"/>
 <line x1="94.81" y1="103.56" x2="92.17" y2="100.92" stroke="#8a6a1c" stroke-width="0.55"/>
 <circle cx="98.58" cy="107.33" r="3.73" fill="#f3ead2" stroke="#8a6a1c" stroke-width="1.1"/>
-<text x="10.26" y="161" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">The Knight and the Assassin</text>
-<text x="15.9" y="170.6" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">are both two nodes away.</text>
-<text x="12.09" y="180.2" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">The Knight holds the aggro</text>
-<text x="15.23" y="189.8" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">token and so is the target.</text>
-<line x1="118.5" y1="70" x2="133.28" y2="70" stroke="#231f20" stroke-width="1.4"/>
-<polygon points="136.5,70 131.9,72.12 132.91,70 131.9,67.88" fill="#231f20"/>
-<circle cx="137.9" cy="5.6" r="5.2" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="136.03" y="7.94" font-family="Libre Caslon Text" font-weight="700" font-size="6.32" fill="#fbf6e8">2</text>
-<text x="146.5" y="8.4" font-family="Cinzel" font-weight="700" font-size="8" letter-spacing="0.2" fill="#7a2616">The boss moves</text>
+</g>
+<circle cx="11" cy="7.4" r="5.6" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
+<text x="9.4" y="10.14" font-family="Libre Caslon Text" font-weight="700" font-size="7.1" fill="#fbf6e8">1</text>
+<text x="21" y="10.6" font-family="Cinzel" font-weight="700" font-size="9.1" letter-spacing="0.2" fill="#7a2616">The start</text>
+<text x="161.6" y="26" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">The Knight and the</text>
+<text x="161.6" y="37.8" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">Assassin are both</text>
+<text x="161.6" y="49.6" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">two nodes away.</text>
+<text x="161.6" y="61.4" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">The Knight holds</text>
+<text x="161.6" y="73.2" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">the aggro token</text>
+<text x="161.6" y="85" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">and so is the target.</text>
+<g transform="translate(92.92,-0.2) scale(1.3)">
 <rect x="137.75" y="14" width="112" height="112" fill="#dccda6"/>
 <rect x="140.75" y="17" width="106" height="106" fill="none" stroke="#c6b485" stroke-width="0.5"/>
 <rect x="137.75" y="14" width="112" height="112" fill="none" stroke="#3a322b" stroke-width="1.4"/>
@@ -159,14 +159,15 @@
 <line x1="225.75" y1="107.33" x2="222.02" y2="107.33" stroke="#8a6a1c" stroke-width="0.55"/>
 <line x1="227.31" y1="103.56" x2="224.67" y2="100.92" stroke="#8a6a1c" stroke-width="0.55"/>
 <circle cx="231.08" cy="107.33" r="3.73" fill="#f3ead2" stroke="#8a6a1c" stroke-width="1.1"/>
-<text x="148.87" y="161" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">Artorias turns to face the</text>
-<text x="147.3" y="170.6" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">adjacent node nearest the</text>
-<text x="148.59" y="180.2" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">Knight and moves into it.</text>
-<line x1="251" y1="70" x2="265.78" y2="70" stroke="#231f20" stroke-width="1.4"/>
-<polygon points="269,70 264.4,72.12 265.41,70 264.4,67.88" fill="#231f20"/>
-<circle cx="270.4" cy="5.6" r="5.2" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="268.56" y="8.08" font-family="Libre Caslon Text" font-weight="700" font-size="6.51" fill="#fbf6e8">3</text>
-<text x="279" y="8.4" font-family="Cinzel" font-weight="700" font-size="8" letter-spacing="0.2" fill="#7a2616">The boss attacks</text>
+</g>
+<circle cx="277" cy="7.4" r="5.6" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
+<text x="274.99" y="9.92" font-family="Libre Caslon Text" font-weight="700" font-size="6.81" fill="#fbf6e8">2</text>
+<text x="287" y="10.6" font-family="Cinzel" font-weight="700" font-size="9.1" letter-spacing="0.2" fill="#7a2616">The boss moves</text>
+<text x="427.6" y="26" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">Artorias turns to face</text>
+<text x="427.6" y="37.8" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">the adjacent node</text>
+<text x="427.6" y="49.6" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">nearest the Knight</text>
+<text x="427.6" y="61.4" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">and moves into it.</text>
+<g transform="translate(-345.32,208.3) scale(1.3)">
 <rect x="270.25" y="14" width="112" height="112" fill="#dccda6"/>
 <polygon points="326.25,70 270.25,14 382.25,14" fill="#1f7a55" fill-opacity="0.16"/>
 <line x1="270.53" y1="14.28" x2="270.8" y2="14" stroke="#1f7a55" stroke-width="0.5"/>
@@ -462,16 +463,19 @@
 <line x1="358.25" y1="107.33" x2="354.52" y2="107.33" stroke="#8a6a1c" stroke-width="0.55"/>
 <line x1="359.81" y1="103.56" x2="357.17" y2="100.92" stroke="#8a6a1c" stroke-width="0.55"/>
 <circle cx="363.58" cy="107.33" r="3.73" fill="#f3ead2" stroke="#8a6a1c" stroke-width="1.1"/>
-<text x="277.72" y="161" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">The front arc is struck, to a</text>
-<text x="271.14" y="170.6" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">range of 1. The Knight defends</text>
-<text x="275.08" y="180.2" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">against 6; if hit, the Knight is</text>
-<text x="267.19" y="189.8" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">staggered. The Assassin stands in</text>
-<text x="271.16" y="199.4" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">the left arc and is not attacked.</text>
-<line x1="383.5" y1="70" x2="398.28" y2="70" stroke="#231f20" stroke-width="1.4"/>
-<polygon points="401.5,70 396.9,72.12 397.91,70 396.9,67.88" fill="#231f20"/>
-<circle cx="402.9" cy="5.6" r="5.2" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
-<text x="400.95" y="8.15" font-family="Libre Caslon Text" font-weight="700" font-size="6.59" fill="#fbf6e8">4</text>
-<text x="411.5" y="8.4" font-family="Cinzel" font-weight="700" font-size="8" letter-spacing="0.2" fill="#7a2616">The Assassin’s turn</text>
+</g>
+<circle cx="11" cy="215.9" r="5.6" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
+<text x="9.02" y="218.57" font-family="Libre Caslon Text" font-weight="700" font-size="7.01" fill="#fbf6e8">3</text>
+<text x="21" y="219.1" font-family="Cinzel" font-weight="700" font-size="9.1" letter-spacing="0.2" fill="#7a2616">The boss attacks</text>
+<text x="161.6" y="234.5" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">The front arc is</text>
+<text x="161.6" y="246.3" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">struck, to a range of 1.</text>
+<text x="161.6" y="258.1" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">The Knight defends</text>
+<text x="161.6" y="269.9" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">against 6; if hit, the</text>
+<text x="161.6" y="281.7" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">Knight is staggered.</text>
+<text x="161.6" y="293.5" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">The Assassin stands</text>
+<text x="161.6" y="305.3" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">in the left arc and is</text>
+<text x="161.6" y="317.1" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">not attacked.</text>
+<g transform="translate(-251.58,208.3) scale(1.3)">
 <rect x="402.75" y="14" width="112" height="112" fill="#dccda6"/>
 <polygon points="458.75,70 402.75,14 514.75,14" fill="#1f7a55" fill-opacity="0.16"/>
 <line x1="403.98" y1="15.23" x2="405.2" y2="14" stroke="#1f7a55" stroke-width="0.5"/>
@@ -764,11 +768,20 @@
 <line x1="490.75" y1="107.33" x2="487.02" y2="107.33" stroke="#8a6a1c" stroke-width="0.55"/>
 <line x1="492.31" y1="103.56" x2="489.67" y2="100.92" stroke="#8a6a1c" stroke-width="0.55"/>
 <circle cx="496.08" cy="107.33" r="3.73" fill="#f3ead2" stroke="#8a6a1c" stroke-width="1.1"/>
-<text x="408.39" y="161" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">The Assassin walks onto the</text>
-<text x="403.78" y="170.6" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">boss’s node in its weak left arc,</text>
-<text x="400.14" y="180.2" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">adds a black die and attacks with</text>
-<text x="400.65" y="189.8" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">the Estoc, whose modifier is less</text>
-<text x="400.6" y="199.4" font-family="Libre Caslon Text" font-weight="400" font-size="7.6" fill="#231f20">1. Artorias is at its heat-up point.</text>
+</g>
+<circle cx="277" cy="215.9" r="5.6" fill="#7a2616" stroke="#fbf6e8" stroke-width="0.6"/>
+<text x="274.89" y="218.64" font-family="Libre Caslon Text" font-weight="700" font-size="7.1" fill="#fbf6e8">4</text>
+<text x="287" y="219.1" font-family="Cinzel" font-weight="700" font-size="9.1" letter-spacing="0.2" fill="#7a2616">The Assassin’s turn</text>
+<text x="427.6" y="234.5" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">The Assassin walks</text>
+<text x="427.6" y="246.3" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">onto the boss’s</text>
+<text x="427.6" y="258.1" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">node in its weak left</text>
+<text x="427.6" y="269.9" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">arc, adds a black die</text>
+<text x="427.6" y="281.7" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">and attacks with</text>
+<text x="427.6" y="293.5" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">the Estoc, whose</text>
+<text x="427.6" y="305.3" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">modifier is less 1.</text>
+<text x="427.6" y="317.1" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">Artorias is at its</text>
+<text x="427.6" y="328.9" font-family="Libre Caslon Text" font-weight="400" font-size="8.8" fill="#231f20">heat-up point.</text>
+<g transform="translate(-0.83,-0.2) scale(1.3)">
 <polygon points="42.25,107.33 49.25,102.33 49.25,112.33" fill="#231f20" stroke="#fbf6e8" stroke-width="0.8" stroke-linejoin="round"/>
 <circle cx="61.25" cy="107.33" r="13" fill="#231f20" stroke="#fbf6e8" stroke-width="0.8"/>
 <circle cx="61.25" cy="107.33" r="11" fill="none" stroke="#8a6a1c" stroke-width="0.5"/>
@@ -789,6 +802,8 @@
 <circle cx="70" cy="140" r="4.8" fill="none" stroke="#7a622b" stroke-width="0.4"/>
 <text x="67.64" y="142.37" font-family="Cinzel" font-weight="700" font-size="6.58" fill="#231f20">A</text>
 <text x="80" y="142.5" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Assassin</text>
+</g>
+<g transform="translate(92.92,-0.2) scale(1.3)">
 <circle cx="193.75" cy="107.33" r="13" fill="none" stroke="#231f20" stroke-width="0.7" stroke-dasharray="1.8 1.5"/>
 <line x1="193.75" y1="93.73" x2="193.75" y2="95.5" stroke="#dccda6" stroke-width="3.2"/>
 <polygon points="193.75,92 196.05,97 193.75,95.9 191.45,97" fill="#dccda6" stroke="#dccda6" stroke-width="1.8" stroke-linejoin="round"/>
@@ -811,6 +826,8 @@
 <path d="M176.32,104.88 A17.6,17.6 0 0 1 186.38,91.35" fill="none" stroke="#231f20" stroke-width="1.2"/>
 <polygon points="189.49,90.26 184.44,90.06 186.18,91.44 186.36,93.62" fill="#231f20"/>
 <text x="159.81" y="142.5" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#231f20">Overhead Cleave</text>
+</g>
+<g transform="translate(-345.32,208.3) scale(1.3)">
 <line x1="326.25" y1="70" x2="381.55" y2="14.7" stroke="#231f20" stroke-width="0.7" stroke-dasharray="1.6 2"/>
 <line x1="326.25" y1="70" x2="381.55" y2="125.3" stroke="#231f20" stroke-width="0.7" stroke-dasharray="1.6 2"/>
 <line x1="326.25" y1="70" x2="270.95" y2="125.3" stroke="#231f20" stroke-width="0.7" stroke-dasharray="1.6 2"/>
@@ -835,6 +852,8 @@
 <polygon points="343,129.61 352,134.8 352,145.2 343,150.39 334,145.2 334,134.8" fill="#14110f" stroke="#231f20" stroke-width="0.6" stroke-linejoin="round"/>
 <polygon points="343,130.34 351.37,135.17 351.37,144.83 343,149.66 334.63,144.83 334.63,135.17" fill="none" stroke="#4a4038" stroke-width="0.4" stroke-linejoin="round"/>
 <image x="337.19" y="135.64" width="11.62" height="8.73" xlink:href="data:image/png;base64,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"/>
+</g>
+<g transform="translate(-251.58,208.3) scale(1.3)">
 <line x1="458.75" y1="70" x2="514.05" y2="14.7" stroke="#231f20" stroke-width="0.7" stroke-dasharray="1.6 2"/>
 <line x1="458.75" y1="70" x2="514.05" y2="125.3" stroke="#231f20" stroke-width="0.7" stroke-dasharray="1.6 2"/>
 <line x1="458.75" y1="70" x2="403.45" y2="125.3" stroke="#231f20" stroke-width="0.7" stroke-dasharray="1.6 2"/>
@@ -881,4 +900,5 @@
 <rect x="461.5" y="149.1" width="4.6" height="1.2" fill="#231f20"/>
 <text x="468.6" y="151.6" font-family="Libre Caslon Text" font-weight="700" font-size="9.31" fill="#b5371f">1</text>
 <text x="475.5" y="150.5" font-family="Cinzel" font-weight="600" font-size="7" letter-spacing="0.2" fill="#b5371f">Wound</text>
+</g>
 </svg>

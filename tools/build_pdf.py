@@ -1055,7 +1055,7 @@ def figure_files(f):
 
 
 @functools.lru_cache(None)
-def text_width(s, size=8.1):
+def text_width(s, size=8.7):
     from PIL import ImageFont
     return ImageFont.truetype(str(ROOT / 'assets/fonts/static/LibreCaslonText-Regular.ttf'), 1000).getlength(s) * size / 1000
 
@@ -1090,11 +1090,12 @@ def camp_widths(rows, full=252):
     return best[1]
 
 
-def even_lines(html, width, size=8.0):
+def even_lines(html, width, size=8.5):
     """A caption set in a strip beside its figure: its lines are broken here, as few as the strip allows and as even as
     they can be, so that none ends on a word alone."""
     from PIL import ImageFont
     face = {k: ImageFont.truetype(str(ROOT / f'assets/fonts/static/LibreCaslonText-{k}.ttf'), 1000) for k in ('Italic', 'BoldItalic', 'Regular')}
+    width -= 3                      # the renderer's letters run a hair wider than these
     words, bold, em = [], False, False                 # each word with its tags, and its width
     for word in html.replace('\u00a0', ' ').split(' '):
         w = 0
@@ -1274,7 +1275,7 @@ def part_page(i, part, chapters):
 
 def back_matter(chapters):
     apps = [(c.id, c.label, c.title) for c in chapters if c.num == '23']
-    return apps[:-1] + [('icon-reference', 'C', 'Icon Reference'), ('enemy-icons', 'D', 'Enemy and Phantom Icons')] + apps[-1:]
+    return [('index', '', 'Index')] + apps[:-1] + [('icon-reference', 'C', 'Icon Reference'), ('enemy-icons', 'D', 'Enemy and Phantom Icons')] + apps[-1:]
 
 
 def contents(chapters):
@@ -1289,6 +1290,7 @@ def contents(chapters):
         n = len(c.sections) + sum(map(len, c.entries.values()))
         for i, part in enumerate(TUNING.get('parts', [])):
             if c.num == part['chapters'][0]: rows.append(f'<div class="tc tcpart"><a class="tpart" href="#part-{i + 1}">Part {NUMBERS[i]}: {part["title"]}</a></div>')
+        if c.id == 'app-a': rows.append('<div class="tc"><a class="tch" href="#index">Index</a></div>')
         rows.append(f'<div class="tc{" long" if subs and n > 14 else ""}">{head}{subs}</div>')      # a long chapter may run over into the next column
     rows.insert(-1, '<div class="tc"><a class="tch" href="#icon-reference"><span class="tn">C</span>Icon Reference</a></div><div class="tc"><a class="tch" href="#enemy-icons"><span class="tn">D</span>Enemy and Phantom Icons</a></div>')
     return f'<section class="front" id="contents"><h1 class="ft">Contents</h1>{rule}<div class="toc">{"".join(rows)}</div></section>'
@@ -1368,6 +1370,46 @@ def icon_reference(chapters):
         return f'<li class="ek">{imgs}<span>{name}{ref}</span></li>'
     body = ''.join(f'<div class="ekk{" nc" if t in ICON_COLUMNS else ""}"><h2 class="ekh">{t}</h2><ul class="ekl">{"".join(map(cell, names))}</ul></div>' for t, names in ICON_GROUPS)
     return lettered('icon-reference', 'C', 'Icon Reference', f'<div class="ekgrid signs">{body}</div>')
+
+
+PAGES = {}      # anchor -> page, as the render before this one found it
+
+
+def book_index(chapters):
+    """The Index: every term of the glossary, every boss, every campaign, and the entries of
+    layout/index.json, with the pages of the sections that hold their rules. A page is named once (PAGES)."""
+    at = lambda r: r if r.startswith(('sec-', 'app-', 'enemy', 'icon-')) else ('sec-' + r.replace('.', '-') if '.' in r else f'ch-{r}')
+    rows = {}
+    def add(name, refs):
+        name = re.sub(r'^(A) (.+)$', r'\2, \1', re.sub(r'^The ', '', name)).strip().rstrip('.')
+        name = next((n for n in rows if n.lower() == name.lower()), name)
+        have = rows.setdefault(name, []); have += [r for r in map(at, refs) if r not in have]
+    for m in re.finditer(r'(?m)^\*\*([^*]+)\*\*(.*)$', chapter_file('21').read_text(encoding='utf-8')):
+        add(m.group(1), re.findall(r'\u00a7(\d+(?:\.\d+)?)', m.group(2)))
+    for num in ('17', '19'):
+        for a, b, name in re.findall(r'(?m)^## (\d+)\.(\d+) (.+)$', chapter_file(num).read_text(encoding='utf-8')):
+            for part in {'Asylum Demon and Stray Demon': ['Asylum Demon', 'Stray Demon'], 'Twin Gargoyles': ['Gargoyle']}.get(name, [name]): add(part, [f'{a}.{b}'])
+    two = chapter_file('02').read_text(encoding='utf-8')       # a boss with no rules of its own is found in the list of chapter 2
+    for name in re.findall(r'(?m)^- ([^({:\n]+)', two[two.index('## 2.3 '):two.index('## 2.4 ')]):
+        if re.sub(r'^The ', '', name.strip()) not in rows and ' and ' not in name: add(name, ['2.3'])
+    for name, refs in json.loads((ROOT / 'layout/index.json').read_text(encoding='utf-8'))['extra'].items(): add(name, refs)
+    ids = set().union(*[c.ids for c in chapters]) | {'enemy-icons', 'icon-reference'}
+    lost = sorted({r for refs in rows.values() for r in refs} - ids - {c.id for c in chapters})
+    if lost: raise SystemExit(f'index: no such place in the book: {lost}')
+    out, letter = [], ''
+    for name in sorted(rows, key=lambda n: re.sub(r'[^a-z0-9 ]', '', n.lower())):
+        refs = rows[name]; seen = set(); keep = []
+        for r in sorted(refs, key=lambda r: PAGES.get(r, 0)):
+            if PAGES.get(r) in seen and r in PAGES: continue
+            seen.add(PAGES.get(r)); keep.append(r)
+        if name[0].upper() != letter:
+            if letter: out.append('</ul>')
+            letter = name[0].upper(); out.append(f'<h2 class="ixh{"" if out else " first"}">{letter}</h2><ul class="ixl">')
+        name = name.replace("'", '\u2019')
+        out.append(f'<li>{name}<span class="ixp">' + ', '.join(f'<a href="#{r}"></a>' for r in keep) + '</span></li>')
+    arms = [f'<div class="tarm {k}">{"<i class=kn></i><span></span>" if k == "l" else "<span></span><i class=kn></i>"}</div>' for k in 'lr']
+    return (f'<section class="chapter icons ix" id="index"><div class="trow">{arms[0]}<h1 data-running="Index" data-bookmark="Index">Index</h1>{arms[1]}</div>'
+            f'<div class="ixg">{"".join(out)}</ul></div></section>')
 
 
 def back_cover(intro_md, legal=''):
@@ -1776,7 +1818,7 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
         for idx, part in enumerate(split_h1(md)):
             ch = Chapter(num, part); ch.structure(heads); chapters.append(ch); jobs.append((num, idx))
     all_ids = set().union(*[c.ids for c in chapters]) if chapters else set()
-    all_ids |= {'icon-reference', 'enemy-icons'}      # the two appendices made by this program
+    all_ids |= {'icon-reference', 'enemy-icons', 'index'}      # the two appendices made by this program
     if only:        # the references to chapters that are not built are known from the headings of the manuscript
         for num in ORDER:
             text = chapter_file(num).read_text(encoding='utf-8') if chapter_file(num) else ''
@@ -1814,7 +1856,7 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
     if not only:            # the icons come before the quick reference, whose two pages then face each other at the end of the book
         icons, tail = tail
     opens = {part['chapters'][0]: part_page(i, part, chapters) for i, part in enumerate(TUNING.get('parts', []))} if not only or os.environ.get('PARTS') else {}
-    body = cover + fore + (contents(chapters) if not only else '') + ''.join((icons if not only and c is chapters[-1] else '') + opens.pop(c.num, '') + str(c.soup) for c in chapters) + tail
+    body = cover + fore + (contents(chapters) if not only else '') + ''.join((icons if not only and c is chapters[-1] else '') + (book_index(chapters) if not only and c.id == 'app-a' else '') + opens.pop(c.num, '') + str(c.soup) for c in chapters) + tail
     # "chapters 15 to 17": each number leads to its chapter
     body = re.sub(r'(?:(?<=[Cc]hapters )|(?<= chapter ))\d+(?:(?:, | to | and )(?:<span class="nb">)?\d+)*', lambda m: re.sub(r'\d+', lambda n: f'<a class="xref" href="#ch-{n.group(0)}">{n.group(0)}</a>' if f'ch-{n.group(0)}' in all_ids else n.group(0), m.group(0)), body)
     html = f'''<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>{TITLE}</title>
@@ -1973,6 +2015,13 @@ def build(only=None, out=None, html_only=False, _phase='plan', _n=0, reuse=False
         RUN.clear(); RUN.update(run)
         return again('verify')
     if not only:
+        # the pages of the Index, each named once: known now
+        now_at = {}
+        for e in pm: now_at.setdefault(e['id'], e['page'])
+        if now_at != PAGES and _n < 44:
+            PAGES.clear(); PAGES.update(now_at)
+            return again('verify')
+    if not only:
         state.write_text(json.dumps({'loose': sorted(LOOSE), 'tight': sorted(TIGHT), 'snug': dict(sorted(SNUG.items())), 'breaks': SEC_BREAK, 'fixed': sorted(SEC_FIXED), 'front': FRONT, 'foot': FOOT, 'plates': PLATES, 'no_plate': sorted(NO_PLATE),
                                      'end_free': END_FREE, 'no_endmark': sorted(NO_ENDMARK), 'no_panel': sorted(NO_PANEL), 'attop': sorted(ATTOP), 'attop_force': sorted(ATTOP_FORCE), 'attop_never': sorted(ATTOP_NEVER)}, indent=1), encoding='utf-8')
     doc.metadata.title = TITLE; doc.metadata.authors = ['PittedPanda']; doc.metadata.lang = 'en-GB'
@@ -2040,7 +2089,7 @@ def finish(doc, pdf):
 
 def link_names(chapters):
     """What a link leads to, in words: the description a screen reader gives, in place of the anchor's raw name."""
-    names = {'icon-reference': 'Appendix C, Icon Reference', 'enemy-icons': 'Appendix D, Enemy and Phantom Icons', 'contents': 'Contents'}
+    names = {'icon-reference': 'Appendix C, Icon Reference', 'enemy-icons': 'Appendix D, Enemy and Phantom Icons', 'contents': 'Contents', 'index': 'Index'}
     for c in chapters:
         names[c.id] = f'{c.kicker}, {c.title}' if c.kicker else c.title
         for sid, num, title in c.sections: names[sid] = f'Section {num}, {title}' if num else title

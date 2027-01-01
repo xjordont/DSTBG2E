@@ -181,6 +181,8 @@ SECTION_50 = dict(
     undealt=True,           # 17.6: when the Pursuer heats up, one of the behaviour cards not dealt to his deck joins it
     nito_hand=True,         # 17.7: the Resurrect icon on a card of Nito's places a Skeleton Soldier on the mini-boss spawn node
     escort_add=([0, 0, 1, 2, 2], [0, 0, 1, 1, 1]),   # 8.3: the enemies set up with a boss are scaled, but their additions are never doubled
+    dancer=True,            # 17: her data card: the deck, without its discard pile, is shuffled after a heat-up card is resolved (section 53)
+    burst_aggro=False,      # 7.5: damage from a condition, a bleed burst among them, does not move the aggro token (section 53)
     versatile=(0.3, 0.3),   # 4.5: the Deprived's Combat Versatility is played; the figures say when it is used (engine.Fight.exchange), a judgement of play
 )
 # How equipment may be swapped among the back-up slot (two cards), the weapon slots and the armour slot during an encounter

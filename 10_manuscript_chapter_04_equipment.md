@@ -26,7 +26,7 @@ Dice are shown by colour, as black {{icon:ast-0051-black-dice}}, blue {{icon:ast
 
 ### Card Wording
 
-Where a card's text differs from this book, the card is followed, except for the *ember* card (see §4.4).
+Where a card's text differs from this book, the card is followed.
 
 - An activation is a turn. The party's first activation is one turn of every character.
 - "The next enemy activation" and "until the next character activation" last until every enemy has taken its next turn.
@@ -79,4 +79,4 @@ Magic Shield has no attack option. It gives its *block* and *resist* dice only w
 - An *embered* character cannot buy or use an ember card. One already held is kept.
 - An ember card may be kept in the *inventory*, but it must be in the *back-up slot* to be used during an encounter.
 - During an encounter, discarding an ember card is the character's *major action*. Between encounters it may be discarded from the back-up slot at any time. A discarded ember card returns to the box.
-- A character who discards an ember card becomes embered (see §7.3).
+- The text on an ember card takes effect when the card is discarded: the character becomes embered (see §7.3).

@@ -51,7 +51,7 @@ The party fights the encounters in order, from the tile closest to the *bonfire*
 3. With the Events Expansion II, reveal the tile's *event card*.
 4. Place the enemy models on the *spawn nodes* {{icon:ast-0006-primary-spawn-node}} and the terrain on the *terrain nodes* {{icon:ast-0014-primary-terrain-node}} that the encounter card shows. Each icon on the card matches the icon printed on a node of the tile. Deal *trap* tokens to a trapped encounter that has none yet (see §5.5).
 5. Place one face-down treasure card under each *chest* {{icon:ast-0009-treasure-chest}} placed for the first time. Draw from the *tier one* treasure deck before the *mini-boss* is defeated and from the *tier two* treasure deck afterwards.
-6. Place the *aggro* token on the character with the highest *threat* {{icon:ast-0059-taunt}}. The party settles a tie.
+6. Place the *aggro* token on the character with the highest *threat* {{icon:ast-0059-taunt}}.
 
 ### Encounter Turn Order
 
