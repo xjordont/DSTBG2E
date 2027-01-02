@@ -4597,4 +4597,8 @@ A designer who had seen none of the notes looked at every page of the finished b
 
 Tried and refused: the data cards of chapter 17 a fifth larger. The chapter grows from eight pages to twelve, four of them half empty. The card itself lies on the table, and the chapter says only what the card does not.
 
-Left as they are: some columns end short where a list or a table is kept whole; the diagram of the heat-up stands over the page turn from its steps (pages 45 and 46); two differences of weight and height under half a point. In the reviewer's judgement the book would stand at 8.7 with every fault mended, and more would need commissioned art of one hand and spreads composed one by one.
+Left as they are: some columns end short where a list or a table is kept whole; two differences of weight and height under half a point. In the reviewer's judgement the book would stand at 8.7 with every fault mended, and more would need commissioned art of one hand and spreads composed one by one.
+
+### 54.7 Version 15: pages 45 and 46 (2027-01-02)
+
+The author asked for the remaining faults of these two pages to be mended. Section 15.5 was some 85 pt too long for its page, so its last diagram and paragraph stood over the page turn. The Blade Dance card is a little smaller, which gives the list beside it whole lines; the diagram of the deck is lower; and the heat-up diagram, which repeats the three steps it now stands under, has no caption. Section 15.5 is whole on page 45 and section 15.6 whole on page 46, which opens with it. The room gained there goes to the two plans of the arcs, 232 pt wide in place of 166. The badges of the two cards on page 45 are now of nearly one size. No rule or word of the manuscript is changed.

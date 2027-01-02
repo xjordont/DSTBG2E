@@ -929,7 +929,7 @@ def enemy_card():
 def boss_card():
     """15.4: the eleven parts of its list."""
     return numbered_card('ast-0201-boss-card-the-pursuer.png', 102, [(1, 'T', 0, (.5, .04)), (2, 'L', .085, (.045, .085)), (3, 'R', .085, (.955, .085)), (4, 'L', .295, (.045, .295)), (5, 'L', .505, (.045, .505)),
-        (6, 'L', .4, (.4, .465)), (7, 'R', .4, (.6, .465)), (8, 'R', .505, (.955, .505)), (9, 'L', .66, (.075, .66)), (10, 'R', .908, (.955, .908)), (11, 'L', .908, (.045, .908))], r=3.9, ppi=620)        # drawn twice as large in the book, where a badge is then as large as on the other cards
+        (6, 'L', .4, (.4, .465)), (7, 'R', .4, (.6, .465)), (8, 'R', .505, (.955, .505)), (9, 'L', .66, (.075, .66)), (10, 'R', .908, (.955, .908)), (11, 'L', .908, (.045, .908))], r=2.7, ppi=620)        # drawn twice as large in the book, where a badge is then as large as on the other cards
 
 
 def behaviour_card():
@@ -1268,11 +1268,11 @@ def boss_tiles():
 
 
 def build_deck():
-    f = Fig(252, 80); box, a, b = 28, 122, 219; k = dict(w=17)
-    pile(f, a, 17, 4, **k); pile(f, b, 17, 3, **k); pile(f, a, 57, 3, heat=True, **k); pile(f, b, 57, 3, heat=True, **k)
-    f.arrow((140, 17), (205, 17), case=None); f.text(171, 12, 'the deck size'); f.arrow((108, 17), (57, 17), case=None); f.text(82, 12, 'the rest'); f.arrow((140, 57), (205, 57), case=None)
+    f = Fig(252, 67.5); box, a, b = 28, 122, 219; k = dict(w=17)
+    pile(f, a, 17, 4, **k); pile(f, b, 17, 3, **k); pile(f, a, 54.5, 3, heat=True, **k); pile(f, b, 54.5, 3, heat=True, **k)
+    f.arrow((140, 17), (205, 17), case=None); f.text(171, 12, 'the deck size'); f.arrow((108, 17), (57, 17), case=None); f.text(82, 12, 'the rest'); f.arrow((140, 54.5), (205, 54.5), case=None); f.text(171, 49.5, 'beside the tile'); f.text(107, 57, 'Heat-up cards', anchor='end')
     f.rect(box - 25, 6, 50, 22, TILE, GOLD, .6, 1); f.line(box - 25, 12, box + 25, 12, GOLD, .6); f.text(box, 23, 'The box')
-    for x, y, w in ((a, 37.4, 'Other cards'), (b, 37.4, 'Behaviour deck'), (a, 77.4, 'Heat-up cards'), (b, 77.4, 'Beside the tile')): f.text(x, y, w)
+    for x, y, w in ((a, 36.3, 'Other cards'), (b, 36.3, 'Behaviour deck')): f.text(x, y, w)
     return f
 
 

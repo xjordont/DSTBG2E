@@ -493,8 +493,7 @@
    "at": "in",
    "section": "sec-15-6",
    "after_text": "A boss always faces an adjacent",
-   "width": "166pt",
-   "class": "beside",
+   "width": "232pt",
    "caption": "<strong>The arcs turn with the boss.</strong> Here it faces along a diagonal.",
    "alt": "The same tile with the boss facing the upper right corner. The lines between the arcs run along its row and its column, and the front arc lies at the upper right."
   },
@@ -504,8 +503,7 @@
    "at": "in",
    "section": "sec-15-6",
    "after_text": "A boss always faces an adjacent",
-   "width": "166pt",
-   "class": "beside",
+   "width": "232pt",
    "caption": "<strong>Boss arcs.</strong> The boss faces along a column of nodes. The left and back arcs are weak, as in the example. The Assassin stands in two arcs, front and left.",
    "alt": "A tile with a boss in the middle facing up and lines that run to the corners and divide the nodes into front, right, back and left arcs. The Herald stands in front, the Knight behind, the Assassin on the line between front and left; left and back are dotted red as weak."
   },
@@ -617,7 +615,7 @@
    "section": "sec-15-5",
    "after_text": "Shuffle the heat-up cards and place",
    "width": "252pt",
-   "caption": "<strong>Building the behaviour deck.</strong> The heat-up cards are set aside first.",
+   "caption": "<strong>Building the behaviour deck.</strong> Heat-up cards lie apart.",
    "alt": "Two rows. Above: the other behaviour cards are shuffled and as many as the deck size are dealt as the behaviour deck; the cards not dealt go to the box. Below: the heat-up cards are shuffled and placed beside the tile."
   },
   {
@@ -627,7 +625,7 @@
    "section": "sec-15-5",
    "after_text": "Shuffle these cards to form",
    "width": "252pt",
-   "caption": "<strong>Heating up.</strong> One heat-up card joins the deck and its discard pile.",
+   "caption": "",
    "alt": "The behaviour deck, its discard pile and one heat-up card are shuffled together and form the new deck."
   },
   {
@@ -667,7 +665,7 @@
    "at": "in",
    "section": "sec-15-5",
    "after_text": "Every boss behaviour card is laid out",
-   "width": "138pt",
+   "width": "112pt",
    "class": "side",
    "alt": "The boss behaviour card Blade Dance with seven numbered parts: name, attack range, dodge difficulty, heat-up symbol, repeat icon, behaviour icons and arc diagram."
   },

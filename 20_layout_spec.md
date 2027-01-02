@@ -307,8 +307,8 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | in §9.5 | 80pt | Falchion Skeleton |
 | AST-0138 | in §9.6 | 66pt | Firebomb Hollow |
 | AST-0086 | in §10.3 | 69pt | The Dragonslayer Spear. The yellow disc marks magical damage. All three attack options have it, and the shaft  |
-| AST-0192 | in §15.6 | 166pt | The arcs turn with the boss. Here it faces along a diagonal. |
-| AST-0173 | in §15.6 | 166pt | Boss arcs. The boss faces along a column of nodes. The left and back arcs are weak, as in the example. The Ass |
+| AST-0192 | in §15.6 | 232pt | The arcs turn with the boss. Here it faces along a diagonal. |
+| AST-0173 | in §15.6 | 232pt | Boss arcs. The boss faces along a column of nodes. The left and back arcs are weak, as in the example. The Ass |
 | AST-0174 | in §15.6 | 140pt | Round the boss. Three nodes of movement. 1 The Knight steps onto the boss's node and keeps the back arc. 2 The |
 | AST-0175 | in §7.5 | 252pt | A round of an encounter, above, and of a boss encounter, below. |
 | AST-0176 | in §9.4 | 252pt | A block. An attack of 5 against three block dice. The two highest count. |
@@ -319,12 +319,12 @@ Figures placed (from `layout/tuning.json`):
 | AST-0179 | in §5.1 | 160pt | The nodes of a tile. Rings without a sign are basic nodes. For a party that comes in by this doorway, the thre |
 | AST-0180 | in §15.2 | 252pt | A boss encounter set up. The characters stand on entry nodes along the wall of the doorway. The boss stands on |
 | AST-0181 | in §15.3 | 252pt | The boss tiles. A main-boss is fought on both, a mini-boss on the lower one alone. |
-| AST-0182 | in §15.5 | 252pt | Building the behaviour deck. The heat-up cards are set aside first. |
-| AST-0183 | in §15.5 | 252pt | Heating up. One heat-up card joins the deck and its discard pile. |
+| AST-0182 | in §15.5 | 252pt | Building the behaviour deck. Heat-up cards lie apart. |
+| AST-0183 | in §15.5 | 252pt | The behaviour deck, its discard pile and one heat-up card are shuffled together and form the new deck. |
 | AST-0131 | in §8.2 |  | A Skeleton Soldier and its data card. The red splash is bleed (see §8.5). |
 | AST-0184 | in §8.2 |  | A Skeleton Soldier and its data card. The red splash is bleed (see §8.5). |
 | AST-0185 | in §15.4 | 252pt | A boss data card, the Pursuer, with eleven numbered parts: name, threat, starting health, boss type icon, beha |
-| AST-0186 | in §15.5 | 138pt | The boss behaviour card Blade Dance with seven numbered parts: name, attack range, dodge difficulty, heat-up s |
+| AST-0186 | in §15.5 | 112pt | The boss behaviour card Blade Dance with seven numbered parts: name, attack range, dodge difficulty, heat-up s |
 | AST-0136 | in §2.7 | 84pt | The dice: five black, four blue, two orange and four green. |
 | AST-0138 | in §2.4 | 37pt | Horace |
 | AST-0138 | in §2.4 | 41pt | Sword Master |

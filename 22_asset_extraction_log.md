@@ -3033,7 +3033,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Source: drawn for this book by tools/make_diagrams.py, p.—
 - Type: drawn figure
 - Region: —
-- Dimensions: 252×80 pt (vector)
+- Dimensions: 252×67.5 pt (vector)
 - Format: svg
 - Method: drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)
 - Cleaned file: assets/diagrams/ast-0182-building-the-behaviour-deck.svg
@@ -3072,7 +3072,7 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Source: drawn for this book by tools/make_diagrams.py, p.—
 - Type: drawn figure
 - Region: —
-- Dimensions: 121.03×152.98 pt (vector)
+- Dimensions: 115.18×150.05 pt (vector)
 - Format: svg
 - Method: drawn from the rules by tools/make_diagrams.py, in one style (work/phase13/ART_DIRECTION.md, section 5)
 - Cleaned file: assets/diagrams/ast-0185-boss-data-card.svg
