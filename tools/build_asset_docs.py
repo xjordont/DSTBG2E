@@ -320,12 +320,16 @@ EMBEDDED={'assets/photography/ast-0209-game-tile-2017-encounter-bare.png':'AST-0
  'assets/frames/ast-0088-enemy-card-hollow-soldier-2017.png':'AST-0193','assets/frames/ast-0088-behaviour-card-overhead-cleave.png':'AST-0194',
  **{f'assets/photography/ast-0216-trap-token-{n}.png':'AST-0215' for n in ('face-down','blank','sprung')},
  **{f'assets/photography/ast-0217-{n}.png':'AST-0219' for n in ('event-card-emboldened-regiment','trap-card-howling-tempest')},
- 'assets/photography/ast-0218-starting-equipment-card-mace.png':'AST-0220','assets/photography/ast-0135-character-dashboard-whole-cleric-large.png':'AST-0220'}
+ 'assets/photography/ast-0218-starting-equipment-card-mace.png':'AST-0220',
+ **{f'assets/frames/ast-0207-equipment-card-{n}-2017-scan.png':'AST-0188' for n in ('herald-armour','kite-shield-herald','spear','talisman','northern-armour','round-shield','battle-axe','silver-eagle-kite-shield')},
+ **{f'assets/frames/ast-0207-behaviour-card-dancer-{n}-2017-scan.png':'AST-0182' for n in ('triple-slash','blade-dance')},
+ 'assets/frames/ast-0221-card-back-encounter-level-2-scan.png':'AST-0188','assets/frames/ast-0221-card-back-boss-treasure-dancer-scan.png':'AST-0188','assets/frames/ast-0089-card-back-mini-boss-black-knight.png':'AST-0188',
+ 'assets/frames/ast-0221-card-back-boss-gargoyle-scan.png':'AST-0180','assets/frames/ast-0221-card-back-boss-dancer-scan.png':'AST-0182','assets/photography/ast-0135-character-dashboard-whole-cleric-large.png':'AST-0220'}
 # files left out for a reason of their own
 _ENC='the Level 4 encounter side of a board; beside the boss it would show the side the boss is not fought on, and one such side is shown in §6.7'
 _ART='a closing painting weighed for the book; another of the same scene or a stronger one was taken, and no more than seven close a chapter'
 _SRC='the source of the picture that is placed, which is retouched'
-LEFT_OUT={'assets/photography/ast-0209-game-tile-2017-encounter-set-up.png':'the picture before the pieces were painted out; the bare tile is used in §2.8 and chapter 6',**{f'assets/photography/ast-{b}-game-board-encounter-side.png':'another Level 4 encounter side; one such side is shown large enough to read in §6.7' for b in ('0157-gaping-dragon','0158-guardian-dragon','0159-last-giant','0160-manus','0162-vordt','0163-asylum-demon')},
+LEFT_OUT={'assets/frames/ast-0221-card-back-encounter-level-3-scan.png':'the back of a Level 3 encounter card; no road in the diagrams has one',**{f'assets/frames/ast-0089-card-back-{n}.png':'a small picture of a card back; a larger scan of the same kind of back (AST-0221) is used' for n in ('encounter-level-1','event','treasure','boss-treasure')},'assets/photography/ast-0209-game-tile-2017-encounter-set-up.png':'the picture before the pieces were painted out; the bare tile is used in §2.8 and chapter 6',**{f'assets/photography/ast-{b}-game-board-encounter-side.png':'another Level 4 encounter side; one such side is shown large enough to read in §6.7' for b in ('0157-gaping-dragon','0158-guardian-dragon','0159-last-giant','0160-manus','0162-vordt','0163-asylum-demon')},
  **{f'assets/art/{n}.jpg':_SRC for n in ('ast-0129-concept-ruined-gate-with-roots-wide','ast-0130-cover-characters-art-only','ast-0130-cover-phantoms-art-only','ast-0130-kalameet-over-lone-knight','ast-0127-knight-kneeling-in-dark-forest','ast-0130-phantoms-shanty-town-in-the-murk','ast-0129-concept-stone-bridge-and-city')},
  'assets/art/ast-0130-backcover-characters-armour.jpg':'the invader in the feathered hat opens Part Five: a clearer figure',
  **{f'assets/photography/ast-{b}-game-board-boss-side.png':_ENC for b in ('0159-last-giant','0160-manus','0162-vordt')},

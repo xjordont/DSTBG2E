@@ -1444,17 +1444,17 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Method: Phase 2B (tools/extract_phase2b.py): see the sub-entries, one per file
 - Cleaned file: assets/frames/ast-0089-*.png (6 files, listed as sub-entries AST-0089.1 to AST-0089.6)
 - Proposed placement: appendix component list
-- Final usage: 3 of 6 files placed (see the sub-entries)
+- Final usage: not placed: reference for the stylesheet; boxes and tables are drawn in CSS
 - Licensing: authorised under owner's rights assertion
 - Notes: Phase 2B extraction, one file per subject from DS-TG-Rulebook-Compressed_compressed.pdf p.5; DS-TG-Rulebook-Compressed_compressed.pdf p.6; DS-TG-Rulebook-Compressed_compressed.pdf p.16. Phase 0 note: Small rasters (~130–300 px); photography-grade only. Extract via pdfimages p.6.
 
 | Sub-entry | Subject | Cleaned file | Dimensions | Source | Region / image object | Method | Notes |
 |---|---|---|---|---|---|---|---|
-| AST-0089.1 | Treasure card back (gold ring with chest glyph) | `assets/frames/ast-0089-card-back-treasure.png` | 124×186 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | object 342 (pdfimages #22) | pdfimages -png p.5 image #22 (object 342, 124×186 cmyk, no soft mask); native resolution, no resampling | Card back, no illustration. Thumbnail-grade raster (about 130 to 150 ppi at the size printed in the rulebook): decorative use at small size only. Final usage: figure, §2.6. |
-| AST-0089.2 | Boss treasure card back (gold ring with glowing skull glyph) | `assets/frames/ast-0089-card-back-boss-treasure.png` | 124×186 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | object 348 (pdfimages #30) | pdfimages -png p.5 image #30 (object 348, 124×186 cmyk, no soft mask); native resolution, no resampling | Card back, no illustration. Thumbnail-grade raster (about 130 to 150 ppi at the size printed in the rulebook): decorative use at small size only. Final usage: not placed: reference for the stylesheet; boxes and tables are drawn in CSS. |
-| AST-0089.3 | Encounter card back, level 1 (blue flame) | `assets/frames/ast-0089-card-back-encounter-level-1.png` | 175×300 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.16 | object 1190 (pdfimages #24) | pdfimages -png p.16 image #24 (object 1190, 175×300 cmyk, no soft mask); native resolution, no resampling | Card back, no illustration. Thumbnail-grade raster (about 130 to 150 ppi at the size printed in the rulebook): decorative use at small size only. Final usage: figure, §2.6. |
-| AST-0089.4 | Event card back | `assets/frames/ast-0089-card-back-event.png` | 124×186 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.6 | object 783 (pdfimages #211) | pdfimages -png p.6 image #211 (object 783, 124×186 cmyk, no soft mask); native resolution, no resampling | Card back, no illustration. Thumbnail-grade raster (about 130 to 150 ppi at the size printed in the rulebook): decorative use at small size only. Final usage: figure, §2.6. |
-| AST-0089.5 | Mini-boss card back (Black Knight glyph on orange lattice) | `assets/frames/ast-0089-card-back-mini-boss-black-knight.png` | 133×186 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | object 328 (pdfimages #8) | pdfimages -png p.5 image #8 (object 328, 133×186 cmyk, no soft mask); native resolution, no resampling | Card back, no illustration. Thumbnail-grade raster (about 130 to 150 ppi at the size printed in the rulebook): decorative use at small size only. Final usage: not placed: reference for the stylesheet; boxes and tables are drawn in CSS. |
+| AST-0089.1 | Treasure card back (gold ring with chest glyph) | `assets/frames/ast-0089-card-back-treasure.png` | 124×186 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | object 342 (pdfimages #22) | pdfimages -png p.5 image #22 (object 342, 124×186 cmyk, no soft mask); native resolution, no resampling | Card back, no illustration. Thumbnail-grade raster (about 130 to 150 ppi at the size printed in the rulebook): decorative use at small size only. Final usage: not placed: a small picture of a card back; a larger scan of the same kind of back (AST-0221) is used. |
+| AST-0089.2 | Boss treasure card back (gold ring with glowing skull glyph) | `assets/frames/ast-0089-card-back-boss-treasure.png` | 124×186 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | object 348 (pdfimages #30) | pdfimages -png p.5 image #30 (object 348, 124×186 cmyk, no soft mask); native resolution, no resampling | Card back, no illustration. Thumbnail-grade raster (about 130 to 150 ppi at the size printed in the rulebook): decorative use at small size only. Final usage: not placed: a small picture of a card back; a larger scan of the same kind of back (AST-0221) is used. |
+| AST-0089.3 | Encounter card back, level 1 (blue flame) | `assets/frames/ast-0089-card-back-encounter-level-1.png` | 175×300 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.16 | object 1190 (pdfimages #24) | pdfimages -png p.16 image #24 (object 1190, 175×300 cmyk, no soft mask); native resolution, no resampling | Card back, no illustration. Thumbnail-grade raster (about 130 to 150 ppi at the size printed in the rulebook): decorative use at small size only. Final usage: not placed: a small picture of a card back; a larger scan of the same kind of back (AST-0221) is used. |
+| AST-0089.4 | Event card back | `assets/frames/ast-0089-card-back-event.png` | 124×186 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.6 | object 783 (pdfimages #211) | pdfimages -png p.6 image #211 (object 783, 124×186 cmyk, no soft mask); native resolution, no resampling | Card back, no illustration. Thumbnail-grade raster (about 130 to 150 ppi at the size printed in the rulebook): decorative use at small size only. Final usage: not placed: a small picture of a card back; a larger scan of the same kind of back (AST-0221) is used. |
+| AST-0089.5 | Mini-boss card back (Black Knight glyph on orange lattice) | `assets/frames/ast-0089-card-back-mini-boss-black-knight.png` | 133×186 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | object 328 (pdfimages #8) | pdfimages -png p.5 image #8 (object 328, 133×186 cmyk, no soft mask); native resolution, no resampling | Card back, no illustration. Thumbnail-grade raster (about 130 to 150 ppi at the size printed in the rulebook): decorative use at small size only. Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0188. |
 | AST-0089.6 | Main-boss card back (Gravelord Nito glyph on red lattice) | `assets/frames/ast-0089-card-back-main-boss-gravelord-nito.png` | 133×186 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | object 322 (pdfimages #2) | pdfimages -png p.5 image #2 (object 322, 133×186 cmyk, no soft mask); native resolution, no resampling | Card back, no illustration. Thumbnail-grade raster (about 130 to 150 ppi at the size printed in the rulebook): decorative use at small size only. Final usage: not placed: reference for the stylesheet; boxes and tables are drawn in CSS. |
 
 
@@ -3466,12 +3466,12 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Source: see the sub-entries, p.—
 - Type: frame
 - Region: —
-- Dimensions: 12 files; 581–1039 px on the long side
+- Dimensions: 22 files; 546–1039 px on the long side
 - Format: png
 - Method: Version 12 (cut by hand from the sources named): see the sub-entries, one per file
-- Cleaned file: assets/frames/ast-0207-*.png (12 files, listed as sub-entries AST-0207.1 to AST-0207.12)
+- Cleaned file: assets/frames/ast-0207-*.png (22 files, listed as sub-entries AST-0207.1 to AST-0207.22)
 - Proposed placement: beside the rule it shows
-- Final usage: 12 of 12 files placed (see the sub-entries)
+- Final usage: 12 of 22 files placed (see the sub-entries)
 - Licensing: authorised under owner's rights assertion
 - Notes: Version 12 extraction, one file per subject from scan of the printed card, Tabletop Simulator module p.—.
 
@@ -3489,6 +3489,16 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0207.10 | Spell card scan: Fireball | `assets/frames/ast-0207-spell-card-fireball-scan.png` | 387×582 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: figure, §4.3. |
 | AST-0207.11 | Spell card scan: Heal | `assets/frames/ast-0207-spell-card-heal-scan.png` | 386×581 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: figure, §4.3. |
 | AST-0207.12 | Spell card scan: Soul Arrow | `assets/frames/ast-0207-spell-card-soul-arrow-scan.png` | 386×582 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: figure, §4.3. |
+| AST-0207.13 | Equipment card scan: Herald Armour | `assets/frames/ast-0207-equipment-card-herald-armour-2017-scan.png` | 410×615 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0188. |
+| AST-0207.14 | Equipment card scan: Kite Shield (Herald) | `assets/frames/ast-0207-equipment-card-kite-shield-herald-2017-scan.png` | 409×615 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0188. |
+| AST-0207.15 | Equipment card scan: Spear | `assets/frames/ast-0207-equipment-card-spear-2017-scan.png` | 410×615 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0188. |
+| AST-0207.16 | Equipment card scan: Talisman | `assets/frames/ast-0207-equipment-card-talisman-2017-scan.png` | 409×615 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0188. |
+| AST-0207.17 | Equipment card scan: Northern Armour | `assets/frames/ast-0207-equipment-card-northern-armour-2017-scan.png` | 410×615 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0188. |
+| AST-0207.18 | Equipment card scan: Round Shield | `assets/frames/ast-0207-equipment-card-round-shield-2017-scan.png` | 410×615 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0188. |
+| AST-0207.19 | Equipment card scan: Battle Axe | `assets/frames/ast-0207-equipment-card-battle-axe-2017-scan.png` | 409×615 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0188. |
+| AST-0207.20 | Equipment card scan: Silver Eagle Kite Shield | `assets/frames/ast-0207-equipment-card-silver-eagle-kite-shield-2017-scan.png` | 390×585 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0188. |
+| AST-0207.21 | Behaviour card scan: Triple Slash (Dancer of the Boreal Valley) | `assets/frames/ast-0207-behaviour-card-dancer-triple-slash-2017-scan.png` | 409×546 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0182. |
+| AST-0207.22 | Behaviour card scan: Blade Dance (Dancer of the Boreal Valley) | `assets/frames/ast-0207-behaviour-card-dancer-blade-dance-2017-scan.png` | 410×546 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0182. |
 
 
 #### Group: photographys
@@ -3716,6 +3726,33 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 - Final usage: figure, chapter 6
 - Licensing: drawn for this book; the icons and photographs in it are authorised under owner's rights assertion
 - Notes: Redraw it with python3 tools/make_diagrams.py; do not edit the file by hand. Text alternative: Two pictures joined by a red line. The head of the Cleric’s dashboard, with a small mace on a white disc beside the name; and the starting equipment card Mace, with the same mace on a white disc in its upper right corner.
+
+
+#### Group: frames
+
+### [AST-0221] Card backs, scans of the core set and the event deck
+- Source: see the sub-entries, p.—
+- Type: frame
+- Region: —
+- Dimensions: 8 files; 546–741 px on the long side
+- Format: png
+- Method: Version 12 (cut by hand from the sources named): see the sub-entries, one per file
+- Cleaned file: assets/frames/ast-0221-*.png (8 files, listed as sub-entries AST-0221.1 to AST-0221.8)
+- Proposed placement: the piles and cards face down of the figures
+- Final usage: 3 of 8 files placed (see the sub-entries)
+- Licensing: authorised under owner's rights assertion
+- Notes: Version 12 extraction, one file per subject from scan of the printed card, Tabletop Simulator module p.—.
+
+| Sub-entry | Subject | Cleaned file | Dimensions | Source | Region / image object | Method | Notes |
+|---|---|---|---|---|---|---|---|
+| AST-0221.1 | Card back scan: Encounter, Level 1 | `assets/frames/ast-0221-card-back-encounter-level-1-scan.png` | 390×585 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: figure, §2.6. |
+| AST-0221.2 | Card back scan: Encounter, Level 2 | `assets/frames/ast-0221-card-back-encounter-level-2-scan.png` | 390×585 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0188. |
+| AST-0221.3 | Card back scan: Encounter, Level 3 | `assets/frames/ast-0221-card-back-encounter-level-3-scan.png` | 410×614 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: the back of a Level 3 encounter card; no road in the diagrams has one. |
+| AST-0221.4 | Card back scan: Treasure | `assets/frames/ast-0221-card-back-treasure-scan.png` | 391×585 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: figure, §2.6. |
+| AST-0221.5 | Card back scan: Boss treasure, Dancer of the Boreal Valley | `assets/frames/ast-0221-card-back-boss-treasure-dancer-scan.png` | 410×615 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0188. |
+| AST-0221.6 | Card back scan: Behaviour and heat-up cards, Gargoyle | `assets/frames/ast-0221-card-back-boss-gargoyle-scan.png` | 410×546 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0180. |
+| AST-0221.7 | Card back scan: Behaviour and heat-up cards, Dancer of the Boreal Valley | `assets/frames/ast-0221-card-back-boss-dancer-scan.png` | 410×546 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0182. |
+| AST-0221.8 | Card back scan: Event | `assets/frames/ast-0221-card-back-event-scan.png` | 476×741 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: figure, §2.6. |
 
 ## Provenance Review
 

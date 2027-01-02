@@ -275,15 +275,6 @@
  "assets/frames/ast-0088-enemy-card-stone-guardian.png": [
   "figure, §8.4"
  ],
- "assets/frames/ast-0089-card-back-encounter-level-1.png": [
-  "figure, §2.6"
- ],
- "assets/frames/ast-0089-card-back-event.png": [
-  "figure, §2.6"
- ],
- "assets/frames/ast-0089-card-back-treasure.png": [
-  "figure, §2.6"
- ],
  "assets/frames/ast-0201-boss-card-artorias.png": [
   "figure, §17.6"
  ],
@@ -388,6 +379,15 @@
  ],
  "assets/frames/ast-0207-spell-card-soul-arrow-scan.png": [
   "figure, §4.3"
+ ],
+ "assets/frames/ast-0221-card-back-encounter-level-1-scan.png": [
+  "figure, §2.6"
+ ],
+ "assets/frames/ast-0221-card-back-event-scan.png": [
+  "figure, §2.6"
+ ],
+ "assets/frames/ast-0221-card-back-treasure-scan.png": [
+  "figure, §2.6"
  ],
  "assets/icons/ast-0006-primary-spawn-node.png": [
   "icon-reference",

@@ -320,7 +320,7 @@ Figures placed (from `layout/tuning.json`):
 | AST-0180 | in §15.2 | 252pt | A boss encounter set up. The characters stand on entry nodes along the wall of the doorway. The boss stands on |
 | AST-0181 | in §15.3 | 252pt | The boss tiles. A main-boss is fought on both, a mini-boss on the lower one alone. |
 | AST-0182 | in §15.5 | 252pt | Building the behaviour deck. Heat-up cards lie apart. |
-| AST-0183 | in §15.5 | 252pt | The behaviour deck, its discard pile and one heat-up card are shuffled together and form the new deck. |
+| AST-0183 | in §15.5 | 252pt | The behaviour deck, its discard pile, face up, and one heat-up card are shuffled together and form the new dec |
 | AST-0131 | in §8.2 |  | A Skeleton Soldier and its data card. The red splash is bleed (see §8.5). |
 | AST-0184 | in §8.2 |  | A Skeleton Soldier and its data card. The red splash is bleed (see §8.5). |
 | AST-0185 | in §15.4 | 252pt | A boss data card, the Pursuer, with eleven numbered parts: name, threat, starting health, boss type icon, beha |
@@ -334,9 +334,9 @@ Figures placed (from `layout/tuning.json`):
 | AST-0138 | in §2.4 | 29pt | Jeremiah |
 | AST-0138 | in §2.4 | 44pt | Chester |
 | AST-0138 | in §2.4 | 50pt | Sharron |
-| AST-0089 | in §2.6 | 46pt | Encounter |
-| AST-0089 | in §2.6 | 46pt | Event |
-| AST-0089 | in §2.6 | 46pt | Treasure |
+| AST-0221 | in §2.6 | 46pt | Encounter |
+| AST-0221 | in §2.6 | 46pt | Event |
+| AST-0221 | in §2.6 | 46pt | Treasure |
 | AST-0132 | in §5.5 | 26pt | A gravestone model. |
 | AST-0132 | in §5.5 | 40pt | A barrel model, roped and draped with cloth. |
 | AST-0132 | in §5.5 | 72pt | A closed treasure chest model. |
