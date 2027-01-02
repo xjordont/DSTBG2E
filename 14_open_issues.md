@@ -1,6 +1,6 @@
 # 14 — Open Issues (Class A)
 
-> **Status on 2027-01-02 (version 16): no rule is open.** Two of the facts below are settled (section 54 of `41_rules_workshop.md`): the 18 terrain models are four chests, five gravestones, eight barrels and a bonfire, and the expansions hold 46 starting equipment cards. The wording of the Great Swamp Ring, the Sunlight Straight Sword and "movement range" was looked for again and not found; the author ruled that such terms need no rule.
+> **Status on 2027-01-02 (version 17): no rule is open.** Two of the facts below are settled (section 54 of `41_rules_workshop.md`): the 18 terrain models are four chests, five gravestones, eight barrels and a bonfire, and the expansions hold 46 starting equipment cards. The wording of the Great Swamp Ring, the Sunlight Straight Sword and "movement range" was looked for again and not found; the author ruled that such terms need no rule.
 
 > **Status on 2027-01-01 (version 13): no rule is open.** The author ruled on the open issues of version 12 (section 53 of `41_rules_workshop.md`): printed components work as printed, and unclear terms on cards nobody here has seen are not ruled on. The facts listed under version 12 below are still not confirmed from a component. None stops play. One more: the starting equipment of the expansions is counted as 45 cards in §2.5, and the list of §2.1 comes to 46; the share of the Painted World was inferred.
 

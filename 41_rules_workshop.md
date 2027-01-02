@@ -4618,4 +4618,8 @@ The author asked for pictures of the real cards wherever the diagrams still drew
 
 **A fault of the drawings.** They gave heat-up cards a back of their own, with a flame. The printed cards have none: a boss has one back for all its behaviour cards, and the flame is on the face. So the diagram of the deck now sorts the cards face up, by the flame, and lays both piles face down.
 
-The three backs of §2.6 are replaced by larger scans as well (390 to 476 pixels wide, were 124 to 175). The health dial of pages 17 and 44 stays a drawn sign, as it is no card.
+The three backs of §2.6 are replaced by larger scans as well (390 to 476 pixels wide, were 124 to 175). The health dial of pages 17 and 44 stayed a drawn sign in that version (see 54.9).
+
+### 54.9 Version 17: the health dials (2027-01-02)
+
+The author asked for the drawn health dial to be replaced. Page 17 shows the Black Knight's own dial, from the component page of the Tomb of Giants rulebook, and page 44 the Gargoyle's, from a photograph of the assembled dials of the core set (AST-0222). Each matches the boss whose cards lie beside it and stands at the starting health of its data card, 20 and 26. The booklet prints its dial small, so the one on page 17 has about 170 ppi of true detail.

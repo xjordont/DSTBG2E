@@ -200,6 +200,7 @@ todo('Event card and trap card of the Events Expansion II','photography','see th
 todo('Starting equipment card Mace','photography','see the sub-entries','—','—','the figure of the class emblem in §6.1','')
 for f in sorted((f for f in make_diagrams.table() if f['ast'] in _late and f['ast']>'AST-0218'),key=lambda f:f['ast']): drawn(f)
 todo('Card backs, scans of the core set and the event deck','frame','see the sub-entries','—','—','the piles and cards face down of the figures','')
+todo('Health dials of two mini-bosses','photography','see the sub-entries','—','—','the figures of chapter 6 and of §15.2','')
 # ---- renumber & rename
 n=0
 for e in entries:
@@ -320,7 +321,7 @@ EMBEDDED={'assets/photography/ast-0209-game-tile-2017-encounter-bare.png':'AST-0
  'assets/frames/ast-0088-enemy-card-hollow-soldier-2017.png':'AST-0193','assets/frames/ast-0088-behaviour-card-overhead-cleave.png':'AST-0194',
  **{f'assets/photography/ast-0216-trap-token-{n}.png':'AST-0215' for n in ('face-down','blank','sprung')},
  **{f'assets/photography/ast-0217-{n}.png':'AST-0219' for n in ('event-card-emboldened-regiment','trap-card-howling-tempest')},
- 'assets/photography/ast-0218-starting-equipment-card-mace.png':'AST-0220',
+ 'assets/photography/ast-0218-starting-equipment-card-mace.png':'AST-0220','assets/photography/ast-0222-health-dial-black-knight.png':'AST-0188','assets/photography/ast-0222-health-dial-gargoyle.png':'AST-0180',
  **{f'assets/frames/ast-0207-equipment-card-{n}-2017-scan.png':'AST-0188' for n in ('herald-armour','kite-shield-herald','spear','talisman','northern-armour','round-shield','battle-axe','silver-eagle-kite-shield')},
  **{f'assets/frames/ast-0207-behaviour-card-dancer-{n}-2017-scan.png':'AST-0182' for n in ('triple-slash','blade-dance')},
  'assets/frames/ast-0221-card-back-encounter-level-2-scan.png':'AST-0188','assets/frames/ast-0221-card-back-boss-treasure-dancer-scan.png':'AST-0188','assets/frames/ast-0089-card-back-mini-boss-black-knight.png':'AST-0188',

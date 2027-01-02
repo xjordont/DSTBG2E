@@ -1089,7 +1089,7 @@ def table_set_up():
         cx = ax - 44 + q * (i + .5)
         for j in range(n - 1, -1, -1): lay(bk, cx - 16 + j * 1.3, by_ + 15 - j * 1.3, 30)
         f.text(cx, by_ + 69, a, 7); f.text(cx, by_ + 77.4, b, 7)
-    cx, cy = ax - 44 + q * 2.5, by_ + 36; f.circle(cx, cy, 18, INK, '#9c8141', .8); f.circle(cx, cy, 15.4, 'none', '#9c8141', .5); f.add(f'<path transform="translate({n2(cx)},{n2(cy + 1)}) scale(1.02)" d="M0,8.4 C-9,1.6 -9.4,-2.4 -8.2,-5 C-6.6,-8.4 -1.8,-8 0,-4.4 C1.8,-8 6.6,-8.4 8.2,-5 C9.4,-2.4 9,1.6 0,8.4 Z" fill="{IVORY}"/>'); f.text(cx, by_ + 69, 'Health', 7); f.text(cx, by_ + 77.4, 'dial', 7)
+    cx, cy = ax - 44 + q * 2.5, by_ + 35; hd = Image.open(PHOTO / 'ast-0222-health-dial-black-knight.png'); f.image(hd, cx - 20, cy - 20, 40, 40 * hd.height / hd.width, 400); f.text(cx, by_ + 69, 'Health', 7); f.text(cx, by_ + 77.4, 'dial', 7)
     # the two dashboards: cards in their slots, tokens on their spaces, white cubes on the base tier, the ember token beside
     A = Image.open(PHOTO / 'ast-0132-token-array-souls-wounds-conditions-terrain.png').convert('RGBA'); tok = {n: coin(A, cx, 661 if n != 'Ember' else 676, 109.5 if n != 'Ember' else 123) for cx, n in ((599, 'Heroic action'), (112, 'Luck'), (1083, 'Estus flask'), (1580, 'Ember'))}
     start = json.loads((ROOT / 'tools/sim/gear.json').read_text(encoding='utf-8'))['classes']; dy = 280; dw = 174
@@ -1221,7 +1221,7 @@ def boss_set_up():
         for dx, c in zip((-8.4, 8.4), p): f.character(t.at(n)[0] + dx, t.at(n)[1], 7.6, c)
     x = 207
     bk = scan('boss-gargoyle'); pile(f, x, 21, bk, 4, 23); f.text(x, 47.6, 'Behaviour deck'); pile(f, x, 75, bk, 3, 23); f.text(x, 101.6, 'Heat-up cards')
-    f.circle(x, 127, 15, INK, IVORY, .6); f.circle(x, 127, 12.6, 'none', '#9c8141', .5); f.add(f'<path transform="translate({x},128) scale(.8)" d="M0,8.4 C-9,1.6 -9.4,-2.4 -8.2,-5 C-6.6,-8.4 -1.8,-8 0,-4.4 C1.8,-8 6.6,-8.4 8.2,-5 C9.4,-2.4 9,1.6 0,8.4 Z" fill="{IVORY}"/>'); f.text(x, 151.6, 'Health dial')
+    hd = Image.open(PHOTO / 'ast-0222-health-dial-gargoyle.png'); f.image(hd, x - 17, 109, 34, 34 * hd.height / hd.width, 450); f.text(x, 151.6, 'Health dial')
     return f
 
 
