@@ -999,22 +999,6 @@ def tile_nodes():
     x, y = t.at((2, 4)); f.text(t.at((2, 2))[0], t.at((2, 2))[1] + 14.6, 'Basic'); f.text(t.at((0, 4))[0], y + 17, 'Entry'); f.text(t.at((4, 4))[0], y + 17, 'Entry'); f.arrow((x, t.y + t.S + 13), (x, y), 0, 10.4); return f
 
 
-def small_card(f, x, y, w, sign=None, face_up=False, tone=INK, r=1.4):
-    """A card with its top left corner at x, y; sign: an icon, or a drawing given the centre and the size of the card."""
-    h = w * 1.45
-    if face_up: f.rect(x, y, w, h, IVORY, INK, .6, r); f.rect(x + 1.6, y + 1.6, w - 3.2, h - 3.2, 'none', '#9c8141', .4, .6)
-    else: f.rect(x, y, w, h, tone, IVORY, .6, r); f.rect(x + 1.6, y + 1.6, w - 3.2, h - 3.2, 'none', '#9c8141', .4, .6)
-    if callable(sign): sign(x + w / 2, y + h / 2, w)
-    elif sign: im = icon(sign); k = w * .62 / im.width; f.image(im, x + w / 2 - im.width * k / 2, y + h / 2 - im.height * k / 2, im.width * k, im.height * k, 600)
-
-
-def chest(f, fill):
-    """The sign of the treasure cards, drawn."""
-    def sign(x, y, w):
-        k = w / 17; f.add(f'<path transform="translate({n2(x)},{n2(y)}) scale({k:.3f})" d="M-5,-3.4 H5 V-.6 H1.4 V1 H-1.4 V-.6 H-5 Z M-5,.1 H-2.1 V1.7 H2.1 V.1 H5 V4 H-5 Z" fill="{fill}"/>')
-    return sign
-
-
 def token_dot(f, x, y, r, col, edge):
     """A token of a character in small: a colour and a mark of its own, so that the key serves in black and white."""
     f.circle(x, y, r, col, edge, .5)
@@ -1051,7 +1035,6 @@ def table_set_up():
     pos = {k: (X0 + c * (S + gap), Y0 + r * (S + gap)) for k, (c, r) in cell.items()}; mid = {k: (x + S / 2, y + S / 2) for k, (x, y) in pos.items()}
     def lay(im, x, y, w, edge=True):
         h = w * im.height / im.width; f.image(im, x, y, w, h); return h
-    shield = lambda x, y, k, col='#cdbd96': f.add(f'<path transform="translate({n2(x)},{n2(y)}) scale({k})" d="M0,-9.5 C2.6,-7.6 5.4,-6.9 8,-7 V0 C8,5 4.2,8 0,10 C-4.2,8 -8,5 -8,0 V-7 C-5.4,-6.9 -2.6,-7.6 0,-9.5 Z" fill="{col}"/>')
     def fan(im, x, y, w, n, d=3.6):
         for i in range(n - 1, -1, -1): h = lay(im, x + i * d, y - i * .9, w)
         return h
@@ -1072,25 +1055,22 @@ def table_set_up():
     for name, dx, h in (('herald', -17, 36), ('warrior', 10, 34)):
         m = cut(Image.open(PHOTO / f'ast-0213-core-miniature-character-{name}.png')); w = h * m.width / m.height; f.image(m, bx + dx - w / 2, by + 27 - h, w, h)
     # an encounter card face down by each encounter tile, two treasure cards on it
-    enc, tre = back('encounter-level-1'), back('treasure'); cw = 37; ch = cw * enc.height / enc.width; sign = {1: 'ast-0007-encounter-level-1', 2: 'ast-0011-encounter-level-2'}
+    enc, tre = {n: scan(f'encounter-level-{n}') for n in (1, 2)}, scan('treasure'); cw = 37; ch = cw * enc[1].height / enc[1].width
     for k in way[1:-1]:
-        x, y = pos[k]; left = cell[k][0] == 0; cx = x - cw - 7 if left else x + S + 7; cy = y + (S - ch) / 2; f.image(enc, cx, cy, cw, ch)
-        im = icon(sign[levels[k]]); d = 14.5; f.circle(cx + cw / 2, cy + ch / 2, d / 2 + 1.2, INK); f.image(im, cx + (cw - d) / 2, cy + ch / 2 - d / 2, d, d * im.height / im.width, 600); f.text(cx + cw / 2, cy + 12.5, f'Level {levels[k]}', 7, '#f4e6bf', 700, ls=0)
-        for i in (1, 0): lay(tre, cx + 5 + i * 11, cy + ch - 21 + i * 2.4, 16.5)
+        x, y = pos[k]; left = cell[k][0] == 0; cx = x - cw - 7 if left else x + S + 7; cy = y + (S - ch) / 2 + 3; f.image(enc[levels[k]], cx, cy, cw, ch)
+        f.text(cx + cw / 2, cy - 3, f'Level {levels[k]}', 7, ls=0)
+        for i in (1, 0): tx, ty = cx + 5 + i * 11, cy + ch - 21 + i * 2.4; th = lay(tre, tx, ty, 16.5); f.rect(tx, ty, 16.5, th, 'none', '#9c8f78', .4, .8)
     # the mini-boss, its data card and the fog gate
     fx, fy = pos['mini-boss']; card = rounded(Image.open(FR / 'ast-0088-boss-card-black-knight.png')); lay(card, fx + 9, fy + 17, 25); m = cut(Image.open(PHOTO / 'ast-0131-miniature-black-knight.png')); h = 46; w = h * m.width / m.height; f.image(m, fx + S - 21 - w / 2, fy + 58 - h, w, h)
     fog = pic(PHOTO / 'ast-0208-token-fog-gate-2017.png').rotate(90, expand=True); f.image(fog, fx - gap / 2 - 5, mid['mini-boss'][1] - 14.5, 10, 29); f.rect(fx - gap / 2 - 5, mid['mini-boss'][1] - 14.5, 10, 29, 'none', INK, .6)
     f.line(fx - gap / 2, mid['mini-boss'][1] + 14.5, fx - gap / 2, fy + S + 11, RUBRIC, .9, cap='round')
     # the bonfire's side: the shop, the two treasure decks, the spark dial
-    stock = (('Weapons', 3, 'ast-0207-equipment-card-shortsword-2017-scan.png'), ('Armour', 3, 'ast-0207-equipment-card-sunless-armour-2017-scan.png'), ('Shields', 2, None), ('Upgrades', 2, 'ast-0207-equipment-card-titanite-shard-2017-scan.png'), ('Spells', 2, 'ast-0207-spell-card-soul-arrow-scan.png'), ('Ember cards', 2, 'ast-0086-equipment-card-ember.png'))
+    stock = (('Weapons', 3, 'ast-0207-equipment-card-shortsword-2017-scan.png'), ('Armour', 3, 'ast-0207-equipment-card-sunless-armour-2017-scan.png'), ('Shields', 2, 'ast-0207-equipment-card-silver-eagle-kite-shield-2017-scan.png'), ('Upgrades', 2, 'ast-0207-equipment-card-titanite-shard-2017-scan.png'), ('Spells', 2, 'ast-0207-spell-card-soul-arrow-scan.png'), ('Ember cards', 2, 'ast-0086-equipment-card-ember.png'))
     need(sum(n for _, n, _ in stock[:-1]) == 12, '6.3: the stock of a tier'); gear = {g['name']: g for g in json.loads((ROOT / 'tools/sim/gear.json').read_text(encoding='utf-8'))['items'].values()} if isinstance(json.loads((ROOT / 'tools/sim/gear.json').read_text(encoding='utf-8'))['items'], dict) else {}
-    need(all(max(gear[g]['req']) < 25 for g in ('Shortsword', 'Sunless Armour', 'Titanite Shard', 'Soul Arrow') if g in gear), '6.2: the cards of tier one'); w = 28; f.text(2, 9, 'The tier one shop', 7.8, weight=700, anchor='start')
+    need(all(max(gear[g]['req']) < 25 for g in ('Shortsword', 'Sunless Armour', 'Silver Eagle Kite Shield', 'Titanite Shard', 'Soul Arrow') if g in gear), '6.2: the cards of tier one'); w = 28; f.text(2, 9, 'The tier one shop', 7.8, weight=700, anchor='start')
     for i, (name, n, file) in enumerate(stock):
         x, y = 3 + i % 3 * 45, 18 + i // 3 * 59
-        if file: h = fan(rounded(Image.open(FR / file)), x, y, w, n)
-        else:
-            for j in range(n - 1, -1, -1): small_card(f, x + j * 3.6, y - j * .9, w, None, tone='#10161c', r=1.6)
-            shield(x + w / 2, y + 21, 1.15)
+        fan(rounded(Image.open(FR / file)), x, y, w, n)
         f.text(x + (w + (n - 1) * 3.6) / 2, y + 50, f'{name}', 7, ls=0)
     y = 150; f.text(2, y, 'The treasure decks', 7.8, weight=700, anchor='start')
     for x, t in ((3, 'Tier one'), (47, 'Tier two')):
@@ -1100,7 +1080,7 @@ def table_set_up():
     # set aside: the main-boss (step 1) and the legendary treasure cards (step 3); beside the last tile, the mini-boss's cards
     ax = pos[1][0] + S + 53; f.rect(ax, 12, W - ax - 1, 97, 'none', GOLD, .6, 2, ' stroke-dasharray="3 2"'); f.text((ax + W) / 2, 9, 'Set aside', 7.8, weight=700)
     m = cut(Image.open(PHOTO / 'ast-0202-boss-model-dancer-of-the-boreal-valley.png')); h = 45; w = h * m.width / m.height; q = (W - ax - 1) / 3; c1, c2, c3 = (ax + 3 * q * k for k in (.165, .49, .80)); f.image(m, c1 - w / 2 + 3, 82 - h, w, h); f.text(c1, 94, 'Main-', 7); f.text(c1, 102.4, 'boss', 7)
-    bt = back('boss-treasure')
+    bt = scan('boss-treasure-dancer')
     for cx, im, word in ((c2, bt, 'Boss'), (c3, tre, 'Legendary')):
         for i in range(2, -1, -1): lay(im, cx - 14 + i * 1.4, 40 - i * 1.4, 27)
         f.text(cx, 94, word, 7, ls=0); f.text(cx, 102.4, 'treasure', 7, ls=0)
@@ -1115,10 +1095,9 @@ def table_set_up():
     start = json.loads((ROOT / 'tools/sim/gear.json').read_text(encoding='utf-8'))['classes']; dy = 280; dw = 174
     for x, name, file in ((1, 'Herald', 'ast-0135-character-board-2017-herald.png'), (W - dw - 1, 'Warrior', 'ast-0135-character-board-2017-warrior.png')):
         b = pic(PHOTO / file); dh = dw * b.height / b.width; f.image(b, x, dy, dw, dh); f.rect(x, dy, dw, dh, 'none', INK, .8, 1.4); n = len(start[name]['start']) + (name == 'Herald'); need(n == (4 if name == 'Herald' else 3), '6.1')
-        for a, c, mark in ((.017, .265, None), (.347, .265, 'ast-0043-one-handed-weapon'), (.182, .508, 'ast-0047-armour')) + (((.182, .024, 'ast-0043-one-handed-weapon'),) if n == 4 else ()):
-            w = dw * .155; X, Y = x + dw * a, dy + dh * c; f.rect(X, Y, w, dh * .305, '#10161c', '#c9a24a', .9, 1.4); f.circle(X + w / 2, Y + dh * .152, 9.6, IVORY, '#9c8141', .6)
-            if mark is None: shield(X + w / 2, Y + dh * .152, .72, INK); continue
-            m = icon(mark); k = 15 / max(m.size); f.image(m, X + w / 2 - m.width * k / 2, Y + dh * .152 - m.height * k / 2, m.width * k, m.height * k, 600)
+        hands = {'Herald': (('kite-shield-herald', .017, .265), ('spear', .347, .265), ('herald-armour', .182, .508), ('talisman', .182, .024)), 'Warrior': (('round-shield', .017, .265), ('battle-axe', .347, .265), ('northern-armour', .182, .508))}[name]; need(len(hands) == n, '2.1: the starting equipment')
+        for card, a, c in hands:
+            im = scan(card, 'equipment-card'); w = dw * .155; h = w * im.height / im.width; X, Y = x + dw * a, dy + dh * c; f.image(im, X, Y, w, h, 450); f.rect(X, Y, w, h, 'none', '#c9a24a', .5, w * .045)
         for t, a, c in (('Heroic action', .422, .128), ('Luck', .937, .521), ('Estus flask', .422, .855)): r = 8.6; f.image(tok[t], x + dw * a - r, dy + dh * c - r, 2 * r, 2 * r)
         for r in range(4): f.rect(x + dw * .7 - 2.9, dy + dh * (.688 + r * .0617) - 2.9, 5.8, 5.8, '#fbf9f2', INK, .5, .6)
         ex = x + dw + 12 if name == 'Herald' else x - 12; f.image(tok['Ember'], ex - 9.4, dy + dh - 19.4, 18.8, 18.8)
@@ -1221,20 +1200,17 @@ def dashboard_parts():
     return f
 
 
-def flame(f, x, y, h, fill):
-    """The heat-up sign of the cards."""
-    f.add(f'<path transform="translate({n2(x)},{n2(y)}) scale({h / 16:.3f})" d="M.6,-8 C1.6,-4.6 5.6,-2.4 5.6,2.4 C5.6,5.8 3.2,8 0,8 C-3.2,8 -5.6,5.8 -5.6,2.6 C-5.6,.6 -4.6,-1 -3.6,-2.2 C-3.4,-.8 -3,0 -2.2,.6 C-2.6,-3 -1.4,-6 .6,-8 Z" fill="{fill}"/>')
+def scan(name, kind='card-back'):
+    """A printed card of the core set, scanned (AST-0207, AST-0221), its corners rounded."""
+    return rounded(Image.open(ROOT / 'assets/frames' / (f'ast-0221-card-back-{name}-scan.png' if kind == 'card-back' else f'ast-0207-{kind}-{name}-2017-scan.png')).convert('RGB'))
 
 
-def pile(f, x, y, n=3, w=21, heat=False):
-    """A pile of n cards face down, centred on x, y; heat: heat-up cards."""
-    h = w * 1.4
+def pile(f, x, y, im, n=3, w=18):
+    """A pile of n printed cards, centred on x, y. Behaviour and heat-up cards have the same back; a flame on its face
+    marks a heat-up card."""
+    h = w * im.height / im.width
     for i in range(n - 1, -1, -1):
-        X, Y = x - w / 2 + i * 1.7, y - h / 2 - i * 1.7; f.rect(X, Y, w, h, INK, IVORY, .6, 1.6)
-        if i == 0:
-            f.rect(X + 2, Y + 2, w - 4, h - 4, 'none', '#9c8141', .5, .8)
-            if heat: flame(f, x, y, h * .42, '#e08a3c')
-            else: q = w * .2; f.poly([(x, y - q * 1.3), (x + q, y), (x, y + q * 1.3), (x - q, y)], 'none', '#9c8141', .7)
+        X, Y = x - w / 2 + i * 1.7, y - h / 2 - i * 1.7; f.image(im, X, Y, w, h, 450); f.rect(X, Y, w, h, 'none', '#9c8f78', .35, w * .045)
 
 
 def boss_set_up():
@@ -1244,7 +1220,7 @@ def boss_set_up():
     for n, p in {(0, 4): 'AH', (2, 4): 'KW'}.items():
         for dx, c in zip((-8.4, 8.4), p): f.character(t.at(n)[0] + dx, t.at(n)[1], 7.6, c)
     x = 207
-    pile(f, x, 21, 4); f.text(x, 47.6, 'Behaviour deck'); pile(f, x, 75, 3, heat=True); f.text(x, 101.6, 'Heat-up cards')
+    bk = scan('boss-gargoyle'); pile(f, x, 21, bk, 4, 23); f.text(x, 47.6, 'Behaviour deck'); pile(f, x, 75, bk, 3, 23); f.text(x, 101.6, 'Heat-up cards')
     f.circle(x, 127, 15, INK, IVORY, .6); f.circle(x, 127, 12.6, 'none', '#9c8141', .5); f.add(f'<path transform="translate({x},128) scale(.8)" d="M0,8.4 C-9,1.6 -9.4,-2.4 -8.2,-5 C-6.6,-8.4 -1.8,-8 0,-4.4 C1.8,-8 6.6,-8.4 8.2,-5 C9.4,-2.4 9,1.6 0,8.4 Z" fill="{IVORY}"/>'); f.text(x, 151.6, 'Health dial')
     return f
 
@@ -1268,8 +1244,8 @@ def boss_tiles():
 
 
 def build_deck():
-    f = Fig(252, 67.5); box, a, b = 28, 122, 219; k = dict(w=17)
-    pile(f, a, 17, 4, **k); pile(f, b, 17, 3, **k); pile(f, a, 54.5, 3, heat=True, **k); pile(f, b, 54.5, 3, heat=True, **k)
+    f = Fig(252, 67.5); box, a, b = 28, 122, 219; bk, other, hot = scan('boss-dancer'), scan('dancer-triple-slash', 'behaviour-card'), scan('dancer-blade-dance', 'behaviour-card')
+    pile(f, a, 17, other, 4); pile(f, b, 17, bk, 3); pile(f, a, 54, hot, 3); pile(f, b, 54, bk, 3)
     f.arrow((140, 17), (205, 17), case=None); f.text(171, 12, 'the deck size'); f.arrow((108, 17), (57, 17), case=None); f.text(82, 12, 'the rest'); f.arrow((140, 54.5), (205, 54.5), case=None); f.text(171, 49.5, 'beside the tile'); f.text(107, 57, 'Heat-up cards', anchor='end')
     f.rect(box - 25, 6, 50, 22, TILE, GOLD, .6, 1); f.line(box - 25, 12, box + 25, 12, GOLD, .6); f.text(box, 23, 'The box')
     for x, y, w in ((a, 36.3, 'Other cards'), (b, 36.3, 'Behaviour deck')): f.text(x, y, w)
@@ -1277,8 +1253,8 @@ def build_deck():
 
 
 def heat_up():
-    f = Fig(252, 40); xs = 27, 84, 141, 222; k = dict(w=17)
-    pile(f, xs[0], 17, 3, **k); pile(f, xs[1], 17, 2, **k); pile(f, xs[2], 17, 1, heat=True, **k); pile(f, xs[3], 17, 4, **k)
+    f = Fig(252, 40); xs = 27, 84, 141, 222; bk, other = scan('boss-dancer'), scan('dancer-triple-slash', 'behaviour-card')
+    pile(f, xs[0], 17, bk, 3); pile(f, xs[1], 17, other, 2); pile(f, xs[2], 17, bk, 1); pile(f, xs[3], 17, bk, 4)
     for x in (55.5, 112.5): f.line(x - 3.2, 17, x + 3.2, 17, INK, 1.4); f.line(x, 13.8, x, 20.2, INK, 1.4)
     f.arrow((158, 17), (205, 17), case=None); f.text(181, 12, 'shuffle')
     for x, t in zip(xs, ('Deck', 'Discard pile', 'Heat-up card', 'New deck')): f.text(x, 37.4, t)

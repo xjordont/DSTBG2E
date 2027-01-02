@@ -199,6 +199,7 @@ todo('Trap tokens: face down, blank and sprung','photography','see the sub-entri
 todo('Event card and trap card of the Events Expansion II','photography','see the sub-entries','—','—','the figure of the two cards in §7.8','')
 todo('Starting equipment card Mace','photography','see the sub-entries','—','—','the figure of the class emblem in §6.1','')
 for f in sorted((f for f in make_diagrams.table() if f['ast'] in _late and f['ast']>'AST-0218'),key=lambda f:f['ast']): drawn(f)
+todo('Card backs, scans of the core set and the event deck','frame','see the sub-entries','—','—','the piles and cards face down of the figures','')
 # ---- renumber & rename
 n=0
 for e in entries:

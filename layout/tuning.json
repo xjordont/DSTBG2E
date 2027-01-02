@@ -99,7 +99,7 @@
    "chapter": "06",
    "width": "520pt",
    "caption": "<strong>The table set up</strong> for the Herald, the Warrior and a mini-boss. The numbers are the steps of the list below.",
-   "alt": "A plan of the whole table for two characters. In the middle the road of six tiles, three rows of two, with arrows in the order of play: from the bonfire tile at the upper left, where the two characters stand, by four encounter tiles to the mini-boss tile at the lower right, behind the fog gate, on which lie the mini-boss's model and data card. Beside each encounter tile an encounter card, face down, two of Level 1 and two of Level 2, each with two treasure cards on it. At the left the tier one shop: weapons, armour, shields, upgrades, spells and ember cards; below it the tier one and tier two treasure decks and the spark dial at 3. At the right, set aside, the main-boss, its boss treasure and the legendary treasure; below them the mini-boss's behaviour deck, heat-up cards and health dial. Along the foot the dashboards of the Herald and the Warrior, with a shield in the left weapon slot, a weapon in the right and a card in the armour slot; the Herald has a fourth in the back-up slot. A key names the heroic action, luck and estus flask tokens on the dashboard, the ember token beside it, and the white stat cubes on the base tier."
+   "alt": "A plan of the whole table for two characters. In the middle the road of six tiles, three rows of two, with arrows in the order of play: from the bonfire tile at the upper left, where the two characters stand, by four encounter tiles to the mini-boss tile at the lower right, behind the fog gate, on which lie the mini-boss's model and data card. Beside each encounter tile an encounter card, face down, two of Level 1 and two of Level 2, each with two treasure cards on it. At the left the tier one shop: weapons, armour, shields, upgrades, spells and ember cards; below it the tier one and tier two treasure decks and the spark dial at 3. At the right, set aside, the main-boss, its boss treasure and the legendary treasure; below them the mini-boss's behaviour deck, heat-up cards and health dial. Along the foot the dashboards of the Herald and the Warrior, with their starting equipment cards in the slots: the Herald's Kite Shield, Spear and Herald Armour, and the Talisman in the back-up slot; the Warrior's Round Shield, Battle Axe and Northern Armour. A key names the heroic action, luck and estus flask tokens on the dashboard, the ember token beside it, and the white stat cubes on the base tier."
   },
   {
    "file": "assets/diagrams/ast-0091-equipment-card-anatomy-2022.png",
@@ -596,7 +596,7 @@
    "after_text": "Place the aggro token as in any",
    "width": "252pt",
    "caption": "<strong>A boss encounter set up.</strong> The characters stand on entry nodes along the wall of the doorway. The boss stands on its spawn node and faces the adjacent node nearest them. The two piles lie face down.",
-   "alt": "A tile with its doorway at the bottom. The four characters stand in pairs on two nodes of the bottom wall. The boss stands at the top and faces down, towards the middle node. Beside the tile are the behaviour deck, the heat-up cards and the health dial."
+   "alt": "A tile with its doorway at the bottom. The four characters stand in pairs on two nodes of the bottom wall. The boss stands at the top and faces down, towards the middle node. Beside the tile are the behaviour deck and the heat-up cards, which have the same back, and the health dial."
   },
   {
    "file": "assets/diagrams/ast-0181-boss-tiles.svg",
@@ -616,7 +616,7 @@
    "after_text": "Shuffle the heat-up cards and place",
    "width": "252pt",
    "caption": "<strong>Building the behaviour deck.</strong> Heat-up cards lie apart.",
-   "alt": "Two rows. Above: the other behaviour cards are shuffled and as many as the deck size are dealt as the behaviour deck; the cards not dealt go to the box. Below: the heat-up cards are shuffled and placed beside the tile."
+   "alt": "Two rows, shown with the cards of the Dancer of the Boreal Valley. Above: the other behaviour cards are shuffled and as many as the deck size are dealt as the behaviour deck; the cards not dealt go to the box. Below: the heat-up cards, each with a flame on its face, are shuffled and placed face down beside the tile."
   },
   {
    "file": "assets/diagrams/ast-0183-heat-up.svg",
@@ -626,7 +626,7 @@
    "after_text": "Shuffle these cards to form",
    "width": "252pt",
    "caption": "",
-   "alt": "The behaviour deck, its discard pile and one heat-up card are shuffled together and form the new deck."
+   "alt": "The behaviour deck, its discard pile, face up, and one heat-up card are shuffled together and form the new deck."
   },
   {
    "name": "unit-enemy-card",
@@ -779,19 +779,19 @@
    "after_text": "An encounter card shows the level",
    "row": [
     {
-     "file": "assets/frames/ast-0089-card-back-encounter-level-1.png",
+     "file": "assets/frames/ast-0221-card-back-encounter-level-1-scan.png",
      "width": "46pt",
      "label": "Encounter",
      "alt": "The back of a Level 1 encounter card."
     },
     {
-     "file": "assets/frames/ast-0089-card-back-event.png",
+     "file": "assets/frames/ast-0221-card-back-event-scan.png",
      "width": "46pt",
      "label": "Event",
      "alt": "The back of an event card."
     },
     {
-     "file": "assets/frames/ast-0089-card-back-treasure.png",
+     "file": "assets/frames/ast-0221-card-back-treasure-scan.png",
      "width": "46pt",
      "label": "Treasure",
      "alt": "The back of a treasure card."

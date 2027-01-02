@@ -4602,3 +4602,20 @@ Left as they are: some columns end short where a list or a table is kept whole; 
 ### 54.7 Version 15: pages 45 and 46 (2027-01-02)
 
 The author asked for the remaining faults of these two pages to be mended. Section 15.5 was some 85 pt too long for its page, so its last diagram and paragraph stood over the page turn. The Blade Dance card is a little smaller, which gives the list beside it whole lines; the diagram of the deck is lower; and the heat-up diagram, which repeats the three steps it now stands under, has no caption. Section 15.5 is whole on page 45 and section 15.6 whole on page 46, which opens with it. The room gained there goes to the two plans of the arcs, 232 pt wide in place of 166. The badges of the two cards on page 45 are now of nearly one size. No rule or word of the manuscript is changed.
+
+### 54.8 Version 16: real cards in every diagram (2027-01-02)
+
+The author asked for pictures of the real cards wherever the diagrams still drew one. Every figure and every card picture in the book was looked at; drawn cards stood in four figures, and none is left. The cards are scans of the printed ones, cut from the sheets of a Tabletop Simulator module, the source of the scans already in use (AST-0207, and AST-0221 for the backs). Nothing on them is drawn over or retouched.
+
+| Page | Was drawn | Now |
+|---|---|---|
+| 17, shop | the back of a shield stack | Silver Eagle Kite Shield, a tier one shield (strength 15) |
+| 17, dashboards | icons on blank cards | the starting equipment of §2.1: Herald's Kite Shield, Spear, Herald Armour and, as back-up, Talisman; Warrior's Round Shield, Battle Axe and Northern Armour |
+| 17, encounters | one Level 1 back with the level sign and words over it | the backs of Level 1 and of Level 2; the words stand above the card |
+| 17, boss treasure | the back of another boss's treasure | the Dancer's own, as the model beside it |
+| 44 | backs with a diamond and a flame | the back of the Gargoyle, a mini-boss of the core set |
+| 45, both diagrams | the same | the cards of the Dancer, whose Blade Dance is explained on the page |
+
+**A fault of the drawings.** They gave heat-up cards a back of their own, with a flame. The printed cards have none: a boss has one back for all its behaviour cards, and the flame is on the face. So the diagram of the deck now sorts the cards face up, by the flame, and lays both piles face down.
+
+The three backs of §2.6 are replaced by larger scans as well (390 to 476 pixels wide, were 124 to 175). The health dial of pages 17 and 44 stays a drawn sign, as it is no card.
