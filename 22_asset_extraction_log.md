@@ -3754,6 +3754,27 @@ Phase 3 extractions (2026-11-11, `tools/extract_phase3.py`, records in `work/ext
 | AST-0221.7 | Card back scan: Behaviour and heat-up cards, Dancer of the Boreal Valley | `assets/frames/ast-0221-card-back-boss-dancer-scan.png` | 410×546 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0182. |
 | AST-0221.8 | Card back scan: Event | `assets/frames/ast-0221-card-back-event-scan.png` | 476×741 px | scan of the printed card, Tabletop Simulator module, p.— | — | cut from a sheet of cards | — Final usage: figure, §2.6. |
 
+
+#### Group: photographys
+
+### [AST-0222] Health dials of two mini-bosses
+- Source: see the sub-entries, p.—
+- Type: photography
+- Region: —
+- Dimensions: 2 files; 186–406 px on the long side
+- Format: png
+- Method: Version 12 (cut by hand from the sources named): see the sub-entries, one per file
+- Cleaned file: assets/photography/ast-0222-*.png (2 files, listed as sub-entries AST-0222.1 to AST-0222.2)
+- Proposed placement: the figures of chapter 6 and of §15.2
+- Final usage: not placed: reserve image, or a component these rules do not use
+- Licensing: authorised under owner's rights assertion
+- Notes: Version 12 extraction, one file per subject from DS-TG-Rulebook-Compressed_compressed.pdf p.5; photograph of the assembled dials of the 2017 core set (an unboxing of May 2017) p.—.
+
+| Sub-entry | Subject | Cleaned file | Dimensions | Source | Region / image object | Method | Notes |
+|---|---|---|---|---|---|---|---|
+| AST-0222.1 | Health dial: Black Knight | `assets/photography/ast-0222-health-dial-black-knight.png` | 186×186 px | DS-TG-Rulebook-Compressed_compressed.pdf, p.5 | — | cut from the page, rendered | the dial as it starts, at 20 health Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0188. |
+| AST-0222.2 | Health dial: Gargoyle | `assets/photography/ast-0222-health-dial-gargoyle.png` | 406×403 px | photograph of the assembled dials of the 2017 core set (an unboxing of May 2017), p.— | — | cut from the photograph, a little brighter | the dial as it starts, at 26 health; with its clear pin Final usage: not placed: set on its own nowhere; it is part of the drawn figure AST-0180. |
+
 ## Provenance Review
 
 **The review was closed on 2026-11-11.** The author confirmed in writing: "I own the rights to all source material, painted illustrations, and artwork." The painted art, card faces, dashboards and card fans listed in sections A and F are therefore cleared for use, and Phase 3 (`tools/extract_phase3.py`) has extracted them; their catalogue entries now read "authorised under owner's rights assertion" with the note "provenance confirmed by the author, 2026-11-11". The lists below are kept unchanged as the record of what was held and why (before the confirmation, AST-0119, the TG cover art, was the only held item with a file). Two things are not changed by the confirmation: the community PDFs of section D, whose art is credited to third parties and is not used, and the font licences of section E.
